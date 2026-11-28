@@ -11,6 +11,7 @@ Input SHA-256:
   p5rns_b59_verdict.json: 0d9222d8f6e1f8d351e392c59d61adfda617bff2b51e6fb9a2c4205a8019b87b
   probe_results_b59_family.jsonl: 0373b139c4466e8af0cfa40d842a69b507fbe1d356fe8b1eab47e443d69f383f
   random_midpoints_results.jsonl: e8de196c010f49780f9296cb6c3fe19cc2e6ae015dd62649429f352d99795495
+  budget_effect_paired_4scale.json: 2ebf7914124cdc2bd4cd24fc446df438225030d0a44113b838e65c65ad89b649
 """
 
 import csv
@@ -28,6 +29,7 @@ BACKUP = Path("/Volumes/orico-disc/A100 大量项目文件备份/03_RNA迁移学
 FACTORIAL = ROOT / "对账_P0_20261125/p02c_factorial_table.csv"
 STRUCTURE = ROOT / "对账_P0_20261125/p02c_structure_budget_matrix.csv"
 CORPUS = ROOT / "对账_P0_20261125/p02c_corpus_arm_table.csv"
+PAIRED_4SCALE = ROOT / "补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json"
 P5RNS = BACKUP / "eval_evidence_logs/evidence/p5rns_b59_verdict.json"
 FAMILY_LEDGER = BACKUP / "eval_evidence_logs/eval/probe_results_b59_family.jsonl"
 RANDOM_MIDPOINTS = BACKUP / "eval_evidence_logs/eval/random_midpoints_results.jsonl"
@@ -88,6 +90,11 @@ family = {
     for row in factorial
     if row["channel"] == "family" and row["protocol"] == "single_seed_s17_final"
 }
+# P2.11/P2.12 multi-seed paired family budget effect (n=10, recovered pool) replaces the
+# single-seed family headline in panel A; structure/random remain single-seed (labelled).
+paired4 = json.loads(PAIRED_4SCALE.read_text())
+family_ms = {s: paired4[s]["budget_effect_pp_mean"] for s in SCALES}
+family_ms_sd = {s: paired4[s]["budget_effect_pp_sd"] for s in SCALES}
 random = {
     row["scale"]: float(row["delta_recomputed_pp"])
     for row in factorial
@@ -105,12 +112,16 @@ fig.subplots_adjust(left=0.075, right=0.92, bottom=0.09, top=0.91,
 # A: the three downstream/readout channels under the same budget intervention.
 ax = axes[0, 0]
 for channel, values, marker in [
-    ("family", family, "o"),
     ("structure", structure_delta, "^"),
     ("random", random, "s"),
 ]:
     ax.plot(X, [values[s] for s in SCALES], color=COLORS[channel],
-            marker=marker, markersize=6, linewidth=2, label=channel.capitalize())
+            marker=marker, markersize=6, linewidth=2, label=channel.capitalize() + " (single-seed)")
+ax.errorbar(X, [family_ms[s] for s in SCALES], yerr=[family_ms_sd[s] for s in SCALES],
+            color=COLORS["family"], marker="o", markersize=6, linewidth=2, capsize=3,
+            label="Family (multi-seed ±SD)")
+ax.text(0.02, 0.97, "family: P2.11/P2.12, n=10 paired,\nrecovered pool ≈99.7% original",
+        transform=ax.transAxes, fontsize=7, color=COLORS["family"], va="top")
 ax.plot(X[-1], random["650M"], marker="s", markersize=8,
         markerfacecolor="white", markeredgecolor=COLORS["random"],
         markeredgewidth=1.8, linestyle="None")
@@ -119,7 +130,7 @@ ax.annotate("historical 5B midpoint;\nterminal not evaluated", (X[-1], random["6
             color=COLORS["random"], arrowprops={"arrowstyle": "-", "color": COLORS["random"], "lw": 0.7})
 ax.axhline(0, color="#555555", linewidth=0.8)
 ax.set_xticks(X, SCALES)
-ax.set_ylim(-6.6, 5.4)
+ax.set_ylim(-7.2, 6.2)
 ax.set_ylabel("Budget effect (5.9B − 2B), pp")
 ax.set_title("Budget response is channel-specific", loc="left", fontweight="bold")
 ax.legend(frameon=False, loc="lower right", ncol=3)

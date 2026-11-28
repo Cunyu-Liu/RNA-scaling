@@ -14,8 +14,8 @@
 | Q5 配对 AUC（0.952@650M） | evidence/pair_probe_v4.json | 单探针种子 | A | 可补测（bpRNA 在）；主证据为匹配先验净增量+0.030（已扣先验）；多种子补测列二期优先 | 待补（A 级，未跑） |
 | Q5 readout_heads（~0.64 墙） | evidence/readout_heads_*.json; v5_readout_head.json | 单探针种子+旧未收敛 | A | P2.10 确立收敛纪律（旧 0.5973/0.6101 作废，0.5562 为准）；P2.8 读出位置排除位置伪影；多种子未跑 | 部分（收敛/位置已补，多种子待） |
 | Q5 Partner-Oracle（0.998） | evidence/readout_heads_*.json | 单种子 | C | 信息访问上界，非 deployable 预测器；描述性上界，E1 标注即可 | 已限定 |
-| P2.1 rfamcap 结构（30M +1.77/100M +0.14pp） | results/P2_1/ | 单探针种子 s17 | A | **P2.14 rfamcap 结构多种子**（探针种子×子样，randinit 对照） | 立项待跑（P2_14） |
-| P2.3 外部 COV（micro/mega/giga/NB） | results/P2_3/ | 单条件种子 seed17 | A | **P2.14 外部 COV 多种子**（5 种子+randinit，观察性锚点） | 立项待跑（P2_14） |
+| P2.1 rfamcap 结构（30M +1.77/100M +0.14pp） | results/P2_1/ | 单探针种子 s17 | A | **30M 多种子完成（P2.14，+2.03±0.39pp，5/5 正）**；100M 多种子缓议（效应+0.14pp 噪声内、共享 GPU 成本高），保留单种子 E1 | 30M 完成；100M 缓议 |
+| P2.3 外部 COV（micro/mega/giga/NB） | results/P2_3/ | 单条件种子 seed17 | A | **P2.14 外部 COV 多种子完成**（5 种子全 5/5 正，锚点复现，观察性锚点±SD 入稿 sec45） | 完成（P2_14） |
 | P2.8 读出位置 | results/P2_8/ | 单探针种子 | A | 净增量结论由 randinit+旋转对照支撑（E2 佐证）；多种子可补但非主张级缺口 | 已收口（对照在位） |
 | Q6 factorial 家族预算（−5.24/−2.74/+3.76/+1.15） | evidence/factorial_verdict.json | 单训练种子×单探针种子×单池 | A | **P2.11/P2.12 四档多种子重测完成**：30M −5.86±0.91(0/10)、100M −1.65±1.42(1/10)、300M −0.74±4.38(5/10)、650M +3.06±2.68(9/10)；headline 改多次测量均值±SD，旧值归档 A.9 | **完成（P2_11/P2_12）** |
 | Q6 结构预算矩阵（+0.09/+0.85/+1.87） | evidence/s7_structure_budget_matrix.json | 单种子 | B | 三尺度单调正限定；randinit 噪声地板~1pp 扣除；多种子需结构探针补测（列二期） | 已限定三尺度 |
@@ -29,8 +29,8 @@
 | P2.2 RNS×COV（ρ −0.2966） | results/P2_2/ | n=108 序列，单种子 | C | 弱-中等描述性相关 E1；RNS 不作强结构代理 | 已限定 |
 
 ## 汇总
-- **A 级已补测完成**：Q5 COV（P2.13）、Q6 factorial 四档（P2.11/P2.12）。
-- **A 级立项待跑**：P2.14 外部 COV 多种子 + rfamcap 结构多种子；Q5 配对 AUC 多种子（二期优先）。
+- **A 级已补测完成**：Q5 COV（P2.13）、Q6 factorial 四档（P2.11/P2.12）、外部 COV（P2.14）、rfamcap 结构 30M（P2.14）。
+- **A 级缓议**：rfamcap 结构 100M 多种子（效应+0.14pp 噪声内、共享 GPU 成本高；保留单种子 E1，脚本落盘备未来）；Q5 配对 AUC 多种子（二期优先）。
 - **B 级（不可行，显式 E1 限定）**：Q1 300M/650M 多训练种子、结构/random/语料/rw1 单种子臂——均已入 sec6 limitation 或正文限定语。
 - **C 级（描述性横切，标注即可）**：S13b/S6/S12/S14/P2.2/Oracle——均 E1 标注，不强行补。
 

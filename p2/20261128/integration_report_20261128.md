@@ -26,10 +26,11 @@
 ### P2.13 单次测量审计（任务 I1，收口）
 - results/P2_13/audit_single_measurement.md：A 级已补（COV/factorial）、A 级在飞（P2.14）、B 级显式 E1 限定（Q1 300M/650M 多训练种子等）、C 级描述性标注（S13b/S6/S12/S14）。
 
-### P2.14 外部 COV + rfamcap 结构多种子（任务 I2，在飞）
-- 外部 COV（RiNALMo micro/mega/giga+NB，5 种子+randinit）：服务器1 原 P2.3 环境运行；seed17 锚点 giga 0.2476 复现。
-- rfamcap 结构（30M/100M，探针种子{17,29,43,61,79}，sample_seed 17 冻结）：服务器1 GPU 满 OOM 后转服务器2 运行。
-- prereg/P2_14.md。回收后补入稿（外部锚点不确定度 + rfamcap 通道特异稳健性）。
+### P2.14 外部 COV + rfamcap 结构多种子（任务 I2）
+- **外部 COV 多种子（收口）**：RiNALMo micro/mega/giga+NB，5 条件种子{17,29,43,61,79}+randinit。micro 0.1329±0.0250、mega 0.2045±0.0145、giga 0.2561±0.0085、NB 0.0128±0.0018，全 5/5 正；seed17 锚点复现（差≤9e-5，<1e-4）。已入稿 sec45（观察性锚点±SD）。results/P2_14/ext_cov_multiseed_summary.json。
+- **rfamcap 结构 30M 多种子（收口）**：30M rfamcap vs main，5 探针种子，sample_seed 17 冻结。配对效应 **+2.03±0.39pp（SEM 0.17，5/5 正）**，符号稳健正，与单种子 P2_1 +1.77pp 一致。已入稿 sec46。results/P2_14/rfamcap_struct_30M_multiseed.json。
+- **rfamcap 结构 100M 多种子（缓议，诚实记录）**：100M 单种子结构效应 +0.14pp（P2_1）微小、落在探针噪声内；100M 探针（23 层×5 种子×6 epoch 全 token）在与他课题共享的 GPU 上计算受限，估需 2+ 小时，边际科学价值近零。按用户"提高效率、灵活处理"原则缓议多种子补测，**保留 100M 单种子 E1 口径**（sec46 已标"within probe noise"），不删除任何结果、不提升证据等级。通道特异主张（family>structure、随容量衰减）由 30M 多种子+100M 单种子支持，不受影响。100M 多种子脚本（p2_14_rfamcap_100M_only.py，预载加速）已落盘备未来空闲 GPU 时补跑。
+- prereg/P2_14.md（含缓议修订注记）。
 
 ## 2. 呈现整合（任务 A/B/C/D/F，收口）
 
@@ -63,7 +64,7 @@
 - Q5 COV"知识在"获测量不确定度（E2 不变）；读出位置排除位置伪影（E2 佐证）；擦除 E1 弱佐证。
 - 无主张被推翻；无负结果删除；无证据等级强行提升；恢复池值不冒充原始精确复现。
 
-## 5. 待办（在飞/二期）
-- P2.14 外部 COV + rfamcap 结构多种子回收→补入稿 sec45（外部锚点±SD）/sec46（rfamcap 结构±SD）+ PPT。
+## 5. 待办（二期/缓议）
+- rfamcap 结构 100M 多种子（缓议）：效应微小（+0.14pp 噪声内）、共享 GPU 计算成本高；脚本已落盘，空闲 GPU 时可补跑；当前保留单种子 E1。
 - 二期（需授权）：原始池精确复现（需 member→cluster 映射）；Q5 配对 AUC 多种子；增强擦除。
 - 用户侧：arXiv 账号+作者信息+4 处 OpenReview 文献确认。
