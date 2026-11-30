@@ -1,0 +1,28 @@
+{
+  "layer": 15,
+  "model": "RNA-Sc-650M_s17",
+  "n_train": 1000,
+  "n_eval": 1503,
+  "results": {
+    "S0_linear": {
+      "pair_f1": 0.02000732192288263,
+      "pos_f1": 0.5515017597577623
+    },
+    "S1_bilinear_greedy": {
+      "pair_f1": 0.1843833924641017
+    },
+    "S2_bilinear_DP": {
+      "pair_f1": 0.4171061973312542,
+      "pos_f1": 0.6527391585196608
+    },
+    "S4_proposed_DP_mutual": {
+      "pair_f1": 0.4171230818628446,
+      "pos_f1": 0.6528278388400708
+    },
+    "ORACLE": {
+      "pair_f1": 1.0,
+      "pos_f1": 1.0
+    }
+  },
+  "created_unix": 1796037038.7402263
+}

@@ -113,3 +113,8 @@ P2.14 external giga COV multiseed mean,0.2561,补证_P2_20261125/results/P2_14/e
 P2.14 external giga COV SD,0.0085,补证_P2_20261125/results/P2_14/ext_cov_multiseed_summary.json:models.rinalmo_giga.trained_sd,0.0085
 P2.14 external NB COV multiseed mean,0.0128,补证_P2_20261125/results/P2_14/ext_cov_multiseed_summary.json:models.nucleicbert.trained_mean,5 seeds mean; 5/5 positive
 P2.14 external NB COV SD,0.0018,补证_P2_20261125/results/P2_14/ext_cov_multiseed_summary.json:models.nucleicbert.trained_sd,0.0018
+P2.15 S0 linear pair-F1,0.020,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S0_linear.pair_f1,"per-position linear probe, bpRNA test"
+P2.15 S1 bilinear greedy pair-F1,0.184,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S1_bilinear_greedy.pair_f1,bilinear+mutual-best greedy
+P2.15 S2 bilinear DP pair-F1,0.417,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S2_bilinear_DP.pair_f1,bilinear+Nussinov DP
+P2.15 S4 proposed pair-F1,0.417,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S4_proposed_DP_mutual.pair_f1,proposed DP+mutual filtering
+P2.15 S2 pos-F1,0.653,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S2_bilinear_DP.pos_f1,paired-position F1
