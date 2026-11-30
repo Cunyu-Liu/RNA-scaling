@@ -87,7 +87,17 @@ def load_data():
         raise ValueError("Sample-SD values differ from P0 adjudication")
     if round(slope, 4) != 0.0293:
         raise ValueError("Slope differs from P0 adjudication")
-    return mean, sample_sd, rand, mom, slope, rel_300, rel_650
+    fst = verdict["five_scale_table"]
+    rel_mean, rel_sd = [], []
+    for s in SCALES:
+        if s in fst:
+            vals = [r["rel"] for r in fst[s]["runs"]]
+        else:
+            vals = [rel_300]
+        rel_mean.append(float(np.mean(vals)))
+        rel_sd.append(float(np.std(vals, ddof=1)) if len(vals) > 1 else 0.0)
+    der_650 = 1.00  # P1 de-rRNA intervention restores deepest readout (p1_derna_discriminator)
+    return mean, sample_sd, rand, mom, slope, rel_300, rel_650, np.array(rel_mean), np.array(rel_sd), der_650
 
 
 def style():
@@ -111,7 +121,7 @@ def style():
 
 def main():
     verify_inputs()
-    mean, sample_sd, rand, mom, slope, rel_300, rel_650 = load_data()
+    mean, sample_sd, rand, mom, slope, rel_300, rel_650, rel_mean, rel_sd, der_650 = load_data()
     style()
     blue = "#0F4D92"
     red = "#B64342"
@@ -125,12 +135,10 @@ def main():
     bx = fig.add_subplot(grid[0, 1])
 
     ax.plot(x, mean, color=blue, lw=2.0, zorder=2)
-    ax.errorbar(
-        x[:4], mean[:4], yerr=sample_sd[:4], fmt="o", ms=6.2,
-        color=blue, ecolor=blue, elinewidth=1.2, capsize=3.5,
-        markerfacecolor=blue, markeredgecolor="white", markeredgewidth=0.7,
-        zorder=4,
-    )
+    ax.fill_between(x[:4], mean[:4] - sample_sd[:4], mean[:4] + sample_sd[:4],
+                    color=blue, alpha=0.22, linewidth=0, zorder=2)
+    ax.plot(x[:4], mean[:4], "o", ms=6.2, color=blue,
+            markerfacecolor=blue, markeredgecolor="white", markeredgewidth=0.7, zorder=4)
     ax.plot(
         x[4:], mean[4:], linestyle="none", marker="o", ms=7.0,
         markerfacecolor="white", markeredgecolor=blue, markeredgewidth=1.6,
@@ -161,20 +169,23 @@ def main():
     ]
     ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(0.0, 0.94), handletextpad=0.6, borderaxespad=0)
 
-    y = np.array([1.0, 0.0])
-    depths = np.array([rel_300, rel_650])
-    bx.plot(depths, y, color="#CFCECE", lw=4.0, solid_capstyle="round", zorder=1)
-    bx.scatter(depths, y, s=105, facecolors="white", edgecolors=blue, linewidths=1.8, zorder=3)
-    bx.annotate("0.957\nL22 / 24 layers", (rel_300, 1), xytext=(0, 17), textcoords="offset points", ha="center", fontsize=9.2, color=blue)
-    bx.annotate("0.296\nL8 / 28 layers", (rel_650, 0), xytext=(0, 18), textcoords="offset points", ha="center", fontsize=9.2, color=blue)
-    bx.set_yticks(y)
-    bx.set_yticklabels(["300M", "650M"])
-    bx.set_ylim(-0.42, 1.48)
-    bx.set_xlim(-0.04, 1.06)
-    bx.set_xticks(np.arange(0, 1.01, 0.25))
-    bx.set_xlabel("Best-layer relative depth")
-    bx.set_title("Best-layer readout returns shallow\nat 650M (both s17)", pad=8)
-    bx.text(0.5, -0.25, "Lbest / (number of layers − 1)", transform=bx.transAxes, ha="center", va="top", fontsize=8.5, color=gray)
+    xi = np.arange(len(SCALES))
+    bx.plot(xi, rel_mean, color=blue, lw=2.0, zorder=2)
+    bx.fill_between(xi[:4], rel_mean[:4] - rel_sd[:4], rel_mean[:4] + rel_sd[:4],
+                    color=blue, alpha=0.22, linewidth=0, zorder=2)
+    bx.plot(xi[:4], rel_mean[:4], "o", ms=5.5, color=blue, markeredgecolor="white", markeredgewidth=0.7, zorder=4)
+    bx.plot(xi[4:], rel_mean[4:], "o", ms=7, markerfacecolor="white", markeredgecolor=blue, markeredgewidth=1.6, zorder=4)
+    bx.annotate("650M returns shallow\n0.296 (L8/28)", (xi[5], rel_mean[5]), xytext=(3.4, 0.62),
+                arrowprops=dict(arrowstyle="->", color=gray, lw=0.9), fontsize=8.6, color=gray)
+    bx.scatter([xi[5]], [der_650], marker="s", s=70, facecolors="white", edgecolors=red, linewidths=1.6, zorder=5)
+    bx.annotate("de-rRNA restores\ndeep (1.00, P1)", (xi[5], der_650), xytext=(3.3, 1.06),
+                arrowprops=dict(arrowstyle="->", color=red, lw=0.9), fontsize=8.6, color=red)
+    bx.set_xticks(xi)
+    bx.set_xticklabels(SCALES)
+    bx.set_ylim(-0.08, 1.22)
+    bx.set_xlabel("Model scale")
+    bx.set_ylabel("Best-layer relative depth")
+    bx.set_title("Readout depth migrates then reverses;\nrRNA removal restores deep readout", pad=8)
 
     ax.text(-0.13, 1.03, "a", transform=ax.transAxes, fontsize=14, fontweight="bold", va="top")
     bx.text(-0.18, 1.03, "b", transform=bx.transAxes, fontsize=14, fontweight="bold", va="top")

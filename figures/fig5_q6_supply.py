@@ -117,9 +117,14 @@ for channel, values, marker in [
 ]:
     ax.plot(X, [values[s] for s in SCALES], color=COLORS[channel],
             marker=marker, markersize=6, linewidth=2, label=channel.capitalize() + " (single-seed)")
-ax.errorbar(X, [family_ms[s] for s in SCALES], yerr=[family_ms_sd[s] for s in SCALES],
-            color=COLORS["family"], marker="o", markersize=6, linewidth=2, capsize=3,
-            label="Family (multi-seed ±SD)")
+fm = np.array([family_ms[s] for s in SCALES]); fs = np.array([family_ms_sd[s] for s in SCALES])
+ax.plot(X, fm, color=COLORS["family"], marker="o", markersize=6, linewidth=2,
+        label="Family (multi-seed ±SD)")
+ax.fill_between(X, fm - fs, fm + fs, color=COLORS["family"], alpha=0.22, linewidth=0)
+ax.annotate("small scales: overtrained\n(negative, robust)", (0, fm[0]), xytext=(0.4, -6.6),
+            fontsize=7.5, color=COLORS["family"], arrowprops={"arrowstyle": "->", "color": COLORS["family"], "lw": 0.8})
+ax.annotate("650M: undertrained\n(positive, robust)", (3, fm[3]), xytext=(1.6, 5.4),
+            fontsize=7.5, color=COLORS["family"], arrowprops={"arrowstyle": "->", "color": COLORS["family"], "lw": 0.8})
 ax.text(0.02, 0.97, "family: P2.11/P2.12, n=10 paired,\nrecovered pool ≈99.7% original",
         transform=ax.transAxes, fontsize=7, color=COLORS["family"], va="top")
 ax.plot(X[-1], random["650M"], marker="s", markersize=8,

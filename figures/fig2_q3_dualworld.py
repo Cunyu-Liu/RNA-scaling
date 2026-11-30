@@ -112,6 +112,13 @@ ax_a.set_title("a  Family-overlap dividend by readout", loc="left", fontweight="
 ax_a.set_ylim(-0.065, 0.49)
 ax_a.legend(loc="lower right", fontsize=9)
 ax_a.annotate("post-30M plateau", xy=(300, 0.425), xytext=(55, 0.465), arrowprops={"arrowstyle": "->", "color": colors["gray"]}, color=colors["gray"], fontsize=9)
+ax_a.text(0.02, 0.985,
+          "Readout protocols (same random−family dividend):\n"
+          "Balanced LM = probe with class-balanced sampling (equal family weight).\n"
+          "Mean-pool LM = probe on mean-pooled sequence states, natural frequencies.\n"
+          "Their gap = protocol-dependence of the apparent scale dividend.",
+          transform=ax_a.transAxes, fontsize=7.6, color=colors["gray"], va="top",
+          bbox={"boxstyle": "round,pad=0.3", "facecolor": "white", "edgecolor": colors["gray"], "alpha": 0.85})
 
 positions = np.arange(10)
 ax_b.plot(positions[:6], balanced_family, color=colors["blue"], marker="o", linewidth=2.4, markersize=6, label="RNA-Sc, balanced s17")

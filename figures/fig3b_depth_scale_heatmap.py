@@ -93,7 +93,7 @@ def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(9.6, 4.8))
-    im = ax.imshow(heat, aspect="auto", cmap="viridis", origin="upper",
+    im = ax.imshow(heat, aspect="auto", cmap="Blues", origin="upper",
                    vmin=np.nanmin(heat), vmax=np.nanmax(heat),
                    extent=[0, 1, len(SCALES) - 0.5, -0.5])
     for si, scale in enumerate(SCALES):
