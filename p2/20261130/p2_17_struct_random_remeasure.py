@@ -36,7 +36,7 @@ def struct_f1(model, L, layer, seed):
     ti = rng.sample(tr, 8000); ei = rng.sample(te, 1305)
     trs = [t["seq"][i] for i in ti]; trp = [t["pairs"][i] for i in ti]
     tes = [t["seq"][i] for i in ei]; tep = [t["pairs"][i] for i in ei]
-    cache = Path("/home/cunyuliu/rna-sc-p2/struct_cache_p217")
+    cache = Path("/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/struct_cache_p217")
     import shutil
     if cache.exists():
         shutil.rmtree(cache, ignore_errors=True)
@@ -50,9 +50,13 @@ def struct_f1(model, L, layer, seed):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     g = GPUGuard(DEV); g.check(); assert torch.cuda.is_available()
-    res = {}
+    partial = OUT / "struct_random_partial.json"
+    res = json.loads(partial.read_text()) if partial.exists() else {}
     for scale in SCALES:
         for bud, suffix in [("2B", ""), ("59B", "_b59")]:
+            key = f"{scale}_{bud}"
+            if key in res:
+                print("SKIP", key, flush=True); continue
             run = BASE / "weights" / f"RNA-Sc-{scale}_s17{suffix}"
             model, ck = load_encoder(str(run))
             model = model.to(DEV).half().eval()
@@ -78,9 +82,13 @@ def main():
                                    "random_f1_per_seed": [round(x, 4) for x in rf],
                                    "random_mean": round(float(np.mean(rf)), 4), "random_sd": round(float(np.std(rf, ddof=1)), 4)}
             print("DONE", scale, bud, res[f"{scale}_{bud}"]["struct_mean"], res[f"{scale}_{bud}"]["random_mean"], flush=True)
+            partial.write_text(json.dumps(res, indent=2))
             del model, Xv, Xt
             torch.cuda.empty_cache()
     # paired budget deltas
+    if len(res) != len(SCALES) * 2:
+        print("PARTIAL_ONLY", len(res), "arms; final json withheld", flush=True)
+        return
     deltas = {}
     for scale in SCALES:
         a, b = res[f"{scale}_2B"], res[f"{scale}_59B"]
