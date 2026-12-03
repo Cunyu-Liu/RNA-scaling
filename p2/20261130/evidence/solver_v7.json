@@ -1,0 +1,151 @@
+{
+ "protocol": "test150 (te[:150]), same ladder as v3/S2",
+ "n_train": 900,
+ "n_val": 100,
+ "best_ep": 6,
+ "best_val": 0.268,
+ "loss_curve": [
+  {
+   "ep": 0,
+   "train": 0.3818,
+   "val": 0.3263
+  },
+  {
+   "ep": 1,
+   "train": 0.3274,
+   "val": 0.3095
+  },
+  {
+   "ep": 2,
+   "train": 0.2972,
+   "val": 0.2906
+  },
+  {
+   "ep": 3,
+   "train": 0.2825,
+   "val": 0.2873
+  },
+  {
+   "ep": 4,
+   "train": 0.2735,
+   "val": 0.3227
+  },
+  {
+   "ep": 5,
+   "train": 0.2624,
+   "val": 0.279
+  },
+  {
+   "ep": 6,
+   "train": 0.2503,
+   "val": 0.268
+  },
+  {
+   "ep": 7,
+   "train": 0.2419,
+   "val": 0.2883
+  },
+  {
+   "ep": 8,
+   "train": 0.2348,
+   "val": 0.2711
+  },
+  {
+   "ep": 9,
+   "train": 0.2254,
+   "val": 0.2831
+  },
+  {
+   "ep": 10,
+   "train": 0.2247,
+   "val": 0.2897
+  },
+  {
+   "ep": 11,
+   "train": 0.2198,
+   "val": 0.2846
+  },
+  {
+   "ep": 12,
+   "train": 0.2076,
+   "val": 0.2801
+  }
+ ],
+ "thrA": 0.0,
+ "thrB": 0.5,
+ "val_sweep": {
+  "thr0.0": {
+   "armA_joint": {
+    "f1": 0.3381,
+    "prec": 0.3139,
+    "rec": 0.4072
+   },
+   "armB_joint_softcomp": {
+    "f1": 0.3392,
+    "prec": 0.3069,
+    "rec": 0.4334
+   }
+  },
+  "thr0.5": {
+   "armA_joint": {
+    "f1": 0.3342,
+    "prec": 0.3232,
+    "rec": 0.3783
+   },
+   "armB_joint_softcomp": {
+    "f1": 0.343,
+    "prec": 0.3162,
+    "rec": 0.4247
+   }
+  },
+  "thr1.0": {
+   "armA_joint": {
+    "f1": 0.3005,
+    "prec": 0.316,
+    "rec": 0.3215
+   },
+   "armB_joint_softcomp": {
+    "f1": 0.3337,
+    "prec": 0.3235,
+    "rec": 0.3773
+   }
+  },
+  "thr1.5": {
+   "armA_joint": {
+    "f1": 0.2477,
+    "prec": 0.3272,
+    "rec": 0.2182
+   },
+   "armB_joint_softcomp": {
+    "f1": 0.2963,
+    "prec": 0.3137,
+    "rec": 0.3147
+   }
+  },
+  "thr2.0": {
+   "armA_joint": {
+    "f1": 0.1421,
+    "prec": 0.3138,
+    "rec": 0.1047
+   },
+   "armB_joint_softcomp": {
+    "f1": 0.2461,
+    "prec": 0.3281,
+    "rec": 0.216
+   }
+  }
+ },
+ "armA_joint_test150": {
+  "f1": 0.5461,
+  "prec": 0.5397,
+  "rec": 0.5875
+ },
+ "armB_joint_softcomp_test150": {
+  "f1": 0.5472,
+  "prec": 0.54,
+  "rec": 0.5912
+ },
+ "v3_reference_test150": 0.5011,
+ "S2_reference_test150": 0.417,
+ "created_unix": 1796308152.8060164
+}

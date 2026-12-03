@@ -25,6 +25,14 @@ def main():
         order.insert(4, "V3"); vals.insert(4, v3)
         labels.insert(4, "V3 PROPOSED\nsoft-comp+ensemble\n+DP+thr")
         cols.insert(4, RED)
+    v7p = ROOT / "补证_P2_20261125/results/P2_24_solver_v7/solver_v7.json"
+    if v7p.exists():
+        v7d = json.loads(v7p.read_text())
+        v7 = max(v7d["armA_joint_test150"]["f1"], v7d["armB_joint_softcomp_test150"]["f1"])
+        pos = order.index("ORACLE")
+        order.insert(pos, "V7"); vals.insert(pos, v7)
+        labels.insert(pos, "V7 JOINT\nconverged+hard-neg\n+val-calibrated DP")
+        cols.insert(pos, ORANGE)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(8.6, 4.6))

@@ -129,3 +129,6 @@ P2.22 non-crossing DP F1,0.4951,补证_P2_20261125/results/P2_22_solver_v5/solve
 P2.23 v6 joint-scorer F1 (60seq),0.5458,补证_P2_20261125/results/P2_23_solver_v6/solver_v6.json:[thr0.0].f1,60-seq diagnostic subset; undertrained 400seq x 3ep; not test150 ladder
 P2.23 v6 joint-scorer recall (60seq),0.5747,补证_P2_20261125/results/P2_23_solver_v6/solver_v6.json:[thr0.0].rec,recall gain vs v4 static 0.5335 confirms joint-access mechanism
 P2.23 v6 joint-scorer precision (60seq),0.5225,补证_P2_20261125/results/P2_23_solver_v6/solver_v6.json:[thr0.0].prec,precision loss vs v4 static 0.6293; calibration/convergence needed
+P2.24 v7 joint-only pair-F1,0.5461,补证_P2_20261125/results/P2_24_solver_v7/solver_v7.json:armA_joint_test150.f1,test150; converged joint scorer; thr 0.0
+P2.24 v7 joint+softcomp pair-F1,0.5472,补证_P2_20261125/results/P2_24_solver_v7/solver_v7.json:armB_joint_softcomp_test150.f1,test150; converged joint scorer + soft complementarity; thr 0.5
+P2.24 v7 best epoch,6,补证_P2_20261125/results/P2_24_solver_v7/solver_v7.json:best_ep,val early-stop patience 6; convergence evidence
