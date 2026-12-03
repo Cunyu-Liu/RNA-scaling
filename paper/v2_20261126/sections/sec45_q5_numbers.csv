@@ -126,3 +126,6 @@ P2.21 static matching recall,0.5335,补证_P2_20261125/results/P2_21_solver_v4/s
 P2.21 COV-cascade matching F1,0.5689,补证_P2_20261125/results/P2_21_solver_v4/solver_v4.json:f1_cascade,60-seq diagnostic subset; forward-verify re-ranking adds no gain over static
 P2.22 crossing-allowed general matching F1,0.3671,补证_P2_20261125/results/P2_22_solver_v5/solver_v5.json:[thr0.0].GENERAL_f1,150-seq diagnostic protocol; same scores as DP arm
 P2.22 non-crossing DP F1,0.4951,补证_P2_20261125/results/P2_22_solver_v5/solver_v5.json:[thr0.0].DP_f1,150-seq diagnostic protocol; non-crossing prior benefits precision
+P2.23 v6 joint-scorer F1 (60seq),0.5458,补证_P2_20261125/results/P2_23_solver_v6/solver_v6.json:[thr0.0].f1,60-seq diagnostic subset; undertrained 400seq x 3ep; not test150 ladder
+P2.23 v6 joint-scorer recall (60seq),0.5747,补证_P2_20261125/results/P2_23_solver_v6/solver_v6.json:[thr0.0].rec,recall gain vs v4 static 0.5335 confirms joint-access mechanism
+P2.23 v6 joint-scorer precision (60seq),0.5225,补证_P2_20261125/results/P2_23_solver_v6/solver_v6.json:[thr0.0].prec,precision loss vs v4 static 0.6293; calibration/convergence needed
