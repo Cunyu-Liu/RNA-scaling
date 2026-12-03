@@ -1,0 +1,23 @@
+{
+  "thr0.0": {
+    "DP_f1": 0.4951,
+    "DP_rec": 0.5314,
+    "GENERAL_f1": 0.3671,
+    "GENERAL_rec": 0.433,
+    "GENERAL_prec": 0.3446
+  },
+  "thr1.0": {
+    "DP_f1": 0.4949,
+    "DP_rec": 0.531,
+    "GENERAL_f1": 0.3674,
+    "GENERAL_rec": 0.433,
+    "GENERAL_prec": 0.3451
+  },
+  "thr2.0": {
+    "DP_f1": 0.495,
+    "DP_rec": 0.531,
+    "GENERAL_f1": 0.3676,
+    "GENERAL_rec": 0.433,
+    "GENERAL_prec": 0.3454
+  }
+}

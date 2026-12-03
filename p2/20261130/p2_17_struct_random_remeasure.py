@@ -39,11 +39,11 @@ def struct_f1(model, L, layer, seed):
     cache = Path("/home/cunyuliu/rna-sc-p2/struct_cache_p217")
     import shutil
     if cache.exists():
-        shutil.rmtree(cache)
+        shutil.rmtree(cache, ignore_errors=True)
     xt, yt = M.collect_token_states(model, DEV, trs, trp, L, cache / "train", "train")
     xe, ye = M.collect_token_states(model, DEV, tes, tep, L, cache / "eval", "eval")
     met, _ = M.run_one_layer(xt[layer], yt, xe[layer], ye, DEV, seed=seed + layer, probe_batch_size=512, epochs=6)
-    shutil.rmtree(cache)
+    shutil.rmtree(cache, ignore_errors=True)
     return met["f1_paired_legacy_unrounded"]
 
 

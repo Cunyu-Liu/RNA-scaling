@@ -1,0 +1,10 @@
+{
+  "auc": 0.9493,
+  "f1_static": 0.5687,
+  "prec_static": 0.6293,
+  "rec_static": 0.5335,
+  "f1_cascade": 0.5689,
+  "prec_cascade": 0.6297,
+  "rec_cascade": 0.5335,
+  "interpretation": "AUC high but static matching F1 low => bottleneck is matching/calibration, not pairwise discriminability; COV forward-verify cascade recovers precision."
+}

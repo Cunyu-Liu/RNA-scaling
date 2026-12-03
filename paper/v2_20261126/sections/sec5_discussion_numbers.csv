@@ -19,3 +19,8 @@ rfamcap terminal family effects at 30M/100M,+4.14;+0.34 pp,P0:p00_adjudication_s
 rw1 family effects at 10M/30M/100M,+0.15;-0.58;-4.29 pp,P0:p02c_corpus_arm_table.md:13-19,Capacity-gated sign change; 10M effect below seed variation
 S13b decision,NOT-BELL,backup:eval_evidence_logs/evidence/s13b_bell.json:bell_test.verdict,Vertex outside sampled NLL domain; no universal absence claim
 rna-ft-eval adaptation strategies,fine-tuning; freezing; LoRA,project:交接文档/spec.md:13,Independent companion evaluation; no evidence-level transfer between studies
+S0 linear solver pair-F1,0.020,project:补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S0_linear.pair_f1,frozen 650M L15; test150 protocol
+S1 bilinear greedy solver pair-F1,0.184,project:补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S1_bilinear_greedy.pair_f1,frozen 650M L15; test150 protocol
+S2 bilinear DP solver pair-F1,0.417,project:补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S2_bilinear_DP.pair_f1,frozen 650M L15; test150 protocol
+proposed v3 solver pair-F1,0.501,project:补证_P2_20261125/results/P2_20_solver_v3/solver_v3.json:pair_f1_test150,frozen 650M; soft-comp+ensemble+distance prior+threshold DP; test150
+Oracle solver pair-F1 upper bound,1.0,project:补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.ORACLE.pair_f1,true-partner information-access bound; not deployable
