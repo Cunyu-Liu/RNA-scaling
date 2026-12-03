@@ -118,3 +118,5 @@ P2.15 S1 bilinear greedy pair-F1,0.184,补证_P2_20261125/results/P2_15_solver/s
 P2.15 S2 bilinear DP pair-F1,0.417,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S2_bilinear_DP.pair_f1,bilinear+Nussinov DP
 P2.15 S4 proposed pair-F1,0.417,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S4_proposed_DP_mutual.pair_f1,proposed DP+mutual filtering
 P2.15 S2 pos-F1,0.653,补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S2_bilinear_DP.pos_f1,paired-position F1
+P2.20 solver v3 pair-F1,0.501,补证_P2_20261125/results/P2_20_solver_v3/solver_v3.json:pair_f1_test150,proposed soft-comp+ensemble+DP+thr; test150
+P2.19 solver v2 hard-mask pair-F1,0.378,补证_P2_20261125/results/P2_19_solver_v2/solver_v2.json:pair_f1_test150,"ablation hard complementarity mask, recall loss"

@@ -15,10 +15,16 @@ BLUE = "#0F4D92"; RED = "#B64342"; GREEN = "#42949E"; GREY = "#767676"; ORANGE =
 
 def main():
     d = json.loads(SRC.read_text())["results"]
+    v3p = ROOT / "补证_P2_20261125/results/P2_20_solver_v3/solver_v3.json"
+    v3 = json.loads(v3p.read_text())["pair_f1_test150"] if v3p.exists() else None
     order = ["S0_linear", "S1_bilinear_greedy", "S2_bilinear_DP", "S4_proposed_DP_mutual", "ORACLE"]
-    labels = ["S0 linear\n(the ~0.64 wall)", "S1 bilinear\n+greedy", "S2 bilinear\n+DP", "S4 PROPOSED\nDP+mutual", "Oracle\n(upper bound)"]
+    labels = ["S0 linear\n(the ~0.64 wall)", "S1 bilinear\n+greedy", "S2 bilinear\n+DP", "S4 DP+mutual\n(v1)", "Oracle\n(upper bound)"]
     vals = [d[k]["pair_f1"] for k in order]
-    cols = [GREY, BLUE, BLUE, RED, GREEN]
+    cols = [GREY, BLUE, BLUE, BLUE, GREEN]
+    if v3 is not None:
+        order.insert(4, "V3"); vals.insert(4, v3)
+        labels.insert(4, "V3 PROPOSED\nsoft-comp+ensemble\n+DP+thr")
+        cols.insert(4, RED)
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(8.6, 4.6))
