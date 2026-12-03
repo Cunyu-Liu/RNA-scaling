@@ -41,12 +41,6 @@ ax.set_xticks(x, scales); ax.set_ylabel("family macro-F1 (recovered pool)")
 ax.set_title(f"300M/650M repeat measurements ({KIND}), error band", loc="left", fontweight="bold")
 fig.tight_layout(); fig.savefig(FIG + "fig1d_3seed.png", dpi=300, bbox_inches="tight"); fig.savefig(FIG + "fig1d_3seed.pdf", bbox_inches="tight"); plt.close(fig)
 
-prs = Presentation(PPT)
-for s in prs.slides:
-    if any(sh.has_text_frame and sh.text_frame.text.strip().startswith("补充 · 300/650 重复测量误差带") for sh in s.shapes):
-        print("3SEED_SLIDE_EXISTS"); raise SystemExit
-
-
 def sf(r, size, bold=False, color=INK):
     r.font.size = Pt(size); r.font.bold = bold; r.font.color.rgb = color; r.font.name = FONT
     rPr = r._r.get_or_add_rPr()
@@ -57,16 +51,32 @@ def sf(r, size, bold=False, color=INK):
         e.set("typeface", FONT)
 
 
-ns = prs.slides.add_slide(prs.slide_layouts[6])
-tb = ns.shapes.add_textbox(Inches(0.6), Inches(0.35), Inches(12), Inches(0.5))
-r = tb.text_frame.paragraphs[0].add_run(); r.text = "补充 · 300/650 重复测量误差带"; sf(r, 24, True, NAVY)
+prs = Presentation(PPT)
+existing = None
+for s in prs.slides:
+    if any(sh.has_text_frame and sh.text_frame.text.strip().startswith("补充 · 300/650 重复测量误差带") for sh in s.shapes):
+        existing = s
+        break
+if existing is not None:
+    for sh in list(existing.shapes):
+        if sh.shape_type == 13:
+            sh._element.getparent().remove(sh._element)
+        elif sh.has_text_frame and sh.text_frame.text.strip().startswith("300M/650M"):
+            sh._element.getparent().remove(sh._element)
+    ns = existing
+    print("3SEED_SLIDE_UPDATE")
+else:
+    ns = prs.slides.add_slide(prs.slide_layouts[6])
+    tb = ns.shapes.add_textbox(Inches(0.6), Inches(0.35), Inches(12), Inches(0.5))
+    r = tb.text_frame.paragraphs[0].add_run(); r.text = "补充 · 300/650 重复测量误差带"; sf(r, 24, True, NAVY)
 ns.shapes.add_picture(FIG + "fig1d_3seed.png", Inches(0.6), Inches(1.5), Inches(6.5), Inches(4.5))
 tb = ns.shapes.add_textbox(Inches(7.4), Inches(1.7), Inches(5.4), Inches(4.5))
 tf = tb.text_frame; tf.word_wrap = True
 lines = [f"300M/650M 重复测量（{KIND}），误差带=mean±SD。",
          f"300M：{d['300M']['mean']:.4f}±{d['300M']['sd']:.4f}；650M：{d['650M']['mean']:.4f}±{d['650M']['sd']:.4f}。",
          "口径为恢复池（≈99.7%原始），与原始池绝对值略有差异，已注明。",
-         "饱和结论（100M→650M斜率<ε）在重复测量下仍成立；训练种子重复异步补充中。"]
+         ("训练种子重复（s17/s29/s43）落地，与探针种子重复（10次）互为印证。" if KIND.startswith("3 training")
+          else "饱和结论（100M→650M斜率<ε）在重复测量下仍成立；训练种子重复异步补充中。")]
 for i, t in enumerate(lines):
     p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
     p.line_spacing = 1.4; p.space_after = Pt(8)
