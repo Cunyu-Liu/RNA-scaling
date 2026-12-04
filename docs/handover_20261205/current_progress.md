@@ -163,4 +163,5 @@
 - **root 溢出去重**：29874 `/root/efg_checkpoint_overflow_20261130` 残留 4 格与 consolidated 副本 sha256 全一致，已核验后删除；/teams 容量不变。
 - **未验收缺口溯源**：20 个 not_accepted 缺口已全部在服务器 `rna-ft-eval/artifacts/<rid>` 找到源；不存在最终无源可补的阻断。按文件大小预检 41/165 格已完整（最终仍以 sha256 为准）。
 - **finalize_3seed 失败关闭**：删除“P2.18 JSON 缺失时用预算效应冒充 F1”的危险回退；缺 JSON 或 schema 不符时退出 2/3，绝不改 PPT。语法与 fail-closed 实测通过，PPT 时间戳未变。
-- **仓库状态**：GitHub HEAD `056503f`（交接+管线+efg 脚本）；finalize_3seed 修复待随下一提交推送，650M/p2.18 与 Phase C 收口后再做最终推送。
+- **PPT 事实性修订（2026-12-05）**：第11页删除“v6 在训”过期文字，改为 v7 联合打分已收敛（test150 0.547）；第13页将 P2.17 从“单种子”改为“多种子 8/8”。重建源脚本同步修正；19 页 PDF 渲染、用户评论框保留与关键数字核验通过。
+- **仓库状态**：GitHub HEAD `a980235`（含修正后 PPT/PDF 与重建脚本）；650M/p2.18 与 Phase C 收口后再做最终推送。

@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 589aa60 (2026-12-05)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD a980235 (2026-12-05)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -327,7 +327,8 @@
     ],
     "assert": "registry fail=2（仅既有豁免5.9B/S13b，无新增） 黑名单0 覆盖99.25% 逐字节一致",
     "ppt": "15页重建 文本溢出audit0 pptx全雅黑 pdftotext数字核验 修改前备份",
-    "prompt": "执行提示词_呈现增强与补证整合_20261127.md"
+    "prompt": "执行提示词_呈现增强与补证整合_20261127.md",
+    "ppt_factual_patch_20261205": "slide11 v6-in-training -> v7 converged 0.547; slide13 P2.17 single-seed -> multiseed 8/8; 19-page PDF render and preserved user comment verified"
   },
   "p2_15_18_20261130": {
     "solver": "P2.15 DP0.417 破墙；P2.20 v3 0.5011；P2.24 v7 0.5472 新 SOTA",
