@@ -2836,3 +2836,11 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 - **大文件处置（网络实测 25KB/s，1.1GB 需 12h 不可行）**：语料 parquet（mars 5.6G/rnacentral 6.9G）与 in-flight ckpt 留服务器 /mnt——均为**可重建派生物**（构建脚本已入 git，audit 记录成分；ckpt 有续训坐标）；若 /mnt 随集群保留则直接可用。
 - **GitHub 最终 push 9298adf**（DRAFT 4.4 S8 段含 fold 三元组）——代码/论文/文档全部有远端副本。
 - 重启恢复入口：BACKUP_MANIFEST_20261014.md（六臂坐标表 + 恢复命令模板 + 科学状态快照）。
+
+## Day 74–75（2026-12-03/04）——求解器方法学贡献 + 重复测收口 + 三种子恢复训练
+
+- **求解器对照与机制驱动提出（P2.15–24）**：冻结 650M L15，test150 pair-F1 阶梯 S0 线性 0.020 → S1 贪心 0.184 → S2 双线性+DP 0.417 → v2 硬掩码 0.378（损召回）→ v3 软互补+多层集成+距离先验+阈值DP 0.501 → **v7 收敛联合打分+难负例+val 校准 0.5472**（armA 纯联合 0.5461；recall 0.5912/precision 0.5400；val 早停 ep12/best ep6）。机制链：v4 诊断 pair-AUC 0.9493 但 recall 0.5335（判别→匹配转化瓶颈）→ v6 60seq 验证联合访问提召回至 0.5747（欠训练精度降）→ v7 训到收敛+校准兑现 F1。Oracle 1.0。fig4d/sec45/PPT11 入稿，查新无重复。
+- **P2.17 结构/random 重复测（8/8）**：5 探针种子配对 5.9B−2B；结构效应 30M/100M/300M/650M = +0.40±0.60 / +2.60±1.41 / +4.30±2.05 / +3.08±3.13 pp；random = −4.03±0.28 / −2.67±1.16 / +3.85±1.11 / +5.75±1.45 pp。跨通道符号反转（小尺度侵蚀、大尺度双通道受益）升华入 discussion；fig8 误差带+sec46 入稿。
+- **300M/650M 三种子恢复训练**：300M s43 DONE（final_nt 1900124285，best_val 0.7879，fallback=0）；300M s29 从重复份 1700M ckpt 续训 DONE（final_nt 1900125063，best_val 0.7886，fallback=0），1800M/1900M 验证点均通过；650M s29/s43 训练中（450M+/120M+），恢复种子 run 只留最新 2 ckpt（日志/manifest 完整），p2.18 将取最终 ckpt 做 3seed 探针。
+- **排障纪律**：多机共写同日志导致进度误判（改独立日志+attempt 轮转）；sitecustomize 验证流必须导出 RNA_SC_SPLIT_8080 指向 recovered parquet（否则验证点 FileNotFoundError）；Mac openrsync 与服务器 rsync 3.1.3 互操作需预建目录+单文件续传；29375 外部 SIGKILL 后训练迁 29874；650M s43 双机竞争落点用 /teams 原子锁防双跑。
+- **容量治理**：/teams 一度仅余 228GB；停 mac 重复恢复、删 ABORTED 17 ckpt、恢复种子 run 6h pruner（留最新2），余量回升 300GB+。efg 归档 consolidation 上传中，Phase C 全量 sha 核验后才删本地。
