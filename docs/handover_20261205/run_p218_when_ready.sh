@@ -10,6 +10,8 @@ R=$BASE/runs_recover
 L=$BASE/logs
 OUT=$BASE/results/P2_18_3seed/3seed_family.json
 BUD=1900122218
+exec 9>"$BASE/.p218_watcher.lock"
+flock -n 9 || { echo "P218_WATCHER_ALREADY_RUNNING"; exit 0; }
 cd /home/cunyuliu/rna-sc-p2 || exit 1
 while true; do
   ready=1

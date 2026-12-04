@@ -157,7 +157,7 @@
 
 ## 3.12 三种子自动收口修复与归档 consolidation 进展（2026-12-05）
 - **650M 训练实时状态**：s29（29874）约 799M/1.900B nt，s43（29375）约 288M/1.900B nt，均正常上卡；300M s17/s29/s43 三种子已齐（s29 final_nt=1900125063，s43 final_nt=1900124285，fallback=0）。
-- **p2.18 触发风险已修复**：旧 `run_p218_after_train.sh` 绑定已不存在的 PID 206005，可能在 s43 未完成时误触发或永不触发。已部署 `run_p218_when_ready.sh`：仅当四个 manifest 的 `final_nt>=1900122218` 全部满足才启动，带 5 次重试、日志轮转与输出 JSON 校验；29874 后台 PID 1744356。共享 recovered parquet 与本地权威副本 sha256 均为 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`。
+- **p2.18 触发风险已修复**：旧 `run_p218_after_train.sh` 绑定已不存在的 PID 206005，可能在 s43 未完成时误触发或永不触发。已部署 `run_p218_when_ready.sh`：仅当四个 manifest 的 `final_nt>=1900122218` 全部满足才启动，带 5 次重试、日志轮转与输出 JSON 校验；新增 `flock` 文件锁，实测第二个实例立即退出，当前仅保留单实例 PID 1750837。共享 recovered parquet 与本地权威副本 sha256 均为 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`。
 - **efg 源分布核算**：Phase C 旧缺口 165 中 145 已验收；52 个可直接从服务器 artifacts 快拷并在 sha256 一致后去重，本地 Disk 唯一源约 43.1GiB（已验收）+5.5GiB（未验收）。共享盘约剩 211GB，采用“服务器快拷优先、本地只补唯一源”的策略，未盲目全量复制。
 - **Phase C 新鲜复跑**：曾启动 396 格预复跑（PID 1743787），因与在写 checkpoint 争用共享盘 I/O 且结果会被半成品污染，已暂停并保留 `phaseC_rerun_20261205.paused_io_contention.log`；最终由编排器在 gapfill 完成后做一次完整 396 格 sha256 验收。旧结果保留为 `phaseC_verify_pre_gapfill_20261205.json`；验收全绿前不运行 Phase D、不删本地两卷。
 - **root 溢出去重**：29874 `/root/efg_checkpoint_overflow_20261130` 残留 4 格与 consolidated 副本 sha256 全一致，已核验后删除；/teams 容量不变。

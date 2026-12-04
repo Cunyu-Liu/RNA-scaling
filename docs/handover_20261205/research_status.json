@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 9fc149b (2026-12-05; history scrubbed)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 4aa3e1f (2026-12-05; p2.18 flock fix pending push)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -367,7 +367,7 @@
     "300M_s43": "DONE final_nt=1900124285 best_val=0.7879 fallback=0",
     "650M_s29": "29874 running; ~799M/1.900B nt (2026-12-05)",
     "650M_s43": "29375 running; ~288M/1.900B nt (2026-12-05)",
-    "trigger": "run_p218_when_ready.sh: all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
+    "trigger": "run_p218_when_ready.sh: flock single-instance lock; all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
     "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
     "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
     "v7_solver": "DONE test150 armA 0.5461/armB 0.5472; auto-finalized",
