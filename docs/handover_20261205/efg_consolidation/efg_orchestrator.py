@@ -7,7 +7,7 @@ from pathlib import Path
 
 BASE = "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203"
 DOCS = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_微调策略评测/最终投稿交付_20261124/remote_checkpoint_archive_efg_20261130")
-PW = "***REMOVED***"; PORT = "29874"; HOST = "root@px2-jcy.matpool.com"
+PORT = "29874"; HOST = "root@px2-jcy.matpool.com"
 LOG = Path("/tmp/efg_orchestrator.log")
 INV = json.load(open("/tmp/mac_full_inventory.json"))
 
@@ -94,7 +94,7 @@ log("FILL85: " + out.strip() + err.strip()[-200:])
 if rc != 0:
     log("FILL85_FAILED — abort before deletion"); sys.exit(5)
 # 5. small jsons for the 85 cells (manifest/release/verification) from Mac
-rsh = f"sshpass -p {PW} ssh -p {PORT} -o StrictHostKeyChecking=no"
+rsh = f"ssh -o ControlPath={Path.home()}/.ssh/controlmasters/matpool2-%r@%h-%p -p {PORT}"
 for it in INV:
     rid = it["rid"]
     src = DOCS / rid
