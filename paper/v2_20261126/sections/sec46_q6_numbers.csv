@@ -93,3 +93,19 @@ near-converged 650M 5.9B terminal slope,-0.0004,补证_P2_20261125/results/P2_12
 P2.14 30M rfamcap structure multiseed mean,+2.03,补证_P2_20261125/results/P2_14/rfamcap_struct_30M_multiseed.json:mean_pp,5 probe seeds; 2.032; 5/5 positive
 P2.14 30M rfamcap structure multiseed SD,0.39,补证_P2_20261125/results/P2_14/rfamcap_struct_30M_multiseed.json:sd_pp,0.385
 P2.14 30M rfamcap structure multiseed SEM,0.17,补证_P2_20261125/results/P2_14/rfamcap_struct_30M_multiseed.json:sem_pp,0.172
+P2.17 30M struct budget delta mean,+0.40 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.30M.struct_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 30M struct budget delta SD,0.60 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.30M.struct_delta_pp_sd,sample SD ddof1 across 5 probe seeds
+P2.17 30M random budget delta mean,-4.03 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.30M.random_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 30M random budget delta SD,0.28 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.30M.random_delta_pp_sd,sample SD ddof1 across 5 probe seeds
+P2.17 100M struct budget delta mean,+2.60 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.100M.struct_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 100M struct budget delta SD,1.41 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.100M.struct_delta_pp_sd,sample SD ddof1 across 5 probe seeds
+P2.17 100M random budget delta mean,-2.67 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.100M.random_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 100M random budget delta SD,1.16 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.100M.random_delta_pp_sd,sample SD ddof1 across 5 probe seeds
+P2.17 300M struct budget delta mean,+4.30 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.300M.struct_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 300M struct budget delta SD,2.05 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.300M.struct_delta_pp_sd,sample SD ddof1 across 5 probe seeds
+P2.17 300M random budget delta mean,+3.85 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.300M.random_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 300M random budget delta SD,1.11 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.300M.random_delta_pp_sd,sample SD ddof1 across 5 probe seeds
+P2.17 650M struct budget delta mean,+3.08 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.650M.struct_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 650M struct budget delta SD,3.13 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.650M.struct_delta_pp_sd,sample SD ddof1 across 5 probe seeds
+P2.17 650M random budget delta mean,+5.75 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.650M.random_delta_pp_mean,paired 5.9B-2B; 5 probe seeds
+P2.17 650M random budget delta SD,1.45 pp,补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.650M.random_delta_pp_sd,sample SD ddof1 across 5 probe seeds
