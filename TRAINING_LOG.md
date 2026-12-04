@@ -2844,3 +2844,14 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 - **300M/650M 三种子恢复训练**：300M s43 DONE（final_nt 1900124285，best_val 0.7879，fallback=0）；300M s29 从重复份 1700M ckpt 续训 DONE（final_nt 1900125063，best_val 0.7886，fallback=0），1800M/1900M 验证点均通过；650M s29/s43 训练中（450M+/120M+），恢复种子 run 只留最新 2 ckpt（日志/manifest 完整），p2.18 将取最终 ckpt 做 3seed 探针。
 - **排障纪律**：多机共写同日志导致进度误判（改独立日志+attempt 轮转）；sitecustomize 验证流必须导出 RNA_SC_SPLIT_8080 指向 recovered parquet（否则验证点 FileNotFoundError）；Mac openrsync 与服务器 rsync 3.1.3 互操作需预建目录+单文件续传；29375 外部 SIGKILL 后训练迁 29874；650M s43 双机竞争落点用 /teams 原子锁防双跑。
 - **容量治理**：/teams 一度仅余 228GB；停 mac 重复恢复、删 ABORTED 17 ckpt、恢复种子 run 6h pruner（留最新2），余量回升 300GB+。efg 归档 consolidation 上传中，Phase C 全量 sha 核验后才删本地。
+
+## Day 76（2026-12-05）——三种子管线加固 + efg 归档补传 + PPT 事实修订 + 安全清洗
+
+- **650M 恢复训练**：s29（29874）约 814M/1.900B nt，800M 验证点 val=0.8464；s43（29375）约 300M/1.900B nt。两进程 GPU 满载、日志/ checkpoint 正常增长。300M 三种子已齐；650M s17 权威 checkpoint 为 nt1900122218，与恢复种子同预算。
+- **p2.18 自动收口修复**：旧触发器绑定已消失 PID，可能永不触发或过早触发；已改为四 manifest `final_nt>=1900122218` 全满足才启动，带 5 次重试、日志轮转和输出 schema 校验。共享 recovered parquet 与本地权威副本 sha256 一致。
+- **finalize_3seed 失败关闭**：删除“P2.18 JSON 缺失时用预算效应冒充 F1”的危险回退；缺 JSON/schema 不符时退出 2/3，绝不改 PPT。语法与 fail-closed 实测通过。
+- **P2.17 与 PPT 口径核验**：P2.17 原始 JSON 为 8/8；PPT 第13页由“structure/random 单种子”修正为“多种子 8/8”。第11页删除“v6 在训”，改为 v7 已收敛 test150 0.547。19 页 PDF 渲染、用户手改评论框与关键数字核验通过。
+- **efg consolidation**：Phase A 120/120；Phase C 旧缺口 165，按文件大小预检 41/165 完整（最终仍以 sha256 为准）。20 个未验收缺口全部在服务器 artifacts 找到源；服务器快拷优先，本地只补唯一源。预复跑因与写入争用 I/O 已暂停，最终在 gapfill 完成后一次性全量验收；本地两卷保留至全绿。
+- **安全处置**：公开仓库早期脚本含硬编码服务器凭据，已用 git-filter-repo 清洗全部历史并强制推送；脚本改为复用 SSH master，临时含凭据文件已删除。建议用户轮换服务器密码。
+- **仓库**：GitHub HEAD 28dbb2f；数值断言 643 rows / 2 既有豁免 / blacklist 0。
+
