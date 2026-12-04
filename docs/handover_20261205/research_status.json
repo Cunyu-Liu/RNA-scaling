@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 1888c39 (2026-12-05)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 056503f (2026-12-05)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -369,7 +369,8 @@
     "trigger": "run_p218_when_ready.sh: all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
     "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
     "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
-    "v7_solver": "DONE test150 armA 0.5461/armB 0.5472; auto-finalized"
+    "v7_solver": "DONE test150 armA 0.5461/armB 0.5472; auto-finalized",
+    "finalize_guard": "finalize_3seed.py now fails closed (exit 2/3) when P2.18 JSON is missing or schema-invalid; no budget-effect-as-F1 fallback; PPT timestamp unchanged in test"
   },
   "p2_17_struct_random_20261204": {
     "structure_pp": {
@@ -397,7 +398,7 @@
     },
     "source_strategy": "145/165 accepted; 52 server-artifact fast copies with post-copy dedup; local Disk unique-source uploads only for true gaps",
     "capacity": "~211GB free on /teams; no blind full-copy",
-    "phase_C_rerun": "396-cell full sha256 verification running (PID 1743787); old result preserved",
+    "phase_C_rerun": "preliminary 396-cell rerun paused to avoid I/O contention and partial-file false failures; final full verification runs after gapfill marker",
     "root_overflow_duplicates": "4 sha-verified duplicates deleted on 29874",
     "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0"
   }
