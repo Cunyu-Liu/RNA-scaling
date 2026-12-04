@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD a980235 (2026-12-05)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 9fc149b (2026-12-05; history scrubbed)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -404,5 +404,6 @@
     "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0",
     "unaccepted_sources": "all 20 not_accepted gaps located under server rna-ft-eval/artifacts/<rid>; no source-less blocker",
     "size_precheck": "41/165 size-complete; final acceptance remains sha256-only"
-  }
+  },
+  "security_20261205": "hardcoded server credential removed from all Git history; public repo force-pushed; orchestrator now uses SSH master; user should rotate server password"
 }
