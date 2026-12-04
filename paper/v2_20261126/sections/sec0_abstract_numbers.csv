@@ -5,3 +5,5 @@
 +0.030,0.0304,backup:eval_evidence_logs/evidence/pair_probe_v4.json；backup:eval_evidence_logs/evidence/pair_probe_baseline.json,650M pair AUC 0.9524−匹配 distance/composition/identity 先验 dist_ident 0.9220=0.0304；三位小数显示为 +0.030
 0.64,0.6405,backup:eval_evidence_logs/evidence/readout_heads_v3.json,650M finetune_top2=0.6405；概括需寻找 partner 的读出墙；不是 Oracle 指标
 0.998,0.9983,backup:eval_evidence_logs/evidence/readout_heads_v3.json,650M partner_oracle=0.9983；三位小数显示为 0.998；Oracle 上界而非实际结构预测分数
+0.020,0.0200,project:补证_P2_20261125/results/P2_15_solver/solver_comparison.json:results.S0_linear.pair_f1,linear solver pair-F1; displayed 0.020
+0.547,0.5472,project:补证_P2_20261125/results/P2_24_solver_v7/solver_v7.json:armB_joint_softcomp_test150.f1,proposed v7 converged joint+softcomp pair-F1@test150; displayed 0.547
