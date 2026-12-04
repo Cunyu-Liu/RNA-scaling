@@ -1,0 +1,404 @@
+{
+  "project": "RNA-LM 迁移学习测评（机理篇）",
+  "version": "2026-12-05",
+  "project_boundary": {
+    "this_project": "纯测评（无预训练模型结构创新）+ 读出侧方法学贡献：冻结表征配对求解器对照与提出求解器（v7 0.5472 pair-F1@test150，机制驱动设计）",
+    "unrelated_projects": [
+      "APE/RIPE 位置编码（NucleicBERT 解法篇，已归档）",
+      "rna-ft-eval 微调策略评测（姊妹篇，独立）"
+    ],
+    "ape_ripe_archive": "历史版本/2026-11-24_APE_RIPE解法篇_独立项目归档/"
+  },
+  "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
+  "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 1888c39 (2026-12-05)",
+  "verified_core_numbers": {
+    "q1_family_f1_six_scale": [
+      0.165,
+      0.1535,
+      0.2651,
+      0.3394,
+      0.3445,
+      0.3632
+    ],
+    "q1_slope_100M_650M": 0.0293,
+    "q1_epsilon": 0.03,
+    "q1_trigger_slope": 0.142,
+    "q1_trigger_ci": [
+      0.104,
+      0.18
+    ],
+    "q2_randinit_gain": [
+      0.059,
+      0.043,
+      0.122,
+      0.169,
+      0.133,
+      0.151
+    ],
+    "q2_mommatch_gain": [
+      0.029,
+      0.048,
+      0.123,
+      0.167,
+      0.146,
+      0.147
+    ],
+    "q3_delta_six_scale": [
+      0.055,
+      0.337,
+      0.438,
+      0.434,
+      0.416,
+      0.436
+    ],
+    "q3_kmer_delta": 0.355,
+    "q5_cov_650M": 0.0957,
+    "q5_cov_randinit_max": 0.0001,
+    "q5_oracle": 0.998,
+    "q5_pair_auc_650M": 0.952,
+    "q5_pair_auc_100M": 0.9397,
+    "q5_pair_prior_baseline": 0.922,
+    "q6_family_budget_pp": [
+      -5.24,
+      -2.74,
+      3.76,
+      1.15
+    ],
+    "q6_structure_budget_pp": [
+      0.09,
+      0.85,
+      1.87
+    ],
+    "q6_structure_budget_650M_pp": 0.84,
+    "q6_structure_budget_note": "三尺度单调正；650M +0.84pp 全正非单调",
+    "q6_random_budget_pp": [
+      0.65,
+      -0.6,
+      4.1
+    ],
+    "q6_random_650M_pp_midpoint": -1.85,
+    "q6_corpus_replica_pp": [
+      7.93,
+      2.33,
+      0.63
+    ],
+    "q6_rw1_pp": [
+      0.15,
+      -0.58,
+      -4.29
+    ],
+    "q6_rfamcap_family_pp_final_iso_budget": {
+      "30M": 4.14,
+      "100M": 0.34
+    },
+    "q6_rfamcap_family_pp_100M_superseded": 1.85,
+    "q6_rfamcap_structure_pp_100M": 0.34,
+    "q6_rfamcap_structure_ckpt_caliber": "未明，P2.1 两 ckpt 重跑固化",
+    "claim14_boundary_holds": false,
+    "s13b_verdict": "NOT-BELL (v1+v2)",
+    "p5b_verdict": "refuted",
+    "p4_verdict": "quantitative form refuted",
+    "finite_channel_strong_form": "refuted (family-channel only)",
+    "q6_rfamcap_structure_pp_final": {
+      "30M": 1.77,
+      "100M": 0.14
+    },
+    "q6_rfamcap_structure_pp_100M_superseded": 0.34,
+    "q5_external_cov": {
+      "rinalmo_micro": 0.1134,
+      "rinalmo_mega": 0.1998,
+      "rinalmo_giga": 0.2477,
+      "nucleicbert": 0.0108
+    },
+    "rns_cov_spearman": -0.2966
+  },
+  "open_caliber_disputes": [
+    {
+      "id": "P0.2a",
+      "issue": "三种子 std: s1_seed_table vs s1_final_verdict",
+      "status": "resolved_20261125",
+      "decision": "ddof1 vs ddof0；主文统一样本 SD 0.0131/0.0173/0.0162/0.0147"
+    },
+    {
+      "id": "P0.2b",
+      "issue": "650M@5.9B headline: 0.3747 single-seed vs 0.4491±0.0147 probe-seed retest",
+      "status": "resolved_20261125",
+      "decision": "析因主表用原协议 +1.15pp；650M>300M 用重测口径标 probe-seed；重测账本溯源缺口→P2.5 重跑固化"
+    },
+    {
+      "id": "P0.3",
+      "issue": "LM−最强基线口径混用（s17 pooled vs 三种子均值）",
+      "status": "resolved_20261125",
+      "decision": "mean-pool LM−LightGBM s17 主表 −0.0110/−0.0225/+0.0891/+0.1634/+0.1685/+0.1872；严格同种子列对 CNN；balanced s17 100M −0.0064 并列"
+    },
+    {
+      "id": "P0.B1",
+      "issue": "rfamcap family +1.85pp@100M 跨预算混算（0.2B vs 1.9B）",
+      "status": "resolved_20261125",
+      "decision": "撤回；iso-budget 终值 30M +4.14pp/100M +0.34pp；0.2B 中期点入附录"
+    }
+  ],
+  "p0_reconciliation": {
+    "date": "2026-11-25",
+    "output_dir": "对账_P0_20261125/",
+    "summary": "p00_adjudication_summary.md",
+    "tables": [
+      "p02a_main_table",
+      "p02a_delta_table",
+      "p02c_factorial_table",
+      "p02c_corpus_arm_table",
+      "p02c_structure_budget_matrix",
+      "p03_baseline_table"
+    ],
+    "all_with_script_and_sha256": true,
+    "draft_contradictions": "p05_draft_contradictions.md（五条含行号）",
+    "blacklist_hits_for_p1": "p05_blacklist_hits.md（10 精确+8 变体）"
+  },
+  "unfinished": [
+    "marscorpus 100M/300M 臂无探针（中期 ckpt 可复测；30M 目录空）",
+    "rnacentral 三臂目录全空",
+    "rfamcap 结构 100M 多种子维持预注册缓议（效应 +0.14pp 在噪声内，保留单种子 E1）",
+    "650M s29/s43 恢复训练种子完成后自动运行 p2.18 并更新 fig1d/slide19",
+    "efg Phase C 全量 sha256 复跑全绿后才运行 Phase D 删除本地两卷",
+    "arXiv 实际挂出需用户账号、作者信息与 4 处 OpenReview 文献确认"
+  ],
+  "claim_blacklist": [
+    "语料>参数无条件定律",
+    "+0.10 跨模型结构差距归因语料",
+    "结构信息基本没学到",
+    "假说 M 已证明机制",
+    "10M 谷逐种子普遍",
+    "30M 平台=全局表征极限",
+    "任何 APE/RIPE 因果关联"
+  ],
+  "remote_check_20261124": {
+    "host": "px2-jcy.matpool.com:29375",
+    "mode": "read-only",
+    "rna_sc_runs": "仅 7 主臂目录；完整权重在备份 runs_final2_ckpt/runs/",
+    "rnaft": "姊妹篇活跃目录，GPU 占用属其他课题，未触碰"
+  },
+  "remote_check_20261125": {
+    "host": "px2-jcy.matpool.com:29375",
+    "mode": "read-only",
+    "gpu": "1× RTX 5090 32GB，已用 5.4GB/44%（其他课题），余 ~27GB 可供 P2",
+    "storage": "/teams/HoulabData_1788502323/liucunyu 余 823G；/home 系统盘仅余 8.2G",
+    "layout_rule": "代码 /home/cunyuliu，权重/数据/artifacts /teams/HoulabData_1788502323/liucunyu/",
+    "rnaft": "未触碰"
+  },
+  "next_gates": [
+    "650M s29/s43 final_nt>=1900122218 -> p2.18 三种子探针 -> finalize_3seed",
+    "efg Phase C 396 格全量 sha256 全绿 -> Phase D 删除本地 efg 两卷",
+    "最终 assert_numbers/全图回归/PPT 渲染核验 -> GitHub 推送",
+    "用户侧：填作者/单位、确认 4 处 OpenReview 文献、arXiv 账号挂出"
+  ],
+  "no_training_started_this_round": false,
+  "p1_rewrite": {
+    "date": "2026-11-25",
+    "draft": "论文重写_P1_20261125/DRAFT_v2_20261125.md",
+    "sections": "论文重写_P1_20261125/sections/（每节配 _numbers.csv 溯源）",
+    "figures_canonical": [
+      "fig1_q1q2_transfer_controls",
+      "fig2_q3_dualworld",
+      "fig3_q4",
+      "fig4_q5_readout_chain",
+      "fig5_q6_supply",
+      "fig6_crosscut"
+    ],
+    "blacklist_gate": "passed（仅 provenance 作废注记）",
+    "contract_fixes": [
+      "meanpool Δ≈0 限 1M/10M",
+      "S13b v2 峰 1.7201 为准"
+    ]
+  },
+  "p2_progress": {
+    "date": "2026-11-26",
+    "done": [
+      "P2.1 rfamcap 结构（旧值撤回，新 +1.77/+0.14pp）",
+      "P2.3 外部 COV（观察性）",
+      "P2.2 RNS×COV ρ=−0.297",
+      "P2.6 de-rRNA 18/18"
+    ],
+    "blocked": [],
+    "adjudication": "补证_P2_20261125/p2_adjudication_summary.md",
+    "server2": "ready (:29874)",
+    "ppt": "ppt/RNA迁移学习测评_原生重存.pptx 第53–58页",
+    "github": "f61fda0（P2 137文件）",
+    "split_rebuild": "dedup 29,012,227 精确命中；MMseqs2 align 在飞（服务器2）",
+    "final_adjudication": "split_final_adjudication.md：原 split 不可恢复（簇拓扑变化+train 泄漏）；P2.5/P2.7/P2.4 终裁不做并降级；P3.1/P3.2 不触发"
+  },
+  "p3": {
+    "P3_1_multiseed": "不触发（原 train split 不可恢复）；预注册+准备代码落盘备未来",
+    "P3_2_exposure": "不触发（超期限）"
+  },
+  "p4_assert": {
+    "dir": "发布_P4_20261126/",
+    "registry": "643 rows; 641 pass + 2 pre-existing exemptions",
+    "blacklist": "0",
+    "discipline": "D1–D11 终验 11/11 PASS",
+    "id_verify": "CLOSED",
+    "repo": "GitHub 5cce907（manifest+REPRODUCE+MIT）",
+    "figure_links": "6/6 修复（../figs_v6）",
+    "overall": "PASS（arXiv 就绪）",
+    "github": "24bb232",
+    "refs": "18/22 TODO 补齐+书目纠错，19/19 引用闭合，重编译过；4 处 OpenReview 待用户确认",
+    "triple_check": "PPT 全数字审计通过；仅两处合法舍入区间未匹配",
+    "numeric_occurrences": "1755 total; 1743 covered; 10 uncovered groups"
+  },
+  "status": "核心正结果预印本包已就绪；650M 三种子补测与 efg 归档 consolidation 收口进行中；实际挂出需用户 arXiv 账号、作者信息与 4 处 OpenReview 文献确认",
+  "p2_supplements_20261127": {
+    "source": "Hallee&Gleghorn bioRxiv 2026.11.19.767884",
+    "approved": [
+      "P2.8 读出位置",
+      "P2.9 线性擦除因果",
+      "P2.10 探针纪律审计"
+    ],
+    "not_borrowed": [
+      "神经元命名/SAE(S15)",
+      "22任务扩张",
+      "PPI应用"
+    ],
+    "prereg": "补证_P2_20261125/prereg/P2_8/9/10.md",
+    "status": "P2.8/P2.9/P2.10 全收口",
+    "P2_8_verdict": "排除读出位置伪影替代解释，强化 Q5（per-token 口径，度量判别力有限）",
+    "P2_9_verdict": "擦除不完全、因果信号弱（+0.003）、降级 E1 弱佐证；未复现论文深层致损"
+  },
+  "p2_11_remeasure_20261128": {
+    "trigger": "用户质疑+1.15pp测不准",
+    "data": "恢复版split 28.67M行98.8%原始标签",
+    "650M": "+3.06±2.68pp 9/10正 符号稳健",
+    "300M": "-0.74±4.38 5/10 不确定 原+3.76未复现",
+    "claim14": "软化为单种子支持/重复测量不确定",
+    "caveat": "恢复池少量污染 绝对分高~0.06 非精确复现",
+    "report": "补证_P2_20261125/results/P2_11/p2_11_report.md"
+  },
+  "p2_12_four_scale_20261128": {
+    "trigger": "任务H+I2-30M，100M/30M重测补全四档",
+    "weights": "服务器1 rnaft_restore共享盘本地拷贝，sha256与备份逐位一致",
+    "30M": "-5.86±0.91pp 0/10正 负稳健",
+    "100M": "-1.65±1.42pp 1/10正 负稳健",
+    "300M": "-0.74±4.38pp 5/10 不确定",
+    "650M": "+3.06±2.68pp 9/10正 正稳健",
+    "claim": "跨尺度符号倾向获3/4档多种子支持；精确单种子量级降级近似值",
+    "caveat": "恢复池≈99.7%原始 绝对分高~0.06 非精确复现",
+    "report": "补证_P2_20261125/results/P2_12/p2_12_report.md"
+  },
+  "p2_13_cov_multiseed_20261128": {
+    "design": "5条件种子{17,29,43,61,79}",
+    "650M": "0.0937±0.0097 5/5正",
+    "100M": "0.0210±0.0036 5/5正",
+    "randinit_max": 0.000144,
+    "anchor": "seed17复现 差<1e-4",
+    "report": "补证_P2_20261125/results/P2_13/cov_multiseed/summary.json"
+  },
+  "p2_13_audit_20261128": {
+    "report": "补证_P2_20261125/results/P2_13/audit_single_measurement.md",
+    "A_done": [
+      "Q5 COV多种子",
+      "Q6 factorial四档"
+    ],
+    "A_inflight": [
+      "P2.14 外部COV多种子",
+      "P2.14 rfamcap结构多种子"
+    ],
+    "B": "Q1 300M/650M多训练种子等 显式E1限定",
+    "C": "S13b/S6/S12/S14 描述性标注"
+  },
+  "p2_14_20261128": {
+    "ext_cov": "完成 micro0.1329±0.0250/mega0.2045±0.0145/giga0.2561±0.0085/NB0.0128±0.0018 全5/5正 锚点复现 入稿sec45",
+    "rfamcap_struct_30M": "完成 +2.03±0.39pp SEM0.17 5/5正 入稿sec46",
+    "rfamcap_struct_100M": "缓议 效应+0.14pp噪声内 共享GPU成本高 保留单种子E1 脚本落盘备未来",
+    "prereg": "补证_P2_20261125/prereg/P2_14.md（含缓议修订）"
+  },
+  "presentation_integration_20261128": {
+    "new_figures": [
+      "fig3b_depth_scale_heatmap",
+      "fig4b_readout_positions",
+      "fig7_convergence_vs_transfer"
+    ],
+    "draft_sections_updated": [
+      "sec45_q5",
+      "sec46_q6",
+      "sec6_limitations",
+      "appendix_provenance",
+      "sec41_q1",
+      "sec3_methods",
+      "sec44_q4"
+    ],
+    "assert": "registry fail=2（仅既有豁免5.9B/S13b，无新增） 黑名单0 覆盖99.25% 逐字节一致",
+    "ppt": "15页重建 文本溢出audit0 pptx全雅黑 pdftotext数字核验 修改前备份",
+    "prompt": "执行提示词_呈现增强与补证整合_20261127.md"
+  },
+  "p2_15_18_20261130": {
+    "solver": "P2.15 DP0.417 破墙；P2.20 v3 0.5011；P2.24 v7 0.5472 新 SOTA",
+    "1T": "P2.16 不可行~2-4TB fig1c随机<<预训练 PPT6",
+    "struct_random_repeat": "P2.17 8/8 完成（2026-12-04）",
+    "3seed": "300M 三种子已齐；650M s29≈799M、s43≈288M/1.900B nt 在训；manifest 门等待器已部署",
+    "ppt": "17页右栏按面板顺序 保留手改",
+    "github": "1888c39"
+  },
+  "p2_solver_mechanism_20261203": {
+    "proposed_sota": "v7 armB (converged joint scorer + soft-comp) test150 pair-F1 0.5472 (prec 0.5400/recall 0.5912); beats v3 0.5011; val early-stop ep12 best ep6; fig4d/sec45/PPT11 finalized; GitHub 1536827",
+    "diagnostics": {
+      "v4_60seq": {
+        "auc": 0.9493,
+        "f1_static": 0.5687,
+        "recall": 0.5335,
+        "f1_cov_cascade": 0.5689
+      },
+      "v5_150seq": {
+        "general_f1": 0.3671,
+        "dp_f1": 0.4951
+      }
+    },
+    "v6_joint_scorer": "DONE (60seq diagnostic): F1 0.5458 recall 0.5747 prec 0.5225; undertrained; mechanism confirmed",
+    "v2_evidence": "solver_v2_test150.json restored from p2_19_fast.log (0.3776); full_test 0.3257 is a different caliber, do not mix",
+    "narrative": "sec45 mechanism paragraph + sec5 two-gates instrument framing + PPT slide11 right panel + 论文/SOLVER_MECHANISM_20261203.md",
+    "novelty_survey": "论文/NOVELTY_SURVEY_20261203.md (no duplicate work)"
+  },
+  "backup_migration_20261203": {
+    "local_deleted": "/Volumes/orico-disc/A100 大量项目文件备份/03_RNA迁移学习_rna-sc (2700 files, 98.19GB; equivalence verified vs server before deletion)",
+    "provenance_reanchor": "sections csv /Volumes paths -> backup: prefix -> backup_mirror (71/71 referenced files present); assert registry_failures=2 (pre-existing exemptions), blacklist 0",
+    "rule": "new evidence references must use backup:/project: prefixes, never /Volumes"
+  },
+  "recover_seed_pipeline_20261203": {
+    "300M_s29": "DONE final_nt=1900125063 best_val=0.7886 fallback=0",
+    "300M_s43": "DONE final_nt=1900124285 best_val=0.7879 fallback=0",
+    "650M_s29": "29874 running; ~799M/1.900B nt (2026-12-05)",
+    "650M_s43": "29375 running; ~288M/1.900B nt (2026-12-05)",
+    "trigger": "run_p218_when_ready.sh: all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
+    "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
+    "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
+    "v7_solver": "DONE test150 armA 0.5461/armB 0.5472; auto-finalized"
+  },
+  "p2_17_struct_random_20261204": {
+    "structure_pp": {
+      "30M": "+0.40±0.60",
+      "100M": "+2.60±1.41",
+      "300M": "+4.30±2.05",
+      "650M": "+3.08±3.13"
+    },
+    "random_pp": {
+      "30M": "−4.03±0.28",
+      "100M": "−2.67±1.16",
+      "300M": "+3.85±1.11",
+      "650M": "+5.75±1.45"
+    },
+    "interpretation": "小尺度双通道受损；100M 结构受益；300M/650M 双通道受益，跨通道符号反转已入 discussion",
+    "report": "补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json"
+  },
+  "efg_consolidation_20261205": {
+    "archive_root": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203",
+    "phase_A": "120/120 sha256 pass; server2 /root overflow drained",
+    "phase_C_previous": {
+      "total": 396,
+      "pass": 231,
+      "fail": 165
+    },
+    "source_strategy": "145/165 accepted; 52 server-artifact fast copies with post-copy dedup; local Disk unique-source uploads only for true gaps",
+    "capacity": "~211GB free on /teams; no blind full-copy",
+    "phase_C_rerun": "396-cell full sha256 verification running (PID 1743787); old result preserved",
+    "root_overflow_duplicates": "4 sha-verified duplicates deleted on 29874",
+    "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0"
+  }
+}

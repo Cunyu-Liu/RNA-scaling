@@ -1,0 +1,4614 @@
+{
+ "total": 396,
+ "pass": 231,
+ "fail": 165,
+ "results": {
+  "ft_rinalmo650m_crisprofftarget_full_s17_family_e31000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s17_family_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s17_family_e31000_lr1e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s17_family_e32000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s17_family_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s17_family_e33000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s17_family_e33000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s17_family_e33000_lr1e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s17_random_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_crisprofftarget_full_s17_random_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_crisprofftarget_full_s17_random_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s17_random_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s17_random_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s17_random_e33000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_crisprofftarget_full_s17_random_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_crisprofftarget_full_s17_random_e33000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s29_family_e31000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s29_family_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s29_family_e32000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s29_family_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s29_family_e33000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s29_family_e33000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s29_random_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s29_random_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s29_random_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s29_random_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s29_random_e32000_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s29_random_e33000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s29_random_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s29_random_e33000_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s43_family_e31000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s43_family_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s43_family_e32000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s43_family_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s43_family_e32000_lr1e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s43_family_e33000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s43_family_e33000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s43_random_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_crisprofftarget_full_s43_random_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s43_random_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s43_random_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s43_random_e32000_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_full_s43_random_e33000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s43_random_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_full_s43_random_e33000_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_crisprofftarget_lora_s17_family_e38000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_lora_s17_family_e38000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_lora_s17_family_e38000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_lora_s29_family_e3500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_lora_s29_family_e3500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_lora_s29_family_e3500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmo650m_crisprofftarget_lora_s43_random_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_lora_s43_random_e35000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_crisprofftarget_lora_s43_random_e35000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmo650m_degradation_full_s17_family_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_degradation_full_s17_family_b20fix_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_degradation_full_s17_family_b20fix_e31000_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_degradation_full_s17_family_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_degradation_full_s17_family_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_degradation_full_s17_family_b20fix_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_degradation_full_s17_family_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_degradation_full_s17_family_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_degradation_full_s17_random_b20fix_e32000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_degradation_full_s17_random_b20fix_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_degradation_full_s29_family_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_degradation_full_s29_family_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_degradation_full_s29_random_b20fix_e31000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_degradation_full_s29_random_b20fix_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_degradation_full_s29_random_b20fix_e32000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_degradation_full_s29_random_b20fix_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_degradation_full_s43_family_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_degradation_full_s43_family_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_degradation_full_s43_family_b20fix_e31500_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_degradation_full_s43_family_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_degradation_full_s43_family_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_degradation_full_s43_family_b20fix_e32000_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_degradation_full_s43_random_b20fix_e31000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_degradation_full_s43_random_b20fix_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_degradation_full_s43_random_b20fix_e32000_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_degradation_full_s43_random_b20fix_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_modification_full_s17_family_e31000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s17_family_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s17_family_e31000_lr1e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s17_family_e32000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s17_family_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s17_family_e32000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s17_family_e33000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s17_family_e33000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s17_family_e33000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s17_random_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_modification_full_s17_random_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_modification_full_s17_random_e32000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_modification_full_s17_random_e32000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_modification_full_s17_random_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_modification_full_s17_random_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_modification_full_s29_family_e31000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s29_family_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s29_family_e31000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s29_family_e32000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s29_family_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s29_family_e32000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s29_family_e33000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s29_family_e33000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s29_family_e33000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s29_random_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_modification_full_s29_random_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_modification_full_s29_random_e32000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_modification_full_s29_random_e32000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_modification_full_s29_random_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_modification_full_s29_random_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_modification_full_s43_family_e31000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s43_family_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s43_family_e31000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s43_family_e32000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s43_family_e32000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s43_family_e32000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s43_family_e33000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s43_family_e33000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_modification_full_s43_family_e33000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s43_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_modification_full_s43_random_e31000_bestval_v1",
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s43_random_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s43_random_e31000_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s43_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s43_random_e32000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s43_random_e32000_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_modification_full_s43_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s43_random_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_modification_full_s43_random_e33000_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_mrl_full_s101_family_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_mrl_full_s101_family_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_mrl_full_s101_family_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_mrl_full_s101_family_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_mrl_full_s101_family_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_mrl_full_s101_family_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_mrl_full_s101_random_lr0.0001_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s101_random_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s101_random_lr0.0001_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_mrl_full_s101_random_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s101_random_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s101_random_lr1e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_mrl_full_s101_random_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s101_random_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s101_random_lr3e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_mrl_full_s17_family_e33000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_mrl_full_s17_family_e33000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_mrl_full_s17_family_e33000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_mrl_full_s29_random_e31000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s29_random_e31000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_mrl_full_s29_random_e31000_lr1e-05_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_bestval_v1/full/best.ckpt"
+  },
+  "ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_e31000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s17_family_lr3e-05_pairalign_e33000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_secondarystructure_full_s17_random_lr1e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_full_s17_random_lr1e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s17_random_lr1e-05_pairalign_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s17_random_lr1e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s17_random_lr1e-05_pairalign_e31000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_secondarystructure_full_s17_random_lr1e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_full_s17_random_lr1e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s29_family_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_full_s29_family_lr3e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s29_family_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_full_s29_family_lr3e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s29_family_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_full_s29_family_lr3e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s29_random_lr1e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_full_s29_random_lr1e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s29_random_lr1e-05_pairalign_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s29_random_lr1e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmo650m_secondarystructure_full_s29_random_lr1e-05_pairalign_e31000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmo650m_secondarystructure_full_s29_random_lr1e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_full_s29_random_lr1e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s43_family_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_full_s43_family_lr3e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s43_family_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_full_s43_family_lr3e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s43_random_lr1e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_full_s43_random_lr1e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_full_s43_random_lr1e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_full_s43_random_lr1e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_lora_s17_random_pairalign_e38000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_lora_s17_random_pairalign_e38000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_lora_s17_random_pairalign_e38000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_lora_s29_family_pairalign_e3500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_lora_s29_family_pairalign_e3500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_lora_s29_family_pairalign_e3500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_lora_s29_random_pairalign_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_lora_s29_random_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_lora_s29_random_pairalign_e35000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_lora_s29_random_pairalign_e38000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_lora_s29_random_pairalign_e38000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_secondarystructure_lora_s29_random_pairalign_e38000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmo650m_secondarystructure_lora_s43_random_pairalign_e35000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/disk_vol/ft_rinalmo650m_secondarystructure_lora_s43_random_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_ssi_full_s101_random_b20fix_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_ssi_full_s101_random_b20fix_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_ssi_full_s101_random_b20fix_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmo650m_ssi_full_s101_random_b20fix_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_ssi_full_s101_random_b20fix_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmo650m_ssi_full_s101_random_b20fix_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e31500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s17_family_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e32500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s17_family_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e35000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s17_family_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e3500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_family_e38000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e31000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e31500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e32000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e32500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e33000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s17_random_e33000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e35000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e3500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s17_random_e38000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s29_family_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e31500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s29_family_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s29_family_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_crisprofftarget_full_s29_family_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_crisprofftarget_full_s29_family_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s29_family_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e35000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_crisprofftarget_full_s29_family_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_crisprofftarget_full_s29_family_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_family_e38000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e31000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e31500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e32000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e32500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e33000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e35000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e3500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s29_random_e38000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_family_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e31500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_family_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_family_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e32500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_family_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_family_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e35000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_family_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e3500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_family_e38000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e31000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e31500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e32000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e32500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_random_e32500_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e33000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e35000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e3500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_random_e3500_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_full_s43_random_e38000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_full_s43_random_e38000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s17_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s17_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s17_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s17_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s17_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s17_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s17_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s29_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s29_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s29_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s29_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s29_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s29_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s29_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s43_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s43_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s43_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s43_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s43_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_crisprofftarget_lora_s43_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_crisprofftarget_lora_s43_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s17_family_b20fix_e31000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s17_family_b20fix_e31000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s17_family_b20fix_e31500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s17_family_b20fix_e31500_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s17_family_b20fix_e32000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s17_family_b20fix_e32000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s17_random_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s17_random_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s17_random_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s29_family_b20fix_e31000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s29_family_b20fix_e31000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s29_family_b20fix_e31500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s29_family_b20fix_e31500_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s29_family_b20fix_e32000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s29_family_b20fix_e32000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s29_random_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s29_random_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s29_random_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s43_family_b20fix_e31000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s43_family_b20fix_e31000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s43_family_b20fix_e31500_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s43_family_b20fix_e31500_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s43_family_b20fix_e32000_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_full_s43_family_b20fix_e32000_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s43_random_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s43_random_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_full_s43_random_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s17_family_b20fix_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_family_b20fix_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_family_b20fix_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s17_family_b20fix_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_family_b20fix_e31500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_family_b20fix_e31500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s17_family_b20fix_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_family_b20fix_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_family_b20fix_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s17_random_b20fix_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_random_b20fix_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_random_b20fix_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s17_random_b20fix_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_random_b20fix_e31500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_random_b20fix_e31500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s17_random_b20fix_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_random_b20fix_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s17_random_b20fix_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s29_family_b20fix_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_family_b20fix_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_family_b20fix_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s29_family_b20fix_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_family_b20fix_e31500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_family_b20fix_e31500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s29_family_b20fix_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_family_b20fix_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_family_b20fix_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s29_random_b20fix_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_random_b20fix_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_random_b20fix_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s29_random_b20fix_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_random_b20fix_e31500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_random_b20fix_e31500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s29_random_b20fix_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_random_b20fix_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s29_random_b20fix_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s43_family_b20fix_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_family_b20fix_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_family_b20fix_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s43_family_b20fix_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_family_b20fix_e31500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_family_b20fix_e31500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s43_family_b20fix_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_family_b20fix_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_family_b20fix_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s43_random_b20fix_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_random_b20fix_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_random_b20fix_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s43_random_b20fix_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_random_b20fix_e31500_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_random_b20fix_e31500_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_degradation_lora_s43_random_b20fix_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_random_b20fix_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_degradation_lora_s43_random_b20fix_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_full_s17_family_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_full_s17_family_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s17_family_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_full_s17_family_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_full_s17_family_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s17_family_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_full_s17_family_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_full_s17_family_e35000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_full_s17_family_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_full_s17_family_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s17_family_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s17_family_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s29_family_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_family_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_family_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s29_family_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_family_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_family_e32000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s29_family_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_full_s29_random_e35000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_random_e35000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_random_e35000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s29_random_e38000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_random_e38000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s29_random_e38000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s43_family_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_family_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_family_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s43_family_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_full_s43_family_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_family_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_family_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s43_family_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_family_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_family_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s43_random_e35000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_random_e35000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_random_e35000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_full_s43_random_e3500_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_random_e3500_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_modification_full_s43_random_e3500_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_modification_lora_s17_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s17_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s17_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s17_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s17_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s17_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s17_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s29_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s29_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s29_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s29_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s29_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s29_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s29_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s43_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s43_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s43_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s43_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s43_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_modification_lora_s43_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_modification_lora_s43_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s101_family_lr0.0001_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s101_family_lr0.0001_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s101_family_lr1e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s101_family_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s101_family_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s101_family_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s17_family_e35000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_family_e35000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_family_e35000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s17_family_e3500_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_family_e3500_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_family_e3500_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s17_family_e38000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_family_e38000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_family_e38000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s17_random_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e32500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s17_random_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s17_random_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_family_e35000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_family_e35000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_family_e35000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_family_e3500_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_family_e3500_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_family_e3500_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_family_e38000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_family_e38000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_family_e38000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s29_random_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s29_random_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s29_random_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_family_e35000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_family_e35000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_family_e35000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_family_e3500_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_family_e3500_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_family_e3500_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_family_e38000_lr1e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_family_e38000_lr1e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_family_e38000_lr1e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e31000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s43_random_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e32000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s43_random_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_full_s43_random_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_full_s43_random_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_mrl_full_s43_random_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_mrl_lora_s17_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s17_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s17_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s17_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s17_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s17_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s17_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s29_family_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_family_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_family_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s29_family_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_family_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_family_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s29_family_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_family_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_family_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s29_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s29_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s29_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s29_random_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s43_family_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s43_family_e32000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s43_family_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s43_random_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s43_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s43_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s43_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_mrl_lora_s43_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s43_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_mrl_lora_s43_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s17_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s17_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s17_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s17_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s17_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s17_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s17_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s17_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s17_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s29_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s29_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s29_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s29_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s29_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s29_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s29_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s29_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s29_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s43_random_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s43_random_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s43_random_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s43_random_e32000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s43_random_e32000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s43_random_e32000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_noncodingrnafamily_lora_s43_random_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s43_random_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_noncodingrnafamily_lora_s43_random_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e32500_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e32500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e35000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e3500_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e38000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e38000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_family_lr3e-05_pairalign_e38000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e31500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e31500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e32500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e32500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e32500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e35000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e3500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e3500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e3500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e38000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_e38000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e31500_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e31500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e32500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e32500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e32500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e35000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e3500_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e38000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e38000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_family_lr3e-05_pairalign_e38000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e31500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e31500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e32500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e32500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e32500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e35000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e3500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e3500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e3500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e38000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e38000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s29_random_lr3e-05_pairalign_e38000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e31500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e31500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e32500_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e35000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e3500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e3500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e3500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e38000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e38000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_family_lr3e-05_pairalign_e38000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e31500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e31500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e31500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e32500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e32500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e32500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e35000_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e35000_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e35000_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e3500_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e3500_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_secondarystructure_full_s43_random_lr3e-05_pairalign_e3500_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s17_family_pairalign_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s17_random_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s17_random_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s17_random_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s29_family_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s29_family_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s29_family_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s29_random_pairalign_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s29_random_pairalign_e31000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s29_random_pairalign_e33000_bestval_v1": {
+   "pass": false,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_family_pairalign_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_e31000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_e31000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_e31000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_e33000_bestval_v1": {
+   "pass": true,
+   "need_slim": true,
+   "need_full": false,
+   "ok_slim": true,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_e33000_bestval_v1"
+   ],
+   "slim_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_secondarystructure_lora_s43_random_pairalign_e33000_bestval_v1",
+   "full_where": null
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_ssi_full_s17_family_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e32000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_ssi_full_s17_family_b20fix_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_family_b20fix_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_family_b20fix_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_random_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_random_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e32000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_random_b20fix_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_random_b20fix_e33000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e33000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_random_b20fix_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_random_b20fix_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s17_random_b20fix_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s17_random_b20fix_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e32000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e33000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e33000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_family_b20fix_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_family_b20fix_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e32000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e33000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e33000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s29_random_b20fix_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s29_random_b20fix_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e32000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e33000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e33000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_family_b20fix_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_family_b20fix_e38000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e31000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e31000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e31000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e31500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e31500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e31500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e32000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e32000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e32000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e32500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e32500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e32500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e33000_lr3e-05_bestval_v1": {
+   "pass": false,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": false,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/docs_vol/ft_rinalmomega_ssi_full_s43_random_b20fix_e33000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": null
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e35000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e35000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e35000_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e3500_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e3500_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e3500_lr3e-05_bestval_v1/best.ckpt"
+  },
+  "ft_rinalmomega_ssi_full_s43_random_b20fix_e38000_lr3e-05_bestval_v1": {
+   "pass": true,
+   "need_slim": false,
+   "need_full": true,
+   "ok_slim": false,
+   "ok_full": true,
+   "cells": [
+    "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e38000_lr3e-05_bestval_v1"
+   ],
+   "slim_where": null,
+   "full_where": "/teams/HoulabData_1788502323/liucunyu/rna-ft-eval/efg_archive_consolidated_20261203/overflow_server2/ft_rinalmomega_ssi_full_s43_random_b20fix_e38000_lr3e-05_bestval_v1/best.ckpt"
+  }
+ }
+}
