@@ -161,5 +161,6 @@
 - **efg 源分布核算**：Phase C 旧缺口 165 中 145 已验收；52 个可直接从服务器 artifacts 快拷并在 sha256 一致后去重，本地 Disk 唯一源约 43.1GiB（已验收）+5.5GiB（未验收）。共享盘约剩 211GB，采用“服务器快拷优先、本地只补唯一源”的策略，未盲目全量复制。
 - **Phase C 新鲜复跑**：曾启动 396 格预复跑（PID 1743787），因与在写 checkpoint 争用共享盘 I/O 且结果会被半成品污染，已暂停并保留 `phaseC_rerun_20261205.paused_io_contention.log`；最终由编排器在 gapfill 完成后做一次完整 396 格 sha256 验收。旧结果保留为 `phaseC_verify_pre_gapfill_20261205.json`；验收全绿前不运行 Phase D、不删本地两卷。
 - **root 溢出去重**：29874 `/root/efg_checkpoint_overflow_20261130` 残留 4 格与 consolidated 副本 sha256 全一致，已核验后删除；/teams 容量不变。
+- **未验收缺口溯源**：20 个 not_accepted 缺口已全部在服务器 `rna-ft-eval/artifacts/<rid>` 找到源；不存在最终无源可补的阻断。按文件大小预检 41/165 格已完整（最终仍以 sha256 为准）。
 - **finalize_3seed 失败关闭**：删除“P2.18 JSON 缺失时用预算效应冒充 F1”的危险回退；缺 JSON 或 schema 不符时退出 2/3，绝不改 PPT。语法与 fail-closed 实测通过，PPT 时间戳未变。
 - **仓库状态**：GitHub HEAD `056503f`（交接+管线+efg 脚本）；finalize_3seed 修复待随下一提交推送，650M/p2.18 与 Phase C 收口后再做最终推送。

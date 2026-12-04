@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 056503f (2026-12-05)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 589aa60 (2026-12-05)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -400,6 +400,8 @@
     "capacity": "~211GB free on /teams; no blind full-copy",
     "phase_C_rerun": "preliminary 396-cell rerun paused to avoid I/O contention and partial-file false failures; final full verification runs after gapfill marker",
     "root_overflow_duplicates": "4 sha-verified duplicates deleted on 29874",
-    "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0"
+    "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0",
+    "unaccepted_sources": "all 20 not_accepted gaps located under server rna-ft-eval/artifacts/<rid>; no source-less blocker",
+    "size_precheck": "41/165 size-complete; final acceptance remains sha256-only"
   }
 }
