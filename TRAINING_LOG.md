@@ -2847,7 +2847,7 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 
 ## Day 76（2026-12-05）——三种子管线加固 + efg 归档补传 + PPT 事实修订 + 安全清洗
 
-- **650M 恢复训练**：s29（29874）约 814M/1.900B nt，800M 验证点 val=0.8464；s43（29375）约 300M/1.900B nt。两进程 GPU 满载、日志/ checkpoint 正常增长。300M 三种子已齐；650M s17 权威 checkpoint 为 nt1900122218，与恢复种子同预算。
+- **650M 恢复训练**：s29（29874）约 836M/1.900B nt，800M 验证点 val=0.8464；s43（29375）约 300M/1.900B nt，300M 验证点 val=0.9327。两进程 GPU 满载、日志/ checkpoint 正常增长。300M 三种子已齐；650M s17 权威 checkpoint 为 nt1900122218，与恢复种子同预算。
 - **p2.18 自动收口修复**：旧触发器绑定已消失 PID，可能永不触发或过早触发；已改为四 manifest `final_nt>=1900122218` 全满足才启动，带 5 次重试、日志轮转和输出 schema 校验。共享 recovered parquet 与本地权威副本 sha256 一致。
 - **finalize_3seed 失败关闭**：删除“P2.18 JSON 缺失时用预算效应冒充 F1”的危险回退；缺 JSON/schema 不符时退出 2/3，绝不改 PPT。语法与 fail-closed 实测通过。
 - **P2.17 与 PPT 口径核验**：P2.17 原始 JSON 为 8/8；PPT 第13页由“structure/random 单种子”修正为“多种子 8/8”。第11页删除“v6 在训”，改为 v7 已收敛 test150 0.547。19 页 PDF 渲染、用户手改评论框与关键数字核验通过。
