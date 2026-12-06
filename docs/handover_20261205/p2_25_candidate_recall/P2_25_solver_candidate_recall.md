@@ -44,4 +44,4 @@
 
 实现脚本为 `补证_P2_20261125/staging/p2_25_solver_candidate_recall.py`，远程副本为 `/home/cunyuliu/rna-sc-p2/p2_25_solver_candidate_recall.py`。脚本复用 P2.24 的冻结 JointMLP、650M s17 四层 hidden average、test[:150] 和 armB 的 validation threshold 与 soft-complementarity bonus。候选池按每个位置的 top-K 取无向 union，额外报告距离小于 4 的真配对，因为它们不属于 v7 的合法候选域。
 
-输入和脚本已经通过远程语法检查。两台服务器的 GPU 当前被 650M 训练占用，P2.25 尚未运行。不得把“输入齐全”记录成“候选召回结果已完成”。
+P2.25 已于 2026-12-06 在 29874 完成。结果见 `补证_P2_20261125/results/P2_25_candidate_recall/candidate_recall.json` 与 `p2_25_report.md`：K=10 的 eligible candidate recall=0.8929、Oracle F1=0.9303、实际 F1=0.5483；K=20/50/all 的实际 F1 不再提高。判决为：候选生成已不是主要瓶颈，候选选择、阈值校准与全局匹配是下一阶段瓶颈。原始 JSON sha256 为 `0ef56046efee03f62da22b51a101ffaa62915756bb77b58937bdc537120de0b5`。

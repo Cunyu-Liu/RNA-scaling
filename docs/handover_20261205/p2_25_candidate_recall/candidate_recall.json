@@ -1,0 +1,170 @@
+{
+  "protocol": "P2.25; bpRNA test[:150], same four-layer hidden-state average and P2.24 JointMLP checkpoint",
+  "candidate_pool": "top-K per position, unordered union of both endpoints, legal distance >=4",
+  "threshold": 0.5,
+  "soft_complementarity_bonus": 0.5,
+  "v7_reference": {
+    "armB_f1": 0.5472,
+    "armB_precision": 0.54,
+    "armB_recall": 0.5912
+  },
+  "results": [
+    {
+      "K": "1",
+      "n_sequences": 150,
+      "mean_pool_size": 87.2,
+      "mean_eligible_true_pairs": 23.313333333333333,
+      "mean_ineligible_short_pairs": 0.06,
+      "candidate_recall_eligible": 0.621060611748555,
+      "candidate_recall_eligible_ci95": [
+        0.5731996120895596,
+        0.6690714236079565
+      ],
+      "candidate_recall_all": 0.6206415746106972,
+      "candidate_set_oracle_f1_eligible": 0.711096050863643,
+      "candidate_set_oracle_f1_eligible_ci95": [
+        0.663891531968982,
+        0.756698966651876
+      ],
+      "candidate_set_oracle_f1_all": 0.7106371478108593,
+      "actual_v7_armB_f1": 0.518965242436816,
+      "actual_v7_armB_f1_ci95": [
+        0.466559880774505,
+        0.5701370666013343
+      ],
+      "actual_v7_armB_precision": 0.5497327858815378,
+      "actual_v7_armB_recall": 0.52619485820324
+    },
+    {
+      "K": "5",
+      "n_sequences": 150,
+      "mean_pool_size": 368.64,
+      "mean_eligible_true_pairs": 23.313333333333333,
+      "mean_ineligible_short_pairs": 0.06,
+      "candidate_recall_eligible": 0.8257346184559489,
+      "candidate_recall_eligible_ci95": [
+        0.7873738006832139,
+        0.8628508670486343
+      ],
+      "candidate_recall_all": 0.8215578139558767,
+      "candidate_set_oracle_f1_eligible": 0.879837781449587,
+      "candidate_set_oracle_f1_eligible_ci95": [
+        0.8487024482555126,
+        0.9091252506058506
+      ],
+      "candidate_set_oracle_f1_all": 0.876982766586666,
+      "actual_v7_armB_f1": 0.544137517919763,
+      "actual_v7_armB_f1_ci95": [
+        0.49116583993330826,
+        0.5928767331836831
+      ],
+      "actual_v7_armB_precision": 0.5404654106528354,
+      "actual_v7_armB_recall": 0.5838293047641194
+    },
+    {
+      "K": "10",
+      "n_sequences": 150,
+      "mean_pool_size": 695.9133333333333,
+      "mean_eligible_true_pairs": 23.313333333333333,
+      "mean_ineligible_short_pairs": 0.06,
+      "candidate_recall_eligible": 0.8929373906834146,
+      "candidate_recall_eligible_ci95": [
+        0.8645740013913219,
+        0.9204956168428756
+      ],
+      "candidate_recall_all": 0.8885431083635918,
+      "candidate_set_oracle_f1_eligible": 0.9303006795097948,
+      "candidate_set_oracle_f1_eligible_ci95": [
+        0.9081779928783213,
+        0.9508726405845335
+      ],
+      "candidate_set_oracle_f1_all": 0.9274080873246772,
+      "actual_v7_armB_f1": 0.5483089356195203,
+      "actual_v7_armB_f1_ci95": [
+        0.4964800861268937,
+        0.5969323679316937
+      ],
+      "actual_v7_armB_precision": 0.5423869724109517,
+      "actual_v7_armB_recall": 0.5908184495092426
+    },
+    {
+      "K": "20",
+      "n_sequences": 150,
+      "mean_pool_size": 1317.76,
+      "mean_eligible_true_pairs": 23.313333333333333,
+      "mean_ineligible_short_pairs": 0.06,
+      "candidate_recall_eligible": 0.944142006044875,
+      "candidate_recall_eligible_ci95": [
+        0.9217918688009551,
+        0.9632500206245143
+      ],
+      "candidate_recall_all": 0.9395764172654909,
+      "candidate_set_oracle_f1_eligible": 0.964028445355854,
+      "candidate_set_oracle_f1_eligible_ci95": [
+        0.9462096829350756,
+        0.9790382582919707
+      ],
+      "candidate_set_oracle_f1_all": 0.9611253774083596,
+      "actual_v7_armB_f1": 0.5482762049942502,
+      "actual_v7_armB_f1_ci95": [
+        0.4976620020884713,
+        0.5972953115802305
+      ],
+      "actual_v7_armB_precision": 0.5411540927425426,
+      "actual_v7_armB_recall": 0.5921815590147368
+    },
+    {
+      "K": "50",
+      "n_sequences": 150,
+      "mean_pool_size": 3047.0066666666667,
+      "mean_eligible_true_pairs": 23.313333333333333,
+      "mean_ineligible_short_pairs": 0.06,
+      "candidate_recall_eligible": 0.9826968149168419,
+      "candidate_recall_eligible_ci95": [
+        0.9655830151787196,
+        0.993805174855147
+      ],
+      "candidate_recall_all": 0.9780362948636948,
+      "candidate_set_oracle_f1_eligible": 0.9873974571890043,
+      "candidate_set_oracle_f1_eligible_ci95": [
+        0.9723976586632517,
+        0.9969333197682102
+      ],
+      "candidate_set_oracle_f1_all": 0.9844923825274122,
+      "actual_v7_armB_f1": 0.547110848681936,
+      "actual_v7_armB_f1_ci95": [
+        0.4965006203044613,
+        0.5963540115819407
+      ],
+      "actual_v7_armB_precision": 0.5399577399957866,
+      "actual_v7_armB_recall": 0.5910454529434219
+    },
+    {
+      "K": "all",
+      "n_sequences": 150,
+      "mean_pool_size": 6578.34,
+      "mean_eligible_true_pairs": 23.313333333333333,
+      "mean_ineligible_short_pairs": 0.06,
+      "candidate_recall_eligible": 0.9933333333333333,
+      "candidate_recall_eligible_ci95": [
+        0.98,
+        1.0
+      ],
+      "candidate_recall_all": 0.9886516310835654,
+      "candidate_set_oracle_f1_eligible": 0.9933333333333333,
+      "candidate_set_oracle_f1_eligible_ci95": [
+        0.98,
+        1.0
+      ],
+      "candidate_set_oracle_f1_all": 0.9904280607991438,
+      "actual_v7_armB_f1": 0.547110848681936,
+      "actual_v7_armB_f1_ci95": [
+        0.4965006203044613,
+        0.5963540115819407
+      ],
+      "actual_v7_armB_precision": 0.5399577399957866,
+      "actual_v7_armB_recall": 0.5910454529434219
+    }
+  ],
+  "created_unix": 1796545799.8884277
+}
