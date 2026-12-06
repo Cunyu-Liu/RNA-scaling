@@ -156,12 +156,6 @@
 - **本地卷清点（2026-12-05）**：Docs 卷现 443 文件（初始 692），缺的恰为 inv85 的 85 个 full payload（既有缺失，非本次 consolidation 删除）；Disk 卷 926 文件完整。服务器 artifacts/consolidated 正在恢复这些缺口，补传日志/Phase C 跟踪。**Disk 卷为关键唯一本地源，必须保留至 Phase C 全绿**；Docs 卷元数据仍保留。
 
 
-## 3.13 Day77 进度快照（2026-12-06）
-- **650M 训练**：s29≈1813M/1.900B nt（900M val 0.8379，进入最后约 87M）；s43≈780M/1.900B nt（300M val 0.9327）。p2.18 单实例等待器 PID 1750837 在岗，`flock` 锁正常。
-- **efg 归档**：大小预检 103/165；剩余 62 格 payload 约 36.2GiB；共享盘约余 116GB，容量足够。gapfill 继续，最终 Phase C 仍须全量 sha256 全绿。
-- **监控**：旧 24h 监控超时后已重建 bash-m4m3az4u（24h），同时等待 s29 DONE 或 gapfill marker。
-- **仓库**：GitHub HEAD 35d467b；Day77 训练日志已落盘。
-
 ## 3.12 三种子自动收口修复与归档 consolidation 进展（2026-12-05）
 - **训练实时状态**：650M s29（29874）和 s43（29375）仍在向 1.900B nt 运行；300M s29/s43 的预训练已完成（final_nt=1900125063 和 1900124285，fallback=0），但最终 family probes 尚未入账，因此 300M 三种子统计仍保持 pending。
 - **p2.18 触发风险已修复**：旧 `run_p218_after_train.sh` 绑定已不存在的 PID 206005，可能在 s43 未完成时误触发或永不触发。已部署 `run_p218_when_ready.sh`：仅当四个 manifest 的 `final_nt>=1900122218` 全部满足才启动，带 5 次重试、日志轮转与输出 JSON 校验；新增 `flock` 文件锁，实测第二个实例立即退出，当前仅保留单实例 PID 1750837。共享 recovered parquet 与本地权威副本 sha256 均为 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`。
@@ -240,3 +234,10 @@
 - 新增 `补证_P2_20261125/staging/p2_25_solver_candidate_recall.py`，已复制到远程 `/home/cunyuliu/rna-sc-p2/p2_25_solver_candidate_recall.py`，本地和远程 `py_compile` 均通过。
 - 脚本按每个位置的 top-K 候选无向 union 计算 K=1/5/10/20/50/all 的 true-partner recall、candidate-set oracle F1、v7 armB 实际 pair-F1 及 sequence-bootstrap CI，并报告距离小于 4 的不可候选真配对数量。
 - 当前两台服务器的 GPU 都由 650M 训练占用，未启动 P2.25，避免和训练争用设备。待任一训练终点释放 GPU 后再运行，不能把当前“输入齐全”写成“分析已完成”。
+
+## 3.18 Day77 进度快照（2026-12-06）
+- **650M 训练**：s29≈1813M/1.900B nt（900M val 0.8379，进入最后约 87M）；s43≈780M/1.900B nt（300M val 0.9327）。p2.18 单实例等待器 PID 1750837 在岗，`flock` 锁正常。
+- **efg 归档**：大小预检 103/165；剩余 62 格 payload 约 36.2GiB；共享盘约余 116GB，容量足够。gapfill 继续，最终 Phase C 仍须全量 sha256 全绿。
+- **监控**：旧 24h 监控超时后已重建 bash-m4m3az4u（24h），同时等待 s29 DONE 或 gapfill marker。
+- **仓库**：GitHub HEAD b633773；Day77 训练日志已落盘。
+
