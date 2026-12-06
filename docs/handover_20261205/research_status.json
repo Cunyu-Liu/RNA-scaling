@@ -1,6 +1,6 @@
 {
   "project": "RNA-LM 迁移学习测评（机理篇）",
-  "version": "2026-12-05",
+  "version": "2026-12-06",
   "project_boundary": {
     "this_project": "纯测评（无预训练模型结构创新）+ 读出侧方法学贡献：冻结表征配对求解器对照与提出求解器（v7 0.5472 pair-F1@test150，机制驱动设计）",
     "unrelated_projects": [
@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 0fe4f11 (2026-12-05)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 35d467b (2026-12-06)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -334,7 +334,7 @@
     "solver": "P2.15 DP0.417 破墙；P2.20 v3 0.5011；P2.24 v7 0.5472 新 SOTA",
     "1T": "P2.16 不可行~2-4TB fig1c随机<<预训练 PPT6",
     "struct_random_repeat": "P2.17 8/8 完成（2026-12-04）",
-    "3seed": "300M 三种子已齐；650M s29≈799M、s43≈288M/1.900B nt 在训；manifest 门等待器已部署",
+    "3seed": "300M s29/s43 预训练已完成但最终 family probes 待入账；650M s29/s43 仍在训练；manifest 门等待器已部署",
     "ppt": "17页右栏按面板顺序 保留手改",
     "github": "1888c39"
   },
@@ -365,8 +365,8 @@
   "recover_seed_pipeline_20261203": {
     "300M_s29": "DONE final_nt=1900125063 best_val=0.7886 fallback=0",
     "300M_s43": "DONE final_nt=1900124285 best_val=0.7879 fallback=0",
-    "650M_s29": "29874 running; ~823M/1.900B nt (2026-12-05)",
-    "650M_s43": "29375 running; ~300M/1.900B nt (2026-12-05)",
+    "650M_s29": "29874 running; ~1813M/1.900B nt; 900M val 0.8379; final ~87M remaining",
+    "650M_s43": "29375 running; ~780M/1.900B nt; 300M val 0.9327",
     "trigger": "run_p218_when_ready.sh: flock single-instance lock; all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
     "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
     "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
@@ -398,12 +398,13 @@
       "fail": 165
     },
     "source_strategy": "145/165 accepted; 52 server-artifact fast copies with post-copy dedup; local Disk unique-source uploads only for true gaps",
-    "capacity": "~201GB free on /teams",
+    "capacity": "~116GB free on /teams; sufficient for remaining archive plus training checkpoints",
     "phase_C_rerun": "preliminary 396-cell rerun paused to avoid I/O contention and partial-file false failures; final full verification runs after gapfill marker",
     "root_overflow_duplicates": "4 sha-verified duplicates deleted on 29874",
     "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0",
     "unaccepted_sources": "all 20 not_accepted gaps located under server rna-ft-eval/artifacts/<rid>; no source-less blocker",
-    "size_precheck": "43/165 size-complete; final acceptance remains sha256-only"
+    "size_precheck": "103/165 size-complete; 62 remaining payloads total ~36.2GiB",
+    "monitor": "24h monitor rebuilt as bash-m4m3az4u after prior timeout"
   },
   "security_20261205": "hardcoded server credential removed from all Git history; public repo force-pushed; orchestrator uses SSH master; temporary secret-bearing bundle/replacement files deleted; user should rotate server password"
 }

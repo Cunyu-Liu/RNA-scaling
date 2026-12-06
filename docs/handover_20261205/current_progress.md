@@ -155,8 +155,15 @@
 - **efg 归档真实缺口与链路限速（2026-12-05）**：Phase C 初审 231/396 pass、165 缺口；定向补传优先 artifacts 快拷+本地两卷，已完成 55+ 格。发现历次 kill 遗留 59 个孤儿 rsync/ssh（含同文件并发写），已全清并单实例重启。容量通过"已验收+consolidated sha 一致才删 artifacts 源"内嵌去重稳定 250GB+。当前 Mac→matpool 两链路均极慢（新 master 64MB/16MB 测速数分钟未完，活跃传输 ~13KB/s），属外部网络限速；**本地两卷继续保留，绝不提前删除**，补传后台慢速推进，待链路恢复/完成后最终 Phase C 全绿再 Phase D。
 - **本地卷清点（2026-12-05）**：Docs 卷现 443 文件（初始 692），缺的恰为 inv85 的 85 个 full payload（既有缺失，非本次 consolidation 删除）；Disk 卷 926 文件完整。服务器 artifacts/consolidated 正在恢复这些缺口，补传日志/Phase C 跟踪。**Disk 卷为关键唯一本地源，必须保留至 Phase C 全绿**；Docs 卷元数据仍保留。
 
+
+## 3.13 Day77 进度快照（2026-12-06）
+- **650M 训练**：s29≈1813M/1.900B nt（900M val 0.8379，进入最后约 87M）；s43≈780M/1.900B nt（300M val 0.9327）。p2.18 单实例等待器 PID 1750837 在岗，`flock` 锁正常。
+- **efg 归档**：大小预检 103/165；剩余 62 格 payload 约 36.2GiB；共享盘约余 116GB，容量足够。gapfill 继续，最终 Phase C 仍须全量 sha256 全绿。
+- **监控**：旧 24h 监控超时后已重建 bash-m4m3az4u（24h），同时等待 s29 DONE 或 gapfill marker。
+- **仓库**：GitHub HEAD 35d467b；Day77 训练日志已落盘。
+
 ## 3.12 三种子自动收口修复与归档 consolidation 进展（2026-12-05）
-- **650M 训练实时状态**：s29（29874）约 823M/1.900B nt，s43（29375）约 300M/1.900B nt，均正常上卡；300M s17/s29/s43 三种子已齐（s29 final_nt=1900125063，s43 final_nt=1900124285，fallback=0）。
+- **训练实时状态**：650M s29（29874）和 s43（29375）仍在向 1.900B nt 运行；300M s29/s43 的预训练已完成（final_nt=1900125063 和 1900124285，fallback=0），但最终 family probes 尚未入账，因此 300M 三种子统计仍保持 pending。
 - **p2.18 触发风险已修复**：旧 `run_p218_after_train.sh` 绑定已不存在的 PID 206005，可能在 s43 未完成时误触发或永不触发。已部署 `run_p218_when_ready.sh`：仅当四个 manifest 的 `final_nt>=1900122218` 全部满足才启动，带 5 次重试、日志轮转与输出 JSON 校验；新增 `flock` 文件锁，实测第二个实例立即退出，当前仅保留单实例 PID 1750837。共享 recovered parquet 与本地权威副本 sha256 均为 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`。
 - **efg 源分布核算**：Phase C 旧缺口 165 中 145 已验收；52 个可直接从服务器 artifacts 快拷并在 sha256 一致后去重，本地 Disk 唯一源约 43.1GiB（已验收）+5.5GiB（未验收）。共享盘约剩 201GB，采用“服务器快拷优先、本地只补唯一源”的策略，未盲目全量复制。
 - **Phase C 新鲜复跑**：曾启动 396 格预复跑（PID 1743787），因与在写 checkpoint 争用共享盘 I/O 且结果会被半成品污染，已暂停并保留 `phaseC_rerun_20261205.paused_io_contention.log`；最终由编排器在 gapfill 完成后做一次完整 396 格 sha256 验收。旧结果保留为 `phaseC_verify_pre_gapfill_20261205.json`；验收全绿前不运行 Phase D、不删本地两卷。
@@ -166,3 +173,70 @@
 - **PPT 事实性修订（2026-12-05）**：第11页删除“v6 在训”过期文字，改为 v7 联合打分已收敛（test150 0.547）；第13页将 P2.17 从“单种子”改为“多种子 8/8”。重建源脚本同步修正；19 页 PDF 渲染、用户评论框保留与关键数字核验通过。
 - **安全修正（2026-12-05）**：发现早期 efg 编排脚本含硬编码服务器密码且仓库为公开；已用 git-filter-repo 清洗全部历史、强制推送，并改为复用 SSH master（无 sshpass）。临时 pre-scrub bundle 与替换文件已删除；建议用户尽快轮换服务器密码。
 - **仓库状态**：GitHub HEAD `0fe4f11`（历史已清洗；含修正后 PPT/PDF、重建脚本与 p2.18 单实例锁）；650M/p2.18 与 Phase C 收口后再做最终推送。
+
+## 3.13 远程状态刷新（2026-12-06）
+- SSH 只读连接已恢复。`/teams/HoulabData_1788502323/liucunyu/rna-sc-p2` 可读，远程目录未修改。
+- 650M s29 日志最新约 1.492B/1.900B nt，最近已落盘验证点仍为 1,200,056,613 nt，运行中。
+- 650M s43 日志最新约 623M/1.900B nt，最近已落盘验证点为 500,023,692 nt，运行中。
+- 两条运行均未形成最终 `final_nt`、终点 probe 和完整 provenance，Q1 六档三训练种子统计继续保持 pending。
+- 300M s29/s43 已有终点 manifest，但没有对应的 adjudicated family probe JSON，因此 300M 端点仍按单种子写入主稿。
+- 新增审计文档 `论文/用户问题再审计与补实验方案_20261205.md`，新增迁移定义文档 `论文/迁移能力定义_20261205.md`，solver 候选召回预注册为 `补证_P2_20261125/prereg/P2_25_solver_candidate_recall.md`。
+
+## 3.14 远程状态再核验与接续（2026-12-06）
+- SSH 复核确认 650M s29 日志已推进到约 1.541B nt，最近验证点为 1,500,083,209 nt，随后进程停止，manifest 没有 `final_nt`，因此不能按完成运行计入三种子统计。
+- 650M s43 仍在 29375 上运行，日志约 651M nt，最近验证点为 600,033,072 nt，val loss 0.8746。
+- 已部署 `/home/cunyuliu/rna-sc-p2/run_resume_650m_s29.sh`。它等待 s43 达到 1.900B nt，再从 s29 最近 checkpoint 接续到相同预算。该接续不改变模型、数据、seed 或预算配置。
+- 接续脚本已显式导出 `RNA_SC_SPLIT_8080` 指向本地 recovered parquet，并在发现初版缺失该变量后重启等待进程，避免后续验证点落到错误路径。
+- 复核时发现初版等待函数对 manifest 缺失的 `final_nt` 返回空值，已在 s29 实际训练子进程启动前停止并修正为 `int(final_nt or 0)`。s29 manifest、checkpoint 和训练配置未被修改，当前脚本重新等待 s43 终点。
+- 已部署 `/home/cunyuliu/rna-sc-p2/run_p218_watcher.sh` 和修正远程数据路径的 `staging/p2_18_3seed_probe.py`。watcher 仅在 300M/650M 四个 manifest 的 `final_nt` 均达到 1,900,122,218 后启动 probe。当前尚未产生新的 P2.18 JSON。
+- 复核后将 watcher 的 `None` 处理统一为 0，并清理重复实例和旧锁，目前只保留一个等待中的 watcher。
+- 这次远程操作写入了接续脚本、watcher 和日志入口，但没有修改已有权重、manifest 或训练配置。主文统计仍保持 pending。
+
+## 3.15 远程状态再核验（2026-12-06）
+- 共享盘复核确认 650M s29 实际由 29874 的 `run_650_s29_29874.sh` 接续运行，日志约 1.605B nt，最近验证点 `1,600,085,135`，val loss `0.7903`。
+- 650M s43 由 29375 的 `run_continue_29375.sh` 运行，日志约 0.683B nt，最近验证点仍为 `600,033,072`，val loss `0.8746`。
+- 两个 650M manifest 都没有最终 `final_nt`。300M 两个 manifest 已有终点，但 300M/650M 的 P2.18 family probe JSON 都尚未产生。
+- 29874 上原有的单实例 `run_p218_when_ready.sh` 仍在等待四个终点 manifest。29375 上的备用 resume 和备用 watcher 已停止，避免共享盘重复训练或重复 probe。
+- 这次复核修正了远程状态口径。此前把 s29 描述为“等待接续”已经过时，当前应写成“29874 接续运行中”。
+
+## 3.16 远程轮询（2026-12-06）
+- 29874 s29 日志已推进到约 1.639B nt，训练进程仍存活。最近 manifest 验证点仍为 1,600,085,135 nt，因为下一次 100M 验证尚未落盘。
+- 29375 s43 日志已推进到约 0.698B nt，训练进程仍存活。两个 650M manifest 仍没有最终 `final_nt`，P2.18 仍处于等待状态。
+
+## 3.17 远程轮询（2026-12-06）
+- 29874 s29 日志已推进到约 1.685B nt，训练进程仍存活。manifest 最近验证点仍为 1,600,085,135 nt，`final_nt` 为空。
+- 29375 s43 日志已推进到约 0.712B nt，训练进程仍存活。manifest 最近验证点为 700,037,346 nt，`final_nt` 为空。
+- 29874 的单实例 P2.18 watcher 仍在等待四个终点 manifest，尚无新的 probe JSON。
+
+## 3.18 远程轮询（2026-12-06）
+- 650M s29 已完成 `1,700,086,133 nt` 验证，val loss `0.7850`，日志继续推进到约 1.702B nt，训练进程仍存活。
+- 650M s43 日志推进到约 0.725B nt，训练进程仍存活。两个 manifest 都仍没有 `final_nt`，P2.18 继续等待。
+
+## 3.19 远程轮询（2026-12-06）
+- 650M s29 已落盘 `ckpt_nt1700086133_step180794.pt`，验证点 val loss `0.7850`，日志继续到约 1.708B nt。
+- 650M s43 日志继续到约 0.727B nt。两条运行仍存活，manifest 都没有最终 `final_nt`，P2.18 尚未启动。
+
+## 3.20 远程终点门控核验（2026-12-06）
+- 只读 SSH 核验确认 `RNA-Sc-300M_s29` 与 `RNA-Sc-300M_s43` 的 `final_nt` 分别为 `1900125063` 和 `1900124285`。
+- `RNA-Sc-650M_s29` 与 `RNA-Sc-650M_s43` 的 `final_nt` 仍为空，两个训练进程仍存活。
+- `results/P2_18_3seed/` 仍没有新的 JSON。单实例 `run_p218_when_ready.sh` 继续等待四个终点 manifest，未触发 probe。
+- 因此 300M/650M 的最终 family probes 和 Q1 六档三训练种子汇总仍保持 pending。
+
+## 3.21 Q5/Q6 后处理准备（2026-12-06）
+- Q5 新增 `补证_P2_20261125/staging/p2_25_solver_candidate_recall.py`，复用冻结 v7 JointMLP 和 650M s17 表征，按 K=1/5/10/20/50/all 报告候选召回、candidate-set Oracle、实际 v7 F1 及 sequence-bootstrap 区间。输入齐全，GPU 释放前不运行。
+- Q6 新增 `补证_P2_20261125/staging/q6_layer_lock.py` 与 `q6_layer_lock_pair.py`。脚本固定 recovered family-test pool，按类别拆 selection/locked 两半，扫描所有层并输出 index SHA256。30M、100M、300M、650M 的 s17 2B/5.9B 权重均已在远程盘点到位，但当前仍无 locked-layer 结果。
+- 现有 full-test best-layer sensitivity 已显示层位迁移。2B→5.9B 的平均最佳层为 30M 9.1→10.0、100M 19.0→15.5、300M 19.0→21.0、650M 20.2→26.2，故不能把原 P2.11 的 best-layer budget effect 直接解释成纯供给效应。
+- 远程已部署 `/home/cunyuliu/rna-sc-p2/run_post_training_q5_q6.sh`，单实例 PID `2258460`。它依次等待四个训练 manifest、P2.18 三种子 JSON 和 GPU 空闲，再运行 Q5 candidate recall 与 Q6 layer-lock。脚本只写新结果和日志，不修改 checkpoint、manifest 或训练配置。
+
+## 3.21 Q6 layer-lock 资产核验与脚本（2026-12-06）
+- 远程只读核验确认 recovered family split、30M/100M/300M/650M 的 s17 2B checkpoint 和 s17_b59 5.9B checkpoint 均存在。现有 P2.11 summary 只有在完整 `family_test` 上选最佳层的结果，没有 selection-half/locked-evaluation-half 结果。
+- 两台服务器的唯一 RTX 5090 都被 650M s29/s43 训练占用，当前不运行 layer-lock，避免抢占训练 GPU 或改变远程训练状态。
+- 已新增 `补证_P2_20261125/staging/q6_layer_lock.py`。脚本固定 class-stratified selection seed `61206`，使用相同的 6000 条 family-test pool 划分为 3000/3000，按 P2.11 的 20,000 validation 样本、10 个 data/probe pairs、逐层 8 epochs 训练 probe，并记录 selection-layer locked F1、best-full sensitivity 和索引 SHA256。
+- 已新增 `补证_P2_20261125/staging/q6_layer_lock_pair.py`。它要求 2B/5.9B 输出的索引 hash 相同并配对 10 个 measurement records，分别汇总 locked-layer 与 best-full effects。
+- 两个脚本已通过 `python3 -m py_compile`。远程训练完成并释放 GPU 后即可运行，当前不把 best-layer 结果升级成 layer-locked 结论。
+
+## 3.21 Q5 候选召回分析准备（2026-12-06）
+- 远程输入已核验。P2.24 v7 脚本、`jointmlp_best.pt`、650M s17 权重和 `bpRNA_parsed.parquet` 均存在，P2.25 预注册见 `补证_P2_20261125/prereg/P2_25_solver_candidate_recall.md`。
+- 新增 `补证_P2_20261125/staging/p2_25_solver_candidate_recall.py`，已复制到远程 `/home/cunyuliu/rna-sc-p2/p2_25_solver_candidate_recall.py`，本地和远程 `py_compile` 均通过。
+- 脚本按每个位置的 top-K 候选无向 union 计算 K=1/5/10/20/50/all 的 true-partner recall、candidate-set oracle F1、v7 armB 实际 pair-F1 及 sequence-bootstrap CI，并报告距离小于 4 的不可候选真配对数量。
+- 当前两台服务器的 GPU 都由 650M 训练占用，未启动 P2.25，避免和训练争用设备。待任一训练终点释放 GPU 后再运行，不能把当前“输入齐全”写成“分析已完成”。

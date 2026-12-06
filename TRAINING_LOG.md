@@ -2855,3 +2855,10 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 - **安全处置**：公开仓库早期脚本含硬编码服务器凭据，已用 git-filter-repo 清洗全部历史并强制推送；脚本改为复用 SSH master，临时含凭据文件已删除。建议用户轮换服务器密码。
 - **仓库**：GitHub HEAD 28dbb2f；数值断言 643 rows / 2 既有豁免 / blacklist 0。
 
+## Day 77（2026-12-06）——650M s29 接近终点 + efg 归档 103/165
+
+- **650M s29（29874）**：约 1813M/1.900B nt，900M 验证点 val=0.8379，进入最后约 87M nt；s43（29375）约 780M/1.900B nt，300M 验证点 val=0.9327。两进程均正常上卡。
+- **p2.18 自动收口**：四 manifest 终值门 + `flock` 单实例锁保持有效；当前仅一个等待器 PID 1750837。旧 24h 监控已超时，2026-12-06 已重建 24h 监控任务 bash-m4m3az4u。
+- **efg consolidation**：按文件大小预检 103/165 完整；剩余 62 格 payload 约 36.2GiB，共享盘约余 116GB，容量足够覆盖补传与后续 checkpoint。最终仍以 gapfill 后全量 sha256 Phase C 为准。
+- **仓库**：GitHub HEAD 35d467b；公开仓库凭据历史已清洗，编排器使用 SSH master。
+
