@@ -28,21 +28,24 @@ def macro_f1(pred: torch.Tensor, truth: torch.Tensor, n_classes: int) -> float:
     return float(P._macro_f1(pred, truth, n_classes))
 
 
-def stratified_halves(labels: np.ndarray, seed: int) -> tuple[list[int], list[int]]:
+def stratified_halves(labels: np.ndarray, seed: int) -> tuple[list[int], list[int], list[int]]:
     rng = np.random.default_rng(seed)
     selection: list[int] = []
     locked: list[int] = []
+    singletons: list[int] = []
     for cls in sorted(np.unique(labels).tolist()):
         idx = np.flatnonzero(labels == cls).astype(int)
         rng.shuffle(idx)
+        if len(idx) == 1:
+            selection.append(int(idx[0]))
+            singletons.append(int(cls))
+            continue
         cut = len(idx) // 2
-        if cut == 0 or cut == len(idx):
-            raise ValueError(f"class {cls} cannot be split into two halves")
         selection.extend(idx[:cut].tolist())
         locked.extend(idx[cut:].tolist())
     selection.sort()
     locked.sort()
-    return selection, locked
+    return selection, locked, singletons
 
 
 def indices_digest(test_idx: list[int], selection: list[int], locked: list[int]) -> str:
@@ -108,6 +111,7 @@ def main() -> None:
     ap.add_argument("--n-test-pool", type=int, default=6000)
     ap.add_argument("--n-val-subset", type=int, default=20000)
     ap.add_argument("--n-test-subset", type=int, default=4000)
+    ap.add_argument("--batch-nt", type=int, default=2048)
     ap.add_argument("--selection-seed", type=int, default=61206)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
@@ -123,10 +127,10 @@ def main() -> None:
     model = model.to(dev)
     n_layers = ck["cfg"]["arch"]["n_layers"]
     x_val, y_val_raw = P.collect_states(
-        model, dev, "family_validation", args.n_val_pool, n_layers
+        model, dev, "family_validation", args.n_val_pool, n_layers, batch_nt=args.batch_nt
     )
     x_test, y_test_raw = P.collect_states(
-        model, dev, "family_test", args.n_test_pool, n_layers
+        model, dev, "family_test", args.n_test_pool, n_layers, batch_nt=args.batch_nt
     )
     classes = sorted(set(y_val_raw) | set(y_test_raw))
     class_to_id = {c: i for i, c in enumerate(classes)}
@@ -142,7 +146,7 @@ def main() -> None:
         test_idx = test_rng.sample(range(len(y_test)), args.n_test_subset)
         y_val_s = y_val[val_idx].tolist()
         y_test_s = y_test[test_idx]
-        selection, locked = stratified_halves(y_test_s, args.selection_seed + data_seed)
+        selection, locked, singleton_classes = stratified_halves(y_test_s, args.selection_seed + data_seed)
         digest = indices_digest(test_idx, selection, locked)
         y_selection = y_test_s[selection].tolist()
         y_locked = y_test_s[locked].tolist()
@@ -176,6 +180,7 @@ def main() -> None:
                     "test_indices": test_idx,
                     "selection_indices": selection,
                     "locked_indices": locked,
+                    "singleton_classes_assigned_to_selection": singleton_classes,
                     "selection_layer": chosen["layer"],
                     "selection_f1": round(chosen["f1_selection"], 6),
                     "locked_f1_at_selection_layer": round(chosen["f1_locked"], 6),
@@ -208,6 +213,7 @@ def main() -> None:
         "n_test_pool": args.n_test_pool,
         "n_val_subset": args.n_val_subset,
         "n_test_subset": args.n_test_subset,
+        "state_collection_batch_nt": args.batch_nt,
         "data_seeds": [17, 29],
         "probe_seeds": [17, 29, 43, 61, 79],
         "selection_seed": args.selection_seed,
