@@ -210,3 +210,4 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 ### T-BACKUP 备份迁移与本地删除 [x]（2026-12-03，服务器等价核验后删本地03目录释放94GB；csv溯源重锚backup_mirror；assert=2既有豁免/黑名单0；规则：新引用一律backup:/project:前缀）
 ### T-PIPELINE 3seed训练接力修复 [x]（2026-12-05，去重s29、650M双种子双机部署、断点续训驱动、p2_17 rmtree修复；删除旧 PID 绑定触发，改 `run_p218_when_ready.sh` 四 manifest 终值门+5次重试，29874 PID 1744356；本地 watcher 继续同步 finalize）
 ### T-EFG efg归档consolidation [~]（2026-12-07：Phase A 120/120；gapfill 147/165 完成，18 个真实缺源待备份盘重新挂载；服务器 63 个同大小候选跨文件名 SHA256 均不匹配。Phase C 未全绿，Phase D 与本地删除继续禁止）
+### T-P2.27 求解器v9 listwise结构化决策 [~]（2026-12-07：预注册+脚本+server2排队runner已完成；同一900/100划分、同一top-10候选池、同一JointMLP，对比pointwise-pool与listwise-pool；等p2.18 validated且GPU显存<15GB自动运行，test150只评估一次）

@@ -2880,3 +2880,9 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 - **efg gapfill 终态**：147/165 完成，18 个真实缺源（3 crisprofftarget full + 15 secondarystructure full/lora_slim）。服务器 63 个同大小候选按内容 SHA256 跨文件名匹配 0 命中；本地 RNA 项目目录 rid 搜索 0 命中。
 - **缺源原因与硬门**：`/Volumes/orico-disc` 当前未挂载，`diskutil list` 仅见内置盘；Docs 卷只有元数据。Phase C 无法全绿，Phase D 与所有本地删除继续禁止。备份盘恢复后按 18 个权威 sha256 补齐，再跑最终 Phase C。
 - **交接与数字门**：current_progress/research_status/tasks/spec 及镜像已同步；`assert_numbers.py` 690 rows、2 既有豁免、8 既有未覆盖组、黑名单 0。PPT/PDF 未改动。
+
+## Day 78 续（2026-12-07 晚）——P2.27 v9 listwise 求解器预注册与排队
+
+- **机制**：P2.25 定位候选生成不是主瓶颈；v9 在同一 top-10 候选池、同一 JointMLP、同一 900/100 划分上，对比 pointwise-pool 与 listwise-pool，直接检验联合排序目标能否改善决策层。
+- **纪律**：validation-only 早停与 v8 同流程校准；test150 只在两臂冻结后评估一次；逐序列 true/pred/candidate 与候选原始分数落盘。
+- **工程**：本地/server2 `py_compile` 通过，runner `bash -n` 通过；server2 单实例 PID 2767227 等待 p2.18 validated 且 GPU 显存 <15GB 自动运行。当前无 v9 科学结果，未更新 SOTA/PPT。

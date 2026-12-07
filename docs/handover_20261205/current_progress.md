@@ -294,3 +294,8 @@
 - **求解器边界**：v8 当前 test150 K=10 pair-F1 0.5668、all-candidate 0.5730；P2.25 已证明候选生成不是主瓶颈。下一档机制化改进应是 structured/listwise 决策训练或前向条件重打分，需新 GPU 实验，当前不与 650M s43 抢资源。
 - **编排器安全停止**：旧编排器停在 historical parallel-upload 门，未到达 gapfill 标记；已按 PID 手动停止并写入 `ORCHESTRATOR_STOPPED_MANUAL reason=gapfill_fail18_no_deletion`，防止后续误入 Phase C/Phase D。
 
+## 3.23 P2.27 求解器 v9 预注册与排队（2026-12-07）
+- **机制假设**：P2.25 已定位候选生成不是主瓶颈；v9 在同一 top-10 候选池、同一 JointMLP、同一 900/100 划分上，将点级 BCE 与 listwise soft-target cross-entropy 对照，直接检验“联合排序目标能否改善候选池内决策”。
+- **纪律**：validation-only 早停与 v8 同流程校准；test150 仅在两臂冻结后评估一次；逐序列 true/pred/candidate 与候选原始分数落盘，补上 v7/v8 只有汇总指标、无法做结构化误差归因的缺口。
+- **工程状态**：本地与 server2 `py_compile` 均通过；runner `bash -n` 通过；server2 单实例 PID 2767227 已启动，等 p2.18 provenance validated 且 GPU 显存低于 15GB 自动运行。当前未产生 v9 科学结果，不更新 SOTA/PPT。
+
