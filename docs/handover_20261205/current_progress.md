@@ -274,5 +274,5 @@
 - **P2.25**：K=10 eligible candidate recall=0.8929、candidate-set Oracle F1=0.9303、实际 v7 F1=0.5483；all recall=0.9933、实际 F1=0.5471。候选生成不是主要瓶颈，决策层是。
 - **P2.26 v8**：只在 validation 拟合温度+长度/距离分层阈值；validation F1 0.3435→0.3563，test150 K=10 F1 0.5471→0.5668（precision 0.5481/recall 0.6316），all-candidate 0.5730。v8 成为当前提出 SOTA，fig4d/sec45/discussion/PPT11 已更新。
 - **Q6 layer-lock**：八臂+sequence bootstrap CI 完成。30M 负效应稳健；100M 方向负但 CI 宽；300M 层选择敏感（locked +4.79pp vs best-full −0.74pp）；650M 正方向 9/10 但 CI 跨零。报告与 paired_summary 已落盘。
-- **仓库**：GitHub HEAD 14245c7；v8 入稿与最终 QA 待本轮推送。
+- **仓库**：GitHub HEAD bbf07ff；v8 已入稿、PPT/PDF 已更新并推送。
 
