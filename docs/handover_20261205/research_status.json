@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD a7edef3 (2026-12-07)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 4b5dfdd (2026-12-07; SSH failover note pending push)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -367,7 +367,7 @@
     "300M_s29": "DONE final_nt=1900125063 best_val=0.7886 fallback=0",
     "300M_s43": "DONE final_nt=1900124285 best_val=0.7879 fallback=0",
     "650M_s29": "DONE final_nt=1900124285 best_val=0.7827 fallback=0",
-    "650M_s43": "29375 running; ~1254M/1.900B nt",
+    "650M_s43": "29375 running; ~1263M/1.900B nt",
     "trigger": "run_p218_when_ready.sh: flock single-instance lock; all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
     "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
     "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
@@ -399,14 +399,15 @@
       "fail": 165
     },
     "source_strategy": "145/165 accepted; 52 server-artifact fast copies with post-copy dedup; local Disk unique-source uploads only for true gaps",
-    "capacity": "~48GB free on /teams; ~26GB remaining payload",
+    "capacity": "~46GB free on /teams",
     "phase_C_rerun": "preliminary 396-cell rerun paused to avoid I/O contention and partial-file false failures; final full verification runs after gapfill marker",
     "root_overflow_duplicates": "4 sha-verified duplicates deleted on 29874",
     "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0",
     "unaccepted_sources": "all 20 not_accepted gaps located under server rna-ft-eval/artifacts/<rid>; no source-less blocker",
     "size_precheck": "103/165 size-complete; 62 remaining payloads total ~36.2GiB",
     "monitor": "bash-0njb9fe4 (24h gapfill marker monitor)",
-    "manual_repair": "restored ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_bestval_v1 from hash-matching artifact and deleted accepted duplicate source"
+    "manual_repair": "restored ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_bestval_v1 from hash-matching artifact and deleted accepted duplicate source",
+    "ssh_failover": "29874 kex reset; gapfill switched to 29375 dedicated master /tmp/efg_gapfill_29375.sock with 4 retries and fail-hard remote errors"
   },
   "security_20261205": "hardcoded server credential removed from all Git history; public repo force-pushed; orchestrator uses SSH master; temporary secret-bearing bundle/replacement files deleted; user should rotate server password",
   "p2_25_candidate_recall_20261206": {

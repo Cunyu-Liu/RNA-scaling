@@ -281,3 +281,8 @@
 - 650M s29 DONE；s43≈1254M/1.900B nt，p2.18 单实例 watcher 继续等待。
 - efg 共享盘约余 48GB，剩余 payload 约 26GB；手工恢复 1 个 hash 一致的 `NO_LOCAL_SOURCE` rid。gapfill 运行中，marker 后需幂等重跑确认 fail=0，再进入最终 Phase C。
 
+## 3.21 efg SSH 链路切换（2026-12-07）
+- 29874 SSH 连续 kex reset，旧 gapfill 的远端检查失败被误记为批量 `NO_LOCAL_SOURCE`。
+- 已切到 29375 独立 master `/tmp/efg_gapfill_29375.sock`，远端命令 4 次重试+持续失败抛错；新实例正常 SKIP_VALID，未再出现假无源。
+- 共享盘约 46GB；s43≈1263M。本地两卷仍保留，Phase C 全绿前不删。
+
