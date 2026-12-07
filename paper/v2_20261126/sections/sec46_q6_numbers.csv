@@ -88,6 +88,18 @@ P2.12 30M F1 5.9B mean,0.1974,补证_P2_20261125/results/P2_11/30M_59B/summary.j
 P2.12 100M F1 2B mean,0.3153,补证_P2_20261125/results/P2_11/100M_2B/summary.json:mean_f1,10 runs mean
 P2.12 100M F1 5.9B mean,0.2989,补证_P2_20261125/results/P2_11/100M_59B/summary.json:mean_f1,10 runs mean
 near-converged 650M 5.9B val loss,0.7491,补证_P2_20261125/results/P2_12/convergence_evidence.json:RNA-Sc-650M_s17_b59.final_val_loss,terminal validation loss
+Q6 layer-lock 30M effect,-3.31 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.30M.locked_layer_effect.mean,10 paired measurement records; recovered split; locked evaluation half
+Q6 layer-lock 30M SD,2.15 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.30M.locked_layer_effect.sd,sample SD across paired records
+Q6 layer-lock 100M effect,-2.46 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.100M.locked_layer_effect.mean,10 paired measurement records; recovered split; locked evaluation half
+Q6 layer-lock 100M SD,3.90 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.100M.locked_layer_effect.sd,sample SD across paired records
+Q6 layer-lock 300M effect,+4.79 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.300M.locked_layer_effect.mean,10 paired measurement records; recovered split; locked evaluation half
+Q6 layer-lock 300M SD,3.07 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.300M.locked_layer_effect.sd,sample SD across paired records
+Q6 layer-lock 650M effect,+3.60 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.650M.locked_layer_effect.mean,10 paired measurement records; recovered split; locked evaluation half
+Q6 layer-lock 650M SD,3.58 pp,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.650M.locked_layer_effect.sd,sample SD across paired records
+Q6 layer-lock 30M positive pairs,0,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.30M.locked_layer_effect.n_positive,none of 10 paired effects positive
+Q6 layer-lock 100M positive pairs,3,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.100M.locked_layer_effect.n_positive,3 of 10 paired effects positive
+Q6 layer-lock 300M positive pairs,10,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.300M.locked_layer_effect.n_positive,all 10 paired effects positive
+Q6 layer-lock 650M positive pairs,9,补证_P2_20261125/results/Q6_layer_lock/paired_summary.json:arms.650M.locked_layer_effect.n_positive,9 of 10 paired effects positive
 near-converged 650M 5.9B terminal slope,-0.0004,补证_P2_20261125/results/P2_12/convergence_evidence.json:RNA-Sc-650M_s17_b59.terminal_slope_per100M,"per 100M nt, last-4-point linear fit; -0.000443"
 2B main terminal slope,-0.003,补证_P2_20261125/results/P2_12/convergence_evidence.json:RNA-Sc-650M_s17.terminal_slope_per100M,approx ~-0.003/100M nt; 650M 2B -0.003231
 P2.14 30M rfamcap structure multiseed mean,+2.03,补证_P2_20261125/results/P2_14/rfamcap_struct_30M_multiseed.json:mean_pp,5 probe seeds; 2.032; 5/5 positive
