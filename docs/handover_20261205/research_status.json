@@ -462,6 +462,7 @@
     "cache_guard_test": "caught and fixed np.save .npy.tmp suffix bug; cache reuse, partial-cache recovery, and manifest-mismatch rejection all pass; NaN/Inf loss guards added",
     "analysis_watcher_pid": 2768690,
     "analysis": "paired bootstrap, length/distance/complementarity strata, candidate recall and true/pred score percentiles; synthetic test passed; auto JSON/Markdown report after frozen outputs",
+    "finalizer": "finalize_solver_v9.py is fail-closed; requires pass + 150-sequence analysis + exact summary/analysis agreement + >=0.01 gain over v8; missing-output test left PPT SHA256 unchanged",
     "artifacts_planned": [
       "solver_v9_listwise.json",
       "predictions.jsonl",

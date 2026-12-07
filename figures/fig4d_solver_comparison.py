@@ -41,6 +41,16 @@ def main():
         order.insert(pos, "V8"); vals.insert(pos, v8)
         labels.insert(pos, "V8 DECISION\nT+len/dist calibrated\nK=10")
         cols.insert(pos, "#7A3E9D")
+    v9p = ROOT / "补证_P2_20261125/results/P2_27_solver_v9/solver_v9_listwise.json"
+    if v9p.exists():
+        v9d = json.loads(v9p.read_text())
+        if v9d.get("pass") is True:
+            v9 = v9d["arms"]["listwise_pool_v9"]["test150_k10"]["f1"]
+            pos = order.index("ORACLE")
+            order.insert(pos, "V9")
+            vals.insert(pos, v9)
+            labels.insert(pos, "V9 LISTWISE\nstructured decision\nK=10")
+            cols.insert(pos, "#2E7D32")
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(8.6, 4.6))
