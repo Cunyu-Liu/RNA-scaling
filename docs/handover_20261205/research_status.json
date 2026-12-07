@@ -458,6 +458,7 @@
     "protocol": "same 900/100 split and test150 as v7/v8; same JointMLP; top-10 v7-armB candidate pools; validation-only early stop and calibration; test150 evaluated once",
     "runner_pid": 2767227,
     "runner_gate": "p2.18 provenance validated and GPU memory.used < 15000 MiB",
+    "dry_run": "import/signature audit passed; split 900/100/150; one empty-truth record in each split; mean train length 121.07 nt; all inputs present; ~145GB free on /teams",
     "artifacts_planned": [
       "solver_v9_listwise.json",
       "predictions.jsonl",
