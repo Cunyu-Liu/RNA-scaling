@@ -463,6 +463,7 @@
     "analysis_watcher_pid": 2768690,
     "analysis": "paired bootstrap, length/distance/complementarity strata, candidate recall and true/pred score percentiles; synthetic test passed; auto JSON/Markdown report after frozen outputs",
     "finalizer": "finalize_solver_v9.py is fail-closed; requires pass + 150-sequence analysis + exact summary/analysis agreement + >=0.01 gain over v8; missing-output test left PPT SHA256 unchanged",
+    "protocol_audit": "p2_27_protocol_audit.py checks 10 fields across preregistration, training, analysis, and finalizer; all PASS",
     "artifacts_planned": [
       "solver_v9_listwise.json",
       "predictions.jsonl",
