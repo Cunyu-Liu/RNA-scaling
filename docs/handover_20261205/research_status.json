@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD bbf07ff (2026-12-07)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 1ee9385 (2026-12-07)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -233,7 +233,7 @@
   },
   "p4_assert": {
     "dir": "发布_P4_20261126/",
-    "registry": "643 rows; 641 pass + 2 pre-existing exemptions",
+    "registry": "690 rows; 688 pass + 2 pre-existing exemptions",
     "blacklist": "0",
     "discipline": "D1–D11 终验 11/11 PASS",
     "id_verify": "CLOSED",
@@ -243,7 +243,7 @@
     "github": "24bb232",
     "refs": "18/22 TODO 补齐+书目纠错，19/19 引用闭合，重编译过；4 处 OpenReview 待用户确认",
     "triple_check": "PPT 全数字审计通过；仅两处合法舍入区间未匹配",
-    "numeric_occurrences": "1755 total; 1743 covered; 10 uncovered groups"
+    "numeric_occurrences": "1879 total; 1869 covered; 8 pre-existing uncovered groups"
   },
   "status": "核心正结果预印本包已就绪；650M 三种子补测与 efg 归档 consolidation 收口进行中；实际挂出需用户 arXiv 账号、作者信息与 4 处 OpenReview 文献确认",
   "p2_supplements_20261127": {
