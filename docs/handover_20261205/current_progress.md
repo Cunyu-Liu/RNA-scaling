@@ -299,4 +299,5 @@
 - **纪律**：validation-only 早停与 v8 同流程校准；test150 仅在两臂冻结后评估一次；逐序列 true/pred/candidate 与候选原始分数落盘，补上 v7/v8 只有汇总指标、无法做结构化误差归因的缺口。
 - **工程状态**：本地与 server2 `py_compile` 均通过；runner `bash -n` 通过；server2 单实例 PID 2767227 已启动，等 p2.18 provenance validated 且 GPU 显存低于 15GB 自动运行。当前未产生 v9 科学结果，不更新 SOTA/PPT。
 - **只读干跑**：server2 导入与函数签名审计通过；数据划分为 900/100/150，train/val/test 各 1 条空真配对，train 平均长度 121.07 nt；所有运行输入存在，`/teams` 约余 145GB。
+- **缓存稳健性测试**：合成数据测试捕获 `np.save` 对 `.npy.tmp` 自动补后缀导致原子替换失败的问题，已改为文件句柄写入；缓存复用、半成品缓存恢复、manifest 错配拒绝三项测试全部通过。训练 loss 新增 NaN/Inf 立即失败保护。
 

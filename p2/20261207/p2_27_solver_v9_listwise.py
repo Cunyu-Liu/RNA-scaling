@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 import time
 from pathlib import Path
@@ -73,23 +74,32 @@ def load_or_extract_hidden(model, records: dict[str, list[dict]], layers: list[i
     CACHE.mkdir(parents=True, exist_ok=True)
     manifest_path = CACHE / "manifest.json"
     expected = cache_manifest(layers, records)
-    if manifest_path.exists():
+    cache_valid = manifest_path.exists()
+    if cache_valid:
         actual = json.loads(manifest_path.read_text())
         if actual != expected:
             raise RuntimeError("hidden cache manifest mismatch; refusing stale features")
+    else:
+        for stale in CACHE.glob("*.npy"):
+            stale.unlink()
     result = {}
     for split, recs in records.items():
         arrays = []
         for idx, rec in enumerate(recs):
             path = CACHE / f"{split}_{idx:04d}.npy"
-            if path.exists():
+            if cache_valid and path.exists():
                 arrays.append(np.load(path))
             else:
                 arrays.append(collect(model, [rec], layers)[0])
-                np.save(path, arrays[-1])
+                tmp = path.with_suffix(".npy.tmp")
+                with tmp.open("wb") as handle:
+                    np.save(handle, arrays[-1])
+                tmp.replace(path)
         result[split] = arrays
-    if not manifest_path.exists():
-        manifest_path.write_text(json.dumps(expected, indent=1))
+    if not cache_valid:
+        tmp_manifest = manifest_path.with_suffix(".json.tmp")
+        tmp_manifest.write_text(json.dumps(expected, indent=1))
+        tmp_manifest.replace(manifest_path)
     return result
 
 
@@ -126,14 +136,20 @@ def sequence_loss(net: JointMLP, hidden: np.ndarray, rec: dict, pool: set[tuple[
     h = torch.tensor(hidden, device=DEV)
     features = pair_feats(h, rec["ids"], pairs)
     logits = net(features).squeeze(-1)
+    if not torch.isfinite(logits).all():
+        raise RuntimeError(f"non-finite logits for {objective}")
     if objective == "pointwise":
         target = torch.tensor(labels, device=DEV)
-        return nn.functional.binary_cross_entropy_with_logits(logits, target)
-    if objective == "listwise":
+        loss = nn.functional.binary_cross_entropy_with_logits(logits, target)
+    elif objective == "listwise":
         target = torch.tensor(labels, device=DEV)
         target = target / target.sum()
-        return -(torch.log_softmax(logits, dim=0) * target).sum()
-    raise ValueError(objective)
+        loss = -(torch.log_softmax(logits, dim=0) * target).sum()
+    else:
+        raise ValueError(objective)
+    if not torch.isfinite(loss):
+        raise RuntimeError(f"non-finite loss for {objective}")
+    return loss
 
 
 def train_arm(
@@ -181,6 +197,8 @@ def train_arm(
                 val_count += 1
         val_loss = val_total / max(1, val_count)
         train_loss = total / max(1, count)
+        if not math.isfinite(train_loss) or not math.isfinite(val_loss):
+            raise RuntimeError(f"non-finite epoch loss for {objective} at epoch {epoch}")
         curve.append({"epoch": epoch, "train": train_loss, "val": val_loss})
         print(f"v9 {objective} ep{epoch} train={train_loss:.5f} val={val_loss:.5f}", flush=True)
         if val_loss < best_loss - 1e-5:
