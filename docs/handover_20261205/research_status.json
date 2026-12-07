@@ -2,7 +2,7 @@
   "project": "RNA-LM 迁移学习测评（机理篇）",
   "version": "2026-12-07",
   "project_boundary": {
-    "this_project": "纯测评（无预训练模型结构创新）+ 读出侧方法学贡献：冻结表征配对求解器对照与提出求解器（v7 0.5472 pair-F1@test150，机制驱动设计）",
+    "this_project": "纯测评（无预训练模型结构创新）+ 读出侧方法学贡献：冻结表征配对求解器对照与提出求解器（v8 0.5668 pair-F1@test150，机制驱动设计）",
     "unrelated_projects": [
       "APE/RIPE 位置编码（NucleicBERT 解法篇，已归档）",
       "rna-ft-eval 微调策略评测（姊妹篇，独立）"
@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 4b5dfdd (2026-12-07; SSH failover note pending push)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 64f5db5 (2026-12-07; efg gapfill failover to 29375)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -159,8 +159,8 @@
     "marscorpus 100M/300M 臂无探针（中期 ckpt 可复测；30M 目录空）",
     "rnacentral 三臂目录全空",
     "rfamcap 结构 100M 多种子维持预注册缓议（效应 +0.14pp 在噪声内，保留单种子 E1）",
-    "650M s29/s43 恢复训练种子完成后自动运行 p2.18 并更新 fig1d/slide19",
-    "efg Phase C 全量 sha256 复跑全绿后才运行 Phase D 删除本地两卷",
+    "650M s43 训练完成后自动运行 p2.18 并更新 fig1d/slide19；650M s29 已完成",
+    "efg 18 个缺源待备份盘重新挂载；Phase C 全量 sha256 全绿后才运行 Phase D 删除本地两卷",
     "arXiv 实际挂出需用户账号、作者信息与 4 处 OpenReview 文献确认"
   ],
   "claim_blacklist": [
@@ -187,8 +187,8 @@
     "rnaft": "未触碰"
   },
   "next_gates": [
-    "650M s29/s43 final_nt>=1900122218 -> p2.18 三种子探针 -> finalize_3seed",
-    "efg Phase C 396 格全量 sha256 全绿 -> Phase D 删除本地 efg 两卷",
+    "650M s43 final_nt>=1900122218 -> p2.18 三种子探针 -> finalize_3seed；650M s29 已完成",
+    "efg 备份盘重新挂载并补齐 18 个权威 sha256 缺口 -> Phase C 396 格全量 sha256 全绿 -> Phase D 删除本地 efg 两卷",
     "最终 assert_numbers/全图回归/PPT 渲染核验 -> GitHub 推送",
     "用户侧：填作者/单位、确认 4 处 OpenReview 文献、arXiv 账号挂出"
   ],
@@ -228,7 +228,7 @@
     "final_adjudication": "split_final_adjudication.md：原 split 不可恢复（簇拓扑变化+train 泄漏）；P2.5/P2.7/P2.4 终裁不做并降级；P3.1 高尺度 recovered-split extension 已启动，不能与原始 split 低尺度结果合并；P3.2 不触发"
   },
   "p3": {
-    "P3_1_multiseed": "recovered-split extension 运行中（300M/650M s29/s43）；原始 split 不可恢复，不能与 1M–100M 原始 split 结果合并；终点 probe 和 provenance 待闭合",
+    "P3_1_multiseed": "recovered-split extension 运行中；300M s29/s43 与 650M s29 预训练已完成，650M s43 约 1.284B/1.900B nt；原始 split 不可恢复，不能与 1M–100M 原始 split 结果合并；终点 probe 和 provenance 待闭合",
     "P3_2_exposure": "不触发（超期限）"
   },
   "p4_assert": {
@@ -245,7 +245,7 @@
     "triple_check": "PPT 全数字审计通过；仅两处合法舍入区间未匹配",
     "numeric_occurrences": "1879 total; 1869 covered; 8 pre-existing uncovered groups"
   },
-  "status": "核心正结果预印本包已就绪；650M 三种子补测与 efg 归档 consolidation 收口进行中；实际挂出需用户 arXiv 账号、作者信息与 4 处 OpenReview 文献确认",
+  "status": "核心正结果预印本包已就绪；650M s43 三种子补测与 efg 18 缺源收口进行中；实际挂出需用户 arXiv 账号、作者信息与 4 处 OpenReview 文献确认",
   "p2_supplements_20261127": {
     "source": "Hallee&Gleghorn bioRxiv 2026.11.19.767884",
     "approved": [
@@ -331,10 +331,10 @@
     "ppt_factual_patch_20261205": "slide11 v6-in-training -> v7 converged 0.547; slide13 P2.17 single-seed -> multiseed 8/8; 19-page PDF render and preserved user comment verified"
   },
   "p2_15_18_20261130": {
-    "solver": "P2.15 DP0.417 破墙；P2.20 v3 0.5011；P2.24 v7 0.5472 新 SOTA",
+    "solver": "P2.15 DP0.417 破墙；P2.20 v3 0.5011；P2.24 v7 0.5472；P2.26 v8 0.5668 当前 SOTA",
     "1T": "P2.16 不可行~2-4TB fig1c随机<<预训练 PPT6",
     "struct_random_repeat": "P2.17 8/8 完成（2026-12-04）",
-    "3seed": "300M s29/s43 预训练已完成但最终 family probes 待入账；650M s29/s43 仍在训练；manifest 门等待器已部署",
+    "3seed": "300M s29/s43 与 650M s29 预训练已完成；650M s43 约 1.284B/1.900B nt；p2.18 四 manifest 门与 GPU/CPU fallback 校验已复核",
     "ppt": "17页右栏按面板顺序 保留手改",
     "github": "1888c39"
   },
@@ -367,7 +367,7 @@
     "300M_s29": "DONE final_nt=1900125063 best_val=0.7886 fallback=0",
     "300M_s43": "DONE final_nt=1900124285 best_val=0.7879 fallback=0",
     "650M_s29": "DONE final_nt=1900124285 best_val=0.7827 fallback=0",
-    "650M_s43": "29375 running; ~1263M/1.900B nt",
+    "650M_s43": "29375 running; ~1284M/1.900B nt; GPU 100%; shared with other projects",
     "trigger": "run_p218_when_ready.sh: flock single-instance lock; all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
     "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
     "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
@@ -398,14 +398,23 @@
       "pass": 231,
       "fail": 165
     },
-    "source_strategy": "145/165 accepted; 52 server-artifact fast copies with post-copy dedup; local Disk unique-source uploads only for true gaps",
-    "capacity": "~46GB free on /teams",
-    "phase_C_rerun": "preliminary 396-cell rerun paused to avoid I/O contention and partial-file false failures; final full verification runs after gapfill marker",
+    "gapfill_20261207": {
+      "done": 147,
+      "fail": 18,
+      "total": 165,
+      "true_gap_types": "3 crisprofftarget full checkpoints + 15 secondarystructure full/lora_slim",
+      "candidate_hash_audit": "63 same-size server candidates checked by content SHA256 across filenames; 0 matches",
+      "local_rid_search": "0 matches under the local RNA project tree",
+      "blocker": "/Volumes/orico-disc is not mounted; diskutil shows only the internal disk; Docs volume has metadata but no full/slim payloads",
+      "deletion_gate": "Phase D and all local deletion remain forbidden until the 18 authoritative hashes are restored and Phase C fail=0"
+    },
+    "capacity": "~49GB free on /teams",
+    "phase_C_rerun": "not run to completion after gapfill because 18 authoritative sources are unavailable; previous full result retained",
     "root_overflow_duplicates": "4 sha-verified duplicates deleted on 29874",
-    "local_volumes": "Docs and Disk retained; Phase D forbidden until Phase C fail=0 and pass=total>0",
-    "unaccepted_sources": "all 20 not_accepted gaps located under server rna-ft-eval/artifacts/<rid>; no source-less blocker",
-    "size_precheck": "103/165 size-complete; 62 remaining payloads total ~36.2GiB",
-    "monitor": "bash-0njb9fe4 (24h gapfill marker monitor)",
+    "local_volumes": "Docs and Disk retained; Disk currently not mounted; no deletion performed",
+    "unaccepted_sources": "previous 20 not_accepted gaps were located; current 18 gaps are true source-less blockers until the backup disk is remounted",
+    "size_precheck": "superseded by 2026-12-07 gapfill result",
+    "monitor": "gapfill completed; orchestrator must abort on fail=18 and must not enter Phase C/Phase D",
     "manual_repair": "restored ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_bestval_v1 from hash-matching artifact and deleted accepted duplicate source",
     "ssh_failover": "29874 kex reset; gapfill switched to 29375 dedicated master /tmp/efg_gapfill_29375.sock with 4 retries and fail-hard remote errors"
   },

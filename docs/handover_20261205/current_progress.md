@@ -286,3 +286,10 @@
 - 已切到 29375 独立 master `/tmp/efg_gapfill_29375.sock`，远端命令 4 次重试+持续失败抛错；新实例正常 SKIP_VALID，未再出现假无源。
 - 共享盘约 46GB；s43≈1263M。本地两卷仍保留，Phase C 全绿前不删。
 
+## 3.22 efg 缺源终态与 650M 接续（2026-12-07）
+- **efg gapfill 已结束**：`done=147 fail=18 total=165`。18 个真实缺源为 3 个 crisprofftarget full checkpoint 与 15 个 secondarystructure full/lora_slim；服务器同路径、同大小候选共 63 个文件按内容 SHA256 跨文件名匹配均为 0 命中，本地项目目录定向 rid 搜索也为 0 命中。
+- **唯一缺源条件**：`/Volumes/orico-disc` 当前未挂载，`diskutil list` 仅见内置盘；Docs 卷只有元数据、没有 full/slim payload。因此 Phase C 不可能全绿，**禁止运行 Phase D、禁止删除 Docs/Disk 任何本地数据**。备份盘重新挂载后，只需按 `/tmp/efg_true_gaps_expected.json` 的 18 个权威 sha256 补齐，再跑最终 Phase C。
+- **650M s29 已完成**：`final_nt=1900124285`、`best_val=0.7827`、`fallback=0`。s43 在 29375 继续训练，日志约 1.284B/1.900B nt，GPU 100%；受同机其他课题 GPU 任务共享影响推进较慢，但进程存活且日志持续前进。
+- **p2.18 门控已复核**：29874 单实例 watcher PID 1750837 在岗；脚本强制 `cuda:0`、拒绝 CPU fallback，并要求四个 manifest 达到 `final_nt>=1900122218`、终态验证点 `>=1.9B` 后才能运行。当前 300M s29/s43 与 650M s29 已达标，仅等 650M s43。
+- **求解器边界**：v8 当前 test150 K=10 pair-F1 0.5668、all-candidate 0.5730；P2.25 已证明候选生成不是主瓶颈。下一档机制化改进应是 structured/listwise 决策训练或前向条件重打分，需新 GPU 实验，当前不与 650M s43 抢资源。
+

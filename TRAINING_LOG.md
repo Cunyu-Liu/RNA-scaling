@@ -2873,3 +2873,10 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 - **监控**：新建 24h gapfill marker 监控 bash-0njb9fe4。
 - **efg SSH 链路排障**：29874 SSH 连续 kex reset，gapfill 旧 master 断连导致批量假 `NO_LOCAL_SOURCE`。已停止旧实例，切到 29375 独立 master `/tmp/efg_gapfill_29375.sock`，远端命令改为 4 次重试并在持续失败时抛错；目标仍为同一 /teams 归档。新实例已正常 SKIP_VALID，未再产生假无源。
 
+
+## Day 78 续（2026-12-07）——efg 真实缺源收敛 + 650M s43 接续
+
+- **650M 三种子**：s29 已完成（final_nt=1900124285，best_val=0.7827，fallback=0）；s43 在 29375 继续训练，约 1.284B/1.900B nt，GPU 100%，日志持续推进。p2.18 单实例 watcher 已复核：强制 cuda:0、拒绝 CPU fallback、四 manifest 终值门与 5 次重试均有效。
+- **efg gapfill 终态**：147/165 完成，18 个真实缺源（3 crisprofftarget full + 15 secondarystructure full/lora_slim）。服务器 63 个同大小候选按内容 SHA256 跨文件名匹配 0 命中；本地 RNA 项目目录 rid 搜索 0 命中。
+- **缺源原因与硬门**：`/Volumes/orico-disc` 当前未挂载，`diskutil list` 仅见内置盘；Docs 卷只有元数据。Phase C 无法全绿，Phase D 与所有本地删除继续禁止。备份盘恢复后按 18 个权威 sha256 补齐，再跑最终 Phase C。
+- **交接与数字门**：current_progress/research_status/tasks/spec 及镜像已同步；`assert_numbers.py` 690 rows、2 既有豁免、8 既有未覆盖组、黑名单 0。PPT/PDF 未改动。

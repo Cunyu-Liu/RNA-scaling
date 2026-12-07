@@ -195,7 +195,7 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 ### T-P2.15 配对求解器对照+提出求解器 [x]（2026-11-30，results/P2_15_solver/；S0线性0.020/S1贪心0.184/S2 DP0.417/S4提出0.417/Oracle1.0；fig4d+sec45+PPT11页；方法学贡献）
 ### T-P2.16 1T random/mommatch 对照 [x]（2026-11-30，1T不可行~2–4TB；fig1c随机梯度0.10→0.21<<预训练0.363；PPT6页；大尺度随机run受共享GPU限，用现有randinit梯度+外推回答）
 ### T-P2.17 结构/random 通道重复测 [x]（2026-12-04，8/8 完成；结构 +0.40±0.60/+2.60±1.41/+4.30±2.05/+3.08±3.13pp，random −4.03±0.28/−2.67±1.16/+3.85±1.11/+5.75±1.45pp；fig8+sec46+discussion 入稿）
-### T-P2.18 300/650 补3训练种子 [~]（2026-12-06：300M s29/s43 预训练 manifest 已完成，但最终 family probes 尚未入账；650M s29/s43 仍在训练；四个 manifest 达标后自动 p2.18→fig1d+slide19）
+### T-P2.18 300/650 补3训练种子 [~]（2026-12-07：300M s29/s43 与 650M s29 预训练 manifest 均已达标；650M s43 在 29375 运行，约 1.284B/1.900B nt。四 manifest 门+GPU/CPU fallback 校验已复核，s43 完成后自动 p2.18→fig1d+slide19）
 
 ### T-P2.19 求解器v2硬掩码消融 [x]（2026-12-03，test150=0.3776<S2 0.417，损召回→软先验关键；证据 solver_v2_test150.json 自 p2_19_fast.log 恢复；full_test 0.3257 为另一口径不可混用）
 ### T-P2.20 求解器v3提出SOTA [x]（2026-12-03，test150=0.5011；软互补+多层集成+距离先验+阈值DP；fig4d+sec45+PPT11页）
@@ -209,4 +209,4 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 ### T-NARRATIVE 求解器机制回扣叙事 [x]（2026-12-03，sec45设计→证据段+discussion两道门仪器段+PPT11右栏+论文/SOLVER_MECHANISM_20261203.md映射表；查新NOVELTY_SURVEY无重复）
 ### T-BACKUP 备份迁移与本地删除 [x]（2026-12-03，服务器等价核验后删本地03目录释放94GB；csv溯源重锚backup_mirror；assert=2既有豁免/黑名单0；规则：新引用一律backup:/project:前缀）
 ### T-PIPELINE 3seed训练接力修复 [x]（2026-12-05，去重s29、650M双种子双机部署、断点续训驱动、p2_17 rmtree修复；删除旧 PID 绑定触发，改 `run_p218_when_ready.sh` 四 manifest 终值门+5次重试，29874 PID 1744356；本地 watcher 继续同步 finalize）
-### T-EFG efg归档consolidation [~]（2026-12-05，Phase A 120/120；Phase C 旧缺口165，52格服务器快拷优先；新鲜396格sha复跑中；本地两卷保留至全绿后才运行Phase D）
+### T-EFG efg归档consolidation [~]（2026-12-07：Phase A 120/120；gapfill 147/165 完成，18 个真实缺源待备份盘重新挂载；服务器 63 个同大小候选跨文件名 SHA256 均不匹配。Phase C 未全绿，Phase D 与本地删除继续禁止）
