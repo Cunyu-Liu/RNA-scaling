@@ -2865,3 +2865,10 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 - **P2.25/P2.26**：候选召回诊断证明 K=10 后候选生成不是瓶颈；v8 只在 validation 做温度+长度/距离决策校准，test150 K=10 F1 0.5668（all 0.5730），相对 v7 +0.0197，成为新提出 SOTA。
 - **Q6 layer-lock**：八臂+sequence bootstrap CI 完成；30M 负效应稳健、100M 不确定、300M 层选择敏感、650M 正趋势探索。
 
+## Day 78（2026-12-07）——v8 最终入稿 + efg 容量收口
+
+- **v8 最终交付**：P2.26 决策校准 test150 K=10 F1 0.5668（all 0.5730），相对 v7 +0.0197；fig4d/sec45/discussion/PPT11/PDF/溯源表全部更新。最终数字门 690 rows、2 既有豁免、8 既有未覆盖组、黑名单 0。GitHub HEAD a7edef3。
+- **650M 训练**：s29 DONE（final_nt=1900124285，best_val=0.7827，fallback=0）；s43 约 1254M/1.900B nt，继续训练。
+- **efg consolidation**：共享盘约余 48GB，剩余 payload 约 26GB；`ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_bestval_v1` 的 artifact 与 release sha256 一致，已手工恢复到 consolidated 并删除 accepted 重复源。gapfill 仍在运行，结束后若 marker 含历史 `NO_LOCAL_SOURCE` 失败，将幂等重跑至 fail=0 再进入 Phase C。
+- **监控**：新建 24h gapfill marker 监控 bash-0njb9fe4。
+

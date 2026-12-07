@@ -276,3 +276,8 @@
 - **Q6 layer-lock**：八臂+sequence bootstrap CI 完成。30M 负效应稳健；100M 方向负但 CI 宽；300M 层选择敏感（locked +4.79pp vs best-full −0.74pp）；650M 正方向 9/10 但 CI 跨零。报告与 paired_summary 已落盘。
 - **仓库**：GitHub HEAD 1ee9385；v8 已入稿、PPT/PDF 已更新，最终数字门 2 既有豁免/黑名单 0。
 
+## 3.20 Day78 交付与归档容量快照（2026-12-07）
+- v8 已完成最终入稿与 GitHub 推送（a7edef3）；数字门 690 rows / 2 既有豁免 / 8 既有未覆盖组 / 黑名单 0。
+- 650M s29 DONE；s43≈1254M/1.900B nt，p2.18 单实例 watcher 继续等待。
+- efg 共享盘约余 48GB，剩余 payload 约 26GB；手工恢复 1 个 hash 一致的 `NO_LOCAL_SOURCE` rid。gapfill 运行中，marker 后需幂等重跑确认 fail=0，再进入最终 Phase C。
+
