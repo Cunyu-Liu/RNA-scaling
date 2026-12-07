@@ -16,7 +16,7 @@ P2.25 表明 v7 的候选召回不是主要瓶颈：K=10 的 true-partner recall
 1. **温度 T**：网格 `{0.5, 0.75, 1.0, 1.25, 1.5, 2.0}`，作用于 JointMLP raw score，soft bonus 在温度缩放后加入。
 2. **长度分层阈值**：`<80`、`80–159`、`>=160` nt 三档，每档阈值网格 `{-1.0,-0.5,0.0,0.5,1.0,1.5,2.0}`。
 3. **距离分层偏移**：`4–10`、`11–30`、`>30` nt 三档，每档偏移网格与阈值相同。
-4. **坐标下降顺序**：先全局 T+threshold，再长度阈值，再距离偏移；每步只在 validation 上最大化 mean pair-F1。并列时优先 precision 更高者。
+4. **坐标下降顺序**：先全局 T+threshold，再长度阈值，再距离偏移；每步只在 validation 上最大化 mean pair-F1。并列时优先 precision 更高者。v8 的 DP 效用为 `raw/T + bonus − length_threshold − distance_offset`；v7 基线仍使用原始 `mask(raw+bonus > thrB)` 后保留原分，二者不混用。
 5. 若某长度分层少于 20 条 validation 序列，或某距离分层少于 200 个候选配对，则继承全局参数并记录 `fallback_global=true`。
 
 ## 判定规则
@@ -34,4 +34,4 @@ P2.25 表明 v7 的候选召回不是主要瓶颈：K=10 的 true-partner recall
 
 ## 实施状态（2026-12-06）
 
-脚本待实现。P2.25 已完成，Q6 layer-lock 八臂正在 29874 上运行。P2.26 只在 Q6 释放 GPU 后执行。
+脚本、validation-only 参数选择和 test150 评估已完成。P2.25 已完成，P2.26 的原始 JSON 与报告分别位于 `补证_P2_20261125/results/P2_26_solver_v8/solver_v8_calibration.json` 和同目录 `p2_26_report.md`。Q6 layer-lock 八臂仍等待 650M s43 训练结束和 GPU 释放，不影响 P2.26 的冻结表征分析。

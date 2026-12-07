@@ -2861,4 +2861,7 @@ watch_all 自动链 5 次 DONE→probe→fig 全绿; s1_seed_table 三-seed
 - **p2.18 自动收口**：四 manifest 终值门 + `flock` 单实例锁保持有效；当前仅一个等待器 PID 1750837。旧 24h 监控已超时，2026-12-06 已重建 24h 监控任务 bash-m4m3az4u。
 - **efg consolidation**：按文件大小预检 103/165 完整；剩余 62 格 payload 约 36.2GiB，共享盘约余 116GB，容量足够覆盖补传与后续 checkpoint。最终仍以 gapfill 后全量 sha256 Phase C 为准。
 - **仓库**：GitHub HEAD 35d467b；公开仓库凭据历史已清洗，编排器使用 SSH master。
+- **Day77 续：650M s29 DONE**：final_nt=1900124285，best_val=0.7827，fallback=0；29874 GPU 释放。s43 继续在 29375 训练。
+- **P2.25/P2.26**：候选召回诊断证明 K=10 后候选生成不是瓶颈；v8 只在 validation 做温度+长度/距离决策校准，test150 K=10 F1 0.5668（all 0.5730），相对 v7 +0.0197，成为新提出 SOTA。
+- **Q6 layer-lock**：八臂+sequence bootstrap CI 完成；30M 负效应稳健、100M 不确定、300M 层选择敏感、650M 正趋势探索。
 

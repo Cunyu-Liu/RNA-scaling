@@ -1,0 +1,1726 @@
+{
+  "protocol": "P2.26; same v7 validation/test split; top-10 primary, all-candidate sensitivity; calibration on validation only",
+  "selected_params": {
+    "temperature": 0.5,
+    "length_thresholds": [
+      -0.5,
+      -1.0,
+      -1.0
+    ],
+    "distance_offsets": [
+      1.0,
+      -1.0,
+      0.5
+    ]
+  },
+  "validation": {
+    "length_bin_counts": [
+      22,
+      52,
+      26
+    ],
+    "distance_bin_pair_counts": [
+      8082,
+      20999,
+      57887
+    ],
+    "length_fallback_global": [
+      false,
+      false,
+      false
+    ],
+    "distance_fallback_global": [
+      false,
+      false,
+      false
+    ],
+    "selected_metrics": {
+      "f1": 0.35626758788089047,
+      "precision": 0.32191603873368435,
+      "recall": 0.4557599587374451,
+      "f1_ci95": [
+        0.3027963923165404,
+        0.41211095539903436
+      ],
+      "precision_ci95": [
+        0.2697284754073136,
+        0.3761829395763612
+      ],
+      "recall_ci95": [
+        0.38983074232762877,
+        0.5187212014746236
+      ]
+    },
+    "v7_armB_validation": {
+      "f1": 0.3435406778134251,
+      "precision": 0.3168657229249517,
+      "recall": 0.4252030727198837,
+      "f1_ci95": [
+        0.28985410186120375,
+        0.39955909692656427
+      ],
+      "precision_ci95": [
+        0.26282690728247926,
+        0.37319088721034965
+      ],
+      "recall_ci95": [
+        0.36059731868255224,
+        0.48937717897330857
+      ]
+    },
+    "coordinate_descent": [
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3435053879109569,
+        "val_precision": 0.3088180122710142,
+        "val_recall": 0.43857299145582446
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34380350731232684,
+        "val_precision": 0.3126537569421943,
+        "val_recall": 0.4364569273863843
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3387700106808956,
+        "val_precision": 0.3113039858041689,
+        "val_recall": 0.42354857360239184
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33272122473781246,
+        "val_precision": 0.31123485261113104,
+        "val_recall": 0.3977908667079628
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3256528076187633,
+        "val_precision": 0.31282881906725407,
+        "val_recall": 0.37656288008308264
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3163508985888224,
+        "val_precision": 0.3108102660937029,
+        "val_recall": 0.3612585903503426
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3108773357034106,
+        "val_precision": 0.31832586606641694,
+        "val_recall": 0.3407902126922714
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.75,
+          "length_thresholds": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3375665215778851,
+        "val_precision": 0.30086200317103434,
+        "val_recall": 0.4362787045517005
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.75,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3399307348015435,
+        "val_precision": 0.305973688758846,
+        "val_recall": 0.43346407260697817
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.75,
+          "length_thresholds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3410149472602032,
+        "val_precision": 0.31202229036531653,
+        "val_recall": 0.4277967097799399
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.75,
+          "length_thresholds": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3348540596997536,
+        "val_precision": 0.3135022403821668,
+        "val_recall": 0.39991892144892077
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.75,
+          "length_thresholds": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.31912726822734144,
+        "val_precision": 0.3092988606314942,
+        "val_recall": 0.3720031097394394
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.75,
+          "length_thresholds": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.30859403805307717,
+        "val_precision": 0.3174543107775838,
+        "val_recall": 0.33653570537655125
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 0.75,
+          "length_thresholds": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.2790209323547316,
+        "val_precision": 0.3167777118340844,
+        "val_recall": 0.2801981808694366
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.0,
+          "length_thresholds": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.32861333885695687,
+        "val_precision": 0.28875528602550243,
+        "val_recall": 0.4333975631478969
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.0,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3402709475983076,
+        "val_precision": 0.30368866255693716,
+        "val_recall": 0.43896533355538186
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.0,
+          "length_thresholds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34165213256864774,
+        "val_precision": 0.31098581403110154,
+        "val_recall": 0.4333032842273593
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.0,
+          "length_thresholds": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33473561461418155,
+        "val_precision": 0.31362094873099383,
+        "val_recall": 0.3994138008329942
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.0,
+          "length_thresholds": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3146650191343808,
+        "val_precision": 0.3094689064801587,
+        "val_recall": 0.35927657614105984
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.0,
+          "length_thresholds": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.29464445604744005,
+        "val_precision": 0.3221405532120249,
+        "val_recall": 0.30414429527652614
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.0,
+          "length_thresholds": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.23261406790957942,
+        "val_precision": 0.3107879621581244,
+        "val_recall": 0.20380526538641952
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.25,
+          "length_thresholds": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33170440354627095,
+        "val_precision": 0.28956689523432994,
+        "val_recall": 0.4415678129027928
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.25,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33349553181596425,
+        "val_precision": 0.2949762877639979,
+        "val_recall": 0.43454595006530883
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.25,
+          "length_thresholds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33949746952045406,
+        "val_precision": 0.3073991541539799,
+        "val_recall": 0.4343555984443077
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.25,
+          "length_thresholds": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3332438372229552,
+        "val_precision": 0.31291766429376683,
+        "val_recall": 0.39686473878393214
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.25,
+          "length_thresholds": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.30673806939853376,
+        "val_precision": 0.30881004175926785,
+        "val_recall": 0.3411803560022369
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.25,
+          "length_thresholds": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.26695932591121696,
+        "val_precision": 0.3189508119295042,
+        "val_recall": 0.25665621807228745
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.25,
+          "length_thresholds": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.1515211345361877,
+        "val_precision": 0.28308468276212706,
+        "val_recall": 0.11696257742870836
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.5,
+          "length_thresholds": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3341806105785022,
+        "val_precision": 0.2904869777707863,
+        "val_recall": 0.4508551596140525
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.5,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33100137397625984,
+        "val_precision": 0.29136962067476296,
+        "val_recall": 0.4354203702193588
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.5,
+          "length_thresholds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33830057634614397,
+        "val_precision": 0.3052564273458818,
+        "val_recall": 0.43018179673542706
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.5,
+          "length_thresholds": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33180694451144127,
+        "val_precision": 0.3120858082566427,
+        "val_recall": 0.3945924767036406
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.5,
+          "length_thresholds": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.30162826024187356,
+        "val_precision": 0.3116041115304288,
+        "val_recall": 0.32836088935466334
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.5,
+          "length_thresholds": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.22976854213786307,
+        "val_precision": 0.30840041359557574,
+        "val_recall": 0.20090246184075883
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 1.5,
+          "length_thresholds": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.08612933671798743,
+        "val_precision": 0.23676869904289258,
+        "val_recall": 0.05853398465766844
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 2.0,
+          "length_thresholds": [
+            -1.0,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3370971618601039,
+        "val_precision": 0.29097038055732527,
+        "val_recall": 0.45811175111700286
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 2.0,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33042002362984507,
+        "val_precision": 0.2884939439926742,
+        "val_recall": 0.4434020243214916
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 2.0,
+          "length_thresholds": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3366806254321121,
+        "val_precision": 0.3016649234573918,
+        "val_recall": 0.43214860024200696
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 2.0,
+          "length_thresholds": [
+            0.5,
+            0.5,
+            0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33242076932417497,
+        "val_precision": 0.3129096220334065,
+        "val_recall": 0.3951255098730717
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 2.0,
+          "length_thresholds": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.29076986925532256,
+        "val_precision": 0.32031650222989044,
+        "val_recall": 0.2989995007148982
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 2.0,
+          "length_thresholds": [
+            1.5,
+            1.5,
+            1.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.1283128430901118,
+        "val_precision": 0.29142829083318966,
+        "val_recall": 0.09389443561343713
+      },
+      {
+        "stage": "global",
+        "params": {
+          "temperature": 2.0,
+          "length_thresholds": [
+            2.0,
+            2.0,
+            2.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.04127950051058881,
+        "val_precision": 0.1643095238095238,
+        "val_recall": 0.025157257900839305
+      },
+      {
+        "stage": "length_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -1.0,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34216049854148217,
+        "val_precision": 0.3108060146499373,
+        "val_recall": 0.43018104537366014
+      },
+      {
+        "stage": "length_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34380350731232684,
+        "val_precision": 0.3126537569421943,
+        "val_recall": 0.4364569273863843
+      },
+      {
+        "stage": "length_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            0.0,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34052536057693394,
+        "val_precision": 0.3112195640550199,
+        "val_recall": 0.42983374870747804
+      },
+      {
+        "stage": "length_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3412696019076509,
+        "val_precision": 0.31332724556302444,
+        "val_recall": 0.4286099724837018
+      },
+      {
+        "stage": "length_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            1.0,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33831821939645174,
+        "val_precision": 0.31440672148561516,
+        "val_recall": 0.4203500765488834
+      },
+      {
+        "stage": "length_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            1.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3387104594233667,
+        "val_precision": 0.3156990884323939,
+        "val_recall": 0.4180853706665304
+      },
+      {
+        "stage": "length_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            2.0,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3362695389695307,
+        "val_precision": 0.31838321111225965,
+        "val_recall": 0.4108204807576776
+      },
+      {
+        "stage": "length_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34465299405202365,
+        "val_precision": 0.3111204020188863,
+        "val_recall": 0.44291464422482085
+      },
+      {
+        "stage": "length_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34380350731232684,
+        "val_precision": 0.3126537569421943,
+        "val_recall": 0.4364569273863843
+      },
+      {
+        "stage": "length_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            0.0,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3418206489791401,
+        "val_precision": 0.312159748392948,
+        "val_recall": 0.43052875555821246
+      },
+      {
+        "stage": "length_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            0.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33521496557487795,
+        "val_precision": 0.3095695975498607,
+        "val_recall": 0.40692241667531925
+      },
+      {
+        "stage": "length_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            1.0,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.33304304995377726,
+        "val_precision": 0.31060591298830503,
+        "val_recall": 0.397872131124536
+      },
+      {
+        "stage": "length_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            1.5,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3260843775558709,
+        "val_precision": 0.30744422189490556,
+        "val_recall": 0.39028456590418115
+      },
+      {
+        "stage": "length_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            2.0,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3218190809243831,
+        "val_precision": 0.3075049735312429,
+        "val_recall": 0.3793996071168591
+      },
+      {
+        "stage": "length_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34514839668180153,
+        "val_precision": 0.3106657545632713,
+        "val_recall": 0.44484887346854857
+      },
+      {
+        "stage": "length_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34465299405202365,
+        "val_precision": 0.3111204020188863,
+        "val_recall": 0.44291464422482085
+      },
+      {
+        "stage": "length_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            0.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34488050248917196,
+        "val_precision": 0.3116988323172816,
+        "val_recall": 0.44255764094790656
+      },
+      {
+        "stage": "length_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            0.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.344693158619634,
+        "val_precision": 0.3121121684593265,
+        "val_recall": 0.4416300491601469
+      },
+      {
+        "stage": "length_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3427480396328847,
+        "val_precision": 0.31159034355441445,
+        "val_recall": 0.43771224402086845
+      },
+      {
+        "stage": "length_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            1.5
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34001256297393534,
+        "val_precision": 0.3114411147274841,
+        "val_recall": 0.43226022539083614
+      },
+      {
+        "stage": "length_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            2.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3412452171738473,
+        "val_precision": 0.31621184038399497,
+        "val_recall": 0.42994169642893987
+      },
+      {
+        "stage": "distance_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            -1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3386520052526093,
+        "val_precision": 0.30322674698948665,
+        "val_recall": 0.44005011428138036
+      },
+      {
+        "stage": "distance_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            -0.5,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34200957943371924,
+        "val_precision": 0.30689707647159437,
+        "val_recall": 0.44216995399196174
+      },
+      {
+        "stage": "distance_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34514839668180153,
+        "val_precision": 0.3106657545632713,
+        "val_recall": 0.44484887346854857
+      },
+      {
+        "stage": "distance_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            0.5,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34585296375272045,
+        "val_precision": 0.3122504865004149,
+        "val_recall": 0.44350651056001944
+      },
+      {
+        "stage": "distance_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3496723289540818,
+        "val_precision": 0.31685337392463775,
+        "val_recall": 0.44874540675471764
+      },
+      {
+        "stage": "distance_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.5,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.34098114097717364,
+        "val_precision": 0.3111136627605303,
+        "val_recall": 0.4339799871772974
+      },
+      {
+        "stage": "distance_0",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            2.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3415595168222819,
+        "val_precision": 0.3131195563085152,
+        "val_recall": 0.4322723527428211
+      },
+      {
+        "stage": "distance_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.35208347594801664,
+        "val_precision": 0.31722314238416927,
+        "val_recall": 0.45342987976666743
+      },
+      {
+        "stage": "distance_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -0.5,
+            0.0
+          ]
+        },
+        "val_f1": 0.35110697033719085,
+        "val_precision": 0.3182617674781115,
+        "val_recall": 0.4489985918251349
+      },
+      {
+        "stage": "distance_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3496723289540818,
+        "val_precision": 0.31685337392463775,
+        "val_recall": 0.44874540675471764
+      },
+      {
+        "stage": "distance_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            0.5,
+            0.0
+          ]
+        },
+        "val_f1": 0.33315035803336795,
+        "val_precision": 0.3038335000903744,
+        "val_recall": 0.42263935975147016
+      },
+      {
+        "stage": "distance_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            1.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.3261579040924487,
+        "val_precision": 0.2980884730738579,
+        "val_recall": 0.41337971551210684
+      },
+      {
+        "stage": "distance_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            1.5,
+            0.0
+          ]
+        },
+        "val_f1": 0.31363625452668153,
+        "val_precision": 0.2880570823404274,
+        "val_recall": 0.396280878602936
+      },
+      {
+        "stage": "distance_1",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            2.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.30321903300911857,
+        "val_precision": 0.27994524001978954,
+        "val_recall": 0.38204454589726405
+      },
+      {
+        "stage": "distance_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            -1.0
+          ]
+        },
+        "val_f1": 0.3415663292349496,
+        "val_precision": 0.30608788290981914,
+        "val_recall": 0.44288750764050794
+      },
+      {
+        "stage": "distance_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            -0.5
+          ]
+        },
+        "val_f1": 0.34527299868076766,
+        "val_precision": 0.3115250063424336,
+        "val_recall": 0.44150477901904855
+      },
+      {
+        "stage": "distance_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            0.0
+          ]
+        },
+        "val_f1": 0.35208347594801664,
+        "val_precision": 0.31722314238416927,
+        "val_recall": 0.45342987976666743
+      },
+      {
+        "stage": "distance_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            0.5
+          ]
+        },
+        "val_f1": 0.35626758788089047,
+        "val_precision": 0.32191603873368435,
+        "val_recall": 0.4557599587374451
+      },
+      {
+        "stage": "distance_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            1.0
+          ]
+        },
+        "val_f1": 0.3545708070038116,
+        "val_precision": 0.3217654112676039,
+        "val_recall": 0.4513781507339909
+      },
+      {
+        "stage": "distance_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            1.5
+          ]
+        },
+        "val_f1": 0.34952777359688336,
+        "val_precision": 0.31908237217040947,
+        "val_recall": 0.4337175196916844
+      },
+      {
+        "stage": "distance_2",
+        "params": {
+          "temperature": 0.5,
+          "length_thresholds": [
+            -0.5,
+            -1.0,
+            -1.0
+          ],
+          "distance_offsets": [
+            1.0,
+            -1.0,
+            2.0
+          ]
+        },
+        "val_f1": 0.33527800621245696,
+        "val_precision": 0.30860947561632485,
+        "val_recall": 0.4117504188659151
+      }
+    ]
+  },
+  "test150": {
+    "v8_k10": {
+      "f1": 0.5668250313991023,
+      "precision": 0.5481117087165231,
+      "recall": 0.6316089873330749,
+      "f1_ci95": [
+        0.5171990967625164,
+        0.6145184577106704
+      ],
+      "precision_ci95": [
+        0.49588428729080725,
+        0.5961320442305973
+      ],
+      "recall_ci95": [
+        0.5834376036832449,
+        0.6803334612500201
+      ]
+    },
+    "v8_all_candidates": {
+      "f1": 0.5729713065001605,
+      "precision": 0.550745348787973,
+      "recall": 0.6426852954525751,
+      "f1_ci95": [
+        0.5243796862521968,
+        0.6210778456518786
+      ],
+      "precision_ci95": [
+        0.49867112013880965,
+        0.5985165552745757
+      ],
+      "recall_ci95": [
+        0.5941843878247671,
+        0.688788240080513
+      ]
+    },
+    "v7_armB_reproduced": {
+      "f1": 0.547110848681936,
+      "precision": 0.5399577399957866,
+      "recall": 0.5910454529434219,
+      "f1_ci95": [
+        0.49732099519503653,
+        0.5956464544135125
+      ],
+      "precision_ci95": [
+        0.487135743245029,
+        0.5899056980206132
+      ],
+      "recall_ci95": [
+        0.5415542415255163,
+        0.6389274366017037
+      ]
+    },
+    "v7_reference_f1": 0.5472,
+    "delta_vs_v7_k10": 0.019714182717166295
+  },
+  "created_unix": 1796553365.882487
+}

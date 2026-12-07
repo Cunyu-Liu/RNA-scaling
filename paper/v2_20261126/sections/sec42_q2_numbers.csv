@@ -11,3 +11,7 @@ item,value,source,caliber
 300M trained minus moment-matched,+0.146,eval_evidence_logs/evidence/s5_mommatch_table.json:300M.delta,Best-layer family macro-F1 difference; s17 trained run; stored value 0.1460 rounded to three decimals
 650M trained minus random-init,+0.151,eval_evidence_logs/evidence/s4_randinit_table.json:650M.delta,Best-layer family macro-F1 difference; s17 trained run; stored value 0.1514 rounded to three decimals
 650M trained minus moment-matched,+0.147,eval_evidence_logs/evidence/s5_mommatch_table.json:650M.delta,Best-layer family macro-F1 difference; s17 trained run; stored value 0.1466 rounded to three decimals
+P2.16 random-init 100M family F1,0.1246,补证_P2_20261125/results/P2_16_random_scale/random_scale_ladder.json:100M.random_init_family_f1,recovered family split; one random seed; descriptive stress test
+P2.16 random-init 650M family F1,0.1942,补证_P2_20261125/results/P2_16_random_scale/random_scale_ladder.json:650M.random_init_family_f1,recovered family split; one random seed; descriptive stress test
+P2.16 random-init 1.2B family F1,0.2527,补证_P2_20261125/results/P2_16_random_scale/random_scale_ladder.json:1.2B.random_init_family_f1,recovered family split; one random seed; descriptive stress test
+P2.16 random-init 2.5B family F1,0.2322,补证_P2_20261125/results/P2_16_random_scale/random_scale_ladder.json:2.5B.random_init_family_f1,recovered family split; one random seed; descriptive stress test

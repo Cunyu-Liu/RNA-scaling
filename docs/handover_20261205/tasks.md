@@ -148,9 +148,10 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 - 预注册：同 2B 预算同配方；rnacentral 需重建 parquet（备份未含）；判据=语料梯度方向与衰减形态。
 - 【失败降级】删除三语料谱表述，保留两配方+正交点。
 
-### T-P3.2 300M/650M 多种子 [!]→**不触发**（2026-11-26：训练流需原 train split，重建有泄漏不可比；另立数据版本需重训全部比较臂超期限。预注册+准备代码已落盘备未来，饱和表述限单种子档观察+三种子档支持趋势）
-- 触发条件：主文主张"饱和稳健"而非"单种子观察到饱和"。预注册：3 种子×2 档，斜率 CI 判据沿用 ε=0.03。
-- 【失败降级】饱和表述限定"单种子档观察到，三种子档支持趋势"。
+### T-P3.2 300M/650M 多种子 [~]→**recovered-split extension 运行中**（2026-12-06：原始 split 不可恢复，因此不能把新运行与 1M–100M 原始 split 结果合并为统一六档曲线。应用户要求，300M/650M 的 s29/s43 高尺度接续训练已启动，终点后需完成 recovered-split family probes、split cohort 标记和 provenance 闭合。）
+- 触发条件：用户明确要求高尺度三种子扩展。当前目标是形成 split-qualified extension，不把它升级为原始 split 的统一六档因果证据。
+- 预注册：3 种子×2 档，斜率 CI 判据沿用 ε=0.03。300M/650M 新臂使用 `release22_split_8080_recovered.parquet`，旧 1M–100M 结果使用原始 split。
+- 【失败降级】若终点或 provenance 未闭合，正文只保留 1M–100M 原始 split E3 趋势，并将高尺度结果标为未完成或 split-qualified 描述性扩展。
 
 ### T-P3.3 跨模型结构差距归因臂 [!]
 - 触发条件：必须解释 +0.10 结构差距。设计：本架构 × RiNALMo 曝光制度（多 epoch 36M 序列）臂，分离"语料配方 vs 曝光制度"。rfamcap 已排除"纯 Rfam 富集"解释。
@@ -194,14 +195,17 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 ### T-P2.15 配对求解器对照+提出求解器 [x]（2026-11-30，results/P2_15_solver/；S0线性0.020/S1贪心0.184/S2 DP0.417/S4提出0.417/Oracle1.0；fig4d+sec45+PPT11页；方法学贡献）
 ### T-P2.16 1T random/mommatch 对照 [x]（2026-11-30，1T不可行~2–4TB；fig1c随机梯度0.10→0.21<<预训练0.363；PPT6页；大尺度随机run受共享GPU限，用现有randinit梯度+外推回答）
 ### T-P2.17 结构/random 通道重复测 [x]（2026-12-04，8/8 完成；结构 +0.40±0.60/+2.60±1.41/+4.30±2.05/+3.08±3.13pp，random −4.03±0.28/−2.67±1.16/+3.85±1.11/+5.75±1.45pp；fig8+sec46+discussion 入稿）
-### T-P2.18 300/650 补3训练种子 [~]（2026-12-05：300M 三种子已齐；650M s29≈799M、s43≈288M/1.900B nt 在训；manifest 全达标后自动 p2.18→fig1d+slide19）
+### T-P2.18 300/650 补3训练种子 [~]（2026-12-06：300M s29/s43 预训练 manifest 已完成，但最终 family probes 尚未入账；650M s29/s43 仍在训练；四个 manifest 达标后自动 p2.18→fig1d+slide19）
 
 ### T-P2.19 求解器v2硬掩码消融 [x]（2026-12-03，test150=0.3776<S2 0.417，损召回→软先验关键；证据 solver_v2_test150.json 自 p2_19_fast.log 恢复；full_test 0.3257 为另一口径不可混用）
 ### T-P2.20 求解器v3提出SOTA [x]（2026-12-03，test150=0.5011；软互补+多层集成+距离先验+阈值DP；fig4d+sec45+PPT11页）
 ### T-P2.21 求解器v4诊断+COV级联 [x]（2026-12-03，60seq：AUC 0.9493/F1 0.5687/recall 0.5335；级联0.5689≈静态→候选召回是上限；sec45机制段）
 ### T-P2.22 求解器v5交叉对照 [x]（2026-12-03，150seq：允许交叉0.3671<非交叉DP 0.4951→非交叉先验有益；sec45机制段）
 ### T-P2.23 求解器v6联合交互打分 [x]（2026-12-04，60seq 诊断 F1 0.5458；欠训练诊断，不与 test150 混比；JointMLP on [h_i,h_j,dist,bases] 验证联合表征机制）
-### T-P2.24 求解器v7收敛联合打分 SOTA [x]（2026-12-04，900train/100val、难负例、val 早停 ep12/best ep6、val 校准；test150 armA 0.5461/armB 0.5472 > v3 0.5011；fig4d/sec45/PPT11 自动 finalize）
+### T-P2.24 求解器v7收敛联合打分 [x]（2026-12-04，900train/100val、难负例、val 早停 ep12/best ep6、val 校准；test150 armA 0.5461/armB 0.5472 > v3 0.5011；fig4d/sec45/PPT11 已入稿）
+### T-P2.25 候选召回与 candidate-set ceiling [x]（2026-12-06，K=10 recall 0.8929/Oracle 0.9303/实际 0.5483；all recall 0.9933/实际 0.5471→候选生成不是主要瓶颈；报告+JSON 已入 GitHub）
+### T-Q6-LAYER-LOCK layer-lock 重分析 [x]（2026-12-06，八臂+sequence bootstrap CI 完成；30M 负效应稳健、100M 不确定、300M 层选择敏感、650M 正趋势探索；paired_summary+report 已入 GitHub）
+### T-P2.26 求解器v8决策校准 SOTA [x]（2026-12-06，validation-only 温度+长度/距离阈值；val F1 0.3435→0.3563，test150 K10 0.5471→0.5668，all 0.5730；fig4d/sec45/discussion/PPT11 已更新）
 ### T-NARRATIVE 求解器机制回扣叙事 [x]（2026-12-03，sec45设计→证据段+discussion两道门仪器段+PPT11右栏+论文/SOLVER_MECHANISM_20261203.md映射表；查新NOVELTY_SURVEY无重复）
 ### T-BACKUP 备份迁移与本地删除 [x]（2026-12-03，服务器等价核验后删本地03目录释放94GB；csv溯源重锚backup_mirror；assert=2既有豁免/黑名单0；规则：新引用一律backup:/project:前缀）
 ### T-PIPELINE 3seed训练接力修复 [x]（2026-12-05，去重s29、650M双种子双机部署、断点续训驱动、p2_17 rmtree修复；删除旧 PID 绑定触发，改 `run_p218_when_ready.sh` 四 manifest 终值门+5次重试，29874 PID 1744356；本地 watcher 继续同步 finalize）

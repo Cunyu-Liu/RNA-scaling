@@ -122,7 +122,7 @@
 1. ~~P0：主表重生成 + 口径裁决 + 矛盾清单 + 未完成登记~~ **已收口（2026-11-25，对账_P0_20261125/p00_adjudication_summary.md）**。
 2. ~~P1：六问链重写~~ **已收口（2026-11-25）**：组装稿 论文重写_P1_20261125/DRAFT_v2_20261125.md（12170 词），摘要 150 词 6 数字；canonical 六图 figs_v6/（脚本+sha256+png/pdf）；黑名单检索门通过（仅 provenance 显式作废注记）。两处合同修正：meanpool Δ≈0 仅限 1M/10M（30M+ 仍 +0.19~+0.40）；S13b 以 evidence v2 峰 1.7201 为准（v1 1.745 为历史）。
 3. P2：rfamcap 结构补档（两 ckpt）、650M 重测固化（补账本行）、650M random 终值、新臂 de-rRNA 分层、RNS×COV、外部 COV、分箱控长度。远端 RTX5090 余 ~27GB；代码 /home/cunyuliu、权重数据 /teams/HoulabData_1788502323/liucunyu/。
-4. P3：预注册已冻结（prereg/P3_1_multiseed.md、P3_2_exposure.md）。**P3.1 多种子不触发**（2026-11-26 终裁：训练流需原 train split，重建有泄漏不可比；另立数据版本需重训全部比较臂超期限）。预注册+准备代码已落盘备未来（终点 1,900,122,218 nt 严格 iso-budget、留存 4ckpt/run 86.6GiB、schedule 保持原 warmup/cosine，两机干跑全过）。饱和表述限单种子档观察+三种子档支持趋势。**P3.2 曝光臂不触发**（C 格估 29–116 天超一月期限，+0.10 保持"联合效应未隔离"诚实表述）。
+4. P3：预注册已冻结（prereg/P3_1_multiseed.md、P3_2_exposure.md）。**旧终裁曾将 P3.1 标为不触发**，原因是原 train split 不可恢复且 recovered split 不可作为等价替代。应用户后续要求，300M/650M s29/s43 高尺度 recovered-split extension 已重新启动。它只能作为 split-qualified cohort，不能与 1M–100M 原始 split 结果合并为统一六档曲线。饱和表述仍限单种子档观察和 1M–100M 三种子档趋势，待终点 probe 与 provenance 闭合后再更新。**P3.2 曝光臂不触发**（C 格估 29–116 天超一月期限，+0.10 保持"联合效应未隔离"诚实表述）。
 5. P4：数字断言 513/515+2 豁免、黑名单 0；id-verify CLOSED；D1–D11 六项 fail 已修复待终验；repo_manifest+REPRODUCE+MIT 已推送（5cce907）。**P4 发布门总体 PASS**：D1–D11 终验 11/11、数字 513/515+2 豁免、黑名单 0、图链 6/6 修复、id-verify CLOSED、repo manifest+MIT。**arXiv 就绪包完整**（DRAFT_v2+六图+对账表+链式摘要+溯源），GitHub 24bb232；refs.bib 18/22 TODO 补齐+书目纠错（Rives/Li/GARNET/Papazoglou/Zablocki 等）、19/19 引用闭合重编译过；独立第三遍核验 6/6 PASS。**实际挂出需用户 arXiv 账号+作者信息+4 处 OpenReview 文献确认**。
 ## 3.9 用户二轮反馈落地（2026-11-30）
 - 重复测：家族4尺度×2B/5.9B各10次（P2.11/12）✓；结构/random重复测P2.17排程；300/650补3训练种子P2.18训练中。
@@ -218,26 +218,61 @@
 
 ## 3.21 Q5/Q6 后处理准备（2026-12-06）
 - Q5 新增 `补证_P2_20261125/staging/p2_25_solver_candidate_recall.py`，复用冻结 v7 JointMLP 和 650M s17 表征，按 K=1/5/10/20/50/all 报告候选召回、candidate-set Oracle、实际 v7 F1 及 sequence-bootstrap 区间。输入齐全，GPU 释放前不运行。
-- Q6 新增 `补证_P2_20261125/staging/q6_layer_lock.py` 与 `q6_layer_lock_pair.py`。脚本固定 recovered family-test pool，按类别拆 selection/locked 两半，扫描所有层并输出 index SHA256。30M、100M、300M、650M 的 s17 2B/5.9B 权重均已在远程盘点到位，但当前仍无 locked-layer 结果。
+- Q6 新增 `补证_P2_20261125/staging/q6_layer_lock.py` 与 `q6_layer_lock_pair.py`。脚本固定 recovered family-test pool，按类别拆 selection/locked 两半，扫描所有层并输出 index SHA256。30M、100M、300M、650M 的 s17 2B/5.9B 权重均已在远程盘点到位，后续八臂 layer-lock 与 paired summary 已完成，结果见 3.19。
 - 现有 full-test best-layer sensitivity 已显示层位迁移。2B→5.9B 的平均最佳层为 30M 9.1→10.0、100M 19.0→15.5、300M 19.0→21.0、650M 20.2→26.2，故不能把原 P2.11 的 best-layer budget effect 直接解释成纯供给效应。
-- 远程已部署 `/home/cunyuliu/rna-sc-p2/run_post_training_q5_q6.sh`，单实例 PID `2258460`。它依次等待四个训练 manifest、P2.18 三种子 JSON 和 GPU 空闲，再运行 Q5 candidate recall 与 Q6 layer-lock。脚本只写新结果和日志，不修改 checkpoint、manifest 或训练配置。
+- 远程已部署 `/home/cunyuliu/rna-sc-p2/run_post_training_q5_q6.sh`，单实例 PID `2258460`。它按门控等待训练与 GPU 空闲，后处理结果已由 Q5/Q6 资产核验完成。脚本只写新结果和日志，不修改 checkpoint、manifest 或训练配置。
+
+## 3.22 远程后处理 watcher 轮询（2026-12-06）
+- 300M 两个 manifest 仍为终点值 `1900125063` 和 `1900124285`，650M s29/s43 的 `final_nt` 仍为空。
+- 650M s29（29874）和 s43（29375）训练进程仍存活，P2.18 watcher 和后处理 watcher 均按门控等待，尚无 Q5/Q6 输出。
 
 ## 3.21 Q6 layer-lock 资产核验与脚本（2026-12-06）
 - 远程只读核验确认 recovered family split、30M/100M/300M/650M 的 s17 2B checkpoint 和 s17_b59 5.9B checkpoint 均存在。现有 P2.11 summary 只有在完整 `family_test` 上选最佳层的结果，没有 selection-half/locked-evaluation-half 结果。
-- 两台服务器的唯一 RTX 5090 都被 650M s29/s43 训练占用，当前不运行 layer-lock，避免抢占训练 GPU 或改变远程训练状态。
+
+## 3.23 Q1 split provenance audit and high-scale cohort boundary (2026-12-06)
+
+- The old 1M–100M family results were evaluated with the original `release22_split_8080.parquet` protocol. The new 300M/650M s29/s43 continuation runs explicitly use `release22_split_8080_recovered.parquet` because the original split file and the low-scale s29/s43 checkpoints are unavailable on the authoritative remote path.
+- The recovered split is not an exact substitute. Its cluster topology differs and it has an observable train-to-family-validation/test leakage lower bound. Therefore the new high-scale results must be reported as a split-qualified extension. They cannot be concatenated with the old lower-scale values into one same-split six-point causal curve.
+- The 300M/650M runs remain worth completing because they answer the user's request for higher-scale three-seed coverage under a declared cohort boundary. Completion still requires final manifests, terminal validation, family probes, split-cohort labels, and provenance records. Until then, no new endpoint enters the Q1 headline.
+
+## 3.24 P2.25 candidate-recall stress test completed (2026-12-06)
+
+- P2.25 completed on the frozen P2.24 JointMLP, 650M s17 four-layer hidden average and bpRNA test150. The local report and raw JSON are in `补证_P2_20261125/results/P2_25_solver_candidate_recall/`.
+- Eligible true-partner candidate recall for K=1/5/10/20/50/all is 0.621/0.826/0.893/0.944/0.983/0.993. Candidate-set oracle F1 is 0.711/0.880/0.930/0.964/0.987/0.993.
+- Actual v7 armB pair-F1 is 0.519/0.544/0.548/0.548/0.547/0.547 across the same K values. At K=50 and all, the actual F1 is 0.5471 with sequence-bootstrap 95% CI [0.4965, 0.5964].
+- K=20 后扩大候选池不再提升实际 F1，而 all-candidate oracle 仍约 0.990。候选生成只解释部分损失，剩余 gap 位于候选评分与选择、全局匹配、结构转换和 calibration。P2.25 不等同于完整结构预测 SOTA，也不改变 test150 pair-F1 与标准结构 DP 口径的区分。
+- 两台服务器的唯一 RTX 5090 曾被 650M s29/s43 训练占用，后续 GPU 释放后已完成 layer-lock，避免了训练期间抢占设备。
 - 已新增 `补证_P2_20261125/staging/q6_layer_lock.py`。脚本固定 class-stratified selection seed `61206`，使用相同的 6000 条 family-test pool 划分为 3000/3000，按 P2.11 的 20,000 validation 样本、10 个 data/probe pairs、逐层 8 epochs 训练 probe，并记录 selection-layer locked F1、best-full sensitivity 和索引 SHA256。
 - 已新增 `补证_P2_20261125/staging/q6_layer_lock_pair.py`。它要求 2B/5.9B 输出的索引 hash 相同并配对 10 个 measurement records，分别汇总 locked-layer 与 best-full effects。
-- 两个脚本已通过 `python3 -m py_compile`。远程训练完成并释放 GPU 后即可运行，当前不把 best-layer 结果升级成 layer-locked 结论。
+- 两个脚本已通过 `python3 -m py_compile`。远程训练释放 GPU 后已运行完成，当前报告同时保留 locked-layer 和 best-full 两种口径。
 
-## 3.21 Q5 候选召回分析准备（2026-12-06）
+## 3.21 Q5 候选召回分析准备（2026-12-06，后续已完成）
 - 远程输入已核验。P2.24 v7 脚本、`jointmlp_best.pt`、650M s17 权重和 `bpRNA_parsed.parquet` 均存在，P2.25 预注册见 `补证_P2_20261125/prereg/P2_25_solver_candidate_recall.md`。
 - 新增 `补证_P2_20261125/staging/p2_25_solver_candidate_recall.py`，已复制到远程 `/home/cunyuliu/rna-sc-p2/p2_25_solver_candidate_recall.py`，本地和远程 `py_compile` 均通过。
 - 脚本按每个位置的 top-K 候选无向 union 计算 K=1/5/10/20/50/all 的 true-partner recall、candidate-set oracle F1、v7 armB 实际 pair-F1 及 sequence-bootstrap CI，并报告距离小于 4 的不可候选真配对数量。
-- 当前两台服务器的 GPU 都由 650M 训练占用，未启动 P2.25，避免和训练争用设备。待任一训练终点释放 GPU 后再运行，不能把当前“输入齐全”写成“分析已完成”。
+- 本条记录创建时两台服务器的 GPU 都由 650M 训练占用，因此当时未启动 P2.25。后续 P2.25 已完成，结果见 3.24 和 `补证_P2_20261125/results/P2_25_solver_candidate_recall/`。
+
+## 3.25 P2.26 decision calibration completed (2026-12-06)
+
+- P2.26 freezes the v7 JointMLP and fits temperature, length-stratified thresholds and distance-stratified offsets on validation only. The test150 set is not used for parameter selection.
+- Validation pair-F1 increases from 0.3435 under the reproduced v7 rule to 0.3563 under v8. On test150, v8 K=10 reaches pair-F1 0.5668, precision 0.5481 and recall 0.6316, with F1 95% CI [0.5172, 0.6145]. The all-candidate sensitivity reaches 0.5730.
+- The improvement is validation-consistent and raises both precision and recall. It supports a proposed calibration-based solver intervention under the frozen 650M/test150 protocol. It does not establish complete structure-prediction performance, cross-model robustness or a general SOTA claim.
+
+## 3.26 Numeric provenance check after P2.25/P2.26 (2026-12-06)
+
+- `发布_P4_20261126/assert_numbers.py` reports 659 registry rows, 0 blacklist hits and two pre-existing provenance exemptions. The two exemptions are the nominal 5.9B label stored as a JSON field name and the historical S13b v1 point count derived from a 36-point v2 source.
+- No new numeric failure was introduced by P2.25, P2.26 or the recovered-split Q1 status update. The reassembled DRAFT remains byte-consistent with its section sources.
 
 ## 3.18 Day77 进度快照（2026-12-06）
 - **650M 训练**：s29≈1813M/1.900B nt（900M val 0.8379，进入最后约 87M）；s43≈780M/1.900B nt（300M val 0.9327）。p2.18 单实例等待器 PID 1750837 在岗，`flock` 锁正常。
 - **efg 归档**：大小预检 103/165；剩余 62 格 payload 约 36.2GiB；共享盘约余 116GB，容量足够。gapfill 继续，最终 Phase C 仍须全量 sha256 全绿。
 - **监控**：旧 24h 监控超时后已重建 bash-m4m3az4u（24h），同时等待 s29 DONE 或 gapfill marker。
 - **仓库**：GitHub HEAD b633773；Day77 训练日志已落盘。
+
+## 3.19 P2.25/P2.26/Q6 收口与 v8 新 SOTA（2026-12-06）
+- **650M s29 DONE**：final_nt=1900124285，best_val=0.7827，fallback=0；29874 GPU 已释放。s43 继续在 29375 训练。
+- **P2.25**：K=10 eligible candidate recall=0.8929、candidate-set Oracle F1=0.9303、实际 v7 F1=0.5483；all recall=0.9933、实际 F1=0.5471。候选生成不是主要瓶颈，决策层是。
+- **P2.26 v8**：只在 validation 拟合温度+长度/距离分层阈值；validation F1 0.3435→0.3563，test150 K=10 F1 0.5471→0.5668（precision 0.5481/recall 0.6316），all-candidate 0.5730。v8 成为当前提出 SOTA，fig4d/sec45/discussion/PPT11 已更新。
+- **Q6 layer-lock**：八臂+sequence bootstrap CI 完成。30M 负效应稳健；100M 方向负但 CI 宽；300M 层选择敏感（locked +4.79pp vs best-full −0.74pp）；650M 正方向 9/10 但 CI 跨零。报告与 paired_summary 已落盘。
+- **仓库**：GitHub HEAD 14245c7；v8 入稿与最终 QA 待本轮推送。
 

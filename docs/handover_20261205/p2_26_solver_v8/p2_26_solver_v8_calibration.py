@@ -85,6 +85,21 @@ def key(metrics: dict) -> tuple[float, float]:
     return metrics["f1"], metrics["precision"]
 
 
+def evaluate_v7(scores: list[np.ndarray], bonuses: list[np.ndarray], records: list[dict], threshold: float) -> dict:
+    f1s, precs, recs = [], [], []
+    for raw, bonus, rec in zip(scores, bonuses, records):
+        masked = np.where(raw + bonus > threshold, raw + bonus, -1e9)
+        pred = normalize_pairs(nussinov(masked))
+        f1, precision, recall = prf(pred, set(rec["pairs"]))
+        f1s.append(f1); precs.append(precision); recs.append(recall)
+    return {
+        "f1": float(np.mean(f1s)),
+        "precision": float(np.mean(precs)),
+        "recall": float(np.mean(recs)),
+        "per_sequence": {"f1": f1s, "precision": precs, "recall": recs},
+    }
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     train, test = load_records()
@@ -168,8 +183,8 @@ def main() -> None:
     params = best["params"]
     test_k10 = evaluate(raw_test, bonus_test, test150, pool_test, **params)
     test_all = evaluate(raw_test, bonus_test, test150, [None] * len(test150), **params)
-    baseline_val = evaluate(raw_val, bonus_val, val, [None] * len(val), 1.0, [float(v7["thrB"])] * 3, [0.0] * 3)
-    baseline_test = evaluate(raw_test, bonus_test, test150, [None] * len(test150), 1.0, [float(v7["thrB"])] * 3, [0.0] * 3)
+    baseline_val = evaluate_v7(raw_val, bonus_val, val, float(v7["thrB"]))
+    baseline_test = evaluate_v7(raw_test, bonus_test, test150, float(v7["thrB"]))
 
     def report(metrics: dict) -> dict:
         return {

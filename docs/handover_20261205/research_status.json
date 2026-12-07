@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 35d467b (2026-12-06)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 14245c7 (2026-12-06; v8 integration pending push)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -225,10 +225,10 @@
     "ppt": "ppt/RNA迁移学习测评_原生重存.pptx 第53–58页",
     "github": "f61fda0（P2 137文件）",
     "split_rebuild": "dedup 29,012,227 精确命中；MMseqs2 align 在飞（服务器2）",
-    "final_adjudication": "split_final_adjudication.md：原 split 不可恢复（簇拓扑变化+train 泄漏）；P2.5/P2.7/P2.4 终裁不做并降级；P3.1/P3.2 不触发"
+    "final_adjudication": "split_final_adjudication.md：原 split 不可恢复（簇拓扑变化+train 泄漏）；P2.5/P2.7/P2.4 终裁不做并降级；P3.1 高尺度 recovered-split extension 已启动，不能与原始 split 低尺度结果合并；P3.2 不触发"
   },
   "p3": {
-    "P3_1_multiseed": "不触发（原 train split 不可恢复）；预注册+准备代码落盘备未来",
+    "P3_1_multiseed": "recovered-split extension 运行中（300M/650M s29/s43）；原始 split 不可恢复，不能与 1M–100M 原始 split 结果合并；终点 probe 和 provenance 待闭合",
     "P3_2_exposure": "不触发（超期限）"
   },
   "p4_assert": {
@@ -339,7 +339,7 @@
     "github": "1888c39"
   },
   "p2_solver_mechanism_20261203": {
-    "proposed_sota": "v7 armB (converged joint scorer + soft-comp) test150 pair-F1 0.5472 (prec 0.5400/recall 0.5912); beats v3 0.5011; val early-stop ep12 best ep6; fig4d/sec45/PPT11 finalized; GitHub 1536827",
+    "proposed_sota": "v8 K=10 decision-calibrated solver test150 pair-F1 0.5668 (precision 0.5481/recall 0.6316); all-candidate 0.5730; validation-only temperature and length/distance thresholds",
     "diagnostics": {
       "v4_60seq": {
         "auc": 0.9493,
@@ -355,7 +355,8 @@
     "v6_joint_scorer": "DONE (60seq diagnostic): F1 0.5458 recall 0.5747 prec 0.5225; undertrained; mechanism confirmed",
     "v2_evidence": "solver_v2_test150.json restored from p2_19_fast.log (0.3776); full_test 0.3257 is a different caliber, do not mix",
     "narrative": "sec45 mechanism paragraph + sec5 two-gates instrument framing + PPT slide11 right panel + 论文/SOLVER_MECHANISM_20261203.md",
-    "novelty_survey": "论文/NOVELTY_SURVEY_20261203.md (no duplicate work)"
+    "novelty_survey": "论文/NOVELTY_SURVEY_20261203.md (no duplicate work)",
+    "v7_solver": "previous proposed SOTA test150 armB 0.5472"
   },
   "backup_migration_20261203": {
     "local_deleted": "/Volumes/orico-disc/A100 大量项目文件备份/03_RNA迁移学习_rna-sc (2700 files, 98.19GB; equivalence verified vs server before deletion)",
@@ -365,8 +366,8 @@
   "recover_seed_pipeline_20261203": {
     "300M_s29": "DONE final_nt=1900125063 best_val=0.7886 fallback=0",
     "300M_s43": "DONE final_nt=1900124285 best_val=0.7879 fallback=0",
-    "650M_s29": "29874 running; ~1813M/1.900B nt; 900M val 0.8379; final ~87M remaining",
-    "650M_s43": "29375 running; ~780M/1.900B nt; 300M val 0.9327",
+    "650M_s29": "DONE final_nt=1900124285 best_val=0.7827 fallback=0",
+    "650M_s43": "29375 running; ~815M/1.900B nt",
     "trigger": "run_p218_when_ready.sh: flock single-instance lock; all four manifest final_nt>=1900122218 -> p2_18 with 5 retries -> local watcher finalize_3seed.py",
     "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
     "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
@@ -406,5 +407,49 @@
     "size_precheck": "103/165 size-complete; 62 remaining payloads total ~36.2GiB",
     "monitor": "24h monitor rebuilt as bash-m4m3az4u after prior timeout"
   },
-  "security_20261205": "hardcoded server credential removed from all Git history; public repo force-pushed; orchestrator uses SSH master; temporary secret-bearing bundle/replacement files deleted; user should rotate server password"
+  "security_20261205": "hardcoded server credential removed from all Git history; public repo force-pushed; orchestrator uses SSH master; temporary secret-bearing bundle/replacement files deleted; user should rotate server password",
+  "p2_25_candidate_recall_20261206": {
+    "K10_recall": 0.8929,
+    "K10_oracle_f1": 0.9303,
+    "K10_actual_f1": 0.5483,
+    "all_recall": 0.9933,
+    "all_actual_f1": 0.5471,
+    "verdict": "candidate generation is not the main bottleneck; decision/calibration/matching is"
+  },
+  "p2_26_solver_v8_20261206": {
+    "validation_v7_f1": 0.3435,
+    "validation_v8_f1": 0.3563,
+    "test150_v7_reproduced_f1": 0.5471,
+    "test150_v8_k10_f1": 0.5668,
+    "test150_v8_all_f1": 0.573,
+    "delta_vs_v7": 0.0197,
+    "params": {
+      "temperature": 0.5,
+      "length_thresholds": [
+        -0.5,
+        -1.0,
+        -1.0
+      ],
+      "distance_offsets": [
+        1.0,
+        -1.0,
+        0.5
+      ]
+    }
+  },
+  "q6_layer_lock_20261206": {
+    "locked_effect_pp": {
+      "30M": -0.0331,
+      "100M": -0.0246,
+      "300M": 0.0479,
+      "650M": 0.036
+    },
+    "best_full_effect_pp": {
+      "30M": -0.0586,
+      "100M": -0.0165,
+      "300M": -0.0074,
+      "650M": 0.0306
+    },
+    "verdict": "30M negative robust; 100M uncertain; 300M layer-selection sensitive; 650M positive exploratory"
+  }
 }

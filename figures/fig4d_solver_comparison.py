@@ -33,6 +33,14 @@ def main():
         order.insert(pos, "V7"); vals.insert(pos, v7)
         labels.insert(pos, "V7 JOINT\nconverged+hard-neg\n+val-calibrated DP")
         cols.insert(pos, ORANGE)
+    v8p = ROOT / "补证_P2_20261125/results/P2_26_solver_v8/solver_v8_calibration.json"
+    if v8p.exists():
+        v8d = json.loads(v8p.read_text())
+        v8 = v8d["test150"]["v8_k10"]["f1"]
+        pos = order.index("ORACLE")
+        order.insert(pos, "V8"); vals.insert(pos, v8)
+        labels.insert(pos, "V8 DECISION\nT+len/dist calibrated\nK=10")
+        cols.insert(pos, "#7A3E9D")
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(8.6, 4.6))
