@@ -460,6 +460,8 @@
     "runner_gate": "p2.18 provenance validated and GPU memory.used < 15000 MiB",
     "dry_run": "import/signature audit passed; split 900/100/150; one empty-truth record in each split; mean train length 121.07 nt; all inputs present; ~145GB free on /teams",
     "cache_guard_test": "caught and fixed np.save .npy.tmp suffix bug; cache reuse, partial-cache recovery, and manifest-mismatch rejection all pass; NaN/Inf loss guards added",
+    "analysis_watcher_pid": 2768690,
+    "analysis": "paired bootstrap, length/distance/complementarity strata, candidate recall and true/pred score percentiles; synthetic test passed; auto JSON/Markdown report after frozen outputs",
     "artifacts_planned": [
       "solver_v9_listwise.json",
       "predictions.jsonl",

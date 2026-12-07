@@ -289,6 +289,7 @@ def write_predictions(path: Path, arm: str, raw: list[np.ndarray], bonus: list[n
                 "arm": arm,
                 "index": idx,
                 "n": len(rec["ids"]),
+                "ids": rec["ids"],
                 "true": sorted(rec["pairs"]),
                 "pred": sorted(pred),
                 "candidate": sorted(pool),
