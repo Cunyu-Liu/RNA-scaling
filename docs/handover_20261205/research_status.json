@@ -414,7 +414,7 @@
     "local_volumes": "Docs and Disk retained; Disk currently not mounted; no deletion performed",
     "unaccepted_sources": "previous 20 not_accepted gaps were located; current 18 gaps are true source-less blockers until the backup disk is remounted",
     "size_precheck": "superseded by 2026-12-07 gapfill result",
-    "monitor": "gapfill completed; orchestrator must abort on fail=18 and must not enter Phase C/Phase D",
+    "monitor": "gapfill completed with fail=18; stale orchestrator stopped manually before Phase C/Phase D; evidence appended to /tmp/efg_orchestrator.log",
     "manual_repair": "restored ft_rinalmomega_secondarystructure_full_s17_random_lr3e-05_pairalign_bestval_v1 from hash-matching artifact and deleted accepted duplicate source",
     "ssh_failover": "29874 kex reset; gapfill switched to 29375 dedicated master /tmp/efg_gapfill_29375.sock with 4 retries and fail-hard remote errors"
   },

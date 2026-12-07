@@ -292,4 +292,5 @@
 - **650M s29 已完成**：`final_nt=1900124285`、`best_val=0.7827`、`fallback=0`。s43 在 29375 继续训练，日志约 1.284B/1.900B nt，GPU 100%；受同机其他课题 GPU 任务共享影响推进较慢，但进程存活且日志持续前进。
 - **p2.18 门控已复核**：29874 单实例 watcher PID 1750837 在岗；脚本强制 `cuda:0`、拒绝 CPU fallback，并要求四个 manifest 达到 `final_nt>=1900122218`、终态验证点 `>=1.9B` 后才能运行。当前 300M s29/s43 与 650M s29 已达标，仅等 650M s43。
 - **求解器边界**：v8 当前 test150 K=10 pair-F1 0.5668、all-candidate 0.5730；P2.25 已证明候选生成不是主瓶颈。下一档机制化改进应是 structured/listwise 决策训练或前向条件重打分，需新 GPU 实验，当前不与 650M s43 抢资源。
+- **编排器安全停止**：旧编排器停在 historical parallel-upload 门，未到达 gapfill 标记；已按 PID 手动停止并写入 `ORCHESTRATOR_STOPPED_MANUAL reason=gapfill_fail18_no_deletion`，防止后续误入 Phase C/Phase D。
 
