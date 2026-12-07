@@ -372,6 +372,7 @@
     "trigger_fix": "removed stale PID 206005 binding; shared recovered parquet sha256 bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658 matches local authority",
     "p2_17": "DONE 8/8; fig8+sec46+discussion finalized",
     "v7_solver": "DONE test150 armA 0.5461/armB 0.5472; auto-finalized",
+    "training_speed_diagnostic": "29375 s43 process gets 59-69% SM; not I/O-bound; 29874 has only ~15GB free, insufficient for a safe second 650M run; migration not expected to help",
     "finalize_guard": "finalize_3seed.py fails closed on missing/invalid outputs; validates finite per-seed F1, recomputed mean/SD, checkpoint_nt>=1.9B, backs up PPT before save, and reopens saved PPT; both fail-closed and temporary success-path tests pass with real PPT SHA256 unchanged"
   },
   "p2_17_struct_random_20261204": {
