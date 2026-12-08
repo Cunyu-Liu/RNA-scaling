@@ -1,0 +1,99 @@
+{
+ "protocol": "P2.28",
+ "split_seed": 17,
+ "init_seed": 2801,
+ "epochs": 3,
+ "thr_grid": [
+  0.0,
+  0.5,
+  1.0,
+  1.5,
+  2.0,
+  2.5
+ ],
+ "splits": {
+  "train": "54e7047c5e84a274df413c6188080fe3527c37d94dd8de4d40f219adf632c658",
+  "val": "86f27984e662012ef557c35b3c74a112f8eb3918aa06e9c151705cd80ad14d9c",
+  "test": "0752827ccdea8030cadd24040898cf1fc8c504c1ac0fc47f113dfae82d4e5c9c"
+ },
+ "arms": {
+  "S0_linear_position_probe": {
+   "best_epoch": 2,
+   "decoder": "s0",
+   "threshold": null,
+   "params": null
+  },
+  "S1_bilinear_greedy": {
+   "best_epoch": 2,
+   "decoder": "greedy",
+   "threshold": 1.0,
+   "params": null
+  },
+  "S2_bilinear_DP": {
+   "best_epoch": 2,
+   "decoder": "dp",
+   "threshold": 0.0,
+   "params": null
+  },
+  "v2_xattn_hardcomp_DP": {
+   "best_epoch": 0,
+   "decoder": "dp",
+   "threshold": 0.0,
+   "params": null
+  },
+  "v3_full": {
+   "best_epoch": 2,
+   "decoder": "dp",
+   "threshold": 1.0,
+   "params": null
+  },
+  "v3_minus_softcomp": {
+   "best_epoch": 2,
+   "decoder": "dp",
+   "threshold": 0.0,
+   "params": null
+  },
+  "v3_minus_multilayer_L15": {
+   "best_epoch": 2,
+   "decoder": "dp",
+   "threshold": 1.5,
+   "params": null
+  },
+  "v3_minus_distance": {
+   "best_epoch": 2,
+   "decoder": "dp",
+   "threshold": 1.0,
+   "params": null
+  },
+  "v3_minus_threshold0": {
+   "best_epoch": 2,
+   "decoder": "dp",
+   "threshold": 0.0,
+   "params": null
+  },
+  "v7_jointmlp_armB_frozen": {
+   "best_epoch": null,
+   "decoder": "dp",
+   "threshold": 0.5,
+   "params": null
+  },
+  "v8_calibrated_frozen": {
+   "best_epoch": null,
+   "decoder": "dp_nomask",
+   "threshold": null,
+   "params": {
+    "temperature": 0.5,
+    "length_thresholds": [
+     -0.5,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     1.0,
+     -1.0,
+     0.5
+    ]
+   }
+  }
+ }
+}

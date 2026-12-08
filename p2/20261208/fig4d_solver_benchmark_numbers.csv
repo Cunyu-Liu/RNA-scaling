@@ -1,0 +1,13 @@
+arm,group,category,rank,pair_f1_test150,ci95_lo,ci95_hi
+S0_linear_position_probe,constructive_lower_bound,constructive_lower_bound,,0.031726,0.027722,0.035899
+v3_minus_multilayer_L15,Information access,deployable,8,0.465502,0.418867,0.509449
+v3_minus_distance,Information access,deployable,7,0.521983,0.476162,0.568344
+v2_xattn_hardcomp_DP,Information access,deployable,10,0.294571,0.259484,0.328276
+S1_bilinear_greedy,Global consistency,deployable,9,0.376818,0.336549,0.416507
+S2_bilinear_DP,Global consistency,deployable,5,0.534937,0.486748,0.581126
+v3_minus_softcomp,Global consistency,deployable,6,0.534937,0.489406,0.582831
+v3_full,Global consistency,deployable,3,0.535125,0.488097,0.581796
+v3_minus_threshold0,Decision calibration,deployable,4,0.535125,0.487717,0.582434
+v7_jointmlp_armB_frozen,Decision calibration,deployable,2,0.547111,0.494219,0.598129
+v8_calibrated_frozen,Decision calibration,deployable,1,0.566825,0.520869,0.614396
+ORACLE,by_construction,oracle,,1.000000,,

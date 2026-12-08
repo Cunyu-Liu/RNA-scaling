@@ -1,0 +1,278 @@
+{
+ "data": {
+  "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/data/bpRNA_parsed.parquet",
+  "sha256": "20d4ed56fa4f1d6e485cb48fe7b0b4d11bfe0fda2049904622dcc35874d15c51"
+ },
+ "encoder": {
+  "name": "RNA-Sc-650M_s17",
+  "checkpoint_path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-650M_s17/ckpt_nt1900122218_step202784.pt",
+  "sha256": "0631ccb128900f84eb02fb0c4396ae1de5b2330d1ea003465f4134098e63512d"
+ },
+ "frozen_inputs": {
+  "v7_checkpoint": {
+   "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_24_solver_v7/jointmlp_best.pt",
+   "sha256": "ac168e88f6e547de7c7a83e1610a087e575f59d24e28d48d375e13109afd0d30"
+  },
+  "v7_json": {
+   "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_24_solver_v7/solver_v7.json",
+   "sha256": "c9748ec2fbbf1209c15b3d1a504d28c43ef4fbc449b3fa9fec4272fbe5287d2c"
+  },
+  "v8_json": {
+   "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_26_solver_v8/solver_v8_calibration.json",
+   "sha256": "28617683ac422981e28367b0c50cf89e5844b6629fa73f63a282a89154b8738b"
+  }
+ },
+ "code": {
+  "/home/cunyuliu/rna-sc-p2/p2_28_solver_benchmark.py": "bb377da7c3e896d82a0df310c04f7ef848711a57beb4b509c937e38c41027833",
+  "/home/cunyuliu/rna-sc-p2/p2_25_solver_candidate_recall.py": "c93b082e0a6b7b8a0b17c179ef973195213dfe77633d30d42bf61e74ee0a8f9d",
+  "/home/cunyuliu/rna-sc-p2/p2_26_solver_v8_calibration.py": "6e0ecc96c24fbb85fa293e70f15ad0de7330a74b0cca80a5783e533cacd5add3",
+  "/home/cunyuliu/rna-sc-p2/p2_15_solver_comparison.py": "47d3f1bb2301c9e442637d900f7cc90814f2cf27f348f34c25cf55d573d92ffc",
+  "/home/cunyuliu/rna-sc-p2/p2_19_solver_v2_fast.py": "2e01516f13115943558c5e8b934565cd03a54ee7c5ec539302effa3b40ca2c86",
+  "/home/cunyuliu/rna-sc-p2/p2_20_solver_v3.py": "9a90243216c5f509c5c441f8c4080ed639fdde53e30d93e752e22bc209897c01",
+  "/home/cunyuliu/rna-sc-p2/code_git/rna_sc/probe.py": "b64dc55c4bff7bd1105635dd2a3a097d7d00aeed689d4f379a2f9273ccde1857",
+  "/home/cunyuliu/rna-sc-p2/code_git/rna_sc/census.py": "13b275ab347fc4b3b5a8201875f14932831d7e380e54b695807bdeb29af3f124"
+ },
+ "device": "cuda:0",
+ "torch_version": "2.8.0+cu128",
+ "cuda_device_name": "NVIDIA GeForce RTX 5090",
+ "protocol": "P2.28",
+ "smoke": false,
+ "split": {
+  "seed": 17,
+  "signatures": {
+   "train": {
+    "n": 900,
+    "sha256": "54e7047c5e84a274df413c6188080fe3527c37d94dd8de4d40f219adf632c658"
+   },
+   "val": {
+    "n": 100,
+    "sha256": "86f27984e662012ef557c35b3c74a112f8eb3918aa06e9c151705cd80ad14d9c"
+   },
+   "test": {
+    "n": 150,
+    "sha256": "0752827ccdea8030cadd24040898cf1fc8c504c1ac0fc47f113dfae82d4e5c9c"
+   }
+  }
+ },
+ "representation": {
+  "model": "RNA-Sc-650M_s17",
+  "layers": {
+   "avg4": [
+    9,
+    14,
+    18,
+    27
+   ],
+   "l15": [
+    15
+   ]
+  },
+  "encoder_weight_sha256": "0631ccb128900f84eb02fb0c4396ae1de5b2330d1ea003465f4134098e63512d",
+  "maxnt": 256
+ },
+ "training": {
+  "init_seed": 2801,
+  "val_neg_seed": 3801,
+  "epochs": 3,
+  "lr": 0.001,
+  "weight_decay": 0.01
+ },
+ "arms": {
+  "S0_linear_position_probe": {
+   "best_epoch": 2,
+   "threshold": null,
+   "params": null,
+   "checkpoint_sha256": "b1471aca68972c58de5dcf99d3cfb885d72271bb9c8abe85c98f7df629e18145"
+  },
+  "S1_bilinear_greedy": {
+   "best_epoch": 2,
+   "threshold": 1.0,
+   "params": null,
+   "checkpoint_sha256": "714a4d1f413ff439b0f783377e1baa7805a0b6b5bcf7af816ce517a013d6e736"
+  },
+  "S2_bilinear_DP": {
+   "best_epoch": 2,
+   "threshold": 0.0,
+   "params": null,
+   "checkpoint_sha256": "714a4d1f413ff439b0f783377e1baa7805a0b6b5bcf7af816ce517a013d6e736"
+  },
+  "v2_xattn_hardcomp_DP": {
+   "best_epoch": 0,
+   "threshold": 0.0,
+   "params": null,
+   "checkpoint_sha256": "24c06316845e1436381a7355886bb42c546d17b6807288faecdf42775305a66c"
+  },
+  "v3_full": {
+   "best_epoch": 2,
+   "threshold": 1.0,
+   "params": null,
+   "checkpoint_sha256": "714a4d1f413ff439b0f783377e1baa7805a0b6b5bcf7af816ce517a013d6e736"
+  },
+  "v3_minus_softcomp": {
+   "best_epoch": 2,
+   "threshold": 0.0,
+   "params": null,
+   "checkpoint_sha256": "714a4d1f413ff439b0f783377e1baa7805a0b6b5bcf7af816ce517a013d6e736"
+  },
+  "v3_minus_multilayer_L15": {
+   "best_epoch": 2,
+   "threshold": 1.5,
+   "params": null,
+   "checkpoint_sha256": "e8cc3903249cd3a7d4d1696914b4abbcd0bf1f760d841524958e6c0824f30c71"
+  },
+  "v3_minus_distance": {
+   "best_epoch": 2,
+   "threshold": 1.0,
+   "params": null,
+   "checkpoint_sha256": "3bbe14bcd601cfa47704bfba77520ddfc1ea32a8c7da916aa54f567ea5f04b6b"
+  },
+  "v3_minus_threshold0": {
+   "best_epoch": 2,
+   "threshold": 0.0,
+   "params": null,
+   "checkpoint_sha256": "714a4d1f413ff439b0f783377e1baa7805a0b6b5bcf7af816ce517a013d6e736"
+  },
+  "v7_jointmlp_armB_frozen": {
+   "best_epoch": null,
+   "threshold": 0.5,
+   "params": null,
+   "checkpoint_sha256": null
+  },
+  "v8_calibrated_frozen": {
+   "best_epoch": null,
+   "threshold": null,
+   "params": {
+    "temperature": 0.5,
+    "length_thresholds": [
+     -0.5,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     1.0,
+     -1.0,
+     0.5
+    ]
+   },
+   "checkpoint_sha256": null
+  }
+ },
+ "freeze_manifest_sha256": "aec22c7cda457e1ef16c08a9cd0ef9b237d813cdea4d0f364404da611b6ad154",
+ "created_unix": 1796708325.3567743,
+ "s1_correction": {
+  "reason": "decode_eff greedy branch lacked the j-i>=4 legal-distance mask enforced by the DP branch; 98 illegal S1 test150 predictions. Deterministic re-decode only; no retraining, no threshold change.",
+  "corrected_arm": "S1_bilinear_greedy",
+  "correction_script": "/home/cunyuliu/rna-sc-p2/p2_28_correct_s1.py",
+  "correction_script_sha256": "5262dac838299798a9fbd76690d7e527f4b5461f2081982124ba74a65159fe63",
+  "solver_api_mode": "import",
+  "solver_source_sha256": {
+   "/home/cunyuliu/rna-sc-p2/p2_28_solver_benchmark.py": "b1a7ebc6d7f457550ae02c46190eb6ba543610ae6be2b7fb9989b1e8cd27c1b7",
+   "/home/cunyuliu/rna-sc-p2/p2_25_solver_candidate_recall.py": "c93b082e0a6b7b8a0b17c179ef973195213dfe77633d30d42bf61e74ee0a8f9d",
+   "/home/cunyuliu/rna-sc-p2/p2_15_solver_comparison.py": "47d3f1bb2301c9e442637d900f7cc90814f2cf27f348f34c25cf55d573d92ffc",
+   "/home/cunyuliu/rna-sc-p2/p2_20_solver_v3.py": "9a90243216c5f509c5c441f8c4080ed639fdde53e30d93e752e22bc209897c01"
+  },
+  "fixed_solver_script_sha256": "b1a7ebc6d7f457550ae02c46190eb6ba543610ae6be2b7fb9989b1e8cd27c1b7",
+  "old_s1_test150_f1": 0.37354959614732364,
+  "new_s1_test150_f1": 0.3768184106739727,
+  "old_s1_test150": {
+   "f1": 0.37354959614732364,
+   "precision": 0.42548721242305204,
+   "recall": 0.3704236052848909,
+   "paired_position_f1": 0.558555840167346,
+   "pos_f1_macro": 0.6340695760894722,
+   "f1_ci95": [
+    0.33318112266759886,
+    0.41289761681511805
+   ],
+   "precision_ci95": [
+    0.38076762687431304,
+    0.47048027733510206
+   ],
+   "recall_ci95": [
+    0.3328502402445513,
+    0.4102201747395735
+   ],
+   "paired_position_f1_ci95": [
+    0.5287582627118045,
+    0.5861628922153662
+   ],
+   "pos_f1_macro_ci95": [
+    0.6182963256070115,
+    0.6496128268582174
+   ]
+  },
+  "new_s1_test150": {
+   "f1": 0.3768184106739727,
+   "precision": 0.4311200699134984,
+   "recall": 0.3727007454573799,
+   "paired_position_f1": 0.55901760279807,
+   "pos_f1_macro": 0.6353229887060282,
+   "f1_ci95": [
+    0.33654930792838955,
+    0.4165068859670048
+   ],
+   "precision_ci95": [
+    0.38712093212617915,
+    0.47576062200958685
+   ],
+   "recall_ci95": [
+    0.3347218484679381,
+    0.4125340941069141
+   ],
+   "paired_position_f1_ci95": [
+    0.5293551042540441,
+    0.5871010959381459
+   ],
+   "pos_f1_macro_ci95": [
+    0.6194758556884574,
+    0.6509258303009071
+   ]
+  },
+  "illegal_pairs_before": 98,
+  "illegal_pairs_after": 0,
+  "threshold": 1.0,
+  "retrained": false,
+  "threshold_changed": false,
+  "validation_block_note": "S1 validation metrics and threshold_sweep_val retained as historical values computed with the unmasked greedy; frozen threshold kept unchanged per erratum",
+  "bootstrap_draws": 2000,
+  "device": "cuda:0",
+  "bilinear_avg4_sha256_verified": "714a4d1f413ff439b0f783377e1baa7805a0b6b5bcf7af816ce517a013d6e736",
+  "hidden_cache_manifest_sha256": "8f311ec2c7c20463727d494b8a2f8e81a6e6370543120c5fd8dfb6b1661aa332",
+  "test_split_signature": "0752827ccdea8030cadd24040898cf1fc8c504c1ac0fc47f113dfae82d4e5c9c",
+  "predictions_arm_block_sha256_before": {
+   "S0_linear_position_probe": "6527171ed7cdae6fc52c403763d6e13128c4d3a854f2487239f27e27ccc2dcdf",
+   "S1_bilinear_greedy": "1b8ed0d43b0339cf172a5275a85daff59cef8ffc0a0659df337c8aa898e50294",
+   "S2_bilinear_DP": "909084635a6f36fdbd1cea1cc9596acab280316aff6b4ba7ffd20838283df3c5",
+   "v2_xattn_hardcomp_DP": "8e05882c9215f5bc328ed36d9cc82e5f2e9ec61d5294ef4f877384ee52ae4391",
+   "v3_full": "9b482069a8ea269aaacbe2c3b9a783a3ca6f4f0e2c21c88bc13719cf975fad31",
+   "v3_minus_softcomp": "4718adf45fd89d1e62b1d919b0d04816a5685444d42f0b8ce5c47b552ee9738f",
+   "v3_minus_multilayer_L15": "889a94c062c0888f66b09cc9d9413bf17f8221ba0f8051082284cc579b54b5f0",
+   "v3_minus_distance": "8c7c873de4fc02369b7255e3a506dec2dc19d536bdb5aa99cda05f61945ebfb6",
+   "v3_minus_threshold0": "f51ac072a6d4472505ca010461cfebfcb042ffcaabac2e23a304b45de8e00639",
+   "v7_jointmlp_armB_frozen": "ea108fb15b701d93ea4736e456c68ed58a44ce500952eab7fc8dba7454987090",
+   "v8_calibrated_frozen": "99389b7174ae9a139b7b63f56f128b050e92a0a1550f13423bad0dcf38116f93"
+  },
+  "predictions_arm_block_sha256_after": {
+   "S0_linear_position_probe": "6527171ed7cdae6fc52c403763d6e13128c4d3a854f2487239f27e27ccc2dcdf",
+   "S1_bilinear_greedy": "97c13948b31459941ad46decf5f652bf8682a4068e5bc595833c1a2e42690a93",
+   "S2_bilinear_DP": "909084635a6f36fdbd1cea1cc9596acab280316aff6b4ba7ffd20838283df3c5",
+   "v2_xattn_hardcomp_DP": "8e05882c9215f5bc328ed36d9cc82e5f2e9ec61d5294ef4f877384ee52ae4391",
+   "v3_full": "9b482069a8ea269aaacbe2c3b9a783a3ca6f4f0e2c21c88bc13719cf975fad31",
+   "v3_minus_softcomp": "4718adf45fd89d1e62b1d919b0d04816a5685444d42f0b8ce5c47b552ee9738f",
+   "v3_minus_multilayer_L15": "889a94c062c0888f66b09cc9d9413bf17f8221ba0f8051082284cc579b54b5f0",
+   "v3_minus_distance": "8c7c873de4fc02369b7255e3a506dec2dc19d536bdb5aa99cda05f61945ebfb6",
+   "v3_minus_threshold0": "f51ac072a6d4472505ca010461cfebfcb042ffcaabac2e23a304b45de8e00639",
+   "v7_jointmlp_armB_frozen": "ea108fb15b701d93ea4736e456c68ed58a44ce500952eab7fc8dba7454987090",
+   "v8_calibrated_frozen": "99389b7174ae9a139b7b63f56f128b050e92a0a1550f13423bad0dcf38116f93"
+  },
+  "other_arms_bytes_unchanged": true,
+  "predictions_sha256_before": "6993ab8db12afcc20e3938cbd55acb8b27aa9305ef4e1af5a26f0d17d06adc15",
+  "backups": {
+   "predictions.pre_s1_correction.jsonl": "6993ab8db12afcc20e3938cbd55acb8b27aa9305ef4e1af5a26f0d17d06adc15",
+   "summary.pre_s1_correction.json": "6ae8ec18ac8e8afb1a25fe954d9593fbee98a0f1c297f6dcb14448018d2dff1d",
+   "provenance.pre_s1_correction.json": "8b803d728a4d75fa0e9837edcaa06fd4c3da28649b5d5a8fcf31933e465cbdd2"
+  },
+  "corrected_unix": 1796714436.672015,
+  "corrected_utc": "2026-12-08T07:20:36Z"
+ }
+}
