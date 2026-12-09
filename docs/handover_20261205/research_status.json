@@ -891,9 +891,10 @@
     ],
     "seed_wins_D_over_B": 1,
     "integrity_checks": 1863,
-    "verdict": "cross-fit hypothesis FALSIFIED (delta_pool~0). Robust gain over v8 is the solver CONVERGENCE TRAINING RECIPE (v9 early-stop-to-convergence vs v7/v8 earlier-stop), not cross-fitting or grid: all four arms ~0.60-0.61>v8. Best arm B insample_ext 0.6117+/-0.0105. Readout wall partly reflects under-trained decision head; training to convergence unlocks +0.04 F1. Current proposed solver remains v8; convergence recipe is a new SOTA candidate requiring a separate recipe-attribution prereg.",
+    "verdict": "cross-fit hypothesis FALSIFIED (delta_pool~0). Robust gain over v8 is the v9 STUDENT TRAINING PROTOCOL (not cross-fit/grid). NOTE: v7 and v9 BOTH train to convergence (patience=6/range60), so convergence is NOT the differentiator. Per p2_24 source: v7 trains pair-BCE on true-pairs+3 mined hard negatives; v9 trains pool-BCE on the full-v7 teacher top-10 candidate pool (pool-aware: train decision head on its inference distribution); representation (v7 layers vs avg4) and split (rng.sample vs seed17) also differ. Most likely main cause = pool-aware objective (echoes P2.25 decision-layer bottleneck); objective/representation/split not yet isolated -> P2.32 must fix avg4/seed17/seeds and vary only objective (mined-neg vs pool-aware). Best arm B insample_ext 0.6117+/-0.0105. Current proposed solver remains v8.",
     "artifacts_local": "补证_P2_20261125/results/P2_31_crossfit_attribution/ (summary/predictions/provenance/freeze_manifest + p2_31_report.json/md)",
     "artifacts_remote": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_31_crossfit_attribution/ (sha256 identical)",
-    "narrative_correction": "论文/SOLVER_MECHANISM_20261203.md P2.31 section corrects the P2.27 v9 cross-fit narrative"
+    "narrative_correction": "论文/SOLVER_MECHANISM_20261203.md P2.31 section corrects the P2.27 v9 cross-fit narrative",
+    "next_step": "P2.32 training-objective attribution prereg (mined-neg vs pool-aware, fixed avg4/seed17/seeds, paired CI)"
   }
 }
