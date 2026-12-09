@@ -1,0 +1,115 @@
+{
+ "protocol": "P2.32",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "minedneg",
+  "poolaware"
+ ],
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "pool_signatures": {
+  "train": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+  "val": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+  "test": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78"
+ },
+ "calibration": {
+  "minedneg_seed2701": {
+   "temperature": 1.5,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -0.5
+   ],
+   "distance_offsets": [
+    0.0,
+    -1.0,
+    -0.5
+   ]
+  },
+  "poolaware_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "minedneg_seed2702": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "distance_offsets": [
+    0.0,
+    -0.5,
+    0.0
+   ]
+  },
+  "poolaware_seed2702": {
+   "temperature": 8.0,
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "minedneg_seed2703": {
+   "temperature": 0.25,
+   "length_thresholds": [
+    -1.0,
+    0.0,
+    0.5
+   ],
+   "distance_offsets": [
+    0.5,
+    -1.0,
+    0.0
+   ]
+  },
+  "poolaware_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  }
+ },
+ "checkpoints": {
+  "minedneg_seed2701": "8bfaf001afa263e6f628f060f1e6aa9e73e4c4a2dddcc9230148ea3273e2b577",
+  "poolaware_seed2701": "a6ed8cc448727f55023b534e90f81bdeb5b798f92e0261427e431abfbab7664b",
+  "minedneg_seed2702": "c9e31d4f2690b2466721f0d5d75831fe1118c66ba2696280f9e7b4106d27aae0",
+  "poolaware_seed2702": "32d9d3dd8907adfbcff7c301692a0402f178be839e4b25cabe418ad32dd65b20",
+  "minedneg_seed2703": "fea487cce8b65f60057af987c0e20fe15b83fa08b73f483eddf82f624d1c74b2",
+  "poolaware_seed2703": "24b5e9d89be7171fed790704aaec682f5aceb18ef4bafcdf561967b5444db2e2"
+ }
+}

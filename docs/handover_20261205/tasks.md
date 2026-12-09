@@ -225,6 +225,8 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 - **呈现与断言（另行完成的呈现轮）**：PPT `交接文档/规模的两道门_组会汇报_20261127.pptx` 第11页已更新（备份 `_before_p228_20261208_155228.pptx`）；论文 sec45_q5.md+numbers.csv、sec5_discussion.md、DRAFT_v2、SOLVER_MECHANISM_20261203.md 已更新；fig4d benchmark 图 `figs_v6/fig4d_solver_benchmark.{png,pdf}`+numbers.csv 已生成；assert 门重跑 708/710 pass、P2.28 相关 20/20 pass（2 fail 为既有遗留 R0430/R0572，与 P2.28 无关）。
 - 【意义】求解器阶梯与机制归因已可审计。【验收】全阶梯同切分同口径+消融差分表+断言登记——**已兑现（2026-12-08）**。边界：冻结 650M s17 表征+test150 协议内比较，**不是通用 SOTA**；当前提出求解器仍是 v8。**GitHub 已推送（115445b）**。详见总表 §3/§3.1。
 
+### T-P2.32 求解器训练目标归因（mined-neg vs pool-aware）[x]（**已完成，pass=TRUE，v10 成立**：2026-12-10 29874 运行 49min，独立校验 937 项全过；固定 avg4/seed17/in-sample 池/种子/校准只变目标，M mined-neg 0.5576±0.0245 vs P pool-aware **0.6117±0.0105**，Δ_obj=+0.0541 CI[+0.0396,+0.0699] 下界>0、种子胜 3/3、Δ_Pv8=+0.0449 CI[+0.0289,+0.0621]，六闸全过。**pool-aware 训练目标确认为 v8→0.61 增益因果机制**（决策头按推理候选池分布训练 vs 挖掘负例代理）；P2.31 已排除 cross-fit/网格/收敛。**提出 v10＝pool-aware pointwise JointMLP+avg4 多层集成+非交叉 DP+决策校准**，test150 0.6117（协议内 SOTA>v8 0.5668，非通用结构预测）。PPT 第11页+fig4d_solver_v10+机制文档 P2.32 节已更新（改前备份）；预注册 `prereg/P2_32_objective_attribution.md`、脚本 `staging/p2_32_objective_attribution.py`+`p2_32_report.py`、finalizer `组会PPT_build/finalize_solver_v10.py`；结果 `results/P2_32_objective_attribution/`；总表 §4.4、current_progress §3.31）
+
 ### T-P2.29 条件性DP-margin/forward-COV重打分 [ ]（计划未授权，条件触发；2026-12-07 登记）
 - 触发条件：修订版 v9 通过，或 T-P2.28 确认剩余 gap 在匹配/评分层；在独立 validation 上预注册后执行，不得用 test150 反复试错。
 - 输入：v9 hidden_cache（补编码器 hash 后）+P2.25 同口径候选池；对照=v8 与修订版 v9 胜者。详见总表 §4。
