@@ -1,0 +1,56 @@
+{
+  "status": "validated",
+  "protocol": {
+    "split": "recovered release22_split_8080",
+    "family_validation_n": 20000,
+    "family_test_n": 4000,
+    "layer_rule": "all layers; maximize family-test macro-F1",
+    "layer_seed_rule": "17 + layer",
+    "budget_nt": 1900122218,
+    "terminal_validation_floor_nt": 1900000000
+  },
+  "runs": {
+    "300M_s17": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-300M_s17",
+      "manifest_final_nt": 2000003270,
+      "manifest_stop_reason": null,
+      "terminal_validation_nt": 1900122218,
+      "checkpoint_nt": 1900122218
+    },
+    "300M_s29": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-300M_s29",
+      "manifest_final_nt": 1900125063,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900098202,
+      "checkpoint_nt": 1900098202
+    },
+    "300M_s43": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-300M_s43",
+      "manifest_final_nt": 1900124285,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900094664,
+      "checkpoint_nt": 1900094664
+    },
+    "650M_s17": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-650M_s17",
+      "manifest_final_nt": 2000003270,
+      "manifest_stop_reason": null,
+      "terminal_validation_nt": 1900122218,
+      "checkpoint_nt": 1900122218
+    },
+    "650M_s29": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-650M_s29",
+      "manifest_final_nt": 1900124285,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900094664,
+      "checkpoint_nt": 1900094664
+    },
+    "650M_s43": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-650M_s43",
+      "manifest_final_nt": 1900124285,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900094664,
+      "checkpoint_nt": 1900094664
+    }
+  }
+}
