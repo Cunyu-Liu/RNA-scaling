@@ -1,0 +1,206 @@
+{
+ "protocol": "P2.31",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "insample_orig",
+  "insample_ext",
+  "crossfit_orig",
+  "crossfit_ext"
+ ],
+ "grid_orig": [
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  2.0
+ ],
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "pool_signatures": {
+  "insample": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+  "crossfit": "9b55c67c9e45484de5c94bc5bef14924f22800d4e500142a459b23bd7275d7d7"
+ },
+ "val_pool_signature": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+ "test_pool_signature": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78",
+ "calibration": {
+  "insample_seed2701_orig": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    -1.0,
+    -0.5
+   ]
+  },
+  "insample_seed2701_ext": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "insample_seed2702_orig": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  },
+  "insample_seed2702_ext": {
+   "temperature": 8.0,
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "insample_seed2703_orig": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  },
+  "insample_seed2703_ext": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "crossfit_seed2701_orig": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    -1.0
+   ]
+  },
+  "crossfit_seed2701_ext": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    0.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "crossfit_seed2702_orig": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    -0.5,
+    -0.5
+   ]
+  },
+  "crossfit_seed2702_ext": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "crossfit_seed2703_orig": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    -1.0,
+    -1.0
+   ]
+  },
+  "crossfit_seed2703_ext": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "insample_checkpoints": {
+  "2701": "07412007f895370de73e1a883c0459d460b91f4e05c9597bae25bd99b9998c8a",
+  "2702": "7da02fcdb24aee7711d942336f78856df699b31f5ec900875468a0f61cebf7b9",
+  "2703": "5d391144a6bca7eea84c47da9cee3b911882331714819f8e70207a051009da6a"
+ },
+ "crossfit_checkpoints": {
+  "2701": "d41b98b7ffe31e59ea298ff9b47a3c3861800e4468ac133f71cf0e35e3f9c203",
+  "2702": "1adba6bbb037374298daf8ae85824826b6126c909ca40932b0444fefe4057ed5",
+  "2703": "70553bf4b8a691cfc770694a8614be13d1cf96ca8d849b2d64bd1231ff653f31"
+ }
+}

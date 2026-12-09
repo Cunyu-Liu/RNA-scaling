@@ -1,6 +1,6 @@
 {
   "project": "RNA-LM 迁移学习测评（机理篇）",
-  "version": "2026-12-07",
+  "version": "2026-12-08",
   "project_boundary": {
     "this_project": "纯测评（无预训练模型结构创新）+ 读出侧方法学贡献：冻结表征配对求解器对照与提出求解器（v8 0.5668 pair-F1@test150，机制驱动设计）",
     "unrelated_projects": [
@@ -159,7 +159,8 @@
     "marscorpus 100M/300M 臂无探针（中期 ckpt 可复测；30M 目录空）",
     "rnacentral 三臂目录全空",
     "rfamcap 结构 100M 多种子维持预注册缓议（效应 +0.14pp 在噪声内，保留单种子 E1）",
-    "650M s43 训练完成后自动运行 p2.18 并更新 fig1d/slide19；650M s29 已完成",
+    "650M s43 训练完成后远端自动运行 p2.18；本地 finalize 当前无 watcher（断链），fig1d/slide19 收口需人工或重建 watcher，待用户确认；650M s29 已完成",
+    "P2.27 v9 v2 已完成（2026-12-09，29874）：预注册 pass=FALSE，listwise 未胜 pointwise（Δ_lp −0.0106 CI[−0.0266,+0.0040]，种子胜 1/3）；但 cross-fit pointwise 臂 test150 均值 F1 0.5987±0.0275 > v8 0.5668，为新 SOTA 候选，须独立预注册验证后方可主张；不更新 SOTA/PPT（详见 p2_27 节 v2_result 与总表 §2.2）",
     "efg 18 个缺源待备份盘重新挂载；Phase C 全量 sha256 全绿后才运行 Phase D 删除本地两卷",
     "arXiv 实际挂出需用户账号、作者信息与 4 处 OpenReview 文献确认"
   ],
@@ -187,9 +188,11 @@
     "rnaft": "未触碰"
   },
   "next_gates": [
-    "650M s43 final_nt>=1900122218 -> p2.18 三种子探针 -> finalize_3seed；650M s29 已完成",
+    "650M s43 final_nt>=1900122218 -> p2.18 三种子探针 -> finalize_3seed（本地 finalize 无 watcher，人工/自动收口待用户确认）；650M s29 已完成",
+    "P2.27 v9 v2 已完成（2026-12-09）：pass=FALSE，listwise 不胜 pointwise；cross-fit pointwise 0.5987±0.0275 为新 SOTA 候选（待独立验证）；结果已 sha256 核验拉回本地并落共享路径",
+    "T-Q2-RAND、T-RECIP zero-repro、T-P2.30 探针析因：登记于补充实验执行总表_20261207.md，未经登记/授权不得启动；T-P2.28 已完成并验证（2026-12-08，completed_validated：正式运行完成、S1 erratum 确定性纠正、独立校验全门 PASS、sha256 拉回并登记断言，PPT 第11页/论文 sec45 已更新），GitHub 已推送（115445b）；已完成不重跑",
     "efg 备份盘重新挂载并补齐 18 个权威 sha256 缺口 -> Phase C 396 格全量 sha256 全绿 -> Phase D 删除本地 efg 两卷",
-    "最终 assert_numbers/全图回归/PPT 渲染核验 -> GitHub 推送",
+    "最终 assert_numbers/全图回归/PPT 渲染核验 -> GitHub 推送（每任务代码确认后上传）",
     "用户侧：填作者/单位、确认 4 处 OpenReview 文献、arXiv 账号挂出"
   ],
   "no_training_started_this_round": false,
@@ -245,7 +248,7 @@
     "triple_check": "PPT 全数字审计通过；仅两处合法舍入区间未匹配",
     "numeric_occurrences": "1879 total; 1869 covered; 8 pre-existing uncovered groups"
   },
-  "status": "核心正结果预印本包已就绪；650M s43 三种子补测与 efg 18 缺源收口进行中；实际挂出需用户 arXiv 账号、作者信息与 4 处 OpenReview 文献确认",
+  "status": "核心正结果预印本包已就绪；650M s43 预训练已完成（final_nt=1900124285），P2.18 三种子 probe 运行中（300M 已出 0.3531±0.0046，650M 在跑）；efg 18 缺源待备份盘挂载；P2.27 v9 v2 已完成（2026-12-09）：pass=FALSE，listwise 不胜 pointwise，cross-fit pointwise 0.5987±0.0275 为新 SOTA 候选（待独立预注册验证，不更新 SOTA/PPT）；P2.28 统一 solver benchmark 已完成并验证（2026-12-08：v8 .566825 第一、v7 .547111 第二、v3_full .535125≈S2 .534937；S1 erratum 纠正为 .376818；独立校验全门 PASS；PPT 第11页/论文 sec45 已更新；限冻结 650M s17+test150 协议，不得写通用 SOTA；GitHub 已推送（115445b））；补充实验统一登记于补充实验执行总表_20261207.md；实际挂出需用户 arXiv 账号、作者信息与 4 处 OpenReview 文献确认",
   "p2_supplements_20261127": {
     "source": "Hallee&Gleghorn bioRxiv 2026.11.19.767884",
     "approved": [
@@ -450,29 +453,380 @@
     }
   },
   "p2_27_solver_v9_listwise_20261207": {
-    "status": "queued; no scientific result yet",
+    "status": "v2_completed_pass_false",
+    "status_date": "2026-12-09",
+    "status_note": "v2 run completed on 29874 (log P2_27_V2_DONE); five frozen artifacts pulled local with sha256 identical to remote shared path. Preregistered pass=FALSE: listwise does NOT beat pointwise (delta_lp -0.0106 CI[-0.0266,+0.0040], seed wins 1/3). listwise beats v8 (delta_lv8 +0.0213 CI[+0.0053,+0.0375]) but the cross-fitted POINTWISE arm is the strongest: test150 mean F1 0.5987+/-0.0275 (3 seeds) vs v8 0.5668. No SOTA update per prereg (pass=false); pointwise-pool gain is a new candidate requiring independent preregistered validation before any SOTA claim. Analysis report relabeled (predict-all-candidates F1 was mislabeled oracle; macro/micro recall口径 reconciled with P2.25: macro eligible recall 0.8929 / oracle 0.9303 reproduce exactly).",
+    "v2_result": {
+      "test150_mean_f1": {
+        "pointwise_pool": 0.5987377496270554,
+        "listwise_pool_v9": 0.5881300589831469,
+        "v8_p228": 0.5668250313991023
+      },
+      "test150_sd_f1": {
+        "pointwise_pool": 0.02754549262003247,
+        "listwise_pool_v9": 0.012887955058443862
+      },
+      "paired_delta_lp": {
+        "mean": -0.010607690643908523,
+        "ci95": [
+          -0.02657896390258612,
+          0.0040406492428029465
+        ]
+      },
+      "paired_delta_lv8": {
+        "mean": 0.021305027584044598,
+        "ci95": [
+          0.00530891196275857,
+          0.037549006527894176
+        ]
+      },
+      "seed_wins_listwise_over_pointwise": 1,
+      "pass": false,
+      "gates_failed": [
+        "val_f1_listwise_ge_pointwise",
+        "test_f1_listwise_ge_pointwise_plus_0.01",
+        "paired_ci_lp_lower_gt_0",
+        "precision_vs_pointwise",
+        "seed_wins_ge_2of3"
+      ],
+      "candidate_recall_eligible_macro": 0.8929,
+      "candidate_set_oracle_f1_eligible_macro": 0.9303,
+      "artifacts_local": "补证_P2_20261125/results/P2_27_solver_v9_v2/ (solver_v9_listwise_v2.json/predictions.jsonl/candidate_pools.json/freeze_manifest.json/provenance.json/p2_27_v2_analysis.json/md)",
+      "artifacts_remote": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_27_solver_v9_v2/ (sha256 identical to local)",
+      "integrity_checks": 623,
+      "mechanism_reading": "cross-fitting removes teacher in-sample bias in train-pool hard negatives; the gain over v8 lives in the pointwise arm, i.e. cleaner training negatives improve the decision layer, not the listwise objective. Consistent with P2.25 (bottleneck in decision/ranking) and the paper's supply x readout theme: part of the readout wall was a training-protocol artifact."
+    },
+    "v2_prereg": "补证_P2_20261125/prereg/P2_27_solver_v9_listwise_v2.md (frozen)",
+    "v2_script": "补证_P2_20261125/staging/p2_27_solver_v9_listwise_v2.py (staged; reuses p2_24/25/26/28 implementations)",
+    "v2_smoke": "local smoke passed 2026-12-08: tiny synthetic data through the identical full pipeline (cross-fit teachers, both arms x 3 seeds, extended-grid calibration, freeze, single test evaluation, paired CI, pass rules); self-checks DP readout recovers constructed truth, predictions/metrics agree per sequence, arms share pools per seed, and four fail-closed gates (existing summary rejects re-eval / tampered cache encoder hash rejected / tampered split signature rejected / mismatched freeze manifest rejected); smoke refuses to write the real output directory",
+    "v2_protocol": {
+      "split": "bpRNA seed17 900 train / 100 validation / test150 via p2_28.build_split; split signature three-way checked against P2.28 provenance/freeze manifest",
+      "representations": "reuse P2.28 results/P2_28_solver_benchmark/hidden_cache/ avg4 read-only; no re-extraction, no encoder load; recomputed 650M ckpt sha256 must match cache manifest and P2.28 provenance three-way",
+      "train_pools": "3-fold cross-fitting: fold(idx)=idx%3; each held-out fold of 300 scored by a teacher trained on the other 600 with the v7 recipe (3 neg/pos hard-negative mining + pair BCE, AdamW lr1e-3/wd0.01, fixed 6 epochs, no early stop, no val/test contact, teacher seed 2710+k); three teacher checkpoints saved; val/test pools from frozen full v7 jointmlp_best.pt",
+      "arms": "pointwise-pool BCE vs listwise-pool soft-target CE on the same cross-fitted top-10 pools; both arms skip no-true-pair sequences with identical skip sets logged; test metrics computed on all 150 sequences",
+      "seeds": [
+        2701,
+        2702,
+        2703
+      ],
+      "pairing": "same-seed arms share bitwise-identical init weights and epoch shuffle; teachers and pools shared across seeds",
+      "calibration": "validation-only v8 coordinate descent; extended temperature grid {0.25,0.5,0.75,1.0,1.5,2.0,4.0,8.0}; per seed x arm boundary-hit reporting; no test-driven grid expansion",
+      "freeze_and_test": "all 6 models (3 seeds x 2 arms) frozen into freeze_manifest.json before test150; each model evaluated exactly once; existing summary.json rejects rerun",
+      "pass_rules": "all six: mean val F1(listwise)>=pointwise; mean test F1>=pointwise+0.01 and >=v8+0.01; paired sequence-bootstrap 95% CI (2000 draws) lower bounds of delta_lp and delta_lv8 both >0; mean test precision/recall >= both references -0.02; >=2/3 seeds listwise>pointwise",
+      "v8_reference": "P2.28 unified-protocol v8_calibrated_frozen test150 0.566825; per-sequence values read from frozen P2.28 predictions.jsonl with ids/mean checks; v8 test not re-evaluated",
+      "gpu": "29874 cuda:0 enforced; GPUGuard + verify_cuda_alive per stage; any CPU fallback fails"
+    },
+    "v2_expected_output": "results/P2_27_solver_v9_v2/ (remote shared rna-sc-p2/results/P2_27_solver_v9_v2/ -> local 补证_P2_20261125/results/P2_27_solver_v9_v2/)",
+    "v2_artifacts_expected": [
+      "solver_v9_listwise_v2.json",
+      "predictions.jsonl",
+      "teacher_fold0.pt",
+      "teacher_fold1.pt",
+      "teacher_fold2.pt",
+      "jointmlp_pointwise_seed2701.pt",
+      "jointmlp_pointwise_seed2702.pt",
+      "jointmlp_pointwise_seed2703.pt",
+      "jointmlp_listwise_seed2701.pt",
+      "jointmlp_listwise_seed2702.pt",
+      "jointmlp_listwise_seed2703.pt",
+      "candidate_pools.json",
+      "freeze_manifest.json",
+      "provenance.json"
+    ],
+    "v2_remote_runner": "deployed and completed on 29874 (Python PID 3325402, log logs/p2_27_solver_v9_v2.log, terminal P2_27_V2_DONE pass=false); results on shared path readable by 29375",
+    "pause_date": "2026-12-07",
+    "history_note": "fields below pause_date describe the paused original v9 (2026-12-07 audit); all nine protocol_audit_issues were addressed item-by-item in prereg v2",
+    "runner_status": "old runner PID 2767227 and analysis watcher PID 2768690 precisely stopped by another agent on 2026-12-07; both PIDs no longer exist; no P2_27 outputs on remote; redeployment requires approved revised prereg v2",
+    "protocol_audit_issues": [
+      "pointwise arm also skips sequences with no true pair in pool, inconsistent with prereg (listwise-only skip); arms must share the same training/validation sequence set",
+      "pass rule 'gain over pointwise > 0 and >= +0.01 over v8' is semantically ambiguous; freeze explicit delta thresholds in prereg v2",
+      "precision/recall non-collapse not operationalized; freeze numeric floors",
+      "single init seed 2701 and pass does not require paired bootstrap CI lower bound > 0; require >=3 init seeds and CI gates",
+      "train candidate pools generated by v7 trained on the same train900: teacher-selected-negative generalization confound; cross-fitting or independent teacher required",
+      "listwise logit scale may exceed the temperature grid designed for BCE; re-fit/extend grid on validation",
+      "cache manifest lacks encoder weight hash; add 650M ckpt sha256 and reject mismatched reuse",
+      "pool_recall includes illegal short pairs (j-i<4), different from P2.25 eligible caliber; unify to eligible, report both separately",
+      "test evaluated inside per-arm loop, inconsistent with 'evaluate once after both arms fully frozen'; single evaluation after full freeze"
+    ],
+    "manual_audit_note": "p2_27_protocol_audit.py 10-field auto check covers field consistency only, not the design-level issues above; audit script must be extended with the revision",
     "hypothesis": "candidate-pool listwise training improves the decision layer beyond pointwise BCE under frozen 650M representations",
     "arms": [
       "pointwise_pool_control",
       "listwise_pool_v9"
     ],
-    "protocol": "same 900/100 split and test150 as v7/v8; same JointMLP; top-10 v7-armB candidate pools; validation-only early stop and calibration; test150 evaluated once",
+    "protocol": "same 900/100 split and test150 as v7/v8; same JointMLP; top-10 v7-armB candidate pools; validation-only early stop and calibration; test150 evaluated once (pending revision, see protocol_audit_issues)",
     "runner_pid": 2767227,
-    "runner_gate": "p2.18 provenance validated and GPU memory.used < 15000 MiB",
+    "runner_gate": "superseded: old gate (p2.18 provenance validated and GPU memory.used < 15000 MiB) void after runner stop",
     "dry_run": "import/signature audit passed; split 900/100/150; one empty-truth record in each split; mean train length 121.07 nt; all inputs present; ~145GB free on /teams",
     "cache_guard_test": "caught and fixed np.save .npy.tmp suffix bug; cache reuse, partial-cache recovery, and manifest-mismatch rejection all pass; NaN/Inf loss guards added",
     "analysis_watcher_pid": 2768690,
     "analysis": "paired bootstrap, length/distance/complementarity strata, candidate recall and true/pred score percentiles; synthetic test passed; auto JSON/Markdown report after frozen outputs",
-    "finalizer": "finalize_solver_v9.py is fail-closed; requires pass + 150-sequence analysis + exact summary/analysis agreement + >=0.01 gain over v8; missing-output test left PPT SHA256 unchanged",
-    "protocol_audit": "p2_27_protocol_audit.py checks 10 fields across preregistration, training, analysis, and finalizer; all PASS",
-    "artifacts_planned": [
+    "finalizer": "finalize_solver_v9.py is fail-closed; requires pass + 150-sequence analysis + exact summary/analysis agreement + >=0.01 gain over v8; missing-output test left PPT SHA256 unchanged; pass semantics to be re-frozen in prereg v2",
+    "protocol_audit": "p2_27_protocol_audit.py checks 10 fields across preregistration, training, analysis, and finalizer; all PASS (field consistency only; design-level audit failed, see protocol_audit_issues)",
+    "artifacts_planned_v1_superseded": [
       "solver_v9_listwise.json",
       "predictions.jsonl",
       "jointmlp_pointwise_pool.pt",
       "jointmlp_listwise_pool.pt",
       "hidden_cache/"
     ],
-    "sota_update": false
+    "sota_update": false,
+    "current_proposed_solver": "v8 (test150 K10 0.5668 / all 0.5730); v9 must not be written as completed or SOTA"
+  },
+  "p2_28_solver_benchmark_20261208": {
+    "status": "completed_validated",
+    "authorized_date": "2026-12-08",
+    "start_date": "2026-12-08",
+    "completion_date": "2026-12-08",
+    "host": "29874 (server2)",
+    "runner_pid": 3171720,
+    "log": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/logs/p2_28_solver_benchmark.log",
+    "output_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_28_solver_benchmark/",
+    "prereg": "补证_P2_20261125/prereg/P2_28_solver_benchmark.md",
+    "prereg_mirror": "backup_mirror/code_git_p228_sync/p2/20261208/P2_28_solver_benchmark.md (byte-identical)",
+    "prereg_erratum": "2026-12-08 S1 greedy legal-distance-mask erratum section included in frozen prereg",
+    "script": "补证_P2_20261125/staging/p2_28_solver_benchmark.py",
+    "runner_script": "backup_mirror/code_git_p228_sync/p2/20261208/run_p2_28.sh",
+    "correction_script": "补证_P2_20261125/staging/p2_28_correct_s1.py",
+    "report_script": "补证_P2_20261125/staging/p2_28_report.py",
+    "arms": [
+      "S0_linear_position_probe (constructive lower bound, excluded from deployable ranking)",
+      "S1_bilinear_greedy",
+      "S2_bilinear_DP",
+      "v2_xattn_hardcomp_DP",
+      "v3_full",
+      "v3_minus_softcomp",
+      "v3_minus_multilayer_L15",
+      "v3_minus_distance",
+      "v3_minus_threshold0",
+      "v7_jointmlp_armB_frozen",
+      "v8_calibrated_frozen"
+    ],
+    "arm_count": 11,
+    "protocol": "bpRNA seed17 900 train / 100 validation / test150 (same as v7/v8/v9); frozen RNA-Sc-650M s17 four-layer average representations plus L15 single-layer cache for the -multilayer ablation; cache manifest carries encoder checkpoint sha256 and per-record split signatures (fail-closed); new training arms share init seed 2801, 3 epochs, AdamW lr=1e-3 wd=0.01, best epoch selected on validation only; DP/greedy thresholds selected on the 100-sequence validation only; v7/v8 load frozen P2.24/P2.26 parameters without retraining or reselection; test150 evaluated exactly once after all arms frozen into freeze_manifest.json; existing summary.json rejects rerun; v7 test150 reproduction deviating >0.01 from P2.24 registered value fails the whole run; S2 and v3_minus_softcomp are mathematically equivalent and both reported; Oracle listed separately, not ranked",
+    "smoke": "passed in three environments: local, 29874, and GitHub clean clone (full pipeline on small synthetic CPU data plus self-checks of the three fail-closed gates: summary-exists rerun rejection, cache-manifest mismatch rejection, freeze-manifest mismatch rejection)",
+    "local_results": "补证_P2_20261125/results/P2_28_solver_benchmark/ (pulled back after sha256 verification): p2_28_summary.csv, summary.json, provenance.json, predictions.jsonl, freeze_manifest.json, p2_28_report.md",
+    "results_test150_pair_f1": {
+      "v8_calibrated_frozen": {
+        "rank": 1,
+        "f1": 0.566825,
+        "ci95": [
+          0.5209,
+          0.6144
+        ]
+      },
+      "v7_jointmlp_armB_frozen": {
+        "rank": 2,
+        "f1": 0.547111,
+        "ci95": [
+          0.4942,
+          0.5981
+        ]
+      },
+      "v3_full": {
+        "rank": 3,
+        "f1": 0.535125,
+        "ci95": [
+          0.4881,
+          0.5818
+        ]
+      },
+      "v3_minus_threshold0": {
+        "rank": 4,
+        "f1": 0.535125,
+        "ci95": [
+          0.4877,
+          0.5824
+        ]
+      },
+      "S2_bilinear_DP": {
+        "rank": 5,
+        "f1": 0.534937,
+        "ci95": [
+          0.4867,
+          0.5811
+        ]
+      },
+      "v3_minus_softcomp": {
+        "rank": 6,
+        "f1": 0.534937,
+        "ci95": [
+          0.4894,
+          0.5828
+        ]
+      },
+      "v3_minus_distance": {
+        "rank": 7,
+        "f1": 0.521983,
+        "ci95": [
+          0.4762,
+          0.5683
+        ]
+      },
+      "v3_minus_multilayer_L15": {
+        "rank": 8,
+        "f1": 0.465502,
+        "ci95": [
+          0.4189,
+          0.5094
+        ]
+      },
+      "S1_bilinear_greedy": {
+        "rank": 9,
+        "f1": 0.376818,
+        "ci95": [
+          0.3365,
+          0.4165
+        ],
+        "note": "after erratum correction"
+      },
+      "v2_xattn_hardcomp_DP": {
+        "rank": 10,
+        "f1": 0.294571,
+        "ci95": [
+          0.2595,
+          0.3283
+        ]
+      },
+      "S0_linear_position_probe": {
+        "f1": 0.031726,
+        "note": "constructive lower bound, excluded from ranking"
+      },
+      "Oracle_by_construction": {
+        "f1": 1.0,
+        "note": "constructive upper bound (pred=true), excluded from ranking"
+      }
+    },
+    "ablation_delta_vs_v3_full": {
+      "method": "per-sequence paired bootstrap from predictions.jsonl, 2000 draws, seed 2828+",
+      "v3_minus_softcomp": {
+        "delta": -0.0002,
+        "ci95": [
+          -0.0006,
+          0.0
+        ],
+        "verdict": "approx zero; S2 identical to v3_minus_softcomp per-sequence"
+      },
+      "v3_minus_multilayer_L15": {
+        "delta": -0.0696,
+        "ci95": [
+          -0.0938,
+          -0.044
+        ],
+        "verdict": "only large robust v3 component"
+      },
+      "v3_minus_distance": {
+        "delta": -0.0131,
+        "ci95": [
+          -0.0291,
+          0.0032
+        ],
+        "verdict": "CI crosses zero, contribution not established"
+      },
+      "v3_minus_threshold0": {
+        "delta": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "verdict": "approx zero"
+      }
+    },
+    "attribution_correction": "under the unified protocol v3_full approx S2 (delta +0.0002); the early v3 0.501 vs S2 0.417 gap (+0.084) was a heterogeneous-protocol exploration difference and must not be attributed to soft-complementarity or threshold; the supported claim is hard-mask hurts recall (v2 0.2946 vs S2 0.5349); calibration is realized at the v8 decision layer (+0.0197 vs v7)",
+    "s1_erratum": {
+      "date": "2026-12-08",
+      "issue": "S1 greedy decode branch lacked the j-i>=4 legal-distance mask enforced by the DP branch; 98 illegal test150 pairs",
+      "fix": "deterministic re-decode with frozen checkpoint (sha256 714a4d1f...) and hidden cache (manifest sha256 8f311ec2...); no retraining; frozen threshold 1.0 unchanged",
+      "f1_before": 0.37355,
+      "f1_after": 0.376818,
+      "illegal_pairs_before": 98,
+      "illegal_pairs_after": 0,
+      "other_arms_bytes_unchanged": true,
+      "backups": "predictions/summary/provenance.pre_s1_correction.* with sha256 recorded in provenance.json.s1_correction.backups; S1 validation block retained as historical (unmasked greedy) values",
+      "record": "prereg Erratum section + provenance.json.s1_correction"
+    },
+    "independent_validation": "p2_28_report.md generated by p2_28_report.py consuming only frozen artifacts; all fail-closed gates PASS: protocol flags (seed17/2801, 3 epochs, validation-only, freeze-before-test, test-once); 11 arms x exactly 150 sequences; cross-arm ids/true consistency; per-row five-metric recomputation; v8 pred subset of K10 pool; finite ordered CIs; summary equals per-sequence means; freeze/provenance hash and decision-parameter consistency; category/ranking recomputation; S2 == v3_minus_softcomp per-sequence; v7 reproduction stored 0.5472 vs reproduced 0.547111 (delta -0.0001, |delta|<=0.01 gate PASS)",
+    "presentation_updates": {
+      "ppt": "交接文档/规模的两道门_组会汇报_20261127.pptx slide 11 updated (backup 规模的两道门_组会汇报_20261127_before_p228_20261208_155228.pptx; finalizer 交接文档/组会PPT_build/finalize_solver_benchmark.py)",
+      "paper": "论文重写_P1_20261125/sections/sec45_q5.md + sec45_q5_numbers.csv, sec5_discussion.md, DRAFT_v2_20261125.md reassembled; 论文/SOLVER_MECHANISM_20261203.md P2.28 section + [P2.28 修正] annotations",
+      "figure": "figs_v6/fig4d_solver_benchmark.png/.pdf + fig4d_solver_benchmark_numbers.csv (pair-F1 single axis, component groups, S0/Oracle outside ranking; fail-closed script figs_v6/fig4d_solver_benchmark.py)",
+      "assert_gate": "发布_P4_20261126/assert_numbers.py rerun 2026-12-08: 708/710 registry pass, P2.28-related assertions 20/20 pass; 2 fails pre-existing and unrelated (R0430 extended exposure 5.9B, R0572 S13b source); 8 uncovered groups are section numbers/old line refs; blacklist 0"
+    },
+    "scientific_results": "confirmed 2026-12-08; see results_test150_pair_f1 / ablation_delta_vs_v3_full / s1_erratum",
+    "sota_update": false,
+    "current_proposed_solver": "v8 (test150 K10 0.5668 / all 0.5730; reconfirmed at 0.566825 under the unified P2.28 protocol); P2.28 is a benchmark/caliber-unification experiment with no SOTA pass/fail, bounded to frozen 650M s17 representations + bpRNA test150; must not be written as general structure-prediction SOTA",
+    "github": "pushed at 115445b; prereg incl. erratum + benchmark/correction/report scripts + results + provenance + figure + PPT finalizer confirmed on Cunyu-Liu/RNA-scaling",
+    "fig4d_change_authorization": "unified benchmark figure figs_v6/fig4d_solver_benchmark.* generated 2026-12-08 (pair-F1 single axis, S0/Oracle separate); legacy fig4d_solver_comparison.* retained as historical-caliber figure",
+    "rerun_policy": "done-no-rerun: existing summary.json rejects rerun; test150 already evaluated once"
+  },
+  "audit_20261207": {
+    "type": "documentation-only audit round; no experiments run, no GitHub upload; only remote change was another agent stopping v9 runner/watcher",
+    "master_table": "交接文档/补充实验执行总表_20261207.md（根与镜像逐字一致）",
+    "fig2a_protocol_correction": {
+      "finding": "PPT 结果2图a 的 Balanced LM / Mean-pool LM 不是两个模型，而是同一批 s17 模型的两种探针协议；输入表征均为非 pad token 均值池化",
+      "balanced_definition": "类别加权 logistic 探针（截断逆频率权重 cap10，全批 Adam lr0.05 200 步）；不是重采样/平衡采样",
+      "meanpool_definition": "自然频率、无类别加权、小批 AdamW 探针",
+      "balanced_delta_random_minus_family": [
+        0.0552,
+        0.3373,
+        0.4378,
+        0.4344,
+        0.4155,
+        0.4364
+      ],
+      "meanpool_delta_random_minus_family": [
+        -0.0372,
+        0.0006,
+        0.1865,
+        0.2283,
+        0.3805,
+        0.395
+      ],
+      "interpretation": "差异是类别加权+优化器/步数/正则/指标聚合的捆绑协议效应，不可单归因于类别加权；因子分解需 T-P2.30 2x2 探针析因（可选，需新预注册+授权）"
+    },
+    "solver_ladder_caliber_audit": {
+      "subsets": "S0/S1 全测试集；S2/S4 te[:200]；v3/v7/v8 test150；S2 0.417 未在 test150 重跑",
+      "v3_attribution": "距离先验不是相对 S2 的差分组件（S2 已含学习距离嵌入）；阈值扫描几乎无增益；缺去软互补/去集成等同 test150 消融",
+      "fig4d_issue": "~0.64 paired-position F1 与 pair-F1 同轴，三种 Oracle 混用；改图待授权",
+      "remedy": "T-P2.28 统一 solver benchmark 与消融（2026-12-08 已完成并验证，completed_validated，见 p2_28_solver_benchmark_20261208；统一阶梯与组件归因修正已裁决，S1 erratum 已纠正）",
+      "current_proposed_solver": "v8 test150 K10 0.5668 / all 0.5730；v9 未运行（2026-12-07 暂停待修订；2026-12-08 v2 已预注册并通过 smoke，待 29874 运行）"
+    },
+    "execution_discipline": {
+      "register_before_run": "所有补充实验先登记总表、确认理解并获授权后执行；未经登记不得启动",
+      "test_eval_once": "冻结测试集仅在全部臂冻结后评估一次",
+      "fail_closed": "finalize 缺产物/判据不过即非零退出，不改 PPT/论文/图",
+      "server_rule": "29874 可执行实验；最终产物必须落 /teams/HoulabData_1788502323/liucunyu/rna-sc-p2/ 共享路径使 29375 可读",
+      "github_rule": "每任务代码与结果确认后上传 Cunyu-Liu/RNA-scaling；未确认不推送"
+    },
+    "queued": [
+      "T-Q2-RAND（预注册已冻结待授权）",
+      "T-RECIP zero-repro（训练臂未授权）"
+    ],
+    "paused": [],
+    "completed_recent": [
+      "P2.27 v9 v2（2026-12-09 完成，pass=FALSE；cross-fit pointwise 0.5987 为新 SOTA 候选待独立验证；见 p2_27_solver_v9_listwise_20261207.v2_result）"
+    ],
+    "planned_unauthorized": [
+      "T-P2.28 统一 benchmark/消融（superseded：2026-12-08 已完成并验证，见 p2_28_solver_benchmark_20261208）",
+      "T-P2.29 条件性 DP-margin/forward-COV 重打分",
+      "T-P2.30 balanced/meanpool 2x2 探针析因（可选）"
+    ],
+    "final_adjudication_not_run": [
+      "P2.4",
+      "P2.5",
+      "P2.7",
+      "mars/rnacentral",
+      "P3.3",
+      "P3.2"
+    ],
+    "done_no_rerun": [
+      "P2.25 候选召回",
+      "Q6 layer-lock",
+      "P2.26 v8",
+      "P2.17",
+      "P2.12",
+      "T-P2.28 统一 benchmark（2026-12-08 完成并验证）"
+    ]
   },
   "q6_layer_lock_20261206": {
     "locked_effect_pp": {
@@ -488,5 +842,58 @@
       "650M": 0.0306
     },
     "verdict": "30M negative robust; 100M uncertain; 300M layer-selection sensitive; 650M positive exploratory"
+  },
+  "p2_31_crossfit_attribution_20261209": {
+    "status": "completed_pass_false_crossfit_falsified",
+    "status_date": "2026-12-09",
+    "design": "2x2 factorial pool{insample,crossfit} x grid{original,extended}; pointwise BCE; 3 seeds {2701,2702,2703}; validation-only calibration; in-sample students newly trained with v9 recipe (MAX_EPOCHS=60/patience=6), cross-fit students reuse v9 frozen ckpt, D reuses v9 frozen predictions; A/B/C frozen then test150 once per arm per seed",
+    "test150_mean_f1": {
+      "insample_orig": 0.6088,
+      "insample_ext": 0.6117,
+      "crossfit_orig": 0.6058,
+      "crossfit_ext": 0.5987,
+      "v8_p228": 0.5668
+    },
+    "paired": {
+      "delta_pool": {
+        "mean": -0.008,
+        "ci95": [
+          -0.0179,
+          0.0017
+        ]
+      },
+      "delta_grid": {
+        "mean": -0.0021,
+        "ci95": [
+          -0.0092,
+          0.0058
+        ]
+      },
+      "delta_Dv8": {
+        "mean": 0.0319,
+        "ci95": [
+          0.0137,
+          0.0492
+        ]
+      },
+      "interaction": {
+        "mean": -0.0099,
+        "ci95": [
+          -0.0192,
+          -0.001
+        ]
+      }
+    },
+    "pass": false,
+    "gates_failed": [
+      "delta_pool_ci_lower_gt_0",
+      "seed_wins_D_over_B_ge_2of3"
+    ],
+    "seed_wins_D_over_B": 1,
+    "integrity_checks": 1863,
+    "verdict": "cross-fit hypothesis FALSIFIED (delta_pool~0). Robust gain over v8 is the solver CONVERGENCE TRAINING RECIPE (v9 early-stop-to-convergence vs v7/v8 earlier-stop), not cross-fitting or grid: all four arms ~0.60-0.61>v8. Best arm B insample_ext 0.6117+/-0.0105. Readout wall partly reflects under-trained decision head; training to convergence unlocks +0.04 F1. Current proposed solver remains v8; convergence recipe is a new SOTA candidate requiring a separate recipe-attribution prereg.",
+    "artifacts_local": "补证_P2_20261125/results/P2_31_crossfit_attribution/ (summary/predictions/provenance/freeze_manifest + p2_31_report.json/md)",
+    "artifacts_remote": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_31_crossfit_attribution/ (sha256 identical)",
+    "narrative_correction": "论文/SOLVER_MECHANISM_20261203.md P2.31 section corrects the P2.27 v9 cross-fit narrative"
   }
 }

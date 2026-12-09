@@ -294,7 +294,7 @@
 - **求解器边界**：v8 当前 test150 K=10 pair-F1 0.5668、all-candidate 0.5730；P2.25 已证明候选生成不是主瓶颈。下一档机制化改进应是 structured/listwise 决策训练或前向条件重打分，需新 GPU 实验，当前不与 650M s43 抢资源。
 - **编排器安全停止**：旧编排器停在 historical parallel-upload 门，未到达 gapfill 标记；已按 PID 手动停止并写入 `ORCHESTRATOR_STOPPED_MANUAL reason=gapfill_fail18_no_deletion`，防止后续误入 Phase C/Phase D。
 
-## 3.23 P2.27 求解器 v9 预注册与排队（2026-12-07）
+## 3.23 P2.27 求解器 v9 预注册与排队（2026-12-07 历史记录；**同日已暂停，等待协议修订，不再排队**，见本节补记与 3.25）
 - **机制假设**：P2.25 已定位候选生成不是主瓶颈；v9 在同一 top-10 候选池、同一 JointMLP、同一 900/100 划分上，将点级 BCE 与 listwise soft-target cross-entropy 对照，直接检验“联合排序目标能否改善候选池内决策”。
 - **纪律**：validation-only 早停与 v8 同流程校准；test150 仅在两臂冻结后评估一次；逐序列 true/pred/candidate 与候选原始分数落盘，补上 v7/v8 只有汇总指标、无法做结构化误差归因的缺口。
 - **工程状态**：本地与 server2 `py_compile` 均通过；runner `bash -n` 通过；server2 单实例 PID 2767227 已启动，等 p2.18 provenance validated 且 GPU 显存低于 15GB 自动运行。当前未产生 v9 科学结果，不更新 SOTA/PPT。
@@ -303,6 +303,7 @@
 - **结果分析队列**：新增 `p2_27_analyze.py`，对冻结输出做配对 bootstrap、长度/距离/互补性分层、候选召回与真实/预测配对分数百分位诊断；合成数据测试通过。server2 分析 watcher PID 2768690 会在 v9 两个产物齐全后自动生成 JSON/Markdown 报告，不训练、不改参数。
 - **收口失败关闭**：新增 `finalize_solver_v9.py` 与 fig4d 的 v9 可选绘制逻辑。只有预注册 pass、150 序列分析齐备、汇总/分析逐位一致、超 pointwise 与 v8 至少 +0.01 时才允许备份并更新 PPT11；缺产物时实测非零退出且 PPT SHA256 完全不变。
 - **协议一致性审计**：新增 `p2_27_protocol_audit.py`，对预注册、训练脚本、分析脚本、收口脚本的 10 项关键协议字段做自动核对，当前全部 PASS。
+- **2026-12-07 审计补记：v9 已暂停，等待协议修订**（见 3.25 与 `补充实验执行总表_20261207.md` §2）。上述 10 字段自动核对只覆盖字段一致性，未覆盖设计级问题；server2 旧 runner（PID 2767227）与分析 watcher（PID 2768690）已由另一代理精确停止（两 PID 均已不存在，远端无 P2_27 结果）；修订预注册获用户确认前禁止重新部署运行。v9 未运行，本节仅为预注册与工程准备记录，不是结果，也不再处于排队状态。
 
 ## 3.24 p2.18 三种子收口门加固（2026-12-07）
 - `finalize_3seed.py` 新增 per-seed F1 有限性与范围检查、mean/SD 从三种子重算一致性检查、终点 `checkpoint_nt>=1.9B` 校验。
@@ -311,3 +312,134 @@
 - **训练速度诊断**：29375 上 650M s43 主进程 per-process SM 为 59–69%，并非 I/O 或空转；29874 仅余约 15GB，低于安全启动第二个 650M run 的需求，迁移/重复训练预计无收益，继续主 run。
 - server2 GPU 显存已升至 17.5GB，剩余不足以安全启动第二个 650M run，因此不做同 seed 重复训练；继续等待主 run。
 
+## 3.25 2026-12-07 补充实验审计与登记（文档轮：未运行实验、未上传 GitHub；远端变更仅为另一代理停止 v9 runner/watcher，见 3.25.3）
+
+**本节是审计与登记记录，不含任何新实验结果。执行入口见 `补充实验执行总表_20261207.md`。**
+
+### 3.25.1 PPT 结果2图a 定义纠正（balanced/meanpool）
+- 图a 的 Balanced LM / Mean-pool LM **不是两个模型**，而是同一批 s17 模型的两种探针协议；两者输入表征都是非 pad token 均值池化。
+- **Balanced = 类别加权 logistic 探针**（截断逆频率权重 cap10，全批 Adam lr0.05 200 步），**不是重采样/平衡采样**；**Mean-pool = 自然频率、无类别加权、小批 AdamW 探针**。
+- 图a 画的是 random−family macro-F1 差。Balanced Δ：1M .0552 / 10M .3373 / 30M .4378 / 100M .4344 / 300M .4155 / 650M .4364；meanpool Δ：−.0372 / .0006 / .1865 / .2283 / .3805 / .3950。
+- 两协议差异是**类别加权+优化器/步数/正则/指标聚合的捆绑协议效应**，不可单归因于类别加权。可选的 2×2 探针析因已登记（总表 §7，需新预注册+授权）；本轮不改图/PPT/论文。
+
+### 3.25.2 求解器现状与阶梯口径审计
+- 当前提出求解器仍是 **v8**：test150 K10 pair-F1 0.5668（precision 0.5481/recall 0.6316）、all-candidate 0.5730。**v9 未运行，无任何结果，不得写成完成或 SOTA。**
+- P2.25 已完成不重跑：K10 候选召回 0.8929、candidate-set Oracle 0.9303、实际 v7 0.5483；all 召回 0.9933、实际 0.5471——瓶颈在决策/排序/全局匹配，不在候选生成。
+- 既有阶梯协议不齐：S0/S1 在全测试集，S2/S4 在 te[:200]，v3/v7/v8 在 test150；S2 0.417 未在 test150 重跑。v3 的"距离先验"不是相对 S2 的差分组件（S2 已含学习距离嵌入）；v3 阈值扫描几乎无增益；缺 v3 去软互补、去集成等同 test150 消融。fig4d 把 ~0.64 paired-position F1 与 pair-F1 同轴，三种 Oracle 混用。→ 统一 solver benchmark 与消融已登记（T-P2.28，计划未授权，总表 §3；**后续已授权并完成，见 §3.26–3.27**）。
+
+### 3.25.3 v9 协议审计问题与暂停决定
+九项问题（详见总表 §2.1）：①pointwise 臂也跳过池内无真配对序列（与 prereg 只让 listwise 跳过不一致）；②pass 判据"对 pointwise>0、对 v8>=+0.01"语义模糊；③precision/recall 不崩塌未操作化；④单初始化种子且 pass 未要求配对 bootstrap CI 下界>0；⑤train 候选池由在同 train900 训练过的 v7 生成，老师筛选负例泛化混杂；⑥listwise logit 尺度可能超出为 BCE 设计的温度网格；⑦缓存 manifest 缺编码器权重 hash；⑧pool_recall 含非法短配对，与 P2.25 eligible 口径不同；⑨test 在逐臂循环内评估，与"两臂全部冻结后评估一次"字面不一致。
+- **决定：P2.27 已暂停，等待协议修订**；修订预注册 v2 获用户确认前禁止运行。server2 旧 runner（PID 2767227）与分析 watcher（PID 2768690）**已由另一代理精确停止**（2026-12-07，两 PID 均已不存在，远端无 P2_27 结果）；v9 不再处于排队状态，重新部署须待修订预注册确认（总表 §9 #2/#3）。**2026-12-08 补记：v2 已预注册冻结并通过本地 smoke，状态改为"v2已预注册并通过smoke，待29874运行"，见 §3.28 与总表 §2。**
+
+### 3.25.4 执行纪律与排队状态
+- **服务器规则**：29874 可执行实验；最终产物必须落共享路径 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/`，使 29375 可读；本地拉回前 sha256 核验；不抢占其他课题 GPU。
+- **GitHub 纪律**：每个任务结束、代码与结果确认后上传 `Cunyu-Liu/RNA-scaling`；未经登记不得启动任何实验。
+- 排队/登记快照：650M s43 训练中（约 1.289B/1.900B nt，29375）；P2.18 远端 probe 自动门在位，**本地 finalize 当前无 watcher（断链），人工/自动收口待用户确认**；Q2 random multiseed 预注册已冻结待授权；Reciprocal zero-repro 排队（训练臂未授权）；P2.27 暂停待修订；T-P2.28/T-P2.29/T-P2.30 计划未授权（时点快照；T-P2.28 后续已授权并完成，见 §3.26–3.27）。
+- 终裁不做维持：P2.4/P2.5/P2.7/mars/rnacentral/P3.3（及 P3.2）；P2.25/Q6 layer-lock 已完成不重跑。
+
+## 3.26 P2.28 统一 solver benchmark 启动记录（2026-12-08；文档轮：未改代码、未上传 GitHub）
+
+**（历史记录：本节为启动时点状态。正式运行、S1 纠正与独立校验已于同日完成，见 §3.27；"尚无科学结果"仅限本节时点。）**
+
+**尚无科学结果。本节仅为授权与启动状态记录；不得据此写 SOTA，不得改 PPT/论文/图。当前提出求解器仍是 v8（test150 K10 pair-F1 0.5668 / all 0.5730）。**（注：本节编号沿用 2026-12-07 审计轮 §3.25 之后的序列；2026-12-06 旧轮亦有一节编号 3.26，以日期区分。）
+
+### 3.26.1 授权、预注册与脚本
+- T-P2.28 已从"计划未授权"转为**已授权并运行中**（总表 §3、tasks.md 同步更新；总表 §9 #4 授权决策已解决）。
+- 预注册：`补证_P2_20261125/prereg/P2_28_solver_benchmark.md`（已冻结；镜像 `backup_mirror/code_git_p228_sync/p2/20261208/P2_28_solver_benchmark.md` 逐字一致）。
+- 脚本：`补证_P2_20261125/staging/p2_28_solver_benchmark.py`；runner `backup_mirror/code_git_p228_sync/p2/20261208/run_p2_28.sh`。
+
+### 3.26.2 冻结协议要点
+- **11 臂**（以冻结预注册为准，不含 S4）：S0_linear_position_probe（构造性下界，不参与可部署排名）、S1_bilinear_greedy、S2_bilinear_DP、v2_xattn_hardcomp_DP、v3_full、v3−softcomp、v3−multilayer_L15、v3−distance、v3−threshold0、v7_jointmlp_armB_frozen、v8_calibrated_frozen；S2 与 v3−softcomp 数学等价，两行都报告并注明；Oracle 单列不与可部署方法混排。
+- 数据：bpRNA seed17 **900 train / 100 validation / test150**（与 v7/v8/v9 完全一致）；表征：冻结 RNA-Sc-650M s17 四层 average，另缓存 L15 仅供 −multilayer 消融；缓存 manifest 含编码器权重 sha256 与 split 签名，不匹配即失败。
+- 新训练臂同种子 2801、3 epochs、AdamW lr=1e-3/wd=0.01，**按 validation 选 best epoch**；DP/greedy 阈值只在 100 条 validation 上选；v7/v8 直接加载 P2.24/P2.26 既有冻结参数，不重训不重选。
+- **全臂冻结写入 `freeze_manifest.json` 后，test150 只评一次**；`summary.json` 已存在拒绝重跑；v7 test150 复现值与 P2.24 登记值偏差 >0.01 整体失败（fail-closed）。
+- 本 benchmark 是协议统一与组件归因测量，**无 SOTA pass/fail**；不得据 test150 结果调参重跑。
+
+### 3.26.3 smoke 与启动
+- **smoke 三处通过**：本地、29874、GitHub 干净克隆（小合成数据走完整同一管线，并自检三道 fail-closed 闸：summary 已存在拒绝重评 test / cache manifest 不匹配拒绝 / freeze manifest 不匹配拒绝）。
+- **正式实验 2026-12-08 在 29874 启动，PID 3171720**。
+- 日志：`/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/logs/p2_28_solver_benchmark.log`。
+- 输出：`/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_28_solver_benchmark/`（共享路径，29375 可读）。
+
+### 3.26.4 待办与边界
+- ~~运行完成后核验~~ **已完成（见 §3.27）**：summary/provenance/freeze_manifest 与 v7 复现核验通过，经 sha256 核验拉回本地 `补证_P2_20261125/results/P2_28_solver_benchmark/`，数字断言已登记；GitHub 已推送（115445b）。
+- fig4d 已按统一基准生成 benchmark 图（`figs_v6/fig4d_solver_benchmark.*`，pair-F1 单轴、S0/Oracle 单列）；PPT 第11页/论文 sec45 已在呈现轮更新（§3.27）。P2.28 是口径统一基准，**不得写成通用结构预测 SOTA**。
+
+## 3.27 P2.28 完成与独立校验（2026-12-08；本登记轮只改交接文档：未改代码/PPT/论文、未运行实验、未上传 GitHub）
+
+**T-P2.28 已完成并验证。** 总表 §3/§3.1、tasks T-P2.28 [x]、spec Q5、research_status.json 同步更新；根与镜像逐字一致。
+
+### 3.27.1 正式运行（29874，2026-12-08）
+- 启动 PID 3171720，同日完成；11 臂+Oracle 单列。统一 bpRNA seed17 **900 train / 100 validation / test150**；新训练臂同 init seed 2801、3 epochs、AdamW lr1e-3/wd0.01，**validation 选 best epoch 与阈值**；v7/v8 冻结复用不重训不重选；**全臂冻结写入 freeze_manifest.json 后 test150 只评一次**。
+- 结果经 sha256 核验拉回本地 `补证_P2_20261125/results/P2_28_solver_benchmark/`：`p2_28_summary.csv`（结果表）、`summary.json`、`provenance.json`、`predictions.jsonl`、`freeze_manifest.json`、`p2_28_report.md`（独立校验报告）。
+- **test150 pair-F1 排名**：v8 **.566825**（CI[.5209,.6144]）第一 > v7 **.547111**（[.4942,.5981]）第二 > v3_full **.535125**（[.4881,.5818]）第三；v3−threshold0 .535125、S2 **.534937**（[.4867,.5811]）、v3−softcomp .534937；v3−distance .521983；v3−multilayer_L15 .465502；S1 .376818（纠正后）；v2 .294571。**v3≈S2（Δ+0.0002）**；S0 **.031726 构造下界**、**Oracle=1 构造上界**，均不入可部署排名。
+- **消融（vs v3_full，逐序列配对 bootstrap 2000 draws）**：−multilayer **Δ−.0696 CI[−.0938,−.0440]**（唯一大而稳健的 v3 成分）；−distance Δ−.0131 CI[−.0291,+.0032] **跨 0 未确立**；−softcomp Δ−.0002≈0（且 S2≡v3−softcomp，逐序列预测一致）；−threshold0 Δ+0.0000≈0。**归因修正**：早期 v3 0.501 vs S2 0.417 的 +0.084 是异构协议探索差，不得归因软互补/阈值；成立的是"硬掩码毁召回"（v2 .2946 vs S2 .5349）；校准真正兑现处在 v8 决策层（+.0197 vs v7）。
+
+### 3.27.2 S1 erratum（确定性纠正，未重训）
+- 原 S1 greedy 解码分支缺 DP 分支的 `j-i>=4` 合法距离 mask，test150 产生 **98 个非法配对**。
+- 用**冻结 checkpoint（sha256 `714a4d1f…`）与 hidden cache（manifest `8f311ec2…`）确定性重解码**：非法对 98→0，pair-F1 .373550→**.376818**；**未重训、冻结阈值 1.0 不变**；其余 10 臂 predictions 逐字节不变（逐臂 sha256 前后一致）；S1 validation 块保留历史值并显式注明。
+- 原始备份与 provenance 齐全：`predictions/summary/provenance.pre_s1_correction.*` 三件 sha256 记录于 `provenance.json.s1_correction.backups`；纠正脚本 `补证_P2_20261125/staging/p2_28_correct_s1.py`；预注册含 2026-12-08 Erratum 节。
+
+### 3.27.3 独立校验（p2_28_report.md，fail-closed 全门 PASS）
+- 报告由 `staging/p2_28_report.py` 生成，**只消费冻结产物**，不重训、不改参数、不改摘要数值。
+- 全门 PASS：协议旗标（seed17/2801、3 epochs、validation-only、freeze-before-test、test-once）；11 臂齐全、每臂恰 150 序列无缺无重；跨臂 ids/true 一致、逐行五指标重算一致、v8 pred⊆K10 候选池；CI 有限有序落 [0,1]；summary=predictions 逐序列均值；freeze 哈希与 provenance 一致、决策参数逐臂一致；provenance 完整（encoder/冻结输入/新训练 checkpoint 哈希分组一致）；类别与排名重算一致；S2≡v3−softcomp；**v7 复现 stored .5472→reproduced .547111（Δ−0.0001，|Δ|≤0.01 门通过）**。
+
+### 3.27.4 PPT/论文更新与 assert 门（呈现轮已完成，本轮仅登记）
+- PPT：`交接文档/规模的两道门_组会汇报_20261127.pptx` **第11页**已更新（改前备份 `规模的两道门_组会汇报_20261127_before_p228_20261208_155228.pptx`；finalizer `交接文档/组会PPT_build/finalize_solver_benchmark.py`）。
+- 论文：`论文重写_P1_20261125/sections/sec45_q5.md` + `sec45_q5_numbers.csv`（P2.28 断言登记）、`sec5_discussion.md`、`DRAFT_v2_20261125.md` 重组装；`论文/SOLVER_MECHANISM_20261203.md` 新增 P2.28 节并对旧归因加 [P2.28 修正] 标注。
+- 图：`figs_v6/fig4d_solver_benchmark.{png,pdf}` + `fig4d_solver_benchmark_numbers.csv`（pair-F1 单轴、按组件分组、S0/Oracle 单列；脚本 fail-closed，拒绝 smoke/篡改 summary）。
+- **assert 门**：`发布_P4_20261126/assert_numbers.py` 重跑（2026-12-08，`assertion_results.csv`/`coverage_report.md`）：708/710 pass，**P2.28 相关断言 20/20 pass**；2 条 fail 为既有遗留（R0430 extended exposure 5.9B、R0572 S13b 源缺失，与 P2.28 无关）；8 组未覆盖为章节编号/旧行号，无实验数值；黑名单 0。
+
+### 3.27.5 边界与待办
+- **不是通用结构预测 SOTA**：限冻结 RNA-Sc-650M_s17 表征、bpRNA test150 协议内的 solver 比较；与 Oracle 1.0 的差距是构造上界差距。当前提出求解器仍是 **v8**（test150 K10 0.5668 / all 0.5730）。
+- **GitHub 已推送（115445b）**：预注册（含 erratum）+脚本+结果+provenance+统一图+PPT finalizer 已确认并推送 `Cunyu-Liu/RNA-scaling`；本地与远端 main 已核验一致。
+- 已完成不重跑：summary 已存在拒绝重跑，test 已评一次；后续 v9 修订/T-P2.29 若引用本基准，只读冻结产物。
+
+## 3.28 P2.27 v9 v2 预注册与 smoke（2026-12-08；本登记轮只改交接文档：未改代码、未运行实验、未上传 GitHub）
+
+**T-P2.27 状态：v2已在29874运行中（PID 3325402，日志 `logs/p2_27_solver_v9_v2.log`）。** 总表 §2、tasks T-P2.27 `[~] v2待运行`、research_status.json `p2_27` 同步更新；根与镜像逐字一致。v2 预注册与脚本由先前准备轮完成，本轮仅登记。
+
+### 3.28.1 v2 修订要点（相对 2026-12-07 暂停的旧 v9）
+- 预注册 `补证_P2_20261125/prereg/P2_27_solver_v9_listwise_v2.md`（已冻结）；脚本 `补证_P2_20261125/staging/p2_27_solver_v9_listwise_v2.py`（复用 p2_24/25/26/28 实现，不另写 DP/打分/校准）。§2.1 九项审计问题逐项修订。
+- **3-fold cross-fitting 重建 train900 池**：`fold(idx)=idx%3`，每折 held-out 300 条的 top-10 池由从未见过它的老师生成（其余 600 条按 v7 配方：3 负/正 hard-negative mining + pair BCE、AdamW lr1e-3/wd0.01、固定 6 epochs 不早停、不接触 val/test，老师种子 2710+k，三个老师 checkpoint 落盘）；val100/test150 池用既有冻结 full v7。消除老师筛选负例的 in-sample 混杂。
+- **两臂同跳过集合**：pointwise/listwise 都跳过池内无真配对序列（训练与 val loss），跳过集合必须一致并落盘计数；test150 指标仍在全部 150 条上计算。
+- **3 初始化种子 {2701, 2702, 2703}**：同种子两臂初始权重逐位相同、shuffle 严格配对；老师与池三种子共享。
+- **扩展温度网格 {0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 4.0, 8.0}**：validation-only v8 坐标下降校准，逐 seed×臂报告边界命中；不得据 test 扩网格重跑。
+- **复用 P2.28 缓存**：只读 `results/P2_28_solver_benchmark/hidden_cache/` avg4，不重新提取、不加载 encoder；重算 650M ckpt sha256 与 cache manifest、P2.28 provenance 三方一致才放行；split 签名与 P2.28 provenance/freeze manifest 三方校验。
+- **冻结后 test 一次**：6 模型（3 seeds×2 臂）训练+校准全部冻结写入 `freeze_manifest.json` 后，test150 每模型恰评一次；summary 已存在拒绝重跑。
+- **pass 六条（已冻结）**：mean val F1(listwise)≥pointwise；mean test F1≥pointwise+0.01 且≥v8+0.01；**Δ_lp 与 Δ_lv8 的 paired sequence-bootstrap 95% CI（2000 draws）下界均>0**；mean test precision/recall 均≥两对照−0.02；≥2/3 种子 listwise>pointwise。v8 参照取 P2.28 统一协议 v8_calibrated_frozen（0.566825），逐序列读 P2.28 冻结 predictions，不重评。
+
+### 3.28.2 smoke 与运行状态
+- **本地 smoke 通过（2026-12-08）**：小合成数据（CPU、独立输出目录）走完整同一管线（cross-fit 老师、两臂三种子、扩展网格校准、freeze、test 一次、paired CI、pass 判据），自检 DP 读出恢复构造真匹配、predictions 与指标逐条一致、两臂各种子共享同一池，及四道 fail-closed 闸（summary 已存在拒绝重评 / cache encoder hash 篡改拒绝 / split 签名篡改拒绝 / freeze manifest 不匹配拒绝）；smoke 拒绝写入真实输出目录。
+- **远端运行中**：29874 已部署 v2 runner，正式 Python PID 3325402，日志 `logs/p2_27_solver_v9_v2.log`；旧 v9 runner PID 2767227 与 watcher PID 2768690 已于 2026-12-07 停止。暂无最终科学结果，不得写成完成或 SOTA；当前提出求解器仍是 v8。
+- **预期输出**：远端共享 `rna-sc-p2/results/P2_27_solver_v9_v2/` → 本地 `补证_P2_20261125/results/P2_27_solver_v9_v2/`：`solver_v9_listwise_v2.json`、`predictions.jsonl`、`teacher_fold{0,1,2}.pt`、`jointmlp_{pointwise,listwise}_seed{2701,2702,2703}.pt`、`candidate_pools.json`、`freeze_manifest.json`、`provenance.json`。
+- 待办：29874 部署运行（人工授权）；运行完成并确认后推送 GitHub；若 pass，T-P2.29 才进入独立 validation 预注册。
+## 3.29 P2.27 v9 v2 收口（pass=FALSE）+ P2.18 修复重启（2026-12-09）
+
+### 3.29.1 P2.27 v9 v2 已完成并核验
+- **运行完成**：29874 日志终态 `P2_27_V2_DONE {"pass": false, ...}`；五冻结产物（solver_v9_listwise_v2.json/predictions.jsonl/candidate_pools.json/freeze_manifest.json/provenance.json）经 sha256 核验拉回本地 `补证_P2_20261125/results/P2_27_solver_v9_v2/`，与远端共享路径 `/teams/.../rna-sc-p2/results/P2_27_solver_v9_v2/` 逐位一致（29375 可读）。
+- **裁决 pass=FALSE**：listwise 未胜 pointwise（Δ_lp −0.0106 CI[−0.0266,+0.0040]，种子胜 1/3，十闸五败）；listwise 胜 v8（Δ_lv8 +0.0213 CI[+0.0053,+0.0375]）。**cross-fit pointwise 臂最强**：test150 均值 F1 **0.5987±0.0275**（3 种子）> v8 0.5668（+0.032）。
+- **机制读数（回扣主题）**：增益来自 cross-fitting 清除 train 池硬负例的老师 in-sample 偏置，落在决策/排序层——与 P2.25"瓶颈在决策层"一致，并升华"供给×读出"：**部分读出墙是求解器训练协议伪影，非表征知识缺失**。listwise 目标本身无益（precision 略降）。
+- **纪律**：按预注册 pass=false **不更新 SOTA/PPT/fig4d**；cross-fit pointwise 为新 SOTA 候选，进入 **P2.31 独立 validation 预注册**（对 v8 配对 CI + cross-fit vs in-sample 池归因消融 + 温度网格归因），通过后方可主张。
+- **分析报告纠正**（派生报告重生成，冻结产物未动）：原 `candidate_set_oracle_f1`=prf(整池,真)=0.0607 实为"全池直出 F1"（含非法短配对），误标 Oracle，已更名 `predict_all_candidates_f1`；补 eligible（j−i≥4）与 macro/micro 双口径——**macro eligible recall 0.8929、macro 候选集 Oracle 0.9303 与 P2.25 逐位吻合**（micro 0.8482 差异纯由聚合）。重生成后 623 项校验全过，除 candidate_diagnostics/inputs 外各节逐位不变；旧报告留档 `*.pre_label_fix.{json,md}`。分析器 `staging/p2_27_v2_analyze.py` 已修正并 self-test 通过。
+- **GitHub**：v9 预注册+脚本+runner+修正分析器+五产物+分析报告推送 `Cunyu-Liu/RNA-scaling`（p2/20261208/ 与 results_v9_v2/）；P2.18 探针 stop_reason 兼容修复同步推送 experiments/p2_18_3seed_probe.py。
+
+### 3.29.2 P2.18 三种子 probe 修复并重启
+- **650M s43 预训练完成**：29375 日志 `DONE rnasc_650M_s43 | nt=1900124285 ... best_val=0.7847 fallback=0`；四终点 manifest 齐（300M s29/s43、650M s29/s43 均 final_nt≥1900122218、stop_reason=budget、fallback=0、终验证≥1.9B）。
+- **两处故障修复**：①`weights/RNA-Sc-300M_s17/` 缺 manifest.json → 从权威备份 `sysdisk_moved/rnaft_restore/03_.../runs_final2_ckpt/runs/RNA-Sc-300M_s17/manifest.json` 服务器侧 cp 补齐；**ckpt 张量级核验**：weights/ 与备份 ckpt_nt1900122218 的 197 个 model 张量逐位相同（model-only sha256 78246934…一致），文件级 sha 差异仅因备份含 optimizer state、weights/ 为 slim 副本，nt/step/val_loss/run_id/seed 全同。②probe `read_manifest` 原要求 stop_reason=='budget'，但 s17 历史 run 以 stop_reason=None+final_nt=2.0B 记录（P3_1 §4 iso-budget 修订前约定）→ 放宽为接受 'budget' 或 None（iso-budget 仍由 final_nt≥BUDGET 与≥1.9B 终验证点保证），并在 provenance 记录 manifest_stop_reason；本地 staging 与远端脚本同步、py_compile 通过、六 run 门全过。
+- **watcher 重启**：旧 watcher 五次重试耗尽 P218_FAILED；修复后单实例重启（flock），ALL_TRAIN_READY → probe 运行中。**300M 三种子已出**：s17 0.3496@L22 / s29 0.3515@L8 / s43 0.3583@L11，mean **0.3531±0.0046**（recovered pool，split-qualified）；650M 在跑。
+- **待办**：650M probe 完成 → 拉回 `results/P2_18_3seed/`（sha256 核验）→ 本地 `finalize_3seed.py`（fail-closed）→ fig1d + PPT slide19；高尺度仍按 split-qualified extension 表述，不与 1M–100M 原始 split 合并为统一六档曲线。
+
+### 3.29.3 P2.18 三种子收口完成（2026-12-09）
+- **probe 完成**：`P2_18_DONE`；650M 三种子 s17 0.3676@L25 / s29 0.3713@L20 / s43 0.3538@L7，mean **0.3642±0.0092**；300M mean **0.3531±0.0046**。provenance status=validated，六 run checkpoint_nt/terminal_validation_nt 均≥1.9B，s17 stop_reason=None（历史约定，已记录）、recover run stop_reason=budget。
+- **拉回核验**：`results/P2_18_3seed/{3seed_family.json,provenance.json}` sha256 本地==远端共享路径（3fda6697…/f9871934…）。
+- **finalize**：`finalize_3seed.py` fail-closed 全门通过 → fig1d_3seed.{png,pdf} 生成、PPT 第19页更新为三训练种子误差带（改前备份 `_before_3seed_20261209_150042.pptx`），保存后重开验证 19 页、标题/数字一致。
+- **口径边界**：recovered pool（≈99.7% 原始）split-qualified extension；与探针种子重复（10 次，0.4003/0.4107）口径不同（层选择规则不同），互为印证而非替代；**不与 1M–100M 原始 split 合并为统一六档曲线**。Q1 上段饱和：300M→650M 三训练种子均值 0.3531→0.3642（+0.0111），方向与单种子一致，量级在种子噪声内。
+
+## 3.30 P2.31 收口：cross-fit 假设否证，增益实为求解器收敛配方（2026-12-09）
+- **运行完成**：29874 历时 106min（高负载段 load 216 拖慢，后降至 16 加速）；四产物 sha256 本地==远端共享路径（summary ef4bd382…/predictions 663da71f…/provenance 73a581e2…/freeze 83ec48a4…）；独立校验器 `p2_31_report.py` **1863 项全过**（修复 checks.items()→items 笔误后）。
+- **2×2 析因 test150（mean±SD，3 种子）**：A insample_orig 0.6088±0.0119 / B insample_ext **0.6117±0.0105**（最佳）/ C crossfit_orig 0.6058±0.0122 / D crossfit_ext 0.5987±0.0275；v8 参照 0.5668。
+- **配对效应**：Δ_pool=−0.0080 CI[−0.0179,+0.0017]（跨 0）；Δ_grid=−0.0021 CI[−0.0092,+0.0058]；交互 −0.0099 CI[−0.0192,−0.0010]；Δ_Dv8=+0.0319 CI[+0.0137,+0.0492]。
+- **pass=FALSE**（Δ_pool CI 下界≤0、种子胜 D>B 1/3）。**[修正 §3.29 与 SOLVER_MECHANISM P2.27 叙事]** cross-fitting 去偏假设**被否证**：in-sample 学生用相同 v9 配方/种子重训后同样 ~0.61，cross-fit 主效应≈0。v9 pointwise>v8 的差距非 cross-fit 因果效应。
+- **真正稳健增益＝求解器收敛训练配方**：四臂（含 in-sample）全部 ~0.60–0.61>v8，因都用 v9 收敛早停配方（MAX_EPOCHS=60/patience=6）vs v7/v8 较早停协议。回扣主题：读出墙有一部分是**求解决策头训练不足**，训到收敛解锁 +0.04 F1，与池/网格无关；与预训练端"loss 降≠下游强"（slide14）对照——预训练边际饱和、求解器决策头仍需收敛。
+- **纪律**：pass=false 不据 cross-fit 主张 SOTA，当前提出求解器仍 v8；收敛配方（B 0.6117）为新候选，须另立**配方归因预注册**（固定池，v7 协议 vs v9 收敛协议，多种子配对 CI）确认后方可主张。机制修正入 `论文/SOLVER_MECHANISM_20261203.md` P2.31 节；总表 §4.2 登记。

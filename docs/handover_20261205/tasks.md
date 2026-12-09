@@ -4,6 +4,7 @@
 > 历史执行台账：备份根 `delta_20261014/交接文档_20261014/02_TASKS_任务分解.md`（v3.27，工程完成记录，保留只读）。本文件按**科学证据增益**重排优先级，不复述工程台账。
 > 状态图例：[ ] 未开始 · [~] 进行中 · [x] 完成（附证据）· [!] 受阻。
 > 总纪律：**先补证据，再写结论；规划不得写成完成；叙事需要不得替代统计与对照。**
+> 补充实验登记入口（2026-12-07）：`补充实验执行总表_20261207.md`——先登记后运行、test 只评一次、失败关闭；29874 可执行、最终产物落 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/` 使 29375 可读；每任务代码确认后上传 GitHub；未经登记不得启动。
 
 ## 依赖总图
 
@@ -195,7 +196,7 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 ### T-P2.15 配对求解器对照+提出求解器 [x]（2026-11-30，results/P2_15_solver/；S0线性0.020/S1贪心0.184/S2 DP0.417/S4提出0.417/Oracle1.0；fig4d+sec45+PPT11页；方法学贡献）
 ### T-P2.16 1T random/mommatch 对照 [x]（2026-11-30，1T不可行~2–4TB；fig1c随机梯度0.10→0.21<<预训练0.363；PPT6页；大尺度随机run受共享GPU限，用现有randinit梯度+外推回答）
 ### T-P2.17 结构/random 通道重复测 [x]（2026-12-04，8/8 完成；结构 +0.40±0.60/+2.60±1.41/+4.30±2.05/+3.08±3.13pp，random −4.03±0.28/−2.67±1.16/+3.85±1.11/+5.75±1.45pp；fig8+sec46+discussion 入稿）
-### T-P2.18 300/650 补3训练种子 [~]（2026-12-07：300M s29/s43 与 650M s29 预训练 manifest 均已达标；650M s43 在 29375 运行，约 1.289B/1.900B nt。四 manifest 门+GPU/CPU fallback 校验已复核；finalize_3seed 新增三种子统计自洽、终点 checkpoint 与 PPT 备份/重开验证，s43 完成后自动 p2.18→fig1d+slide19）
+### T-P2.18 300/650 补3训练种子 [~]（2026-12-07：300M s29/s43 与 650M s29 预训练 manifest 均已达标；650M s43 在 29375 运行，约 1.289B/1.900B nt。四 manifest 门+GPU/CPU fallback 校验已复核；finalize_3seed 新增三种子统计自洽、终点 checkpoint 与 PPT 备份/重开验证。**自动链断链登记：远端 probe 由 29874 watcher 自动触发，但本地 finalize 当前无 watcher**——"远端 JSON→本地 finalize_3seed→fig1d+slide19"需人工收口或重建本地 watcher，待用户确认（总表 §9 #1）；产物落共享路径 rna-sc-p2/results/P2_18_3seed/ 使 29375 可读）
 
 ### T-P2.19 求解器v2硬掩码消融 [x]（2026-12-03，test150=0.3776<S2 0.417，损召回→软先验关键；证据 solver_v2_test150.json 自 p2_19_fast.log 恢复；full_test 0.3257 为另一口径不可混用）
 ### T-P2.20 求解器v3提出SOTA [x]（2026-12-03，test150=0.5011；软互补+多层集成+距离先验+阈值DP；fig4d+sec45+PPT11页）
@@ -210,4 +211,32 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 ### T-BACKUP 备份迁移与本地删除 [x]（2026-12-03，服务器等价核验后删本地03目录释放94GB；csv溯源重锚backup_mirror；assert=2既有豁免/黑名单0；规则：新引用一律backup:/project:前缀）
 ### T-PIPELINE 3seed训练接力修复 [x]（2026-12-05，去重s29、650M双种子双机部署、断点续训驱动、p2_17 rmtree修复；删除旧 PID 绑定触发，改 `run_p218_when_ready.sh` 四 manifest 终值门+5次重试，29874 PID 1744356；本地 watcher 继续同步 finalize）
 ### T-EFG efg归档consolidation [~]（2026-12-07：Phase A 120/120；gapfill 147/165 完成，18 个真实缺源待备份盘重新挂载；服务器 63 个同大小候选跨文件名 SHA256 均不匹配。Phase C 未全绿，Phase D 与本地删除继续禁止）
-### T-P2.27 求解器v9 listwise结构化决策 [~]（2026-12-07：预注册+脚本+server2排队runner已完成；同一900/100划分、同一top-10候选池、同一JointMLP，对比pointwise-pool与listwise-pool；等p2.18 validated且GPU显存<15GB自动运行，test150只评估一次；冻结输出后分析watcher自动做配对bootstrap与分层误差归因）
+### T-P2.27 求解器v9 listwise结构化决策 [x] v2已完成（2026-12-09，pass=FALSE）：**listwise 未胜 pointwise**（Δ_lp −0.0106 CI[−0.0266,+0.0040]，种子胜 1/3，十闸五败）；listwise 胜 v8（Δ_lv8 +0.0213 CI[+0.0053,+0.0375]）但**cross-fit pointwise 臂最强**（test150 均值 F1 0.5987±0.0275，3 种子，> v8 0.5668）→ 新 SOTA 候选，须独立预注册验证（P2.31）后方可主张，本轮不更新 SOTA/PPT。**[P2.31 修正，2026-12-09]** 机制读数"增益来自 cross-fitting 去偏"**已被 P2.31 2×2 析因否证**（Δ_pool=−0.008 CI 跨 0；in-sample 同配方重训同样 ~0.61）；真正稳健增益是**求解器收敛训练配方**（v9 MAX_EPOCHS=60/patience 早停训到收敛 vs v7/v8 较早停），四臂均 ~0.60–0.61>v8，最佳 B insample_ext 0.6117±0.0105。回扣 P2.25"瓶颈在决策层"与"供给×读出"主题：读出墙有一部分是求解决策头训练不足（非 cross-fit）。详见总表 §4.2、current_progress §3.30。五产物 sha256 本地==远端共享路径；分析报告 623 校验全过，已纠正"全池直出 F1 误标 Oracle"与 macro/micro 召回口径（macro eligible recall 0.8929/Oracle 0.9303 与 P2.25 逐位吻合）。结果 `results/P2_27_solver_v9_v2/`；总表 §2.2。（历史：2026-12-08 修订预注册 v2 已冻结、脚本在位、**本地 smoke 通过**，已在 29874 运行；远端暂无最终科学结果，不得写成完成或 SOTA。v2 要点：train900 top-10 池 **3-fold cross-fitting**（fold=idx%3，每折老师用其余 600 条按 v7 配方训 6 epochs、种子 2710+k、不触 val/test），val/test 池用冻结 full v7；两臂同跳过集合并落盘计数；**3 初始化种子 {2701,2702,2703}** 严格配对；v8 式 validation-only 校准，**温度网格扩展 {0.25,0.5,0.75,1.0,1.5,2.0,4.0,8.0}** 并报边界命中；**复用 P2.28 hidden_cache**（只读，encoder sha256 三方校验）；6 模型 freeze 后 test150 每模型恰评一次；pass 六条含 **Δ_lp/Δ_lv8 paired sequence-bootstrap CI 下界>0**、对 pointwise/v8 均≥+0.01、precision/recall≥对照−0.02、≥2/3 种子占优；v8 参照读 P2.28 冻结 predictions 不重评。预注册 `补证_P2_20261125/prereg/P2_27_solver_v9_listwise_v2.md`、脚本 `staging/p2_27_solver_v9_listwise_v2.py`；smoke 含四道 fail-closed 闸自检；**预期输出 `results/P2_27_solver_v9_v2/`**（solver_v9_listwise_v2.json/predictions.jsonl/teacher_fold{0,1,2}.pt/6 学生 ckpt/candidate_pools.json/freeze_manifest.json/provenance.json）。2026-12-07 九项审计问题见总表 §2.1（历史，已逐项修订）；旧 runner PID 2767227/watcher PID 2768690 已停止，v2 远端 runner 已部署（Python PID 3325402）。详见总表 §2）
+
+### T-P2.28 统一solver benchmark与消融 [x]（**已完成并验证**：2026-12-08 29874 正式运行完成，S1 erratum 确定性纠正，独立校验全门 PASS；GitHub 已推送（115445b））
+- 审计发现：既有阶梯口径不齐——S0/S1 在全测试集、S2/S4 在 te[:200]、v3/v7/v8 在 test150；S2 0.417 未在 test150 重跑；v3"距离先验"不是相对 S2 的差分组件（S2 已含学习距离嵌入）；v3 阈值扫描几乎无增益；缺 v3 去软互补/去集成等同 test150 消融；fig4d 把 ~0.64 paired-position F1 与 pair-F1 同轴、三种 Oracle 混用。
+- 预注册/脚本：`补证_P2_20261125/prereg/P2_28_solver_benchmark.md`（已冻结，镜像 `backup_mirror/code_git_p228_sync/p2/20261208/` 逐字一致；含 2026-12-08 S1 erratum 节）；脚本 `补证_P2_20261125/staging/p2_28_solver_benchmark.py`，runner `backup_mirror/code_git_p228_sync/p2/20261208/run_p2_28.sh`；S1 纠正 `staging/p2_28_correct_s1.py`；校验报告 `staging/p2_28_report.py`。
+- 冻结协议：**11 臂**（S0/S1/S2/v2/v3_full/v3−softcomp/v3−multilayer_L15/v3−distance/v3−threshold0/v7冻结/v8冻结，以预注册为准，不含 S4）；bpRNA seed17 **900 train/100 validation/test150**；新训练臂同种子 2801、3 epochs，**validation 选 best epoch 与阈值**；v7/v8 加载既有冻结参数不重训；**全臂冻结（freeze_manifest.json）后 test150 只评一次**，summary 已存在拒绝重跑，cache/freeze manifest 不匹配即失败；v7 复现偏差 >0.01 整体失败。pair-F1+precision/recall+sequence-bootstrap CI。
+- smoke：**本地、29874、GitHub 干净克隆三处均通过**（含三道 fail-closed 闸自检）。
+- 运行与产物：2026-12-08 29874 启动（PID 3171720）并完成；日志 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/logs/p2_28_solver_benchmark.log`；远端输出经 sha256 核验拉回本地 `补证_P2_20261125/results/P2_28_solver_benchmark/`（`p2_28_summary.csv`、`summary.json`、`provenance.json`、`predictions.jsonl`、`freeze_manifest.json`、`p2_28_report.md`）。
+- **结果（test150 pair-F1，可部署排名）**：v8 **.566825** 第一 > v7 .547111 第二 > v3_full .535125 第三 ≈ S2 .534937（v3−threshold0 .535125、v3−softcomp .534937 并列其间）> v3−distance .521983 > v3−multilayer_L15 .465502 > S1 .376818（纠正后）> v2 .294571；S0 .031726 构造下界、Oracle=1 构造上界，均不入排名。**消融（vs v3_full）**：−multilayer Δ−.0696 CI[−.0938,−.0440]（唯一大而稳健成分）；−distance Δ−.0131 CI[−.0291,+.0032] 跨 0 未确立；−softcomp Δ−.0002≈0 且 S2≡v3−softcomp（逐序列一致）；−threshold0 Δ+0.0000≈0。组件归因修正：早期 v3−S2 +0.084 系异构协议差，不得归因软互补/阈值；校准兑现处在 v8 决策层（+0.0197 vs v7）。
+- **S1 erratum**：原 greedy 缺 `j-i>=4` 合法距离 mask→98 非法对；用冻结 checkpoint/cache 确定性重解码纠正为 **.376818**（原 .373550），**未重训、阈值 1.0 不变**，其余 10 臂逐字节不变；`pre_s1_correction` 三件原始备份+全套 sha256/provenance 齐全（provenance.s1_correction）。
+- **独立校验**：`p2_28_report.md` 只消费冻结产物，fail-closed 全门 PASS（协议旗标、11 臂×150 序列、逐行指标重算、v8 pred⊆K10、freeze/provenance 哈希一致、S2≡v3−softcomp、v7 复现 Δ−0.0001≤0.01）。
+- **呈现与断言（另行完成的呈现轮）**：PPT `交接文档/规模的两道门_组会汇报_20261127.pptx` 第11页已更新（备份 `_before_p228_20261208_155228.pptx`）；论文 sec45_q5.md+numbers.csv、sec5_discussion.md、DRAFT_v2、SOLVER_MECHANISM_20261203.md 已更新；fig4d benchmark 图 `figs_v6/fig4d_solver_benchmark.{png,pdf}`+numbers.csv 已生成；assert 门重跑 708/710 pass、P2.28 相关 20/20 pass（2 fail 为既有遗留 R0430/R0572，与 P2.28 无关）。
+- 【意义】求解器阶梯与机制归因已可审计。【验收】全阶梯同切分同口径+消融差分表+断言登记——**已兑现（2026-12-08）**。边界：冻结 650M s17 表征+test150 协议内比较，**不是通用 SOTA**；当前提出求解器仍是 v8。**GitHub 已推送（115445b）**。详见总表 §3/§3.1。
+
+### T-P2.29 条件性DP-margin/forward-COV重打分 [ ]（计划未授权，条件触发；2026-12-07 登记）
+- 触发条件：修订版 v9 通过，或 T-P2.28 确认剩余 gap 在匹配/评分层；在独立 validation 上预注册后执行，不得用 test150 反复试错。
+- 输入：v9 hidden_cache（补编码器 hash 后）+P2.25 同口径候选池；对照=v8 与修订版 v9 胜者。详见总表 §4。
+
+### T-Q2-RAND Q2 random multiseed（650M/1.2B/2.5B×{17,29,43}）[ ]（已排队，预注册已冻结；2026-12-07 登记）
+- 预注册 `prereg/Q2_random_multiseed.md`（2026-12-06）、脚本 `staging/q2_random_multiseed.py` 在位；等 GPU 空闲与执行授权（29874）。
+- 判据：每规模三种子均值 t(2) 95% CI vs 同 runner 重跑的 pretrained 650M s17 参考；CI 上界≤参考=未超过，跨参考=不确定，下界>参考=撤回"预训练不可替代"强表述。结果不得与原始 split 1M–100M 主曲线混合。详见总表 §5。
+
+### T-RECIP Reciprocal zero-repro [ ]（已排队，仅零点复现；adapter 训练臂未授权；2026-12-07 登记）
+- `Reciprocal_RNA_LM_20261207/PREREG.md` v1 + `remote_zero_repro.py`/`run_zero_when_ready.sh` 在位；零点=冻结 650M s17 在独立代码库复现 v7/v8/P2.25 口径（K10 池、哈希落盘）。
+- 判据：零点在冻结容差内复现且哈希一致→通过，训练臂方可进入预注册确认；不一致→停止全线先修协议。详见总表 §6。
+
+### T-P2.30 balanced/meanpool 2×2探针析因 [ ]（可选，计划未授权，需新预注册；2026-12-07 登记）
+- 背景纠正：PPT 结果2图a 的两条线是**同一批 s17 模型的两种探针协议**（输入均为非 pad token 均值池化），Balanced=类别加权 logistic（截断逆频率 cap10、全批 Adam lr0.05 200 步），**不是重采样**；Mean-pool=自然频率无加权、小批 AdamW。Δ 差是捆绑协议效应，不可单归因类别加权。
+- 设计草案：类别加权{无,cap10逆频率}×优化协议{全批Adam,小批AdamW}析因，同表征同切分≥3 probe 种子；不做则图a 仅保留文字口径修正（写作轮）。详见总表 §7。

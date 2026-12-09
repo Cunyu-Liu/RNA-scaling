@@ -192,7 +192,7 @@ def analyze(out_dir, v9_dir, p28_dir):
         raise SystemExit(2)
     (out_dir / "p2_31_report.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
     write_md(out_dir / "p2_31_report.md", report, summary)
-    print(json.dumps({"status": "PASS", "n_checks": len(checks.items()), "pass": passed,
+    print(json.dumps({"status": "PASS", "n_checks": len(checks.items), "pass": passed,
                       "D_f1": D_f1, "delta_pool": paired["delta_pool"]["mean_delta"],
                       "delta_grid": paired["delta_grid"]["mean_delta"]}, ensure_ascii=False))
     return report
