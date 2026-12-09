@@ -29,3 +29,10 @@ P2.17 random budget effect 100M,-2.67 pp,project:补证_P2_20261125/results/P2_1
 P2.17 structure budget effect 100M,+2.60 pp,project:补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.100M.struct_delta_pp_mean,5 probe seeds; pairing channel benefits from exposure
 P2.17 structure budget effect 300M,+4.30 pp,project:补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.300M.struct_delta_pp_mean,5 probe seeds; pairing channel benefits from exposure
 P2.17 structure budget effect 650M,+3.08 pp,project:补证_P2_20261125/results/P2_17_struct_random_remeasure/struct_random_remeasure.json:budget_deltas.650M.struct_delta_pp_mean,5 probe seeds; pairing channel benefits from exposure
+P2.27 listwise-minus-pointwise delta,-0.0106,补证_P2_20261125/results/P2_27_solver_v9_v2/solver_v9_listwise_v2.json:paired_bootstrap_test150.seed_mean.listwise_minus_pointwise.mean_delta,listwise does not beat pointwise
+P2.31 cross-fit main effect,-0.0080,补证_P2_20261125/results/P2_31_crossfit_attribution/summary.json:paired_bootstrap_test150.delta_pool.mean_delta,cross-fit hypothesis falsified; CI crosses zero
+P2.32 pool-aware test150 F1,0.6117,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.poolaware.f1.mean,v10 protocol-internal SOTA; 3-seed mean
+P2.32 mined-neg test150 F1,0.5576,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.minedneg.f1.mean,mined-negative objective arm
+P2.32 objective effect,0.0541,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_obj.mean_delta,pool-aware minus mined-neg causal effect
+P2.32 objective effect CI lower,0.0396,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_obj.ci95[0],lower bound > 0
+P2.32 objective effect CI upper,0.0699,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_obj.ci95[1],sequence-bootstrap 95% CI upper

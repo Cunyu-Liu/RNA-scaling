@@ -165,3 +165,43 @@ P2.25 K=50 actual v7 armB F1,0.5471,补证_P2_20261125/results/P2_25_candidate_r
 P2.25 K=all eligible candidate recall,0.9933,补证_P2_20261125/results/P2_25_candidate_recall/candidate_recall.json:results[5].candidate_recall_eligible,top-K per-position union; legal distance >=4; test150
 P2.25 K=all candidate-set oracle F1,0.9933,补证_P2_20261125/results/P2_25_candidate_recall/candidate_recall.json:results[5].candidate_set_oracle_f1_eligible,perfect selection within candidate pool; eligible pairs; test150
 P2.25 K=all actual v7 armB F1,0.5471,补证_P2_20261125/results/P2_25_candidate_recall/candidate_recall.json:results[5].actual_v7_armB_f1,frozen v7 Nussinov readout; test150
+P2.28 unified split,900/100/150,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:split,"seed-17 split; same for all arms; new arms share init seed and 3 epochs; validation-only selection; test evaluated once"
+P2.28 S0 linear pair-F1,0.0317,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.S0_linear_position_probe.test150.f1,constructive lower bound; crossings allowed; not deployable; test150
+P2.28 v2 hard-mask pair-F1,0.2946,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v2_xattn_hardcomp_DP.test150.f1,unified protocol retrain; hard complementarity mask recall loss; test150
+P2.28 S1 bilinear greedy pair-F1,0.3768,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.S1_bilinear_greedy.test150.f1,unified protocol retrain; test150
+P2.28 v3 minus multilayer pair-F1,0.4655,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v3_minus_multilayer_L15.test150.f1,L15-only ablation; test150
+P2.28 v3 minus distance pair-F1,0.5220,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v3_minus_distance.test150.f1,distance-prior ablation; test150
+P2.28 S2 bilinear DP pair-F1,0.5349,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.S2_bilinear_DP.test150.f1,unified protocol retrain; identical by construction to v3_minus_softcomp; test150
+P2.28 v3 minus softcomp pair-F1,0.5349,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v3_minus_softcomp.test150.f1,per-sequence predictions identical to S2; test150
+P2.28 v3 full pair-F1,0.5351,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v3_full.test150.f1,unified protocol retrain; supersedes exploratory 0.501 for cross-arm comparison; test150
+P2.28 v3 minus threshold0 pair-F1,0.5351,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v3_minus_threshold0.test150.f1,forced threshold 0; same test F1 as v3_full; test150
+P2.28 v7 frozen pair-F1,0.5471,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v7_jointmlp_armB_frozen.test150.f1,frozen reuse of P2.24 armB; reproduction gate passed; test150
+P2.28 v8 frozen K10 pair-F1,0.5668,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v8_calibrated_frozen.test150.f1,frozen reuse of P2.26 calibration; proposed solver; test150
+P2.28 v8 precision/recall,0.5481/0.6316,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v8_calibrated_frozen.test150.precision and arms.v8_calibrated_frozen.test150.recall,proposed solver; test150
+P2.28 v8 delta vs v7,+0.0197,补证_P2_20261125/results/P2_28_solver_benchmark/summary.json:arms.v8_calibrated_frozen.test150.f1 and arms.v7_jointmlp_armB_frozen.test150.f1,0.5668250314-0.5471108487=0.0197; decision-calibration gain
+P2.28 softcomp ablation delta,−0.0002,补证_P2_20261125/results/P2_28_solver_benchmark/p2_28_report.md,paired per-sequence delta vs v3_full; soft bonus contribution approximately zero
+P2.28 threshold0 ablation delta,+0.0000,补证_P2_20261125/results/P2_28_solver_benchmark/p2_28_report.md,paired per-sequence delta vs v3_full; within-v3 threshold tuning contribution zero
+P2.28 multilayer ablation delta,−0.0696,补证_P2_20261125/results/P2_28_solver_benchmark/p2_28_report.md,paired per-sequence delta vs v3_full; L15-only loses 0.0696; robust information-access component
+P2.28 multilayer ablation CI,−0.0938/−0.0440,补证_P2_20261125/results/P2_28_solver_benchmark/p2_28_report.md,95% bootstrap CI of paired delta; excludes zero
+P2.28 distance ablation delta,−0.0131,补证_P2_20261125/results/P2_28_solver_benchmark/p2_28_report.md,paired per-sequence delta vs v3_full; contribution not established
+P2.28 distance ablation CI,−0.0291/+0.0032,补证_P2_20261125/results/P2_28_solver_benchmark/p2_28_report.md,95% bootstrap CI of paired delta; crosses zero
+P2.27 v2 listwise-minus-pointwise delta,-0.0106,补证_P2_20261125/results/P2_27_solver_v9_v2/solver_v9_listwise_v2.json:paired_bootstrap_test150.seed_mean.listwise_minus_pointwise.mean_delta,listwise does not beat pointwise; seed-mean paired delta
+P2.27 v2 delta_lp CI lower,-0.0266,补证_P2_20261125/results/P2_27_solver_v9_v2/solver_v9_listwise_v2.json:paired_bootstrap_test150.seed_mean.listwise_minus_pointwise.ci95[0],sequence-bootstrap 95% CI lower
+P2.27 v2 delta_lp CI upper,0.0040,补证_P2_20261125/results/P2_27_solver_v9_v2/solver_v9_listwise_v2.json:paired_bootstrap_test150.seed_mean.listwise_minus_pointwise.ci95[1],sequence-bootstrap 95% CI upper; crosses zero
+P2.31 cross-fit main effect,-0.0080,补证_P2_20261125/results/P2_31_crossfit_attribution/summary.json:paired_bootstrap_test150.delta_pool.mean_delta,2x2 factorial cross-fit main effect; falsified
+P2.31 delta_pool CI lower,-0.0179,补证_P2_20261125/results/P2_31_crossfit_attribution/summary.json:paired_bootstrap_test150.delta_pool.ci95[0],crosses zero
+P2.31 delta_pool CI upper,0.0017,补证_P2_20261125/results/P2_31_crossfit_attribution/summary.json:paired_bootstrap_test150.delta_pool.ci95[1],crosses zero
+P2.31 grid main effect,-0.0021,补证_P2_20261125/results/P2_31_crossfit_attribution/summary.json:paired_bootstrap_test150.delta_grid.mean_delta,grid main effect; crosses zero
+P2.32 mined-neg test150 F1,0.5576,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.minedneg.f1.mean,mined-neg objective arm; 3-seed mean
+P2.32 mined-neg test150 F1 SD,0.0245,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.minedneg.f1.sd,sample SD ddof=1
+P2.32 pool-aware test150 F1,0.6117,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.poolaware.f1.mean,pool-aware objective arm v10; 3-seed mean; protocol-internal SOTA
+P2.32 pool-aware test150 F1 SD,0.0105,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.poolaware.f1.sd,sample SD ddof=1
+P2.32 pool-aware precision,0.6005,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.poolaware.precision.mean,v10 precision
+P2.32 pool-aware recall,0.6681,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:aggregate_test150.poolaware.recall.mean,v10 recall
+P2.32 objective effect delta_obj,0.0541,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_obj.mean_delta,pool-aware minus mined-neg; causal objective effect
+P2.32 delta_obj CI lower,0.0396,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_obj.ci95[0],lower bound > 0
+P2.32 delta_obj CI upper,0.0699,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_obj.ci95[1],sequence-bootstrap 95% CI upper
+P2.32 delta_Pv8,0.0449,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_Pv8.mean_delta,pool-aware minus v8
+P2.32 delta_Pv8 CI lower,0.0289,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_Pv8.ci95[0],lower bound > 0
+P2.32 delta_Pv8 CI upper,0.0621,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_Pv8.ci95[1],sequence-bootstrap 95% CI upper
+P2.32 independent integrity checks,937,补证_P2_20261125/results/P2_32_objective_attribution/p2_32_report.json:n_checks,independent verifier check count; all pass
