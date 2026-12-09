@@ -29,7 +29,9 @@ def read_manifest(run_dir):
         raise RuntimeError(f"missing manifest: {p}")
     m = json.loads(p.read_text())
     final_nt = int(m.get("final_nt") or 0)
-    if m.get("status") != "DONE" or m.get("stop_reason") != "budget":
+    # s17 历史 run 以 stop_reason=None + final_nt=2.0B 记录（P3_1 §4 iso-budget 修订前约定）；
+    # iso-budget 由 final_nt>=BUDGET_NT 与 >=1.9B 终验证点保证，recover run 仍要求 'budget'。
+    if m.get("status") != "DONE" or m.get("stop_reason") not in ("budget", None):
         raise RuntimeError(f"run not budget-complete: {p}")
     if final_nt < BUDGET_NT:
         raise RuntimeError(f"final_nt below budget: {p} -> {final_nt}")
@@ -61,6 +63,7 @@ def probe_run(run_dir):
     return best, {
         "run_dir": str(run_dir),
         "manifest_final_nt": int(manifest["final_nt"]),
+        "manifest_stop_reason": manifest.get("stop_reason"),
         "terminal_validation_nt": int(terminal_val["nt"]),
         "checkpoint_nt": int(ck.get("nt") or 0),
     }

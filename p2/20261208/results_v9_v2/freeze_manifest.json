@@ -1,0 +1,157 @@
+{
+ "protocol": "P2.27-v2",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "teacher": {
+  "base_seed": 2710,
+  "epochs": 6,
+  "folds": 3,
+  "checkpoints": {
+   "fold0": "17727e48d6624dc473f32c010116518f1c46e503af9315aec322ce4b5e0020ee",
+   "fold1": "5894cf6097dcfe2117288e65f5892b85c1d8c28b65470e0b83d63660fd6cd9cc",
+   "fold2": "a17b50ed753b33c4dd089550549b9ef691925c95cc2091f797d0f006114d22fa"
+  }
+ },
+ "temperature_grid": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "threshold_grid": [
+  -1.0,
+  -0.5,
+  0.0,
+  0.5,
+  1.0,
+  1.5,
+  2.0
+ ],
+ "splits": {
+  "train": "54e7047c5e84a274df413c6188080fe3527c37d94dd8de4d40f219adf632c658",
+  "val": "86f27984e662012ef557c35b3c74a112f8eb3918aa06e9c151705cd80ad14d9c",
+  "test": "0752827ccdea8030cadd24040898cf1fc8c504c1ac0fc47f113dfae82d4e5c9c"
+ },
+ "pool_signatures": {
+  "train": "9b55c67c9e45484de5c94bc5bef14924f22800d4e500142a459b23bd7275d7d7",
+  "val": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+  "test": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78"
+ },
+ "models": {
+  "pointwise_pool_seed2701": {
+   "best_epoch": 11,
+   "best_val_loss": 0.08476549331383894,
+   "selected_params": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     0.0,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "checkpoint_sha256": "d41b98b7ffe31e59ea298ff9b47a3c3861800e4468ac133f71cf0e35e3f9c203"
+  },
+  "listwise_pool_v9_seed2701": {
+   "best_epoch": 6,
+   "best_val_loss": 5.785540741317126,
+   "selected_params": {
+    "temperature": 1.0,
+    "length_thresholds": [
+     2.0,
+     -1.0,
+     0.5
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "checkpoint_sha256": "76150e4882da975482bef73862ca5255d6a7515b02ea56405dbd1dd98c1aa217"
+  },
+  "pointwise_pool_seed2702": {
+   "best_epoch": 11,
+   "best_val_loss": 0.08544429336503452,
+   "selected_params": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     -0.5,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "checkpoint_sha256": "1adba6bbb037374298daf8ae85824826b6126c909ca40932b0444fefe4057ed5"
+  },
+  "listwise_pool_v9_seed2702": {
+   "best_epoch": 8,
+   "best_val_loss": 5.75347977633379,
+   "selected_params": {
+    "temperature": 0.75,
+    "length_thresholds": [
+     0.5,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     1.5,
+     0.0,
+     0.0
+    ]
+   },
+   "checkpoint_sha256": "d37c30cee0cdca3294b8f2184b21a1a8e66ee0d993b5f4a120551e6aec120592"
+  },
+  "pointwise_pool_seed2703": {
+   "best_epoch": 11,
+   "best_val_loss": 0.08521097144872254,
+   "selected_params": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     -0.5,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "checkpoint_sha256": "70553bf4b8a691cfc770694a8614be13d1cf96ca8d849b2d64bd1231ff653f31"
+  },
+  "listwise_pool_v9_seed2703": {
+   "best_epoch": 10,
+   "best_val_loss": 5.725788195522464,
+   "selected_params": {
+    "temperature": 1.5,
+    "length_thresholds": [
+     1.5,
+     -1.0,
+     -0.5
+    ],
+    "distance_offsets": [
+     0.5,
+     -0.5,
+     0.0
+    ]
+   },
+   "checkpoint_sha256": "52e7a464ae8c0fa4604c064e7e20dc07d55fcf7e6631c588cf58a43c7a1d1f58"
+  }
+ }
+}
