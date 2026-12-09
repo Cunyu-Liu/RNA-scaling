@@ -102,6 +102,10 @@ def analyze(out_dir, v9_dir, p28_dir):
                 n_test = len(g)
     # cross-arm ids/true consistency + per-row prf
     base = groups[(ARMS[0], SEEDS[0])]
+    n_test = len(base)
+    if n_test != 150:
+        print(json.dumps({"status": "FAIL", "reason": f"expected test150, got {n_test} (smoke or incomplete output refused)"}, ensure_ascii=False))
+        raise SystemExit(2)
     for arm in ARMS:
         for seed in SEEDS:
             for idx, r in groups[(arm, seed)].items():
