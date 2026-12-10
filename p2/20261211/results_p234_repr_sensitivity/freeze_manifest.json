@@ -1,0 +1,185 @@
+{
+ "protocol": "P2.34",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "avg4",
+  "l15",
+  "l27"
+ ],
+ "reps": {
+  "avg4": [
+   9,
+   14,
+   18,
+   27
+  ],
+  "l15": [
+   15
+  ],
+  "l27": [
+   27
+  ]
+ },
+ "objective": "pool-aware pointwise",
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "pool_signatures": {
+  "avg4": {
+   "train": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+   "val": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+   "test": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78"
+  },
+  "l15": {
+   "train": "884a0ca3b513dff4a1c8be552ec8b27607135bbda3ef150faf94854ec61282f6",
+   "val": "e3c2e01fb2d731f7e0bce729bb6f42a6d65b3c4ee3c570ac31652c67b0bed749",
+   "test": "cc1cc879126a26b71a553926475667f9b48c0428d3c9975dba6d7b4a9fe8cbba"
+  },
+  "l27": {
+   "train": "5bbf7ff463defa864439bd5805779f6f0cc6d8353984b5d563abed0ae80a8551",
+   "val": "06ad63c42476202e99d97f327f4ec4339b52e2f23a8c0eba84b39786ff45bb1b",
+   "test": "2d0aaa8da8018044f4b7178d9663e9d8df3cbfbeba1e6fffabd73627a6ae7da3"
+  }
+ },
+ "calibration": {
+  "avg4_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "avg4_seed2702": {
+   "temperature": 8.0,
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "avg4_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "l15_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "l15_seed2702": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "l15_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "l27_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "l27_seed2702": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "l27_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -0.5,
+    -0.5
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "checkpoints": {
+  "avg4_seed2701": "e6781f2a8c9e0b33ce64e08785527e98886d1dda8d7f92fc229c41840648aed3",
+  "avg4_seed2702": "95b69bdcf4bb92bdc0b51e150ea2357857711a86dafbc515502c2aaad21bcb02",
+  "avg4_seed2703": "6426db8b2bde44f80329474670f40d444e897eb1e81d05d85b65573fa6ad7098",
+  "l15_seed2701": "3ee70d2fe3f1b138451f1722f40c47f28534b54a7c200706e872e8a9823fb024",
+  "l15_seed2702": "9e6e9c85f135735d2a2e9b86ab25e266ab441e4b0fa4e773a2879b029eadf580",
+  "l15_seed2703": "68371dcbd4cdcf6c736f0e01e6b713d9a370f25bf01bcebad5e3af6391ebddbf",
+  "l27_seed2701": "1161c531f20dda13274bddc0738178f88b1c4cb5847e2e6d190ebaef9a38ec29",
+  "l27_seed2702": "9e1bf3f7d26ebb99787e4ecda5b370121b2e3d44bc5baf26018f738e567e064e",
+  "l27_seed2703": "af8347a055a04e84cd919b38f15289b32717bc173912dd80aa6dba07450e702d"
+ }
+}

@@ -11,3 +11,6 @@ P2.30 300M class-weighting main effect,+0.0248,project:补证_P2_20261125/result
 P2.30 300M optimizer main effect,+0.0231,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.300M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting
 P2.30 650M class-weighting main effect,-0.0002,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.650M.main_effect_class_weighting,recovered cohort; cap10-none averaged over optimizer
 P2.30 650M optimizer main effect,-0.0163,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.650M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting
+P2.34 avg4 test150 F1 mean,0.6117,project:补证_P2_20261125/results/P2_34_repr_sensitivity/summary.json:aggregate_test150.avg4.f1.mean,3 seeds; fixed pool-aware objective
+P2.34 l15 test150 F1 mean,0.5487,project:补证_P2_20261125/results/P2_34_repr_sensitivity/summary.json:aggregate_test150.l15.f1.mean,3 seeds; fixed pool-aware objective
+P2.34 l27 test150 F1 mean,0.6050,project:补证_P2_20261125/results/P2_34_repr_sensitivity/summary.json:aggregate_test150.l27.f1.mean,3 seeds; fixed pool-aware objective
