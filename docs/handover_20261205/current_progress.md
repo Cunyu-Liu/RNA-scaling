@@ -526,3 +526,10 @@
 - NMI 主文稿精修至 ~3220 词（≥3200 合同下限），Fig.1–6 各引用一次，摘要 150 词。
 - T-P2.29 forward-COV 条件重打分预注册 `prereg/P2_29_cov_rerank.md` 冻结（攻 v10 剩余 oracle gap：COV 前向配对特征作条件重打分，A=v10 vs B=v10+COV，3 种子配对 CI）；排队待 P2.34/P2.30 释放 GPU（COV 逐候选对前向开销大）。
 - 增强批 5 项状态：Reciprocal 零点 PASS；P2.34/P2.30/P2.35 运行中；P2.29 预注册冻结排队。Reciprocal adapter 训练臂待授权。
+
+## 3.45 T-P2.29 COV 重打分脚本就绪 + smoke 通过 + 排队（2026-12-11）
+- **脚本** `staging/p2_29_cov_rerank.py`：冻结 v10 pool-aware JointMLP（P2.32 P 臂 seed2701）+avg4+seed17 划分+top-10 池；A=v10+静态互补 bonus（v8 冻结参数），B=v10+forward-COV bonus（遮蔽 i 读 j 取互补碱基前向概率，仅候选池对计算，batch=8 防 OOM）；validation-only 拟合混合权重 λ∈{0,.25,.5,.75,1}+扩展网格校准；冻结后 test150 每臂恰评一次；Δ_B−A 配对 CI。
+- **排障**：global DRAWS 声明位置；smoke 截断须在 load_p28_hidden 之后（split 签名）；args.out 转 Path；COV 前向 batch=8（原全池一次前向 OOM 5.15GB attention bias）；kept pairs 与 rows 对齐。
+- **smoke 通过**（3 序列 CPU/GPU 走完整管线）：P2_29_DONE A=0.070 B=0.322 Δ+0.252 λ=0.75（小样本仅验证管线，非科学结果）。
+- **排队**：run_p2_29.sh 门控＝P2.34 summary + P2.30 summary 均在位 + 空闲≥10GB（避免与轻实验链抢显存）；拉取 watcher bash-fkm1kapw 在岗。
+- **增强批 5 项全部启动/排队**：Reciprocal 零点 PASS；P2.34/P2.30/P2.35 运行中；P2.29 smoke 通过排队。
