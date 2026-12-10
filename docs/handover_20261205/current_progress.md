@@ -566,3 +566,9 @@
 - **Reciprocal adapter 训练臂预注册** `PREREG_adapter_training.md` 设计稿就绪（零点先决门已过）；**待用户显式授权**后冻结/ smoke/上卡（新方向，轻-中 GPU，29874 泳道）。
 - **NMI 投稿包完成**：主文 3219 词 + 6 图注 + Methods，Q5→v10。
 - **双集群 GPU 占满**：29874（轻实验链+姊妹篇）、29375（Q6 训练+姊妹篇）util 99%。
+
+## 3.52 Q6 长程自治加固（2026-12-11）
+- **幂等驱动** `run_q6fact_idempotent.sh`：跳过已完成 run（manifest final_nt≥budget）、从最新 ckpt --resume-from 续训、8 次重试；同 .q6fact.lock 防双跑。
+- **看门狗** `run_q6fact_watchdog.sh`（PID 5540）：每 5min 检查驱动存活，若 driver  gone 且未全 6 完成→ relaunch 幂等驱动；全 6 完成则退出。
+- **自动 probe** `run_q6fact_autoprobe.sh`：每 10min 检查六 manifest，全 final_nt≥budget + 空闲≥8GB→自动跑 p2_35_probe.py 出 P2_35 summary（训练→probe 全自治）。
+- Q6 30M 细胞现为**全自治长程任务**：训练（nt~206M/1900M 首 run）→看门狗续命→自动 probe→结果落共享路径。即使本会话结束，Q6 仍自主推进至收口。/teams 余 757GB。
