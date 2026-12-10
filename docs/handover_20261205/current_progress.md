@@ -463,3 +463,8 @@
 - **Q4（用户第 4 问）入稿**：sec44 c1Mcs 段新增 Q4→Q6 链接句——10M 时间轴磨蚀不是孤立事件，§4.6 预算干预在 30M 给出同向小尺度负家族响应且有测量重复支持（locked −3.31±2.15 pp 0/10、best-full −5.86±0.91 pp 0/10），100M 探索性负向，结构通道不塌。10M 轨迹是该尺度/通道依赖曝光效应的**时间分辨实例**；不能泛化的是"普遍训练后期磨蚀定律"，10M 终值谷本身仅三种子均值级（2/3 负）。assert 门 756 行/2 既有豁免/黑名单 0/10 未覆盖组全为章节编号类（新增 §4.6 交叉引用 1 组，无实验数值）。
 - **T-P2.33 部署**：`staging/p2_33_depth_profiles.py`（复用 P2.18 协议，逐层行全存；**fail-closed 一致性闸**：重算 best-layer/F1 必须与 P2.18 逐位一致；argmax 比较逻辑与 P2.18 完全相同；本地先写+重试+断点续跑）。本地/远端 md5 一致（62b9b43b…）、py_compile 过。runner `run_p2_33_after_q2.sh`（PID 4158900）门控：Q2 进程退出 + summary.json 存在 + 空闲显存≥12GB 后自动运行。产物 `results/P2_33_depth_profiles/`。
 - **Q2 进度**：2.5B s17 完成（0.2322@L11，复现 P2.16 锚点），s29 在跑；剩 s43 + pretrained 参考。
+
+## 3.34 Q6 PPT layer-lock 口径入页 + Q2 finalizer 就绪（2026-12-10）
+- **PPT 第13页（Q6 整合）panel (a) 更新**：补 layer-lock 重分析口径（selection/locked 两半同索引）——30M −3.31±2.15(0/10) 负稳健、100M −2.46±3.90 探索性、300M locked +4.79(10/10) 而 best-full≈0→层选择敏感、650M +3.60±3.58(9/10) CI 跨零；明确"300M 方向部分为读出可及性变化，非纯供给效应"。与 sec46 双口径一致。改前备份 `_before_q6layerlock_20261210_172703.pptx`；字体 12.5 雅黑防溢出；LibreOffice 重渲染 19 页 PDF，pdftotext 第13页核验 layer-lock/读出可及性/−3.31 均在位。
+- **finalize_q2.py 就绪**（fail-closed）：校验 summary/provenance/arms 齐全、status=validated、cpu_fallback_count=0、协议字段（recovered/20000/4000/17+layer/max family-test）、10 臂齐全、逐规模 mean/SD/t(2)CI 从 arms 重算与 summary 一致；更新 PPT 第18页 Q2 三种子表+判据+同 runner 参考；改前备份+重开验证。待 Q2 产物拉回后运行。
+- **Q2 进度**：2.5B s43 在跑（剩 s43 + pretrained 参考）；P2.33 watcher 在岗等 Q2 summary。
