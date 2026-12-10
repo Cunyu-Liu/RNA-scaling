@@ -2,7 +2,7 @@
 
 ## 输入与规则
 
-- 组装稿：`论文重写_P1_20261125/DRAFT_v2_20261125.md`（SHA256 `2926a8c4b8dc3758bde02f03ace15735e6865211e62c4df56b9a0e19fafa024f`）。
+- 组装稿：`论文重写_P1_20261125/DRAFT_v2_20261125.md`（SHA256 `75df7a9a9d47fe106759a136ed83dd90c8aa1ee974c8afb06fb5ae41706622fe`）。
 - 溯源表：`sections/*_numbers.csv` 共 756 行、14 份；空表也计入。
 - 权威源：只读备份 evidence/eval、项目 P0 对账表与已登记文本/代码行段。P2 汇总未被这些表直接引用时不另行推断数值。
 - 容差：按正文/登记显示精度采用半单位舍入区间（如三位小数 ±0.0005）；pp、百分数、B/M/k 单位显式换算。派生值只有在公式操作数也能落到声明 evidence 时才通过。
@@ -11,9 +11,9 @@
 ## 总结
 
 - 溯源断言：**754/756 pass**，2 fail；其中 703 行使用显示舍入，41 行使用派生重算。
-- 正文数字覆盖率（出现次数）：**2106/2117 = 99.48%**。
-- 正文数字覆盖率（本节唯一字面量）：**1064/1073 = 99.16%**。
-- 未覆盖：9 组；真错误：2 条；黑名单违禁命中：**0**。
+- 正文数字覆盖率（出现次数）：**2118/2130 = 99.44%**。
+- 正文数字覆盖率（本节唯一字面量）：**1069/1079 = 99.07%**。
+- 未覆盖：10 组；真错误：2 条；黑名单违禁命中：**0**。
 - 未覆盖项分类：13 组章节编号、2 组旧稿行号定位（L598/L622）；无实验结果数值。
 - 旧值 provenance 豁免：3 处（仅记录，不当作违禁）。
 
@@ -40,7 +40,8 @@
 | U0006 | sec42_q2 | `4.2` | 148 | ### 4.2 Is the gain real? Learned weights outperform architectural and weight-statistic controls |
 | U0007 | sec42_q2 | `4.6` | 142 | Readout depth also fails to follow a monotone deepening trend. Under the original-split protocol, the best-layer relative depth reaches 0.957 at 300M and then falls to 0.296 at 650 |
 | U0008 | sec43_q3 | `4.2` | 178 | This section asks how much the learned-weight advantage established in Section 4.2 is worth when evaluation requires generalization to held-out families. The decisive experiments a |
-| U0009 | sec46_q6 | `4.6` | 349 | ### 4.6 What determines knowledge supply? Corpus composition, budget position, and scale |
+| U0009 | sec44_q4 | `4.6` | 231 | The c1Mcs arm separates exposure duration from epoch count within this comparison. At 2.22 epochs, it reproduces the rise and decline: macro-F1 peaks at 0.2437 at 0.5B nt, falls to |
+| U0010 | sec46_q6 | `4.6` | 349 | ### 4.6 What determines knowledge supply? Corpus composition, budget position, and scale |
 
 ## 黑名单检索门
 
