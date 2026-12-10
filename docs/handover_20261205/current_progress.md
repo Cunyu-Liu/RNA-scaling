@@ -516,3 +516,8 @@
 - **预注册** `prereg/P2_35_Q6_trainseed_factorial.md` 冻结：5.9B−2B 按训练种子配对差值 3 种子 mean±SD+逐种子符号；recovered cohort 不与原始 split 合并；30M 完成后扩展 100M/300M/650M（2B 三种子已有，补 5.9B）。Q6-A 语料配方训练种子级需 replica corpus parquet（当前路径缺，另备）。
 - **算力现实**：30M 2B 单 run 数小时级、5.9B ~3×；6 run 顺序约 1–2 天（30M 快于 300M/650M）。这是 GPU 占满主力（29375）；29874 跑 P2.34 轻实验链。
 - **双集群 GPU 现状**：29375 util 99% used 24.6GB（Q6 训练+姊妹篇）；29874 util 99%（P2.34+姊妹篇）。两机均占满，我方实验空闲显存门控加入不抢占。
+
+## 3.43 T-P2.30 探针 2×2 析因启动（2026-12-11）
+- **启动**（29874 PID 125884，run_p2_30.sh 空闲≥10GB 门控）：类别加权{none,cap10}×优化协议{full-batch Adam lr0.05 200步, mini-batch AdamW lr1e-3 wd0.01 8ep batch256} 四细胞，六档 s17 均值池化表征，family/random 双世界，3 probe 种子{17,29,43}；端点 Δ=random−family 主效应+交互。预注册 P2_30 冻结。
+- **两处排障**：①1M/10M s17 权重不在 weights/，回退 runs_final2_ckpt 备份路径（manifest 核实存在）；②collect_states 默认 SPLIT_8080 指向已失效的 /mnt/cunyuliu 原始 split→显式设 P/C.SPLIT_8080=recovered parquet。**故 P2.30 为 recovered-split cohort**（原始 split 不可恢复），分解协议效应有效，绝对 Δ 不与原始 split fig2a 混用。
+- **GPU**：29874 P2.34+P2.30 并行（均轻 GPU）+姊妹篇 util 99%；29375 Q6 30M 训练 util 99%。双集群占满。
