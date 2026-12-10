@@ -482,3 +482,9 @@
 - **入稿/入页**：`finalize_q2.py` fail-closed 全门过 → PPT 第18页三种子表+判据+同 runner 参考（改前备份 `_before_q2_20261210_175949.pptx`，重开验证 19 页+关键数字）；`integrate_q2_paper.py` → sec42 段落升级+13 行登记，DRAFT 重组装逐字节一致，assert 门 **769 行/2 既有豁免/黑名单 0/10 未覆盖组全章节编号类**。
 - **边界**：recovered cohort，不与原始 split 1M–100M 主曲线混合；best-layer on family-test 为 E2 受控对照含描述性层选择 caveat；100M 0.1246 仍为 P2.16 单种子描述点。
 - **P2.33 接力**：Q2 进程已退出、summary 在位、空闲显存 ~17GB，runner（PID 4158900）门控满足，逐层 profile 即将/已启动。
+
+## 3.37 P2.33 门控排障与启动（2026-12-10）
+- **Q2 已推送 GitHub 78d643f**（产物+PPT18+sec42+PDF）。
+- **P2.33 门控自匹配陷阱**：Q2 完成后 P2.33 runner 迟迟不启动。根因＝启动 P2.33 runner 的遗留 `bash -c` 壳（PID 4158898，nohup 父壳未退出）的 cmdline 含整段 heredoc 脚本文本（内有字符串 `q2_random_multiseed.py`），被 runner 的 `pgrep -f q2_random_multiseed.py` 持续命中→门控永假。**按 PID 精确 kill 4158898**（runner 4158900 保留）后门控通过，P2.33 于 10:09:53Z 启动。教训复用既有清单：**pgrep -f 会命中含模式字符串的遗留壳；启动脚本的父壳须确保退出，门控 pgrep 模式勿出现在常驻壳 cmdline**。
+- **P2.33 拉取 watcher**（bash-4zsl9dvw）：轮询远端 provenance.json 的 finished_utc，出现即 sha256 核验拉回 depth_profiles.json/provenance.json。
+- **下一步**：P2.33 六 run 逐层 profile 拉回后，做相对深度图多种子更新（recovered cohort 300M/650M 逐种子 rel_depth mean±SD，与原始 split s17 分 cohort 标注），更新 fig3b/3c 高尺度呈现 + sec44 + PPT8/9。
