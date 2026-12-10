@@ -1,0 +1,69 @@
+{
+  "trained_cov_minus_ctrl": 0.09573159918658555,
+  "randinit_cov_minus_ctrl": 3.9495298320927274e-05,
+  "anchor": 0.09572,
+  "anchor_abs_diff": 1.159918658555359e-05,
+  "anchor_pass": true,
+  "records": [
+    {
+      "cov": {
+        "mean": 0.09858103404151963,
+        "n": 4920
+      },
+      "ctrl": {
+        "mean": 0.002849434854934083,
+        "n": 4920
+      },
+      "old_drop": {
+        "mean": -0.03458314460876272,
+        "n": 4920
+      },
+      "cov_minus_ctrl": 0.09573159918658555,
+      "model_key": "rnasc650M",
+      "mode": "trained",
+      "seed": 17,
+      "n_conditions": 1640,
+      "condition_ids_sha256": "e1ce3102698eb5f4fc2b3b0560dd4d679351ebd99f77e9b7aa6e4d2f5de17ec6",
+      "conditions_sha256": "549db1834f6990beb437d22948cf1356ba15fa99c2bef6dbcfee8c84abc8f001",
+      "initial_condition_batch": 16,
+      "final_condition_batch": 16,
+      "oom_reductions": [],
+      "elapsed_seconds": 86.18405675888062,
+      "peak_allocated_mib": 5212.4990234375,
+      "peak_reserved_mib": 5324.0,
+      "cpu_fallback_count": 0,
+      "per_condition_file": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/Reciprocal_RNA_LM_20261207/zero_repro/cov/per_condition_650M_trained_seed17.jsonl",
+      "per_condition_sha256": "16fd8d0bbae49a58ea9c5990e2ddae6cb223b0614e5a35baca05af0241c4e3e7"
+    },
+    {
+      "cov": {
+        "mean": 0.000156291536759676,
+        "n": 4920
+      },
+      "ctrl": {
+        "mean": 0.00011679623843874874,
+        "n": 4920
+      },
+      "old_drop": {
+        "mean": 0.00033430956849237766,
+        "n": 4920
+      },
+      "cov_minus_ctrl": 3.9495298320927274e-05,
+      "model_key": "rnasc650M",
+      "mode": "randinit17",
+      "seed": 17,
+      "n_conditions": 1640,
+      "condition_ids_sha256": "e1ce3102698eb5f4fc2b3b0560dd4d679351ebd99f77e9b7aa6e4d2f5de17ec6",
+      "conditions_sha256": "549db1834f6990beb437d22948cf1356ba15fa99c2bef6dbcfee8c84abc8f001",
+      "initial_condition_batch": 16,
+      "final_condition_batch": 16,
+      "oom_reductions": [],
+      "elapsed_seconds": 86.20623230934143,
+      "peak_allocated_mib": 7754.16796875,
+      "peak_reserved_mib": 7944.0,
+      "cpu_fallback_count": 0,
+      "per_condition_file": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/Reciprocal_RNA_LM_20261207/zero_repro/cov/per_condition_650M_randinit17_seed17.jsonl",
+      "per_condition_sha256": "8120a47c4b5045d5f48bca775cd1724e1a874d04c7fa44085c2906fd2669e7bd"
+    }
+  ]
+}

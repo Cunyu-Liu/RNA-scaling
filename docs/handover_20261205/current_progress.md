@@ -501,3 +501,7 @@
 - **总表 §7.2 登记授权批**：T-P2.30（类别加权×优化协议 2×2，≥3 probe 种子）、v10 表征敏感性（avg4 vs v7 指定层，固定 pool-aware 目标/种子/划分）、T-P2.29（forward-COV 条件重打分攻 oracle gap）、Q6 训练种子级析因（新预训练，双集群重 GPU 多日）。各项预注册待冻结。
 - **GPU 现状**：29874 used 15.4GB/32.6GB util 99%（姊妹篇）；29375 used 20.3GB/32.6GB util 99%（姊妹篇）。两机均已被姊妹篇占满 util，我方实验用空闲显存门控排队加入，不抢占。
 - **泳道计划**：29874 轻/中链（零点→P2.30→v10 表征→P2.29）；29375 Q6 重训练。写作并行。
+
+## 3.40 T-RECIP 零点 PASS + NMI 主文压缩稿（2026-12-11）
+- **T-RECIP 零点复现 PASS**（29874 rc=0）：COV trained 0.09573（锚点 0.09572，abs_diff 1.2e-5<5e-4）、randinit 3.9e-5；v8 test150 K10 **0.566825** 逐位复现 P2.26/P2.28、all-candidate 0.57297、v7 reproduced 0.54711。三件产物 sha256 本地==远端（zero_repro_summary bb054c6c…/cov 8f02be24…）。reciprocal 独立代码库与冻结零点口径一致→**先决门通过**；adapter 训练臂待预注册确认+用户授权。
+- **NMI 主文压缩稿** `论文/NMI_MainText_20261211.md`：~3200 词、摘要 150 词、6 图合同；Q5 链条更新到 **v10**（知识存在→读出墙~0.64→墙在决策层 P2.25→cross-fit/网格/收敛排除 P2.31→pool-aware 训练分布匹配擦除失配 P2.32，0.567→0.6117）；Q1 split-qualified 三种子、Q2 三种子 E2、Q6 layer-lock 双口径全部入稿；单种子不画伪误差棒、solver 限协议内、外部模型 observational。
