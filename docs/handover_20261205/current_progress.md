@@ -510,3 +510,9 @@
 - **关键更正**：v7(p2_24) 与 P2.28 avg4 层集公式相同 `[L//3,L//2,2L//3,L-1]=[9,14,18,27]`（L=28，P2.28 provenance 核实）。故"avg4 vs v7 指定层"实为**同一表征**，该差异空泛；v7→v10 差异在训练目标（P2.32 已隔离 pool-aware +0.0541）与划分，非表征。真正的表征问题＝**多层集成 vs 单层**。
 - **T-P2.34 启动**（29874 PID 119246，run_p2_34.sh 空闲≥10GB 门控）：固定 pool-aware 目标/seed17 900-100-test150/in-sample 池/种子{2701,2702,2703}/扩展网格 validation-only 校准，只变表征层集 avg4=[9,14,18,27] vs l15=[15] vs l27=[27]；三臂×3 种子冻结后 test150 各评一次；相对 avg4 配对 CI；描述性无 SOTA 门。预注册 `prereg/P2_34_repr_sensitivity.md` 冻结；本地/远端编译+导入全过。拉取 watcher bash-ycf8bt14 在岗。
 - **GPU**：29874 P2.34 在跑（free 17GB 启动）；29375 待 Q6 重训练。
+
+## 3.42 T-P2.35 Q6 训练种子级析因启动（29375 重训练，2026-12-11）
+- **最小 30M 细胞启动**（29375 PID 4064265，run_q6fact_29375.sh，flock 单实例+wait_gpu≥8GB+OOM 重试）：30M × budget{2B=1900122218, 5.9B=5900000000} × seed{17,29,43} = 6 run 顺序训练，固定 recovered corpus（bc6dc877），rna_sc.train 冻结配方。GPU util 99%、utime 累积确认在训。首 run 30M_s17_b2B 进行中（日志按 100M nt checkpoint 打印）。
+- **预注册** `prereg/P2_35_Q6_trainseed_factorial.md` 冻结：5.9B−2B 按训练种子配对差值 3 种子 mean±SD+逐种子符号；recovered cohort 不与原始 split 合并；30M 完成后扩展 100M/300M/650M（2B 三种子已有，补 5.9B）。Q6-A 语料配方训练种子级需 replica corpus parquet（当前路径缺，另备）。
+- **算力现实**：30M 2B 单 run 数小时级、5.9B ~3×；6 run 顺序约 1–2 天（30M 快于 300M/650M）。这是 GPU 占满主力（29375）；29874 跑 P2.34 轻实验链。
+- **双集群 GPU 现状**：29375 util 99% used 24.6GB（Q6 训练+姊妹篇）；29874 util 99%（P2.34+姊妹篇）。两机均占满，我方实验空闲显存门控加入不抢占。
