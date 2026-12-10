@@ -468,3 +468,6 @@
 - **PPT 第13页（Q6 整合）panel (a) 更新**：补 layer-lock 重分析口径（selection/locked 两半同索引）——30M −3.31±2.15(0/10) 负稳健、100M −2.46±3.90 探索性、300M locked +4.79(10/10) 而 best-full≈0→层选择敏感、650M +3.60±3.58(9/10) CI 跨零；明确"300M 方向部分为读出可及性变化，非纯供给效应"。与 sec46 双口径一致。改前备份 `_before_q6layerlock_20261210_172703.pptx`；字体 12.5 雅黑防溢出；LibreOffice 重渲染 19 页 PDF，pdftotext 第13页核验 layer-lock/读出可及性/−3.31 均在位。
 - **finalize_q2.py 就绪**（fail-closed）：校验 summary/provenance/arms 齐全、status=validated、cpu_fallback_count=0、协议字段（recovered/20000/4000/17+layer/max family-test）、10 臂齐全、逐规模 mean/SD/t(2)CI 从 arms 重算与 summary 一致；更新 PPT 第18页 Q2 三种子表+判据+同 runner 参考；改前备份+重开验证。待 Q2 产物拉回后运行。
 - **Q2 进度**：2.5B s43 在跑（剩 s43 + pretrained 参考）；P2.33 watcher 在岗等 Q2 summary。
+
+## 3.35 主线与缺口快照（2026-12-10，用户第 2 问交付）
+- 新增 `论文/主线与缺口快照_20261210.md`：主线清晰（供给×读出×协议三道门 + 六问链 + v10 方法学贡献）；六问状态表（Q1 三种子 split-qualified 闭合、Q2 大随机三种子在跑、Q3/Q4/Q5/Q6 闭合）；剩余关键路径仅两项在飞（Q2 收口、P2.33 相对深度多种子图）；可选增强（T-P2.29 重打分/T-P2.30 探针析因/Q6 训练种子级析因/Reciprocal）与终裁不做分类；PPT 19 页交付清单状态。唯一结构性限定 = recovered-split cohort 边界（已分 cohort 诚实标注，非主线缺陷）。
