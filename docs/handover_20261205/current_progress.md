@@ -505,3 +505,8 @@
 ## 3.40 T-RECIP 零点 PASS + NMI 主文压缩稿（2026-12-11）
 - **T-RECIP 零点复现 PASS**（29874 rc=0）：COV trained 0.09573（锚点 0.09572，abs_diff 1.2e-5<5e-4）、randinit 3.9e-5；v8 test150 K10 **0.566825** 逐位复现 P2.26/P2.28、all-candidate 0.57297、v7 reproduced 0.54711。三件产物 sha256 本地==远端（zero_repro_summary bb054c6c…/cov 8f02be24…）。reciprocal 独立代码库与冻结零点口径一致→**先决门通过**；adapter 训练臂待预注册确认+用户授权。
 - **NMI 主文压缩稿** `论文/NMI_MainText_20261211.md`：~3200 词、摘要 150 词、6 图合同；Q5 链条更新到 **v10**（知识存在→读出墙~0.64→墙在决策层 P2.25→cross-fit/网格/收敛排除 P2.31→pool-aware 训练分布匹配擦除失配 P2.32，0.567→0.6117）；Q1 split-qualified 三种子、Q2 三种子 E2、Q6 layer-lock 双口径全部入稿；单种子不画伪误差棒、solver 限协议内、外部模型 observational。
+
+## 3.41 T-P2.34 v10 表征敏感性启动 + avg4==v7 更正（2026-12-11）
+- **关键更正**：v7(p2_24) 与 P2.28 avg4 层集公式相同 `[L//3,L//2,2L//3,L-1]=[9,14,18,27]`（L=28，P2.28 provenance 核实）。故"avg4 vs v7 指定层"实为**同一表征**，该差异空泛；v7→v10 差异在训练目标（P2.32 已隔离 pool-aware +0.0541）与划分，非表征。真正的表征问题＝**多层集成 vs 单层**。
+- **T-P2.34 启动**（29874 PID 119246，run_p2_34.sh 空闲≥10GB 门控）：固定 pool-aware 目标/seed17 900-100-test150/in-sample 池/种子{2701,2702,2703}/扩展网格 validation-only 校准，只变表征层集 avg4=[9,14,18,27] vs l15=[15] vs l27=[27]；三臂×3 种子冻结后 test150 各评一次；相对 avg4 配对 CI；描述性无 SOTA 门。预注册 `prereg/P2_34_repr_sensitivity.md` 冻结；本地/远端编译+导入全过。拉取 watcher bash-ycf8bt14 在岗。
+- **GPU**：29874 P2.34 在跑（free 17GB 启动）；29375 待 Q6 重训练。
