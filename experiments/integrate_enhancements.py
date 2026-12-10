@@ -23,7 +23,7 @@ def load(name):
 def main():
     p30 = load("P2_30_probe_factorial")
     p34 = load("P2_34_repr_sensitivity")
-    p29 = load("P2_29_cov_rerank")
+    p29 = load("P2_29_cov_rerank_v2")
     lines = ["# 增强实验补充材料（2026-12-11）", "",
              "> 描述性敏感性与机制干预臂，补充主文 Q3/Q5/Q6。recovered-split cohort 者已标注，不与原始 split 主曲线合并。", ""]
     rows = [["item", "value", "source", "caliber"]]
@@ -71,11 +71,14 @@ def main():
         a = p29["test150"]["A_static"]; b = p29["test150"]["B_cov"]; d = p29["paired_B_minus_A"]
         lines.append("")
         lines.append(f"冻结 v10 决策头，A=静态互补 bonus vs B=forward-COV bonus（λ={p29['lambda_selected']}）。test150 pair-F1：A {a['f1']:.4f} / B {b['f1']:.4f}；Δ_B−A {d['mean_delta']:+.4f} CI[{d['ci95'][0]:+.4f},{d['ci95'][1]:+.4f}]。")
-        rows.append(["P2.29 A static test150 F1", f"{a['f1']:.4f}", "project:补证_P2_20261125/results/P2_29_cov_rerank/summary.json:test150.A_static.f1", "frozen v10 + static bonus"])
-        rows.append(["P2.29 B cov test150 F1", f"{b['f1']:.4f}", "project:补证_P2_20261125/results/P2_29_cov_rerank/summary.json:test150.B_cov.f1", "frozen v10 + forward-COV bonus"])
-        rows.append(["P2.29 delta B-A", f"{d['mean_delta']:+.4f}", "project:补证_P2_20261125/results/P2_29_cov_rerank/summary.json:paired_B_minus_A.mean_delta", "paired sequence-bootstrap"])
+        rows.append(["P2.29 A static test150 F1", f"{a['f1']:.4f}", "project:补证_P2_20261125/results/P2_29_cov_rerank_v2/summary.json:test150.A_static.f1", "frozen v10 + static bonus"])
+        rows.append(["P2.29 B cov test150 F1", f"{b['f1']:.4f}", "project:补证_P2_20261125/results/P2_29_cov_rerank_v2/summary.json:test150.B_cov.f1", "frozen v10 + forward-COV bonus"])
+        rows.append(["P2.29 delta B-A", f"{d['mean_delta']:+.4f}", "project:补证_P2_20261125/results/P2_29_cov_rerank_v2/summary.json:paired_B_minus_A.mean_delta", "paired sequence-bootstrap"])
         lines.append("")
-        lines.append("解读：若 Δ CI 下界>0，前向条件信息可回收部分决策层 oracle gap（机制佐证 Q5）；否则登记为阴性敏感性。")
+        if d['ci95'][0] > 0:
+            lines.append("解读：Δ CI 下界>0，前向条件信息可回收部分决策层 oracle gap（机制佐证 Q5）。")
+        else:
+            lines.append("解读（阴性）：validation 选中 λ=0，公平基线下 A==B、Δ=0——前向 COV 条件重打分在该协议下未改善决策层。v1 表观增益为校准基线失配伪影（A 误用 v8 参数于 v10 raw），已撤回；剩余 oracle gap 不在前向配对相容性特征。")
     else:
         lines.append("")
         lines.append("（排队/运行中，待收口）")

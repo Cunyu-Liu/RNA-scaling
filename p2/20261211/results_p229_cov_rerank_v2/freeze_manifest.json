@@ -1,0 +1,40 @@
+{
+ "protocol": "P2.29",
+ "seed": 2701,
+ "lambda": 0.0,
+ "lambdas": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "paramsA": {
+  "temperature": 4.0,
+  "length_thresholds": [
+   -0.5,
+   -1.0,
+   -1.0
+  ],
+  "distance_offsets": [
+   0.5,
+   0.0,
+   0.0
+  ]
+ },
+ "paramsB": {
+  "temperature": 4.0,
+  "length_thresholds": [
+   -0.5,
+   -1.0,
+   -1.0
+  ],
+  "distance_offsets": [
+   0.5,
+   0.0,
+   0.0
+  ]
+ },
+ "val_f1_B": 0.38172906611896296,
+ "v8_reference_f1": 0.5668250313991023
+}
