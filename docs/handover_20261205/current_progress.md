@@ -538,3 +538,8 @@
 - **Q6 30M 训练速度**：nt 2M→11M 约 17min ≈ 0.53M/min（共享 GPU，姊妹篇 util 99%）。单 2B run ≈ 60h、5.9B ≈ 180h；30M 细胞 6 run 顺序 ≈ **30 天**（与 P3.2 估算 29–116 天一致）。GPU 占满已达成，但 Q6 训练种子级析因完成是月级长程后台任务，需诚实告知时间线。
 - **P2.35 probe 脚本就绪** `staging/p2_35_probe.py`（复用 P2.18 协议，六 run 终点 family probe + 按训练种子配对 5.9B−2B 差值 mean±SD）；本地/远端编译过；部署 29375。训练完成后运行（不设月级 watcher，未来轮人工/门控触发）。
 - **P2.30 进度**：1M 四细胞完成，10M 进行中（~1 scale/15min，6 scales ~1.5h）。**P2.34**：avg4_seed2702（~2–3h）。
+
+## 3.47 T-P2.30 探针 2×2 析因收口（2026-12-11）
+- **完成**（29874，sha256 三件本地==远端）：六档 s17 均值池化，类别加权{none,cap10}×优化协议{full-batch Adam lr0.05 200步, mini-batch AdamW} 四细胞，3 probe 种子，recovered cohort。
+- **关键发现**：Δ=random−family 的**优化协议主效应远大于类别加权主效应**（尤其小尺度）：optimizer 主效应 10M +0.203/30M +0.145/100M +0.120/300M +0.023/650M −0.016；class-weighting 主效应 1M +0.007/10M +0.050/30M +0.048/100M +0.013/300M +0.025/650M −0.000；交互小负。**fig2a balanced/meanpool 差异主要由优化协议（full-batch vs mini-batch）驱动，不可单归因类别加权**——证实 NMI Q3 的"捆绑协议"表述。
+- 补充材料 `论文/Enhancement_Supplement_20261211.md` S1 节 + numbers csv 生成（integrate_enhancements.py）。

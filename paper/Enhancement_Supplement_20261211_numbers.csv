@@ -1,0 +1,13 @@
+item,value,source,caliber
+P2.30 1M class-weighting main effect,+0.0071,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.1M.main_effect_class_weighting,recovered cohort; cap10-none averaged over optimizer
+P2.30 1M optimizer main effect,+0.0310,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.1M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting
+P2.30 10M class-weighting main effect,+0.0504,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.10M.main_effect_class_weighting,recovered cohort; cap10-none averaged over optimizer
+P2.30 10M optimizer main effect,+0.2032,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.10M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting
+P2.30 30M class-weighting main effect,+0.0479,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.30M.main_effect_class_weighting,recovered cohort; cap10-none averaged over optimizer
+P2.30 30M optimizer main effect,+0.1447,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.30M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting
+P2.30 100M class-weighting main effect,+0.0128,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.100M.main_effect_class_weighting,recovered cohort; cap10-none averaged over optimizer
+P2.30 100M optimizer main effect,+0.1200,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.100M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting
+P2.30 300M class-weighting main effect,+0.0248,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.300M.main_effect_class_weighting,recovered cohort; cap10-none averaged over optimizer
+P2.30 300M optimizer main effect,+0.0231,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.300M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting
+P2.30 650M class-weighting main effect,-0.0002,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.650M.main_effect_class_weighting,recovered cohort; cap10-none averaged over optimizer
+P2.30 650M optimizer main effect,-0.0163,project:补证_P2_20261125/results/P2_30_probe_factorial/summary.json:aggregate.650M.main_effect_optimizer_fullbatch_vs_minibatch,fullbatch-minibatch averaged over class weighting

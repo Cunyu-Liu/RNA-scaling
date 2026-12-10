@@ -1,0 +1,14 @@
+{
+ "status": "validated",
+ "device": "cuda:0",
+ "torch": "2.8.0+cu128",
+ "n_train": 20000,
+ "n_eval": 4000,
+ "cap": 10.0,
+ "probe_seeds": [
+  17,
+  29,
+  43
+ ],
+ "script_sha256": "50a6d13a1ec2535e1a3fbbac582e44ec3eb7f1353981bdda528767eecb16babc"
+}
