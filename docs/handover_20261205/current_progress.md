@@ -494,3 +494,10 @@
 - **rel_depth（best_layer/(L−1)）mean±SD**：300M **0.5942±0.3205**（逐种子 0.9565/0.3478/0.4783）；650M **0.6420±0.3441**（0.9259/0.7407/0.2593）。best_f1 均值复现 P2.18（300M 0.3531±0.0046、650M 0.3642±0.0092）。**best-layer 坐标强种子敏感**（650M 跨 0.26–0.93），原始 split s17（300M 0.957/650M 0.296）与 recovered 均值不同→读出位置是协议/种子依赖坐标，非稳定模型属性，回扣 Q6 layer-lock 动机。
 - **入图/入页/入稿**：`fig3d_depth_recovered_multiseed.{png,pdf}`（recovered cohort 逐种子 rel_depth+mean±SD+逐层 F1 带，原始 split s17 空心参考点分 cohort）；`finalize_depth.py` → PPT **新增第20页**"补充 · 高尺度读出深度多种子（recovered）"（改前备份 `_before_depth_20261211_002335.pptx`，重开验证 20 页）；`integrate_depth_paper.py` → sec44 Figure 3d caption+10 行登记，DRAFT 逐字节一致，assert **779 行/2 既有豁免/黑名单 0/11 未覆盖组全章节编号类**。20 页 PDF 重渲染，pdftotext 第20页核验。
 - **边界**：recovered cohort split-qualified，不与原始 split 1M–100M 曲线合并；fig3b/3c 高尺度列仍为原始 split s17（canonical），recovered 多种子见 fig3d。
+
+## 3.39 用户授权增强批启动 + 双集群 GPU 占满计划（2026-12-11）
+- **用户指令**：执行可选增强（T-P2.29 重打分、T-P2.30 探针析因、Q6 训练种子级析因、Reciprocal 臂），保证双集群 GPU 占满；写作侧 DRAFT_v2 压缩 NMI 主文合同（3200–3500 词、6 图）+ Q5 链条更新到 v10。
+- **T-RECIP 零点复现运行中**（29874 PID 113713，`run_zero_v2.sh` 空闲显存≥8GB 门控，替代旧 used<8GB 整卡门）：COV 锚点 0.09572±5e-4 + v8 复现；adapter 训练臂仍未授权。
+- **总表 §7.2 登记授权批**：T-P2.30（类别加权×优化协议 2×2，≥3 probe 种子）、v10 表征敏感性（avg4 vs v7 指定层，固定 pool-aware 目标/种子/划分）、T-P2.29（forward-COV 条件重打分攻 oracle gap）、Q6 训练种子级析因（新预训练，双集群重 GPU 多日）。各项预注册待冻结。
+- **GPU 现状**：29874 used 15.4GB/32.6GB util 99%（姊妹篇）；29375 used 20.3GB/32.6GB util 99%（姊妹篇）。两机均已被姊妹篇占满 util，我方实验用空闲显存门控排队加入，不抢占。
+- **泳道计划**：29874 轻/中链（零点→P2.30→v10 表征→P2.29）；29375 Q6 重训练。写作并行。
