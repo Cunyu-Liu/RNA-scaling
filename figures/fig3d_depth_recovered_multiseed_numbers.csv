@@ -1,0 +1,11 @@
+item,value,source,caliber
+300M recovered rel_depth mean,0.5942,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.300M.rel_depth_mean,Mean over s17/s29/s43 best-layer rel_depth; recovered split
+300M recovered rel_depth SD,0.3205,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.300M.rel_depth_sd,Sample SD ddof=1 over three seeds
+300M recovered s17 rel_depth,0.9565,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.300M.rel_depth_per_seed.s17,Per-seed best-layer rel_depth; recovered split
+300M recovered s29 rel_depth,0.3478,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.300M.rel_depth_per_seed.s29,Per-seed best-layer rel_depth; recovered split
+300M recovered s43 rel_depth,0.4783,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.300M.rel_depth_per_seed.s43,Per-seed best-layer rel_depth; recovered split
+650M recovered rel_depth mean,0.6420,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.650M.rel_depth_mean,Mean over s17/s29/s43 best-layer rel_depth; recovered split
+650M recovered rel_depth SD,0.3441,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.650M.rel_depth_sd,Sample SD ddof=1 over three seeds
+650M recovered s17 rel_depth,0.9259,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.650M.rel_depth_per_seed.s17,Per-seed best-layer rel_depth; recovered split
+650M recovered s29 rel_depth,0.7407,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.650M.rel_depth_per_seed.s29,Per-seed best-layer rel_depth; recovered split
+650M recovered s43 rel_depth,0.2593,project:补证_P2_20261125/results/P2_33_depth_profiles/depth_profiles.json:summary.650M.rel_depth_per_seed.s43,Per-seed best-layer rel_depth; recovered split

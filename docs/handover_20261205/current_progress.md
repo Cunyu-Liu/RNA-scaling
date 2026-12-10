@@ -488,3 +488,9 @@
 - **P2.33 门控自匹配陷阱**：Q2 完成后 P2.33 runner 迟迟不启动。根因＝启动 P2.33 runner 的遗留 `bash -c` 壳（PID 4158898，nohup 父壳未退出）的 cmdline 含整段 heredoc 脚本文本（内有字符串 `q2_random_multiseed.py`），被 runner 的 `pgrep -f q2_random_multiseed.py` 持续命中→门控永假。**按 PID 精确 kill 4158898**（runner 4158900 保留）后门控通过，P2.33 于 10:09:53Z 启动。教训复用既有清单：**pgrep -f 会命中含模式字符串的遗留壳；启动脚本的父壳须确保退出，门控 pgrep 模式勿出现在常驻壳 cmdline**。
 - **P2.33 拉取 watcher**（bash-4zsl9dvw）：轮询远端 provenance.json 的 finished_utc，出现即 sha256 核验拉回 depth_profiles.json/provenance.json。
 - **下一步**：P2.33 六 run 逐层 profile 拉回后，做相对深度图多种子更新（recovered cohort 300M/650M 逐种子 rel_depth mean±SD，与原始 split s17 分 cohort 标注），更新 fig3b/3c 高尺度呈现 + sec44 + PPT8/9。
+
+## 3.38 T-P2.33 收口完成：相对深度图多种子重测（2026-12-11）
+- **运行完成**：29874 六 run（300M/650M×s17/s29/s43）逐层 family profile，recovered split 同 P2.18 协议；**best-layer 全部逐位复现 P2.18**（fail-closed 一致性闸 6/6 match）。产物 sha256 本地==远端（depth_profiles 70e37853…/provenance b2013c2f…），status=validated。
+- **rel_depth（best_layer/(L−1)）mean±SD**：300M **0.5942±0.3205**（逐种子 0.9565/0.3478/0.4783）；650M **0.6420±0.3441**（0.9259/0.7407/0.2593）。best_f1 均值复现 P2.18（300M 0.3531±0.0046、650M 0.3642±0.0092）。**best-layer 坐标强种子敏感**（650M 跨 0.26–0.93），原始 split s17（300M 0.957/650M 0.296）与 recovered 均值不同→读出位置是协议/种子依赖坐标，非稳定模型属性，回扣 Q6 layer-lock 动机。
+- **入图/入页/入稿**：`fig3d_depth_recovered_multiseed.{png,pdf}`（recovered cohort 逐种子 rel_depth+mean±SD+逐层 F1 带，原始 split s17 空心参考点分 cohort）；`finalize_depth.py` → PPT **新增第20页**"补充 · 高尺度读出深度多种子（recovered）"（改前备份 `_before_depth_20261211_002335.pptx`，重开验证 20 页）；`integrate_depth_paper.py` → sec44 Figure 3d caption+10 行登记，DRAFT 逐字节一致，assert **779 行/2 既有豁免/黑名单 0/11 未覆盖组全章节编号类**。20 页 PDF 重渲染，pdftotext 第20页核验。
+- **边界**：recovered cohort split-qualified，不与原始 split 1M–100M 曲线合并；fig3b/3c 高尺度列仍为原始 split s17（canonical），recovered 多种子见 fig3d。

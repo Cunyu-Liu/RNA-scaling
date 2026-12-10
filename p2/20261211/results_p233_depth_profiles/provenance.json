@@ -1,0 +1,129 @@
+{
+  "status": "validated",
+  "protocol": {
+    "split": "recovered release22_split_8080",
+    "split_sha256": "bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658",
+    "family_validation_n": 20000,
+    "family_test_n": 4000,
+    "layer_rule": "all layers; maximize family-test macro-F1",
+    "layer_seed_rule": "17 + layer",
+    "budget_nt": 1900122218,
+    "terminal_validation_floor_nt": 1900000000,
+    "consistency_reference": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_18_3seed/3seed_family.json"
+  },
+  "runs": {
+    "300M_s17": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-300M_s17",
+      "manifest_final_nt": 2000003270,
+      "manifest_stop_reason": null,
+      "terminal_validation_nt": 1900122218,
+      "checkpoint_nt": 1900122218
+    },
+    "300M_s29": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-300M_s29",
+      "manifest_final_nt": 1900125063,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900098202,
+      "checkpoint_nt": 1900098202
+    },
+    "300M_s43": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-300M_s43",
+      "manifest_final_nt": 1900124285,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900094664,
+      "checkpoint_nt": 1900094664
+    },
+    "650M_s17": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/weights/RNA-Sc-650M_s17",
+      "manifest_final_nt": 2000003270,
+      "manifest_stop_reason": null,
+      "terminal_validation_nt": 1900122218,
+      "checkpoint_nt": 1900122218
+    },
+    "650M_s29": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-650M_s29",
+      "manifest_final_nt": 1900124285,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900094664,
+      "checkpoint_nt": 1900094664
+    },
+    "650M_s43": {
+      "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-650M_s43",
+      "manifest_final_nt": 1900124285,
+      "manifest_stop_reason": "budget",
+      "terminal_validation_nt": 1900094664,
+      "checkpoint_nt": 1900094664
+    }
+  },
+  "p218_consistency": {
+    "300M_s17": {
+      "recomputed": {
+        "layer": 22,
+        "f1": 0.3496
+      },
+      "adjudicated": {
+        "layer": 22,
+        "f1": 0.3496
+      },
+      "match": true
+    },
+    "300M_s29": {
+      "recomputed": {
+        "layer": 8,
+        "f1": 0.3515
+      },
+      "adjudicated": {
+        "layer": 8,
+        "f1": 0.3515
+      },
+      "match": true
+    },
+    "300M_s43": {
+      "recomputed": {
+        "layer": 11,
+        "f1": 0.3583
+      },
+      "adjudicated": {
+        "layer": 11,
+        "f1": 0.3583
+      },
+      "match": true
+    },
+    "650M_s17": {
+      "recomputed": {
+        "layer": 25,
+        "f1": 0.3676
+      },
+      "adjudicated": {
+        "layer": 25,
+        "f1": 0.3676
+      },
+      "match": true
+    },
+    "650M_s29": {
+      "recomputed": {
+        "layer": 20,
+        "f1": 0.3713
+      },
+      "adjudicated": {
+        "layer": 20,
+        "f1": 0.3713
+      },
+      "match": true
+    },
+    "650M_s43": {
+      "recomputed": {
+        "layer": 7,
+        "f1": 0.3538
+      },
+      "adjudicated": {
+        "layer": 7,
+        "f1": 0.3538
+      },
+      "match": true
+    }
+  },
+  "cpu_fallback_count": 0,
+  "script_sha256": "7c30fe36d90bb2dc4e6e1b51c37ee5776d45d4968c63d48a40fadc39b4a9806a",
+  "finished_utc": "2026-12-10T11:13:15Z"
+}

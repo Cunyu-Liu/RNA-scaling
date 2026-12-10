@@ -20,7 +20,7 @@ import numpy as np
 ROOT = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_迁移学习机理研究")
 RES = ROOT / "补证_P2_20261125/results/P2_33_depth_profiles"
 OUT = ROOT / "figs_v6"
-EXPECTED_SHA = ""  # filled after sha256-verified pull of depth_profiles.json
+EXPECTED_SHA = "70e3785391bdfa3e49e0c63615f66f615c22ce06c4dfdbd56911e9cae459fa54"  # sha256-verified pull 2026-12-10
 BLUE = "#0F4D92"; RED = "#B64342"; GREY = "#767676"; TEAL = "#2E7D8A"
 SCALES = ["300M", "650M"]
 SEEDS = ["s17", "s29", "s43"]
