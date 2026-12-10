@@ -521,3 +521,8 @@
 - **启动**（29874 PID 125884，run_p2_30.sh 空闲≥10GB 门控）：类别加权{none,cap10}×优化协议{full-batch Adam lr0.05 200步, mini-batch AdamW lr1e-3 wd0.01 8ep batch256} 四细胞，六档 s17 均值池化表征，family/random 双世界，3 probe 种子{17,29,43}；端点 Δ=random−family 主效应+交互。预注册 P2_30 冻结。
 - **两处排障**：①1M/10M s17 权重不在 weights/，回退 runs_final2_ckpt 备份路径（manifest 核实存在）；②collect_states 默认 SPLIT_8080 指向已失效的 /mnt/cunyuliu 原始 split→显式设 P/C.SPLIT_8080=recovered parquet。**故 P2.30 为 recovered-split cohort**（原始 split 不可恢复），分解协议效应有效，绝对 Δ 不与原始 split fig2a 混用。
 - **GPU**：29874 P2.34+P2.30 并行（均轻 GPU）+姊妹篇 util 99%；29375 Q6 30M 训练 util 99%。双集群占满。
+
+## 3.44 NMI 字数达标 + P2.29 预注册（2026-12-11）
+- NMI 主文稿精修至 ~3220 词（≥3200 合同下限），Fig.1–6 各引用一次，摘要 150 词。
+- T-P2.29 forward-COV 条件重打分预注册 `prereg/P2_29_cov_rerank.md` 冻结（攻 v10 剩余 oracle gap：COV 前向配对特征作条件重打分，A=v10 vs B=v10+COV，3 种子配对 CI）；排队待 P2.34/P2.30 释放 GPU（COV 逐候选对前向开销大）。
+- 增强批 5 项状态：Reciprocal 零点 PASS；P2.34/P2.30/P2.35 运行中；P2.29 预注册冻结排队。Reciprocal adapter 训练臂待授权。
