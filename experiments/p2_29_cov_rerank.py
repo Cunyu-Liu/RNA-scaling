@@ -102,7 +102,11 @@ def run(ctx):
     lam = best["lambda"]
     bonus_test_B = blend(static_test, cov_test, lam)
     bonus_test_A = static_test
-    paramsA = ctx["paramsA"]
+    # Fair baseline: arm A = static bonus (lambda=0) with the SAME validation-only
+    # extended-grid calibration as B, so A/B differ only in the COV contribution.
+    # (v8 frozen params were calibrated for v7 raw scores, not v10 raw; using them
+    # on v10 raw mis-calibrates A and confounds the COV contrast.)
+    paramsA = p31.calibrate_grid(raw_val, static_val, val, pools_val, GRID_EXT)[0]
     paramsB = best["params"]
     freeze = {"protocol": "P2.29", "seed": SEED, "lambda": lam, "lambdas": LAMBDAS,
               "paramsA": paramsA, "paramsB": paramsB, "val_f1_B": best["val_f1"],

@@ -1,0 +1,8 @@
+{
+ "encoder_sha256": "0631ccb128900f84eb02fb0c4396ae1de5b2330d1ea003465f4134098e63512d",
+ "v10_checkpoint": "jointmlp_poolaware_seed2701.pt",
+ "device": "cuda:0",
+ "torch": "2.8.0+cu128",
+ "smoke": false,
+ "freeze_sha256": "27f552669b6c1982b36598030c78bdee882f5b6d9bdfe9761c17c8861c25dd23"
+}
