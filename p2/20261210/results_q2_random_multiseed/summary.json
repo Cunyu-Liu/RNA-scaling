@@ -1,0 +1,60 @@
+{
+  "reference_f1": 0.3676,
+  "scales": {
+    "650M": {
+      "per_seed": {
+        "s17": 0.1942,
+        "s29": 0.1812,
+        "s43": 0.2019
+      },
+      "mean": 0.1924,
+      "sd": 0.0105,
+      "ci95": [
+        0.1664,
+        0.2184
+      ],
+      "n_above_reference": 0,
+      "mean_minus_reference": -0.1752,
+      "verdict": "not_above_reference"
+    },
+    "1.2B": {
+      "per_seed": {
+        "s17": 0.2527,
+        "s29": 0.1898,
+        "s43": 0.2023
+      },
+      "mean": 0.2149,
+      "sd": 0.0333,
+      "ci95": [
+        0.1322,
+        0.2977
+      ],
+      "n_above_reference": 0,
+      "mean_minus_reference": -0.1527,
+      "verdict": "not_above_reference"
+    },
+    "2.5B": {
+      "per_seed": {
+        "s17": 0.2322,
+        "s29": 0.2223,
+        "s43": 0.2351
+      },
+      "mean": 0.2299,
+      "sd": 0.0067,
+      "ci95": [
+        0.2132,
+        0.2465
+      ],
+      "n_above_reference": 0,
+      "mean_minus_reference": -0.1377,
+      "verdict": "not_above_reference"
+    }
+  },
+  "protocol": {
+    "split": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/data/release22_split_8080_recovered.parquet",
+    "family_validation_n": 20000,
+    "family_test_n": 4000,
+    "layer_seed_rule": "17 + layer",
+    "best_layer_rule": "max family-test macro-F1 over all layers"
+  }
+}

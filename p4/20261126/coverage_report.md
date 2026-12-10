@@ -2,17 +2,17 @@
 
 ## 输入与规则
 
-- 组装稿：`论文重写_P1_20261125/DRAFT_v2_20261125.md`（SHA256 `75df7a9a9d47fe106759a136ed83dd90c8aa1ee974c8afb06fb5ae41706622fe`）。
-- 溯源表：`sections/*_numbers.csv` 共 756 行、14 份；空表也计入。
+- 组装稿：`论文重写_P1_20261125/DRAFT_v2_20261125.md`（SHA256 `eb7176f88efa9d924b37550d8819023f4e464182fe0b1b552159ea13b2ee2984`）。
+- 溯源表：`sections/*_numbers.csv` 共 769 行、14 份；空表也计入。
 - 权威源：只读备份 evidence/eval、项目 P0 对账表与已登记文本/代码行段。P2 汇总未被这些表直接引用时不另行推断数值。
 - 容差：按正文/登记显示精度采用半单位舍入区间（如三位小数 ±0.0005）；pp、百分数、B/M/k 单位显式换算。派生值只有在公式操作数也能落到声明 evidence 时才通过。
 - CSV 中 `missing_registration` 是正文有数字而本节溯源表未登记；`true_error` 是已登记但来源缺失、字段无法解析或值不匹配。脚本不修改论文。
 
 ## 总结
 
-- 溯源断言：**754/756 pass**，2 fail；其中 703 行使用显示舍入，41 行使用派生重算。
-- 正文数字覆盖率（出现次数）：**2118/2130 = 99.44%**。
-- 正文数字覆盖率（本节唯一字面量）：**1069/1079 = 99.07%**。
+- 溯源断言：**767/769 pass**，2 fail；其中 716 行使用显示舍入，41 行使用派生重算。
+- 正文数字覆盖率（出现次数）：**2141/2153 = 99.44%**。
+- 正文数字覆盖率（本节唯一字面量）：**1084/1094 = 99.09%**。
 - 未覆盖：10 组；真错误：2 条；黑名单违禁命中：**0**。
 - 未覆盖项分类：13 组章节编号、2 组旧稿行号定位（L598/L622）；无实验结果数值。
 - 旧值 provenance 豁免：3 处（仅记录，不当作违禁）。
@@ -23,8 +23,8 @@
 
 | ID | section | item | registered value | reason |
 |---|---|---|---|---|
-| R0469 | sec46_q6 | extended exposure | 5.9B nt | unmatched registered values: 5.9B |
-| R0611 | sec47_crosscut | S13b v1 trained family points | 30 | no resolvable source reference |
+| R0482 | sec46_q6 | extended exposure | 5.9B nt | unmatched registered values: 5.9B |
+| R0624 | sec47_crosscut | S13b v1 trained family points | 30 | no resolvable source reference |
 
 ## 未覆盖数字清单
 

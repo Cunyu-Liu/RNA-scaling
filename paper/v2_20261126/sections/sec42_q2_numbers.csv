@@ -15,3 +15,16 @@ P2.16 random-init 100M family F1,0.1246,补证_P2_20261125/results/P2_16_random_
 P2.16 random-init 650M family F1,0.1942,补证_P2_20261125/results/P2_16_random_scale/random_scale_ladder.json:650M.random_init_family_f1,recovered family split; one random seed; descriptive stress test
 P2.16 random-init 1.2B family F1,0.2527,补证_P2_20261125/results/P2_16_random_scale/random_scale_ladder.json:1.2B.random_init_family_f1,recovered family split; one random seed; descriptive stress test
 P2.16 random-init 2.5B family F1,0.2322,补证_P2_20261125/results/P2_16_random_scale/random_scale_ladder.json:2.5B.random_init_family_f1,recovered family split; one random seed; descriptive stress test
+Q2 pretrained 650M reference recovered same-runner,0.3676,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:reference_f1,Same runner/split/20k-4k/best-layer rule as random arms; recovered pool
+Q2 random 650M three-seed mean,0.1924,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.650M.mean,Mean over s17/s29/s43 random init; recovered split
+Q2 random 650M three-seed sample SD,0.0105,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.650M.sd,Sample SD ddof=1 over three random seeds
+Q2 random 650M t(2) CI lower,0.1664,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.650M.ci95,Two-sided t(2) 95% CI lower bound vs fixed reference
+Q2 random 650M t(2) CI upper,0.2184,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.650M.ci95,Two-sided t(2) 95% CI upper bound vs fixed reference
+Q2 random 1.2B three-seed mean,0.2149,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.1.2B.mean,Mean over s17/s29/s43 random init; recovered split
+Q2 random 1.2B three-seed sample SD,0.0333,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.1.2B.sd,Sample SD ddof=1 over three random seeds
+Q2 random 1.2B t(2) CI lower,0.1322,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.1.2B.ci95,Two-sided t(2) 95% CI lower bound vs fixed reference
+Q2 random 1.2B t(2) CI upper,0.2977,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.1.2B.ci95,Two-sided t(2) 95% CI upper bound vs fixed reference
+Q2 random 2.5B three-seed mean,0.2299,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.2.5B.mean,Mean over s17/s29/s43 random init; recovered split
+Q2 random 2.5B three-seed sample SD,0.0067,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.2.5B.sd,Sample SD ddof=1 over three random seeds
+Q2 random 2.5B t(2) CI lower,0.2132,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.2.5B.ci95,Two-sided t(2) 95% CI lower bound vs fixed reference
+Q2 random 2.5B t(2) CI upper,0.2465,project:补证_P2_20261125/results/P2_Q2_random_multiseed/summary.json:scales.2.5B.ci95,Two-sided t(2) 95% CI upper bound vs fixed reference

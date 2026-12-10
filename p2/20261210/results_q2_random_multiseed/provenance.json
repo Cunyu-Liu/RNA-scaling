@@ -1,0 +1,49 @@
+{
+  "status": "validated",
+  "protocol": {
+    "split": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/data/release22_split_8080_recovered.parquet",
+    "family_validation_n": 20000,
+    "family_test_n": 4000,
+    "layer_seed_rule": "17 + layer",
+    "best_layer_rule": "max family-test macro-F1 over all layers"
+  },
+  "arms": [
+    "random_650M_s17",
+    "random_650M_s29",
+    "random_650M_s43",
+    "random_1.2B_s17",
+    "random_1.2B_s29",
+    "random_1.2B_s43",
+    "random_2.5B_s17",
+    "random_2.5B_s29",
+    "random_2.5B_s43",
+    "pretrained_650M_reference"
+  ],
+  "reference_f1": 0.3676,
+  "split_sha256": "bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658",
+  "arch": {
+    "650M": [
+      1408,
+      28,
+      22,
+      5632
+    ],
+    "1.2B": [
+      2048,
+      24,
+      16,
+      8192
+    ],
+    "2.5B": [
+      2560,
+      32,
+      20,
+      10240
+    ]
+  },
+  "cpu_fallback_count": 0,
+  "torch": "2.8.0+cu128",
+  "cuda": "12.8",
+  "script_sha256": "95bcd0162237135bd77b933f8cb081451da57c97966bcb9a748049887420a3af",
+  "finished_utc": "2026-12-10T09:59:17Z"
+}
