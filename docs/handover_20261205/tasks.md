@@ -231,8 +231,8 @@ P0 证据对账（无GPU）──→ P1 叙事重构（写作）──→ P4 成
 - 触发条件：修订版 v9 通过，或 T-P2.28 确认剩余 gap 在匹配/评分层；在独立 validation 上预注册后执行，不得用 test150 反复试错。
 - 输入：v9 hidden_cache（补编码器 hash 后）+P2.25 同口径候选池；对照=v8 与修订版 v9 胜者。详见总表 §4。
 
-### T-Q2-RAND Q2 random multiseed（650M/1.2B/2.5B×{17,29,43}）[ ]（已排队，预注册已冻结；2026-12-07 登记）
-- 预注册 `prereg/Q2_random_multiseed.md`（2026-12-06）、脚本 `staging/q2_random_multiseed.py` 在位；等 GPU 空闲与执行授权（29874）。
+### T-Q2-RAND Q2 random multiseed（650M/1.2B/2.5B×{17,29,43}）[~]（2026-12-10 运行中，29874；工程修复后重启，见 current_progress §3.32）
+- 预注册 `prereg/Q2_random_multiseed.md`（2026-12-06）、脚本 `staging/q2_random_multiseed.py`（2026-12-10 IO 加固+断点续跑，协议不变）；29874 运行中（runner `run_q2_random3_v2.sh`，空闲显存≥12GB 门控）。完成后 sha256 拉回→判据裁决→sec42 入稿。
 - 判据：每规模三种子均值 t(2) 95% CI vs 同 runner 重跑的 pretrained 650M s17 参考；CI 上界≤参考=未超过，跨参考=不确定，下界>参考=撤回"预训练不可替代"强表述。结果不得与原始 split 1M–100M 主曲线混合。详见总表 §5。
 
 ### T-RECIP Reciprocal zero-repro [ ]（已排队，仅零点复现；adapter 训练臂未授权；2026-12-07 登记）

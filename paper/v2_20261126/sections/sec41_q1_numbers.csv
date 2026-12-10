@@ -25,3 +25,22 @@ near-converged 650M 5.9B terminal slope,-0.0004,补证_P2_20261125/results/P2_12
 650M 5.9B family F1,0.3747,eval_evidence_logs/evidence/factorial_verdict.json:table.650M.f1_5.9B.f1,original terminal protocol single-seed
 650M 2B family F1,0.3632,eval_evidence_logs/evidence/factorial_verdict.json:table.650M.f1_2B.f1,original terminal protocol single-seed
 650M budget effect,+1.15,eval_evidence_logs/evidence/factorial_verdict.json:table.650M.budget_delta_pp,single-seed E1; 0.3747-0.3632
+recovered-run terminal logged budget,1.9B nt,project:补证_P2_20261125/results/P2_18_3seed/provenance.json:protocol.budget_nt,Terminal logged nt 1900122218 across the four recovered runs; nominal 2.0B budget
+300M recovered-split s17 family F1,0.3496,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.per_seed.s17.f1,Recovered split; best layer L22; split-qualified extension
+300M recovered-split s29 family F1,0.3515,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.per_seed.s29.f1,Recovered split; best layer L8; split-qualified extension
+300M recovered-split s43 family F1,0.3583,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.per_seed.s43.f1,Recovered split; best layer L11; split-qualified extension
+650M recovered-split s17 family F1,0.3676,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.per_seed.s17.f1,Recovered split; best layer L25; split-qualified extension
+650M recovered-split s29 family F1,0.3713,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.per_seed.s29.f1,Recovered split; best layer L20; split-qualified extension
+650M recovered-split s43 family F1,0.3538,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.per_seed.s43.f1,Recovered split; best layer L7; split-qualified extension
+300M recovered-split three-seed mean,0.3531,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.mean,Mean over s17/s29/s43; recovered split; not merged with original-split curve
+300M recovered-split three-seed sample SD,0.0046,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.sd,Sample SD ddof=1 over three training seeds
+650M recovered-split three-seed mean,0.3642,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.mean,Mean over s17/s29/s43; recovered split; not merged with original-split curve
+650M recovered-split three-seed sample SD,0.0092,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.sd,Sample SD ddof=1 over three training seeds
+300M-to-650M recovered-cohort mean difference,+0.0111,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.mean;650M.mean,0.3642-0.3531; positive in two of three paired seeds; within seed noise
+300M recovered s17 best layer,22,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.per_seed.s17.layer,Layer index on recovered split
+300M recovered s29 best layer,8,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.per_seed.s29.layer,Layer index on recovered split
+300M recovered s43 best layer,11,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:300M.per_seed.s43.layer,Layer index on recovered split
+650M recovered s17 best layer,25,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.per_seed.s17.layer,Layer index on recovered split
+650M recovered s29 best layer,20,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.per_seed.s29.layer,Layer index on recovered split
+650M recovered s43 best layer,7,project:补证_P2_20261125/results/P2_18_3seed/3seed_family.json:650M.per_seed.s43.layer,Layer index on recovered split
+P2.18 three-seed extension protocol,provenance validated,project:补证_P2_20261125/results/P2_18_3seed/provenance.json:status,Protocol identifier; recovered-split 300M/650M three-seed probes; provenance validated

@@ -50,7 +50,7 @@ historical RNS-bin long-range F1,0.5735;0.7430;0.7414,backup:eval_evidence_logs/
 historical high-versus-low pair-F1 change,+18.0%,backup:eval_evidence_logs/evidence/s14_bin_eval.json:pair_drop_high_vs_low_pct,Withdrawn historical reference; stored drop -18.0 converted to signed increase; not current evidence
 historical high-versus-low long-range-F1 change,+29.3%,backup:eval_evidence_logs/evidence/s14_bin_eval.json:longrange_drop_high_vs_low_pct,Withdrawn historical reference; stored drop -29.3 converted to signed increase; not current evidence
 historical length-RNS Spearman,+0.1915,backup:eval_evidence_logs/evidence/s14_bin_diag.json:spearman_len_rns,Historical diagnostic only; axis-dependent length-confound mechanism unresolved
-split-dependent follow-up statuses,P2.5 stopped;P2.7 stopped;P2.4 not performed;P3.1 not triggered,project:补证_P2_20261125/split_final_adjudication.md:13-20,Original split unrecoverable; reconstruction changes cluster topology and leaks old train rows; no surrogate or new-data comparability claim
+split-dependent follow-up statuses,P2.5 stopped;P2.7 stopped;P2.4 not performed;P3.1 recovered-split extension completed,project:补证_P2_20261125/split_final_adjudication.md:13-20,Original split unrecoverable; 300M/650M s29/s43 extension uses recovered split and cannot be merged with the original-split lower-scale curve
 P2.10 unconverged probe_structure 6-epoch,0.5973,补证_P2_20261125/results/P2_10/p2_10_report.md,"unconverged caliber, fitting artifacts; demoted"
 P2.10 unconverged readout_heads linear,0.6101,补证_P2_20261125/results/P2_10/p2_10_report.md,"unconverged caliber, fitting artifacts; demoted"
 P2.10 converged authoritative,0.5562,补证_P2_20261125/results/P2_10/p2_10_report.md,converged caliber authoritative

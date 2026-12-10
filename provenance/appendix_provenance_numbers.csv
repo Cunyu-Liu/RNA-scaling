@@ -18,9 +18,14 @@ rfamcap 100M terminal family effect,+0.34 pp,P0:p00_adjudication_summary.md:33-3
 rfamcap 30M terminal F1,0.2880@L8,P0:p00_adjudication_summary.md:33-39,Iso-budget terminal; s17
 main 30M terminal F1,0.2466@L8,P0:p00_adjudication_summary.md:33-39,Iso-budget terminal; s17
 rfamcap 30M terminal family effect,+4.14 pp,P0:p00_adjudication_summary.md:33-39,Current iso-budget terminal contrast
-rfamcap 100M structure F1,0.5924@L20,P0:p00_adjudication_summary.md:39; P0:p02c_corpus_arm_table.md:28-32,Checkpoint unresolved
-main 100M structure F1,0.5890@L22,P0:p02c_corpus_arm_table.md:28-32,Comparator for descriptive +0.34 pp
-rfamcap 100M structure effect,+0.34 pp,P0:p00_adjudication_summary.md:39,Not assignable to 0.2B or 1.9B until checkpoint consolidation
+historical rfamcap 100M structure F1,0.5924@L20,P0:p00_adjudication_summary.md:39; project:补证_P2_20261125/results/P2_1/p2_1_ckpt_adjudication.json:historical_target,Withdrawn after failed reproduction; historical provenance only
+historical main 100M structure F1,0.5890@L22,P0:p02c_corpus_arm_table.md:28-32,Comparator for withdrawn historical +0.34 pp
+historical rfamcap 100M structure effect,+0.34 pp,P0:p00_adjudication_summary.md:39; project:补证_P2_20261125/p2_adjudication_summary.md:7-10,Withdrawn; not a current effect
+historical structure exact-layer reproduction,0/23 for each candidate,project:补证_P2_20261125/results/P2_1/p2_1_ckpt_adjudication.json:candidates,Neither 1.8B nor 1.9B reproduced any historical layer
+current rfamcap 30M structure paired-F1,0.5933@L11 versus 0.5756@L3,project:补证_P2_20261125/results/P2_1/p2_1_channel_specificity.csv:30M,Current 1.9B terminal paired-F1 contrast
+current rfamcap 30M structure effect,+1.77 pp,project:补证_P2_20261125/results/P2_1/p2_1_channel_specificity.csv:30M,Stored +1.7681 pp; supersedes historical structure claim
+current rfamcap 100M structure paired-F1,0.5904@L22 versus 0.5890@L22,project:补证_P2_20261125/results/P2_1/p2_1_channel_specificity.csv:100M,Current 1.9B terminal paired-F1 contrast
+current rfamcap 100M structure effect,+0.14 pp,project:补证_P2_20261125/results/P2_1/p2_1_channel_specificity.csv:100M,Stored +0.1393 pp; true macro-F1 reported separately
 population SD at 1M/10M/30M/100M,0.0107;0.0141;0.0132;0.0120,P0:p02b_caliber_adjudication.md:34-51,ddof=0; replaced in main summaries
 sample SD at 1M/10M/30M/100M,0.0131;0.0173;0.0162;0.0147,P0:p00_adjudication_summary.md:9-12,ddof=1; n=3 training seeds; current convention
 sample-to-population SD ratio,sqrt(3/2),P0:p02b_caliber_adjudication.md:34-51,Same 12 seed-level F1 values and final checkpoints
@@ -31,9 +36,30 @@ sample-to-population SD ratio,sqrt(3/2),P0:p02b_caliber_adjudication.md:34-51,Sa
 650M 2B original-terminal F1,0.3632,P0:p00_adjudication_summary.md:17-20,Same original protocol for factorial subtraction
 retest probe sequences,8000 train;4000 evaluation,P0:p02b_caliber_adjudication.md:64-93,Different from original 20k/4k protocol
 retest probe seeds,29;43;61,P0:p02b_caliber_adjudication.md:64-79,Same s17 weights; not training seeds
-650M retest F1,0.4491 +/- 0.0147,P0:p02b_caliber_adjudication.md:74-79,Mean +/- sample SD across three probe seeds
-300M retest F1,0.3826 +/- 0.0159,P0:p02b_caliber_adjudication.md:74-79,Mean +/- sample SD across three probe seeds
-650M minus 300M retest difference,+6.65 pp,P0:p02b_caliber_adjudication.md:74-79,Unrounded +6.64666667 pp; supersedes old +6.5 rendering
-positive paired retest comparisons,3 of 3,P0:p02b_caliber_adjudication.md:66-79,Probe-seed pairs only
-retest raw-ledger gap,30 of 30 values missing,P0:p00_adjudication_summary.md:20-22,Pending P2.5 ledger consolidation
+650M retest F1,0.4491 +/- 0.0147,P0:p02b_caliber_adjudication.md:74-79,Unreviewed handover-record mean +/- sample SD across three probe seeds; not current evidence
+300M retest F1,0.3826 +/- 0.0159,P0:p02b_caliber_adjudication.md:74-79,Unreviewed handover-record mean +/- sample SD across three probe seeds; not current evidence
+650M minus 300M retest difference,+6.65 pp,P0:p02b_caliber_adjudication.md:74-79,Unreviewed handover-record difference; unrounded +6.64666667 pp; supersedes old +6.5 rendering
+positive paired retest comparisons,3 of 3,P0:p02b_caliber_adjudication.md:66-79,Unreviewed handover-record probe-seed pairs only; no readout-stability claim
+retest raw-ledger gap,30 of 30 values missing,P0:p00_adjudication_summary.md:20-22,Unreviewed handover-record citation; P2.5 stopped under final split adjudication
 cross-protocol descriptive difference,+8.59 pp,P0:p00_adjudication_summary.md:20; P0:p02b_caliber_adjudication.md:95-99,0.4491 minus 0.3632; invalid as budget-effect headline
+650M random 5B midpoint budget difference,-1.85 pp,P0:p02c_factorial_table.csv:random.650M,Demoted historical midpoint 0.6067 minus 2B terminal 0.6252; P2.7 stopped; not a terminal result
+650M random 5B midpoint F1,0.6067,P0:p02c_factorial_table.csv:random.650M,Historical 5B midpoint only
+650M random 2B terminal F1,0.6252,P0:p02c_factorial_table.csv:random.650M,Comparator for demoted midpoint observation
+historical RNS-bin paired-position F1,0.4005;0.5011;0.4727,backup:eval_evidence_logs/evidence/s14_bin_eval.json:pair_f1_by_bin,Withdrawn historical 100M terciles; pair-index misalignment and unseeded heads
+historical RNS-bin long-range F1,0.5735;0.7430;0.7414,backup:eval_evidence_logs/evidence/s14_bin_eval.json:longrange_f1_by_bin,Withdrawn historical 100M terciles; no directional claim
+historical high-versus-low pair-F1 change,+18.0%,backup:eval_evidence_logs/evidence/s14_bin_eval.json:pair_drop_high_vs_low_pct,Withdrawn historical reference; stored drop -18.0 converted to signed increase; not current evidence
+historical high-versus-low long-range-F1 change,+29.3%,backup:eval_evidence_logs/evidence/s14_bin_eval.json:longrange_drop_high_vs_low_pct,Withdrawn historical reference; stored drop -29.3 converted to signed increase; not current evidence
+historical length-RNS Spearman,+0.1915,backup:eval_evidence_logs/evidence/s14_bin_diag.json:spearman_len_rns,Historical diagnostic only; axis-dependent length-confound mechanism unresolved
+split-dependent follow-up statuses,P2.5 stopped;P2.7 stopped;P2.4 not performed;P3.1 recovered-split extension completed,project:补证_P2_20261125/split_final_adjudication.md:13-20,Original split unrecoverable; 300M/650M s29/s43 extension uses recovered split and cannot be merged with the original-split lower-scale curve
+P2.10 unconverged probe_structure 6-epoch,0.5973,补证_P2_20261125/results/P2_10/p2_10_report.md,"unconverged caliber, fitting artifacts; demoted"
+P2.10 unconverged readout_heads linear,0.6101,补证_P2_20261125/results/P2_10/p2_10_report.md,"unconverged caliber, fitting artifacts; demoted"
+P2.10 converged authoritative,0.5562,补证_P2_20261125/results/P2_10/p2_10_report.md,converged caliber authoritative
+P2.12 30M paired effect,-5.86,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:30M.budget_effect_pp_mean,recovered pool; 0/10 positive
+P2.12 30M paired SD,0.91,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:30M.budget_effect_pp_sd,0.908
+P2.12 100M paired effect,-1.65,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:100M.budget_effect_pp_mean,1/10 positive
+P2.12 100M paired SD,1.42,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:100M.budget_effect_pp_sd,1.421
+P2.11 300M paired effect,-0.74,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:300M.budget_effect_pp_mean,5/10 positive
+P2.11 300M paired SD,4.38,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:300M.budget_effect_pp_sd,4.377
+P2.11 650M paired effect,+3.06,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:650M.budget_effect_pp_mean,9/10 positive
+P2.11 650M paired SD,2.68,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:650M.budget_effect_pp_sd,2.678
+P2.11 650M paired SEM,0.85,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:650M.budget_effect_pp_sem,0.847 displayed 0.85

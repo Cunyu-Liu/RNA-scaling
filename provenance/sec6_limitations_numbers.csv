@@ -2,10 +2,10 @@ item,value,source,caliber_note
 initialization controls,randinit;moment-matched,project:交接文档/spec.md:36-43,Controls do not read sequence composition and cannot isolate B3
 primary classical baseline coverage,LightGBM s17 only,P0:p00_adjudication_summary.md:24-29,Not a three-seed-versus-three-seed contrast
 external-model status,observational anchors,project:交接文档/spec.md:118-124,Bidirectional unauditable corpus exposure; no controlled attribution
-rfamcap 100M structure effect,+0.34 pp,P0:p00_adjudication_summary.md:39; P0:p02c_corpus_arm_table.md:28-32,0.5924@L20 minus 0.5890@L22; checkpoint unresolved
-external structure gap under discussion,approximately +0.10 F1,project:交接文档/spec.md:82-85,Cannot be attributed to corpus from the +0.34 pp rfamcap result
-rfamcap candidate checkpoints,0.2B;1.9B nt,P0:p00_adjudication_summary.md:33-39,Structure rows lack ckpt_nt; family terminal contrast resolved at 1.9B
-rfamcap 30M structure probe rows,0,P0:p04_unfinished_registry.md:18-25,Probe gap rather than completed negative result
+rfamcap terminal structure effects,+1.77 pp at 30M;+0.14 pp at 100M,project:补证_P2_20261125/results/P2_1/p2_1_channel_specificity.csv,Terminal paired-F1 contrasts; stored +1.7681/+0.1393 pp
+external structure gap under discussion,approximately +0.10 F1,project:交接文档/spec.md:82-85,Cannot be attributed to corpus from the adjudicated rfamcap result
+rfamcap candidate checkpoints,1.8B;1.9B nt,project:补证_P2_20261125/results/P2_1/p2_1_rfamcap_structure_summary.csv,Both candidates directly evaluated; terminal contrasts use 1.9B
+historical rfamcap structure reproduction,0/23 layers at each candidate,project:补证_P2_20261125/results/P2_1/p2_1_ckpt_adjudication.json:candidates,Historical 0.5924@L20 and +0.34 pp withdrawn; source checkpoint unknown
 MARS/RNAcentral probe rows,0,P0:p04_unfinished_registry.md:3-17,No three-corpus spectrum claim
 single-training-seed scales,300M;650M,P0:p00_adjudication_summary.md:24-29; project:交接文档/spec.md:28-34,Training seed s17 only; no fabricated error bars
 multi-training-seed scales,1M;10M;30M;100M,P0:p02b_caliber_adjudication.md:17-43,Three training seeds s17/s29/s43
@@ -16,8 +16,17 @@ c1Mcs exposure,2.2 epochs,project:交接文档/spec.md:55-60,Repeated-exposure c
 650M de-rRNA F1,0.4585,backup:eval_evidence_logs/evidence/p1_derna_discriminator.json:650M.best.f1,18-class de-rRNA result
 balanced 100M LM s17,0.1696,P0:p00_adjudication_summary.md:24-29,Balanced-probe single-seed sensitivity
 balanced 100M LightGBM s17,0.1760,P0:p00_adjudication_summary.md:24-29,LM minus baseline equals -0.0064
-650M original-terminal budget effect,+1.15 pp,P0:p00_adjudication_summary.md:14-22,0.3747 minus 0.3632; factorial headline
-650M over 300M retest difference,+6.65 pp,P0:p00_adjudication_summary.md:14-22,Probe-seed readout stability; pending raw-ledger consolidation
-retest values missing from raw JSONL,30 of 30,P0:p02b_caliber_adjudication.md:101-107,Evidence JSON exists; designated raw ledger rows absent
-650M original-terminal F1,0.3747@L25,P0:p00_adjudication_summary.md:14-16,20k/4k; full layer scan; probe seed 17
-300M original-terminal F1,0.3821@L22,P0:p00_adjudication_summary.md:14-16,20k/4k; full layer scan; probe seed 17
+650M original-terminal budget effect,+1.15 pp,P0:p00_adjudication_summary.md:14-22,0.3747 minus 0.3632; single-seed E1 factorial headline
+external COV and RNS-COV status,observational or associational evidence now included,project:补证_P2_20261125/p2_adjudication_summary.md:13-20,Neither external COV nor RNS-COV supports controlled causal attribution or a strong structural proxy
+split-dependent follow-up statuses,P2.5 stopped;P2.7 stopped;P2.4 not performed;P3.1 recovered-split extension completed,project:补证_P2_20261125/split_final_adjudication.md:13-20,Original split unrecoverable; 300M/650M s29/s43 extension uses recovered split and cannot be merged with the original-split lower-scale curve
+per-token trivial floor,0.54,补证_P2_20261125/results/P2_8/p2_8_report.md,approximate; limited discriminability
+P2.9 erasure MLM increase,+0.003,补证_P2_20261125/results/P2_9/p2_9_report.md,~random-direction control
+P2.9 residual probe AUC,0.64,补证_P2_20261125/results/P2_9/p2_9_report.md,after 12 INLP rounds
+family F1 subsample SD,0.07,补证_P2_20261125/results/P2_11/p2_11_report.md,approx SD~0.07; subsample sensitive
+recovered-pool contamination offset,0.06,补证_P2_20261125/results/P2_11/p2_11_report.md,absolute F1 raised ~0.06; ~99.7% original
+2B terminal slope,-0.003,补证_P2_20261125/results/P2_12/convergence_evidence.json:RNA-Sc-650M_s17.terminal_slope_per100M,approx ~-0.003/100M nt
+5.9B terminal slope,-0.0005,补证_P2_20261125/results/P2_12/convergence_evidence.json:RNA-Sc-100M_s17_b59.terminal_slope_per100M,approx ~-0.0005/100M nt; near convergence; 100M_b59 -0.000472
+650M paired budget effect,+3.06,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:650M.budget_effect_pp_mean,9/10 positive
+650M paired SD,2.68,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:650M.budget_effect_pp_sd,2.678
+300M paired budget effect,-0.74,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:300M.budget_effect_pp_mean,5/10 positive; uncertain
+300M paired SD,4.38,补证_P2_20261125/results/P2_11/budget_effect_paired_4scale.json:300M.budget_effect_pp_sd,4.377

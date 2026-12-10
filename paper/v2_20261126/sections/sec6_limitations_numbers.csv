@@ -18,7 +18,7 @@ balanced 100M LM s17,0.1696,P0:p00_adjudication_summary.md:24-29,Balanced-probe 
 balanced 100M LightGBM s17,0.1760,P0:p00_adjudication_summary.md:24-29,LM minus baseline equals -0.0064
 650M original-terminal budget effect,+1.15 pp,P0:p00_adjudication_summary.md:14-22,0.3747 minus 0.3632; single-seed E1 factorial headline
 external COV and RNS-COV status,observational or associational evidence now included,project:补证_P2_20261125/p2_adjudication_summary.md:13-20,Neither external COV nor RNS-COV supports controlled causal attribution or a strong structural proxy
-split-dependent follow-up statuses,P2.5 stopped;P2.7 stopped;P2.4 not performed;P3.1 not triggered,project:补证_P2_20261125/split_final_adjudication.md:13-20,Original split unrecoverable; reconstruction changes cluster topology and leaks old train rows; no surrogate or new-data comparability claim
+split-dependent follow-up statuses,P2.5 stopped;P2.7 stopped;P2.4 not performed;P3.1 recovered-split extension completed,project:补证_P2_20261125/split_final_adjudication.md:13-20,Original split unrecoverable; 300M/650M s29/s43 extension uses recovered split and cannot be merged with the original-split lower-scale curve
 per-token trivial floor,0.54,补证_P2_20261125/results/P2_8/p2_8_report.md,approximate; limited discriminability
 P2.9 erasure MLM increase,+0.003,补证_P2_20261125/results/P2_9/p2_9_report.md,~random-direction control
 P2.9 residual probe AUC,0.64,补证_P2_20261125/results/P2_9/p2_9_report.md,after 12 INLP rounds
