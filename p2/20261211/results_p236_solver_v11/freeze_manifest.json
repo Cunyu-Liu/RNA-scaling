@@ -1,0 +1,264 @@
+{
+ "protocol": "P2.36",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "R1K10",
+  "R2K10",
+  "R1K20",
+  "R2K20"
+ ],
+ "arm_k": {
+  "R1K10": 10,
+  "R2K10": 10,
+  "R1K20": 20,
+  "R2K20": 20
+ },
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "candidate_arm": "R2K10",
+ "candidate_val_f1": {
+  "R2K10": 0.3903600770853499,
+  "R1K20": 0.38092848879303726,
+  "R2K20": 0.3854332613626487
+ },
+ "checkpoints": {
+  "R1K10_seed2701": "1b07a36137ff9da32bbfd4a99425841938dea285d1ff09be9c2c3d95c7621d98",
+  "R2K10_seed2701": "4c91f819a34c8e5077e7f787c1684a38ba71f61f1e607a79a26bd6555d7983ab",
+  "R1K20_seed2701": "41b2409a09ac4a1f7e7515fe04cc9a4ad882e7e47eb130924d8e50937c473ab2",
+  "R2K20_seed2701": "1a3b3957fe5074fb19307d1192845ca0ad651d0803769ab278d688f58e8433e3",
+  "R1K10_seed2702": "144ac94e6729109917db6323ade37e5c2ed39e82f2cfe476e84d4125123844a1",
+  "R2K10_seed2702": "e8fcd41a4c030edd1cf50e1ed6944b2bd2d3691937cb1f4bc7bf8dacc4b58230",
+  "R1K20_seed2702": "3665891a3bd8ec502d1a44568d55a54383c46e3ce13c9f758d0b02d826571efc",
+  "R2K20_seed2702": "679042205504eba6c8317dd7d63f24cf7e8cfb30ab5f4e50f8410ed71bc44076",
+  "R1K10_seed2703": "18df85f21ce22878c69428150b7aa72dbbe2eb21dea29fe7a64c27416038bd67",
+  "R2K10_seed2703": "63332bca4f00bd7a26f4e290584e90ed3d4a1d0f19ff180652509798d8f8080b",
+  "R1K20_seed2703": "4a26b59113fce31db0638acb00de000681ba108706983483a3708774f49d9ad5",
+  "R2K20_seed2703": "2c7e915e1b00252e4017b3eb1869d463048103efefbadf8b216356176aea85d9"
+ },
+ "calibration": {
+  "R1K10_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "R2K10_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "R1K20_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  },
+  "R2K20_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "R1K10_seed2702": {
+   "temperature": 8.0,
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "R2K10_seed2702": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -0.5
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "R1K20_seed2702": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    -0.5
+   ]
+  },
+  "R2K20_seed2702": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "R1K10_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "R2K10_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "R1K20_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "R2K20_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "pool_signatures": {
+  "teacher": {
+   "10": {
+    "train": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+    "val": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+    "test": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78"
+   },
+   "20": {
+    "train": "a212cadc638d2c1f025b217530348d00d63c4b029c970432a36f9307ee4d496f",
+    "val": "c05ba63250f3dba95f493e9a5b29f4c1e58606f61ffd3327ed5aa0700ed47da5",
+    "test": "1cc2260956500a0410c3af135b53d1ba39c88d6ec29031fb22a90fa5d4aa66f7"
+   }
+  },
+  "train": {
+   "R1K10_seed2701": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+   "R2K10_seed2701": "8bc2e3856301099c6e05c5a29ec2d34bf4e483ec7d50eb82424fda4c18f08786",
+   "R1K20_seed2701": "a212cadc638d2c1f025b217530348d00d63c4b029c970432a36f9307ee4d496f",
+   "R2K20_seed2701": "e9b6547e02308ad5f184edba4772dd605f9db359e709b163fdbd4cbfc0a00fcd",
+   "R1K10_seed2702": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+   "R2K10_seed2702": "0a449a66673ed3005cc858dd2236c338e9b7e8af85ee85db3ca5f6e19071cbb3",
+   "R1K20_seed2702": "a212cadc638d2c1f025b217530348d00d63c4b029c970432a36f9307ee4d496f",
+   "R2K20_seed2702": "f42f933ed0ed46bb46fd1c2046faa5c2eda30a435e66818cf8aff3a5028db8a0",
+   "R1K10_seed2703": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+   "R2K10_seed2703": "44d041794f34fcaecc34a6e5fab5102c21ba5366e9838940b9546060cd8310e4",
+   "R1K20_seed2703": "a212cadc638d2c1f025b217530348d00d63c4b029c970432a36f9307ee4d496f",
+   "R2K20_seed2703": "37cbae5ec6586698496a452f3048ee2f2a0d12f20458e0cea09f528d13457fb4"
+  },
+  "calibration": {
+   "R1K10_seed2701": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+   "R2K10_seed2701": "a819b7ed6cb6c11846f3922c2889094ca89714c3156d7a50f82425a1d1289322",
+   "R1K20_seed2701": "c05ba63250f3dba95f493e9a5b29f4c1e58606f61ffd3327ed5aa0700ed47da5",
+   "R2K20_seed2701": "22e895b9333b096fbcadc6e7bac8b977e30ca3db89a5db158bc99d80369e3115",
+   "R1K10_seed2702": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+   "R2K10_seed2702": "c05afdb454348c8dccb39fc512c9fab68e52b6a3b3e2ab12d843fe1fcb5cc2b5",
+   "R1K20_seed2702": "c05ba63250f3dba95f493e9a5b29f4c1e58606f61ffd3327ed5aa0700ed47da5",
+   "R2K20_seed2702": "f81dd6625f885c14e6c1a2bc49af9f04cd0bb8dd6fae8b056a8549408477ee96",
+   "R1K10_seed2703": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+   "R2K10_seed2703": "4023312ce6c72eb6823394c7527db17c3e1fabc58824d316d402daf697bc6e58",
+   "R1K20_seed2703": "c05ba63250f3dba95f493e9a5b29f4c1e58606f61ffd3327ed5aa0700ed47da5",
+   "R2K20_seed2703": "30415d5b38e3c6332e6f8c9216ba9283cfa573c138a9db6af364d4f43ca639f1"
+  },
+  "test": {
+   "R1K10_seed2701": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78",
+   "R2K10_seed2701": "c95a688d1f32ea901d1eaa36f274c4d20833d39c79c0ea39c35c631484d4c7b4",
+   "R1K20_seed2701": "1cc2260956500a0410c3af135b53d1ba39c88d6ec29031fb22a90fa5d4aa66f7",
+   "R2K20_seed2701": "ecdddbf661f3e2c7e73d616a4910529b784847cc778e49d0500fb0dfca10dd19",
+   "R1K10_seed2702": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78",
+   "R2K10_seed2702": "f98183cadeff4d47df5ed9838926973c85652315f5456ad9bd8a6a3d9c70c47c",
+   "R1K20_seed2702": "1cc2260956500a0410c3af135b53d1ba39c88d6ec29031fb22a90fa5d4aa66f7",
+   "R2K20_seed2702": "8d09511192d538a17817648c8d3c440492b53b5f508d1e1b54fb9d901fde4d5a",
+   "R1K10_seed2703": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78",
+   "R2K10_seed2703": "16363157f4ecab98231dd5135062c41cef455cbc53babb4ee69093e1aec5061f",
+   "R1K20_seed2703": "1cc2260956500a0410c3af135b53d1ba39c88d6ec29031fb22a90fa5d4aa66f7",
+   "R2K20_seed2703": "e52c7d7a00a967de003a482b229c2be5641a39cf105389bf1b33667eb6993938"
+  }
+ }
+}

@@ -122,7 +122,11 @@ def main():
             lines.append(f"裁决 pass=TRUE（六闸全过；独立校验 {report['n_checks'] if report else '?'} 项 0 失败）：{cand} 为协议内提出求解器 v11，test150 F1 {p36['aggregate_test150'][cand]['f1']['mean']:.4f} > v10 {p36['aggregate_test150']['R1K10']['f1']['mean']:.4f}。机制：pool-aware 目标下进一步擦除\u201c老师池≠学生推理池\u201d失配/兑现 K 扩容召回余量——回扣 P2.25 决策层瓶颈与 P2.32 训练分布匹配因果增益。主线 PPT11/sec45 由 fail-closed finalizer 更新。")
         else:
             failed = [g for g, v in p36["gates"].items() if not v]
-            lines.append(f"裁决 pass=FALSE（未过闸：{', '.join(failed)}）：自洽迭代/K 扩容在该协议下未产生稳健增益，v10 保持提出求解器。阴性诚实登记；不得据 test 调参重跑。机制读数仍回扣 P2.25/P2.32：决策层剩余 oracle gap 不在池来源自洽性或候选池容量（若 Δ CI 跨零）。")
+            lines.append(f"裁决 pass=FALSE（未过闸：{', '.join(failed)}）：按预注册由 validation 选定的候选臂 {cand} 在 test150 未稳健超过 v10（R1K10），v10 保持提出求解器。阴性诚实登记；不得据 test 调参重跑、不得事后改选候选臂。")
+            d20 = p36["paired_bootstrap_test150"].get("delta_self20", {})
+            best_arm = max(p36["arms"], key=lambda a: p36["aggregate_test150"][a]["f1"]["mean"])
+            lines.append("")
+            lines.append(f"次要描述性信号（非主张、待未来预注册确认）：test150 最优臂为 {best_arm}（{p36['aggregate_test150'][best_arm]['f1']['mean']:.4f}），自洽×K20 交互对比 Δ_self20（R2K20−R1K20）{d20.get('mean_delta', 0):+.4f} CI[{d20.get('ci95', [0, 0])[0]:+.4f},{d20.get('ci95', [0, 0])[1]:+.4f}]——自洽迭代在 K=20 下相对老师池有正效应，但在 K=10 下无效（Δ_self10 跨零），且 K=20 老师池本身略降（Δ_K20 跨零偏负）。机制读数回扣 P2.25/P2.32：v10 的老师池训练已捕获分布匹配主增益，残留 oracle gap 不由 K10 池来源自洽性单独擦除；自洽×扩容交互是候选的未来方向，须另立预注册（按 validation 选臂或专门交互检验）确认后方可主张，本轮不作 SOTA。")
         if report:
             rows.append(["P2.36 independent verification n_fail", str(report["n_fail"]), "project:补证_P2_20261125/results/P2_36_solver_v11/p2_36_report.json:n_fail", "frozen-artifact-only validator"])
     else:

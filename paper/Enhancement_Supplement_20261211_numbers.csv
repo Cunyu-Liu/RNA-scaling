@@ -17,3 +17,16 @@ P2.34 l27 test150 F1 mean,0.6050,project:补证_P2_20261125/results/P2_34_repr_s
 P2.29 A static test150 F1,0.6224,project:补证_P2_20261125/results/P2_29_cov_rerank_v2/summary.json:test150.A_static.f1,frozen v10 + static bonus
 P2.29 B cov test150 F1,0.6224,project:补证_P2_20261125/results/P2_29_cov_rerank_v2/summary.json:test150.B_cov.f1,frozen v10 + forward-COV bonus
 P2.29 delta B-A,+0.0000,project:补证_P2_20261125/results/P2_29_cov_rerank_v2/summary.json:paired_B_minus_A.mean_delta,paired sequence-bootstrap
+P2.36 R1K10 test150 F1 mean,0.6117,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R1K10.f1.mean,3 seeds; freeze-before-test; deployment-pool protocol
+P2.36 R1K10 test150 F1 sd,0.0105,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R1K10.f1.sd,ddof=1 across 3 seed means
+P2.36 R2K10 test150 F1 mean,0.6112,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R2K10.f1.mean,3 seeds; freeze-before-test; deployment-pool protocol
+P2.36 R2K10 test150 F1 sd,0.0099,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R2K10.f1.sd,ddof=1 across 3 seed means
+P2.36 R1K20 test150 F1 mean,0.6025,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R1K20.f1.mean,3 seeds; freeze-before-test; deployment-pool protocol
+P2.36 R1K20 test150 F1 sd,0.0133,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R1K20.f1.sd,ddof=1 across 3 seed means
+P2.36 R2K20 test150 F1 mean,0.6183,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R2K20.f1.mean,3 seeds; freeze-before-test; deployment-pool protocol
+P2.36 R2K20 test150 F1 sd,0.0060,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:aggregate_test150.R2K20.f1.sd,ddof=1 across 3 seed means
+P2.36 delta_self10,-0.0005,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:paired_bootstrap_test150.delta_self10.mean_delta,paired sequence-bootstrap; fixed CI seed
+P2.36 delta_K20,-0.0092,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:paired_bootstrap_test150.delta_K20.mean_delta,paired sequence-bootstrap; fixed CI seed
+P2.36 delta_self20,+0.0158,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:paired_bootstrap_test150.delta_self20.mean_delta,paired sequence-bootstrap; fixed CI seed
+P2.36 delta_cand,-0.0005,project:补证_P2_20261125/results/P2_36_solver_v11/summary.json:paired_bootstrap_test150.delta_cand.mean_delta,paired sequence-bootstrap; fixed CI seed
+P2.36 independent verification n_fail,0,project:补证_P2_20261125/results/P2_36_solver_v11/p2_36_report.json:n_fail,frozen-artifact-only validator
