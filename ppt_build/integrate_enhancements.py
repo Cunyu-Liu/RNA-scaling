@@ -133,9 +133,39 @@ def main():
         lines.append("")
         lines.append("（smoke/运行中，待收口）")
 
+    lines.append("")
+    lines.append("## S6. T-P2.38 自洽×K20 交互前瞻性确认（机制性，非 SOTA）")
+    p38 = load("P2_38_interaction_confirm")
+    if p38:
+        di = p38["paired_bootstrap_test150"]["delta_interaction"]
+        lines.append("")
+        lines.append("P2.36 次要信号的前瞻性确认：新训练种子{2704,2705,2706}（独立 P2.36），4臂2×2 同协议，候选 R2K20 先验指定（仅描述性 vs v10，不参与 pass）。主端点＝交互对比 Δ_interaction=(R2K20−R1K20)−(R2K10−R1K10)。")
+        lines.append("")
+        lines.append("| arm | F1 | precision | recall |")
+        lines.append("|---|---:|---:|---:|")
+        for arm in p38["arms"]:
+            a = p38["aggregate_test150"][arm]
+            lines.append(f"| {arm} | {a['f1']['mean']:.4f}±{a['f1']['sd']:.4f} | {a['precision']['mean']:.4f} | {a['recall']['mean']:.4f} |")
+            rows.append([f"P2.38 {arm} test150 F1 mean", f"{a['f1']['mean']:.4f}", f"project:补证_P2_20261125/results/P2_38_interaction_confirm/summary.json:aggregate_test150.{arm}.f1.mean", "new seeds 2704-2706; freeze-before-test"])
+        lines.append("")
+        lines.append(f"主端点 Δ_interaction {di['mean_delta']:+.4f} CI[{di['ci95'][0]:+.4f},{di['ci95'][1]:+.4f}]；逐种子交互>0 计数 {p38['seed_interaction_wins']}/3；R1K10 新种子 mean {p38['aggregate_test150']['R1K10']['f1']['mean']:.4f}（v10 登记 0.6117，容差±0.01）。")
+        rows.append(["P2.38 delta_interaction", f"{di['mean_delta']:+.4f}", "project:补证_P2_20261125/results/P2_38_interaction_confirm/summary.json:paired_bootstrap_test150.delta_interaction.mean_delta", "prospective interaction contrast; paired sequence-bootstrap"])
+        rows.append(["P2.38 delta_interaction CI lower", f"{di['ci95'][0]:+.4f}", "project:补证_P2_20261125/results/P2_38_interaction_confirm/summary.json:paired_bootstrap_test150.delta_interaction.ci95[0]", "lower bound > 0 gate"])
+        dc = p38["paired_bootstrap_test150"]["delta_cand_v10"]
+        lines.append(f"次要描述性 R2K20−v10 {dc['mean_delta']:+.4f} CI[{dc['ci95'][0]:+.4f},{dc['ci95'][1]:+.4f}]（预期 ~+0.0066 低于 0.01 实用边际，不作 SOTA 主张）。")
+        lines.append("")
+        if p38["pass"]:
+            lines.append("裁决 pass=TRUE（三闸全过）：自洽×K20 交互获前瞻性确认——分布匹配增益随候选池宽度放大（K20 老师池与学生推理池失配更大，自洽重训擦除收益更大；K10 失配小收益≈0）。机制性发现入 discussion，升华读出端训练分布失配的可擦除边界由池容量调制。**v10 仍为提出 SOTA**（R2K20 vs v10 低于实用边际，不主张超越）。")
+        else:
+            failed = [g for g, v in p38["gates"].items() if not v]
+            lines.append(f"裁决 pass=FALSE（未过闸：{', '.join(failed)}）：P2.36 的自洽×K20 交互信号未获前瞻性确认（可能为探索噪声或新种子下不稳定）。诚实登记；v10 保持提出求解器。探索→确认两阶段分离的价值体现：避免将探索性次要发现误作稳健结论。")
+    else:
+        lines.append("")
+        lines.append("（smoke/运行中，待收口）")
+
     OUT.write_text("\n".join(lines) + "\n")
     CSV.write_text("\n".join(",".join(r) for r in rows) + "\n")
-    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36))
+    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36), "p38", bool(p38))
 
 
 if __name__ == "__main__":
