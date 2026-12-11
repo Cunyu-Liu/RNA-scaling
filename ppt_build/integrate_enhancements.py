@@ -163,9 +163,37 @@ def main():
         lines.append("")
         lines.append("（smoke/运行中，待收口）")
 
+    lines.append("")
+    lines.append("## S7. T-P2.39 结构化 DP-aware 训练目标（structured perceptron，v12 候选）")
+    p39 = load("P2_39_structured_dp")
+    if p39:
+        d = p39["paired_bootstrap_test150"]["delta_SP_PW"]
+        lines.append("")
+        lines.append("检验训练目标的结构粒度失配（点级 pool-BCE vs 全局 DP 匹配）是否为剩余 oracle gap 的因果变量。新种子{2707,2708,2709}，PW=v10点级复现 vs SP=structured perceptron（cost-augmented DP inference + 结构化 hinge 子梯度，κ=1.0/margin=1.0）。固定 avg4/seed17/老师top-10池/扩展网格校准，freeze后test一次。")
+        lines.append("")
+        lines.append("| arm | F1 | precision | recall |")
+        lines.append("|---|---:|---:|---:|")
+        for arm in p39["arms"]:
+            a = p39["aggregate_test150"][arm]
+            lines.append(f"| {arm} | {a['f1']['mean']:.4f}±{a['f1']['sd']:.4f} | {a['precision']['mean']:.4f} | {a['recall']['mean']:.4f} |")
+            rows.append([f"P2.39 {arm} test150 F1 mean", f"{a['f1']['mean']:.4f}", f"project:补证_P2_20261125/results/P2_39_structured_dp/summary.json:aggregate_test150.{arm}.f1.mean", "new seeds 2707-2709; freeze-before-test"])
+        lines.append("")
+        lines.append(f"主端点 Δ_SP−PW {d['mean_delta']:+.4f} CI[{d['ci95'][0]:+.4f},{d['ci95'][1]:+.4f}]；逐种子 SP>PW {p39['seed_wins_SP_over_PW']}/3；PW 新种子 mean {p39['aggregate_test150']['PW']['f1']['mean']:.4f}（v10 登记 0.6117，容差±0.01）。")
+        rows.append(["P2.39 delta_SP_PW", f"{d['mean_delta']:+.4f}", "project:补证_P2_20261125/results/P2_39_structured_dp/summary.json:paired_bootstrap_test150.delta_SP_PW.mean_delta", "structured vs pointwise; paired sequence-bootstrap"])
+        rows.append(["P2.39 delta_SP_PW CI lower", f"{d['ci95'][0]:+.4f}", "project:补证_P2_20261125/results/P2_39_structured_dp/summary.json:paired_bootstrap_test150.delta_SP_PW.ci95[0]", "lower bound > 0 gate"])
+        lines.append("")
+        if p39["pass"]:
+            lines.append(f"裁决 pass=TRUE（六闸全过）：结构化 DP-aware 目标显著优于点级 pool-BCE，v12 为协议内提出 SOTA（test150 {p39['aggregate_test150']['SP']['f1']['mean']:.4f}）。机制：训练目标的结构粒度（点级→全局匹配）失配是剩余 oracle gap 的因果变量——升华分布匹配主题到结构层面。主线 PPT11/sec45 由 fail-closed finalizer 更新。")
+        else:
+            failed = [g for g, v in p39["gates"].items() if not v]
+            lines.append(f"裁决 pass=FALSE（未过闸：{', '.join(failed)}）：结构化 DP-aware 目标未稳健优于点级 pool-BCE，点级→全局匹配的结构粒度失配非剩余 gap 主因（或 structured perceptron 子梯度近似不足以擦除）。诚实登记；v10 保持提出求解器。回扣 P2.25/P2.32：pool-aware 分布匹配是已确认因果杠杆，结构粒度是其上的进一步检验。")
+    else:
+        lines.append("")
+        lines.append("（smoke/运行中，待收口）")
+
     OUT.write_text("\n".join(lines) + "\n")
     CSV.write_text("\n".join(",".join(r) for r in rows) + "\n")
-    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36), "p38", bool(p38))
+    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36), "p38", bool(p38), "p39", bool(p39))
 
 
 if __name__ == "__main__":

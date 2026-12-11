@@ -618,3 +618,9 @@
 - **裁决 pass=FALSE**：P2.36 自洽×K20 交互信号未获前瞻性确认。**v10 保持提出求解器，PPT11/sec45 主线不动**（sha 核验不变）。
 - **方法学价值**：探索（P2.36）→确认（P2.38）两阶段分离成功拦截一个探索性次要发现的误主张——新种子下信号反转/消失，证明其为种子特异噪声。诚实阴性入补充材料 S6。
 - **求解器迭代总结**：v8(0.5668)→v10(0.6117，P2.32 因果)为提出 SOTA；v11 尝试（P2.36 自洽/K扩容）主端点阴性；交互确认（P2.38）阴性。决策层剩余 oracle gap（0.93 vs 0.61）在冻结表征+DP 范式下已表征清楚，pool-aware 分布匹配是已确认的因果杠杆，进一步增益需超越当前范式（另立方向）。
+
+## 3.59 T-P2.39 结构化 DP-aware 求解器部署（v12 候选，2026-12-11）
+- **用户重点要求继续迭代**→原则性未试杠杆：结构化训练目标（直接优化 DP 匹配 outcome），回扣 P2.25"gap 在全局匹配"。机制假设＝点级 pool-BCE 与非交叉 DP 全局约束的**结构粒度失配**（第四类失配，升华分布匹配主题到结构层面）。
+- **预注册冻结** `prereg/P2_39_structured_dp.md`：新种子{2707,2708,2709}，2臂 PW（v10点级复现）vs SP（structured perceptron：cost-augmented DP inference 找最难竞争匹配 + 结构化 hinge 子梯度，κ=1.0/margin=1.0 先验固定）；固定 avg4/seed17/老师top-10池/扩展网格校准；PW val早停=pool-BCE loss，SP val早停=匹配macro-F1；freeze后test一次；pass六条（SP≥PW+0.01、Δ_SP−PW CI下界>0、P/R边际、种子胜≥2/3、PW mean∈[0.6017,0.6217]）。
+- **部署**：脚本 `staging/p2_39_structured_dp.py`（复用 p25/v9/p31，nussinov 上三角 DP）+驱动 run_p2_39.sh +回收守望 bash-bphngehc，29874 启动；smoke 管线验证过（PW训练+SP hinge下降+DP读出）。预计 ~3–5h。GitHub 1c99a6a。
+- **裁决路径**：pass→v12 fail-closed finalize（fig4d/PPT11/sec45）；fail→S7 诚实阴性，v10 保持。
