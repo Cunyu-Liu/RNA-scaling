@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 ROOT = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_迁移学习机理研究")
-BACKUP = Path("/Volumes/orico-disc/A100 大量项目文件备份/03_RNA迁移学习_rna-sc")
+BACKUP = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_迁移学习机理研究/backup_mirror")
 FACTORIAL = ROOT / "对账_P0_20261125/p02c_factorial_table.csv"
 STRUCTURE = ROOT / "对账_P0_20261125/p02c_structure_budget_matrix.csv"
 CORPUS = ROOT / "对账_P0_20261125/p02c_corpus_arm_table.csv"
@@ -156,6 +156,8 @@ for key, (label, section, scales, marker) in series.items():
     ax.plot(positions, [float(rows[s]["delta_recomputed_pp"]) for s in scales],
             color=COLORS[key], marker=marker, markersize=6, linewidth=2, label=label)
 ax.axhline(0, color="#555555", linewidth=0.8)
+ax.axvspan(2.5, 3.35, color="#BBBBBB", alpha=0.15, linewidth=0)
+ax.text(2.92, 8.0, "650M: corpus arms\nnot trained\n(adjudicated out)", ha="center", fontsize=7.5, color="#777777")
 ax.annotate("neutral relative to\n10M training-seed SD", (-0.65, 0.15),
             xytext=(-10, 28), textcoords="offset points", ha="center", fontsize=7.5,
             color="#8A642C", arrowprops={"arrowstyle": "-", "color": "#8A642C", "lw": 0.7})
@@ -166,7 +168,7 @@ ax.set_xlim(-1.0, 3.35)
 ax.set_ylim(-5.4, 9.0)
 ax.set_ylabel("Corpus-arm minus control, pp")
 ax.set_title("Corpus levers attenuate or flip with capacity", loc="left", fontweight="bold")
-ax.legend(frameon=False, loc="upper right")
+ax.legend(frameon=False, loc="lower right")
 panel_label(ax, "B")
 style(ax)
 
@@ -207,8 +209,10 @@ ax.annotate("0.1942 at 5.8B", (f_nt[-1] / 1e9, family_trajectory[f_nt[-1]][0]),
             xytext=(-74, -18), textcoords="offset points", fontsize=7.5, color=COLORS["family"])
 ax.annotate("0.5721 → 0.6136\n(1B → 5B)", (5e9 / 1e9, random_trajectory[5000000000]),
             xytext=(-88, 12), textcoords="offset points", fontsize=7.5, color=COLORS["random"])
-ax.set_xlim(0, 6.15)
+ax.set_xlim(0.25, 6.15)
 ax.set_ylim(0.15, 0.66)
+ax.text(0.02, 0.03, "coverage: family 0.3–5.8B (10 ckpts); random 1/3/5/5.9B only.\nIntermediate ckpts pruned; P2.37 retrain (100M grid) in flight.",
+        transform=ax.transAxes, fontsize=7, color="#777777", va="bottom")
 ax.set_xlabel("Pretraining exposure (B nt)")
 ax.set_ylabel("30M best-layer macro-F1")
 ax.set_title("Random-split memory cashing diverges from family transfer", loc="left", fontweight="bold")
@@ -253,7 +257,7 @@ fig.suptitle("Knowledge supply is gated by corpus composition, budget, scale, an
              fontsize=14, fontweight="bold", color=COLORS["ink"], y=0.975)
 fig.text(0.075, 0.025,
          "Controlled s17 contrasts. Open marker: demoted historical midpoint; terminal not evaluated (Appendix A). " 
-         "Corpus effects are family macro-F1 differences; "
+         "Corpus effects are family macro-F1 differences; arms span only their trained scales (shaded: not trained, adjudicated out). "
          "P5/RNS use their own zero-supervision units.",
          fontsize=8, color="#555555")
 
