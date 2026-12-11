@@ -2,7 +2,7 @@
 set -u
 BASE=/teams/HoulabData_1788502323/liucunyu/rna-sc-p2
 PY=/home/cunyuliu/rna-sc-p2/venv-core/bin/python
-LOG=$BASE/logs/p2_39_interaction_confirm.log
+LOG=$BASE/logs/p2_39_structured_dp.log
 exec 9>/home/cunyuliu/rna-sc-p2/.p2_39.lock
 flock -n 9 || { echo P2_39_ALREADY_RUNNING; exit 0; }
 mkdir -p "$BASE/logs"
@@ -11,7 +11,7 @@ export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=/home/cunyuliu/rna-sc-p2:/home/cunyuliu/rna-sc-p2/code_git
 echo "P2_39_SMOKE_START $(date -u +%FT%TZ)" >> "$LOG"
 rm -rf /tmp/p2_39_smoke_out
-$PY p2_39_interaction_confirm.py --smoke --out /tmp/p2_39_smoke_out > "$BASE/logs/p2_39_smoke.log" 2>&1
+$PY p2_39_structured_dp.py --smoke --out /tmp/p2_39_smoke_out > "$BASE/logs/p2_39_smoke.log" 2>&1
 smoke_rc=$?
 verdict=$($PY - <<'PYEOF'
 import json, pathlib
@@ -35,7 +35,7 @@ while true; do
   sleep 60
 done
 echo "P2_39_START $(date -u +%FT%TZ) free=$free" >> "$LOG"
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY p2_39_interaction_confirm.py --device cuda:0 >> "$LOG" 2>&1
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY p2_39_structured_dp.py --device cuda:0 >> "$LOG" 2>&1
 rc=$?
 echo "P2_39_EXIT rc=$rc $(date -u +%FT%TZ)" >> "$LOG"
 exit $rc
