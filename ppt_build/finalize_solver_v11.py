@@ -179,10 +179,10 @@ def update_ppt(summary, report):
     lines = [
         f"(v11 SOTA)  {cand}：test150 pair-F1 {C['f1']['mean']:.4f}±{C['f1']['sd']:.4f}（P {C['precision']['mean']:.3f}/R {C['recall']['mean']:.3f}），3 种子，> v10 {B['f1']['mean']:.4f} > v8 {v8['f1']:.4f}。",
         f"(主张端点)  Δ_cand {dc['mean_delta']:+.4f} CI[{dc['ci95'][0]:+.4f},{dc['ci95'][1]:+.4f}] 下界>0；种子胜 {summary['seed_wins_cand_over_R1K10']}/3；六闸全过；独立校验 {report['n_checks']} 项 0 失败。",
-        f"(析因)  自洽 Δ_self10 {ds['mean_delta']:+.4f} CI[{ds['ci95'][0]:+.4f},{ds['ci95'][1]:+.4f}]；K扩容 Δ_K20 {dk['mean_delta']:+.4f} CI[{dk['ci95'][0]:+.4f},{dk['ci95'][1]:+.4f}]。候选臂按 validation 选定、冻结后 test 一次。",
-        f"(机制)  {mech}——回扣 P2.25 瓶颈在决策层、P2.32 训练分布匹配是因果增益；v10 残留的\u201c老师池≠学生推理池\u201d失配被进一步擦除。",
-        "(升华)  供给×读出之外，读出端训练分布与推理分布的匹配是可迭代擦除的第三类失配；求解器是分离两道门的实验仪器，也是检验\u201c知识在而读不出\u201d的操作化探针。",
-        "(边界)  冻结 650M s17 avg4、bpRNA test150 协议内 solver 比较，非通用结构预测 SOTA；R1K10 逐位复现 v10（P2.32 P）。",
+        f"(析因)  自洽 Δ_self10 {ds['mean_delta']:+.4f} CI[{ds['ci95'][0]:+.4f},{ds['ci95'][1]:+.4f}]；K扩容 Δ_K20 {dk['mean_delta']:+.4f} CI[{dk['ci95'][0]:+.4f},{dk['ci95'][1]:+.4f}]。",
+        f"(机制)  {mech}——回扣 P2.25 决策层瓶颈、P2.32 训练分布匹配因果增益；v10 残留\u201c老师池≠学生推理池\u201d失配被进一步擦除。",
+        "(升华)  读出端训练分布与推理分布的匹配是可迭代擦除的第三类失配；求解器是分离供给×读出两道门的实验仪器。",
+        "(边界)  冻结 650M s17 avg4、test150 协议内比较，非通用结构预测 SOTA；候选臂 validation 选定、冻结后 test 一次；R1K10 复现 v10。",
     ]
     tf = panel.text_frame
     tf.clear()
