@@ -572,3 +572,15 @@
 - **看门狗** `run_q6fact_watchdog.sh`（PID 5540）：每 5min 检查驱动存活，若 driver  gone 且未全 6 完成→ relaunch 幂等驱动；全 6 完成则退出。
 - **自动 probe** `run_q6fact_autoprobe.sh`：每 10min 检查六 manifest，全 final_nt≥budget + 空闲≥8GB→自动跑 p2_35_probe.py 出 P2_35 summary（训练→probe 全自治）。
 - Q6 30M 细胞现为**全自治长程任务**：训练（nt~206M/1900M 首 run）→看门狗续命→自动 probe→结果落共享路径。即使本会话结束，Q6 仍自主推进至收口。/teams 余 757GB。
+
+## 3.53 T-P2.35 Q6 训练种子级析因暂停（用户决定，2026-12-11）
+- **用户指令**：T-P2.35 先不做了，作为暂定内容补充交接文档。
+- **已停止**（29375，按 PID 精确 kill）：训练进程 4064265、驱动 4064258、看门狗 5540、autoprobe 9277。30M s17 2B 训至 nt~403M，**ckpt_nt400020610_step042441.pt 保留**（可续训）。无 Q6 进程残留；姊妹篇 GPU 任务未动。
+- **暂定登记**：总表 §7.2 T-P2.35 标"暂停（暂定内容）"。预注册 P2_35、probe 脚本 p2_35_probe.py、幂等续训驱动 run_q6fact_idempotent.sh、看门狗/autoprobe 脚本均留存 GitHub（p2/20261211/），未来重启可续训续 probe。
+- **Q6 主文证据不变**：仍用已收口的 layer-lock 双口径（P2.11/P2.12 measurement repeats + Q6_layer_lock）；训练种子级析因暂不入主文，列 Limitations/后续。
+
+## 3.54 PPT 更新至最新结果（2026-12-11，用户要求）
+- **文本修正**：slide5 "300/650补种子训练中"→"三种子已完成（recovered split-qualified，见页19）"；slide7 "Balanced=类别平衡采样探针"（错误）→"类别加权+全批Adam探针，Mean-pool=自然频率+小批AdamW；P2.30证实捆绑协议效应（优化协议主效应>>类别加权），不可单归因类别加权"；slide17 下一步→NMI就绪+增强批收口+Q6暂停。
+- **新增 slide21**"补充 · 读出机制敏感性增强（P2.30/P2.34/P2.29）"+ fig9_enhancements（三面板：P2.30主效应/P2.34表征臂/P2.29阴性）。
+- **绘图核验**：14 张嵌入图全部 sha256 匹配 figs_v6 最新 PNG（fig1/1c/2/3b/3c/4/4d_v10/4c/5/7/6/1d_3seed/3d/9），无旧图。
+- **内容核验**：21 页 PDF 重渲染；pdftotext 确认"补种子训练中"/"类别平衡采样"残留 0；最新关键词在位（0.6117×3/0.3531/0.3642/0.1924/layer-lock×2/P2.30×4/P2.34×3/P2.29×3/v10×5/3219）；**用户评论框 4 处全保留**（slide5/7/8/12）。改前备份在位。
