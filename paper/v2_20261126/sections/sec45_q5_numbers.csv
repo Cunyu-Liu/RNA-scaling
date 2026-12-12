@@ -205,3 +205,14 @@ P2.32 delta_Pv8,0.0449,补证_P2_20261125/results/P2_32_objective_attribution/su
 P2.32 delta_Pv8 CI lower,0.0289,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_Pv8.ci95[0],lower bound > 0
 P2.32 delta_Pv8 CI upper,0.0621,补证_P2_20261125/results/P2_32_objective_attribution/summary.json:paired_bootstrap_test150.delta_Pv8.ci95[1],sequence-bootstrap 95% CI upper
 P2.32 independent integrity checks,937,补证_P2_20261125/results/P2_32_objective_attribution/p2_32_report.json:n_checks,independent verifier check count; all pass
+P2.43 FT test150 F1 mean,0.6413,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:aggregate_test150.FT.f1.mean,3 seeds 2701-2703; top-layer finetune; freeze-before-test
+P2.43 FT test150 F1 SD,0.0139,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:aggregate_test150.FT.f1.sd,sample SD ddof=1 over three seed means
+P2.43 FT precision,0.6445,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:aggregate_test150.FT.precision.mean,3 seeds
+P2.43 FT recall,0.6764,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:aggregate_test150.FT.recall.mean,3 seeds
+P2.43 PW v10 reproduction F1,0.6117,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:aggregate_test150.PW.f1.mean,pointwise pool-BCE; reproduces v10
+P2.43 delta_FT_PW,+0.0297,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:paired_bootstrap_test150.delta_FT_PW.mean_delta,finetune minus pointwise; paired sequence-bootstrap
+P2.43 delta_FT_PW CI lower,+0.0150,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:paired_bootstrap_test150.delta_FT_PW.ci95[0],lower bound > 0
+P2.43 delta_FT_PW CI upper,+0.0451,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:paired_bootstrap_test150.delta_FT_PW.ci95[1],sequence-bootstrap 95% CI upper
+P2.43 delta_FT_v8,+0.0745,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:paired_bootstrap_test150.delta_FT_v8.mean_delta,finetune minus v8
+P2.43 seed wins FT over PW,3,project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:seed_wins_FT_over_PW,per-seed test F1 comparison
+P2.43 independent integrity checks,4587,project:补证_P2_20261125/results/P2_43_top_finetune/p2_43_report.json:n_checks,frozen-artifact-only verifier; zero failures

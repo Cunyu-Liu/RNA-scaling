@@ -1,0 +1,5 @@
+
+# Large encoder finetune checkpoints (>100MB GitHub limit); preserved on server shared path + local
+finetune_FT*.pt
+finetune_FT10*.pt
+finetune_FT20*.pt

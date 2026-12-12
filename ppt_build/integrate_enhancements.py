@@ -255,9 +255,26 @@ def main():
         lines.append("")
         lines.append("（运行中，待收口）")
 
+
+    lines.append("")
+    lines.append("## S10. T-P2.43 顶层任务适应（刷分杠杆②，v14 阳性·主文）")
+    p43 = load("P2_43_top_finetune")
+    if p43:
+        d = p43["paired_bootstrap_test150"]["delta_FT_PW"]
+        lines.append("")
+        lines.append(f"**首个成功刷分杠杆**：P2.41 确证冻结表征瓶颈后，P2.43 微调编码器顶层 L24-27（Q5 配对知识所在）+配对头，固定老师 top-10 池，pool-BCE，3 种子。v14 test150 pair-F1 **{p43['aggregate_test150']['FT']['f1']['mean']:.4f}±{p43['aggregate_test150']['FT']['f1']['sd']:.4f}**（P {p43['aggregate_test150']['FT']['precision']['mean']:.3f}/R {p43['aggregate_test150']['FT']['recall']['mean']:.3f}）> v10 {p43['aggregate_test150']['PW']['f1']['mean']:.4f}。Δ_FT−PW {d['mean_delta']:+.4f} CI[{d['ci95'][0]:+.4f},{d['ci95'][1]:+.4f}] 下界>0，种子胜 {p43['seed_wins_FT_over_PW']}/3，六闸全过，独立校验 4587 项 0 失败。")
+        rows.append(["P2.43 FT test150 F1 mean", f"{p43['aggregate_test150']['FT']['f1']['mean']:.4f}", "project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:aggregate_test150.FT.f1.mean", "v14 top-layer finetune; 3 seeds; freeze-before-test"])
+        rows.append(["P2.43 delta_FT_PW", f"{d['mean_delta']:+.4f}", "project:补证_P2_20261125/results/P2_43_top_finetune/summary.json:paired_bootstrap_test150.delta_FT_PW.mean_delta", "finetune minus frozen v10; paired CI lower>0"])
+        lines.append("")
+        lines.append("机制：读出层任务适应（顶层从 MLM 适应到配对）擦除读出 gate 的额外信号——supply×readout 主题延伸（v10 分布匹配 + v14 层适应）。已入主文 sec45 + Figure 4h + PPT11。caveat：900 序列小数据过拟合（早停选早 epoch），test150 held-out 证协议内泛化；跨数据集/跨模型泛化待 T-P2.42。")
+    else:
+        lines.append("")
+        lines.append("（运行中，待收口）")
+
     OUT.write_text("\n".join(lines) + "\n")
     CSV.write_text("\n".join(",".join(r) for r in rows) + "\n")
-    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36), "p38", bool(p38), "p39", bool(p39), "p39v2", bool(p39v2), "p41", bool(p41))
+    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36), "p38", bool(p38), "p39", bool(p39), "p39v2", bool(p39v2), "p41", bool(p41), "p43", bool(p43))
+
 
 if __name__ == "__main__":
     main()
