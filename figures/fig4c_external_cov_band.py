@@ -36,10 +36,15 @@ def main():
     ax.axhline(0.0937, color=RED, lw=1.2, ls=":")
     ax.text(2.5, 0.096, "RNA-Sc-650M 0.0937", color=RED, fontsize=8.5, ha="right")
     ax.set_xticks(list(x) + [3.2], labels + ["NucleicBERT\n(404M)"])
-    ax.set_ylabel("COV − CTRL (forward pairing signal)")
-    ax.set_title("External pairing knowledge rises with scale; all pretraining-derived", loc="left", fontweight="bold")
-    ax.legend(frameon=False, fontsize=8, loc="upper left")
-    ax.set_ylim(-0.03, 0.30)
+    ax.set_ylabel("Forward pairing signal (COV−CTRL)\npartner-masking effect on complement probability, beyond chance")
+    ax.set_title("Pairing knowledge grows with scale across external RNA LMs", loc="left", fontweight="bold", fontsize=12)
+    ax.legend(frameon=False, fontsize=8.5, loc="upper left")
+    ax.set_ylim(-0.03, 0.34)
+    ax.text(0.98, 0.97, "TAKEAWAY\nPairing knowledge is pretraining-derived\n(randinit ≈ 0) and rises with model scale\n— generalizes across external RNA LMs.",
+            transform=ax.transAxes, ha="right", va="top", fontsize=9.5, color=BLUE, fontweight="bold",
+            bbox=dict(boxstyle="round,pad=0.45", facecolor="#F4F5F6", edgecolor=BLUE, lw=0.9))
+    ax.annotate("", xy=(2, mean[2] + 0.012), xytext=(0, mean[0] + 0.012),
+                arrowprops={"arrowstyle": "->", "color": BLUE, "lw": 1.4, "ls": "--"})
     fig.tight_layout()
     fig.savefig(OUT / "fig4c_external_cov_band.png", dpi=300, bbox_inches="tight")
     fig.savefig(OUT / "fig4c_external_cov_band.pdf", bbox_inches="tight")
