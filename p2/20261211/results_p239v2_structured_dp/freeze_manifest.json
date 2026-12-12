@@ -1,0 +1,117 @@
+{
+ "protocol": "P2.39",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "PW",
+  "SP"
+ ],
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "kappa": 1.0,
+ "sp_margin": 1.0,
+ "pool_signatures": {
+  "train": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+  "val": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+  "test": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78"
+ },
+ "checkpoints": {
+  "PW_seed2701": "15a2420f693e9831b4c55396e52c56c477d5fcabd54ab18b497919c85dd15af2",
+  "SP_seed2701": "336cee9182237e5bb1990daa0d476bd2bb83b3810500b3c03c4293577aed6349",
+  "PW_seed2702": "6d65dcfdc2368de0e4588cf3ec974a01dd8d4d28e7b77d1d252d8df59fee5b98",
+  "SP_seed2702": "0f4484b1c64a4fbe2cb69090118169a4674511804daf11bd38bd5f96184c4d53",
+  "PW_seed2703": "69412ba1e940e5cfa159cb689232c80d4d6a40d3da468d99165b9fa0f9e17f07",
+  "SP_seed2703": "5da60549eb196fbb493908e9c31c55a0713f5f96a1d7906e10ce80589fce16ab"
+ },
+ "calibration": {
+  "PW_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "SP_seed2701": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PW_seed2702": {
+   "temperature": 8.0,
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "SP_seed2702": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "PW_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "SP_seed2703": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

@@ -40,3 +40,7 @@ P2.39 PW test150 F1 mean,0.5884,project:补证_P2_20261125/results/P2_39_structu
 P2.39 SP test150 F1 mean,0.3349,project:补证_P2_20261125/results/P2_39_structured_dp/summary.json:aggregate_test150.SP.f1.mean,new seeds 2707-2709; freeze-before-test
 P2.39 delta_SP_PW,-0.2535,project:补证_P2_20261125/results/P2_39_structured_dp/summary.json:paired_bootstrap_test150.delta_SP_PW.mean_delta,structured vs pointwise; paired sequence-bootstrap
 P2.39 delta_SP_PW CI lower,-0.2923,project:补证_P2_20261125/results/P2_39_structured_dp/summary.json:paired_bootstrap_test150.delta_SP_PW.ci95[0],lower bound > 0 gate
+P2.39v2 PW test150 F1 mean,0.6117,project:补证_P2_20261125/results/P2_39v2_structured_dp/summary.json:aggregate_test150.PW.f1.mean,seeds 2701-2703; calibrated SP early-stop; freeze-before-test
+P2.39v2 SP test150 F1 mean,0.3581,project:补证_P2_20261125/results/P2_39v2_structured_dp/summary.json:aggregate_test150.SP.f1.mean,seeds 2701-2703; calibrated SP early-stop; freeze-before-test
+P2.39v2 delta_SP_PW,-0.2536,project:补证_P2_20261125/results/P2_39v2_structured_dp/summary.json:paired_bootstrap_test150.delta_SP_PW.mean_delta,structured vs pointwise; clean test; paired sequence-bootstrap
+P2.39v2 delta_SP_PW CI lower,-0.2910,project:补证_P2_20261125/results/P2_39v2_structured_dp/summary.json:paired_bootstrap_test150.delta_SP_PW.ci95[0],lower bound > 0 gate

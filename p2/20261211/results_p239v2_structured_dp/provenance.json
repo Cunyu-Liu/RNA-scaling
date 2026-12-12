@@ -1,0 +1,24 @@
+{
+ "data": {
+  "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/data/bpRNA_parsed.parquet",
+  "sha256": "20d4ed56fa4f1d6e485cb48fe7b0b4d11bfe0fda2049904622dcc35874d15c51"
+ },
+ "encoder": {
+  "name": "RNA-Sc-650M_s17",
+  "sha256": "0631ccb128900f84eb02fb0c4396ae1de5b2330d1ea003465f4134098e63512d",
+  "note": "cache reuse; encoder never loaded"
+ },
+ "hidden_cache": {
+  "dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_28_solver_benchmark/hidden_cache",
+  "manifest_sha256": "8f311ec2c7c20463727d494b8a2f8e81a6e6370543120c5fd8dfb6b1661aa332",
+  "read_only": true
+ },
+ "frozen_inputs": {
+  "v7_checkpoint_sha256": "ac168e88f6e547de7c7a83e1610a087e575f59d24e28d48d375e13109afd0d30",
+  "p28_summary_sha256": "df411c91715c0c9c7919811710d7ff02f72ce49791be202742facd6220161e76"
+ },
+ "device": "cuda:0",
+ "torch_version": "2.8.0+cu128",
+ "freeze_manifest_sha256": "3f320276834b81b9623fd632995f6198f826c6b6ebfc8de23776a8a2756eae06",
+ "pass": false
+}

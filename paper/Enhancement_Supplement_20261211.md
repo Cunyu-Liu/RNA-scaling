@@ -97,4 +97,13 @@ P2.36 次要信号的前瞻性确认：新训练种子{2704,2705,2706}（独立 
 
 ## S8. T-P2.39v2 结构化 DP-aware 修正重测（早停伪影修复，干净检验）
 
-（smoke/运行中，待收口）
+修复 P2.39 两处设计伪影后的干净检验：①SP val 早停改用**校准后匹配 F1**（与 test 同读出，消除 raw F1≈0 选欠训练权重伪影）；②种子改回{2701,2702,2703}（PW 精确复现 v10，消除种子方差混杂）。其余协议同 P2.39。
+
+| arm | F1 | precision | recall |
+|---|---:|---:|---:|
+| PW | 0.6117±0.0105 | 0.6005 | 0.6681 |
+| SP | 0.3581±0.0108 | 0.3083 | 0.4795 |
+
+主端点 Δ_SP−PW -0.2536 CI[-0.2910,-0.2189]；逐种子 SP>PW 0/3；PW mean 0.6117（v10 登记 0.6117）。
+
+裁决 pass=FALSE（未过闸：SP_f1_ge_PW_plus_margin, delta_SP_PW_ci_lower_gt_0, SP_precision_ge_PW_minus_margin, SP_recall_ge_PW_minus_margin, seed_wins_SP_over_PW_ge_2of3）：修复早停伪影+同种子后，结构化 DP-aware 目标仍未稳健优于点级 pool-BCE——**结构粒度失配非剩余 oracle gap 主因**（干净阴性，区别于 P2.39 退化）。回扣 P2.25/P2.32：pool-aware 分布匹配是已确认因果杠杆，点级→全局匹配的结构粒度在其上无额外稳健增益。v10 保持提出求解器。
