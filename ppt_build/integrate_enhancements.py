@@ -186,7 +186,15 @@ def main():
             lines.append(f"裁决 pass=TRUE（六闸全过）：结构化 DP-aware 目标显著优于点级 pool-BCE，v12 为协议内提出 SOTA（test150 {p39['aggregate_test150']['SP']['f1']['mean']:.4f}）。机制：训练目标的结构粒度（点级→全局匹配）失配是剩余 oracle gap 的因果变量——升华分布匹配主题到结构层面。主线 PPT11/sec45 由 fail-closed finalizer 更新。")
         else:
             failed = [g for g, v in p39["gates"].items() if not v]
-            lines.append(f"裁决 pass=FALSE（未过闸：{', '.join(failed)}）：结构化 DP-aware 目标未稳健优于点级 pool-BCE，点级→全局匹配的结构粒度失配非剩余 gap 主因（或 structured perceptron 子梯度近似不足以擦除）。诚实登记；v10 保持提出求解器。回扣 P2.25/P2.32：pool-aware 分布匹配是已确认因果杠杆，结构粒度是其上的进一步检验。")
+            sp_best_eps = [p39["models"][f"SP_seed{s}"]["training"]["best_epoch"] for s in p39["seeds"]]
+            sp_degenerate = p39["aggregate_test150"]["SP"]["f1"]["mean"] < 0.45
+            lines.append(f"裁决 pass=FALSE（未过闸：{', '.join(failed)}）。")
+            if sp_degenerate:
+                lines.append("")
+                lines.append(f"**退化运行（假设未获干净检验，非干净证伪）**：SP test150 F1 仅 {p39['aggregate_test150']['SP']['f1']['mean']:.4f}（逐种子 best_epoch={sp_best_eps}，极早）。根因＝SP val 早停指标用**未校准原始匹配 F1**，结构化 hinge 训练的原始分数尺度未定，raw DP 选择 F1≈0 → 早停选欠训练 ep1-3 权重 → SP 崩溃。这是早停指标设计伪影，**结构粒度失配假设本轮未被干净检验**（inconclusive），不得据此主张\"结构粒度非剩余 gap 主因\"。修正方向 P2.39v2：SP val 早停改用**校准后匹配 F1**（与 test 同读出）或固定 epoch 与 PW 对齐，先验冻结后重测。")
+            pw_mean = p39["aggregate_test150"]["PW"]["f1"]["mean"]
+            lines.append("")
+            lines.append(f"**PW 种子方差观察**：PW 点级新种子{p39['seeds']} mean {pw_mean:.4f}（逐种子 {[round(p39['per_seed_test150']['PW'][str(s)]['f1'],4) for s in p39['seeds']]}）vs v10 登记 0.6117（seeds 2701-2703），差 {abs(pw_mean-0.6117):.4f} 超 ±0.01 协议一致性容差。揭示 v10 headline 0.6117 有种子敏感性（其 3 种子内 SD 0.0105，但跨种子集差 ~0.02）；提出 SOTA 的精确数值应附种子不确定度，主张限\"协议内、种子均值级\"。v10 仍为当前提出求解器（pool-aware 因果杠杆 P2.32 不变），但其精确指标的种子稳健性登记为局限。")
     else:
         lines.append("")
         lines.append("（smoke/运行中，待收口）")

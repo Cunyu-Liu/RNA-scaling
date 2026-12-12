@@ -80,4 +80,17 @@ P2.36 次要信号的前瞻性确认：新训练种子{2704,2705,2706}（独立 
 
 ## S7. T-P2.39 结构化 DP-aware 训练目标（structured perceptron，v12 候选）
 
-（smoke/运行中，待收口）
+检验训练目标的结构粒度失配（点级 pool-BCE vs 全局 DP 匹配）是否为剩余 oracle gap 的因果变量。新种子{2707,2708,2709}，PW=v10点级复现 vs SP=structured perceptron（cost-augmented DP inference + 结构化 hinge 子梯度，κ=1.0/margin=1.0）。固定 avg4/seed17/老师top-10池/扩展网格校准，freeze后test一次。
+
+| arm | F1 | precision | recall |
+|---|---:|---:|---:|
+| PW | 0.5884±0.0140 | 0.5727 | 0.6579 |
+| SP | 0.3349±0.0271 | 0.2875 | 0.4521 |
+
+主端点 Δ_SP−PW -0.2535 CI[-0.2923,-0.2157]；逐种子 SP>PW 0/3；PW 新种子 mean 0.5884（v10 登记 0.6117，容差±0.01）。
+
+裁决 pass=FALSE（未过闸：SP_f1_ge_PW_plus_margin, delta_SP_PW_ci_lower_gt_0, SP_precision_ge_PW_minus_margin, SP_recall_ge_PW_minus_margin, seed_wins_SP_over_PW_ge_2of3, PW_mean_within_v10_tol）。
+
+**退化运行（假设未获干净检验，非干净证伪）**：SP test150 F1 仅 0.3349（逐种子 best_epoch=[1, 3, 2]，极早）。根因＝SP val 早停指标用**未校准原始匹配 F1**，结构化 hinge 训练的原始分数尺度未定，raw DP 选择 F1≈0 → 早停选欠训练 ep1-3 权重 → SP 崩溃。这是早停指标设计伪影，**结构粒度失配假设本轮未被干净检验**（inconclusive），不得据此主张"结构粒度非剩余 gap 主因"。修正方向 P2.39v2：SP val 早停改用**校准后匹配 F1**（与 test 同读出）或固定 epoch 与 PW 对齐，先验冻结后重测。
+
+**PW 种子方差观察**：PW 点级新种子[2707, 2708, 2709] mean 0.5884（逐种子 [0.5778, 0.5831, 0.6042]）vs v10 登记 0.6117（seeds 2701-2703），差 0.0233 超 ±0.01 协议一致性容差。揭示 v10 headline 0.6117 有种子敏感性（其 3 种子内 SD 0.0105，但跨种子集差 ~0.02）；提出 SOTA 的精确数值应附种子不确定度，主张限"协议内、种子均值级"。v10 仍为当前提出求解器（pool-aware 因果杠杆 P2.32 不变），但其精确指标的种子稳健性登记为局限。
