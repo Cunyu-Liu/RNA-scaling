@@ -25,6 +25,6 @@ for f in $files; do
   [ "$rsha" = "$lsha" ] || { echo "PULL_SHA_MISMATCH $f"; exit 1; }
 done
 # checkpoints (12 small files)
-$SCP "root@px2-jcy.matpool.com:$R/jointmlp_*_seed*.pt" "$LOCAL/" || { echo "PULL_CKPT_FAIL"; exit 1; }
+$SCP "root@px2-jcy.matpool.com:$R/*_seed*.pt" "$LOCAL/" || { echo "PULL_CKPT_FAIL"; exit 1; }
 verdict=$($SSH "cd /home/cunyuliu/rna-sc-p2 && venv-core/bin/python -c \"import json;s=json.load(open('$R/summary.json'));print(json.dumps({'pass':s['pass'],'IX_f1':s['aggregate_test150']['IX']['f1']['mean'],'PW_f1':s['aggregate_test150']['PW']['f1']['mean'],'delta_IX_PW':s['paired_bootstrap_test150']['delta_IX_PW']['mean_delta'],'gates':s['gates']}))\"" 2>/dev/null)
 echo "P2_41_PULLED_SHA_OK $verdict"

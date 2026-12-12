@@ -18,7 +18,7 @@ import json, pathlib
 out = pathlib.Path("/tmp/p2_41_smoke_out")
 try:
     s = json.loads((out/"summary.json").read_text())
-    cks = list(out.glob("jointmlp_*_seed*.pt"))
+    cks = list(out.glob("*_seed*.pt"))
     rows = [json.loads(l) for l in (out/"predictions.jsonl").read_text().splitlines() if l.strip()]
     ok = (s["smoke"] is True and len(cks)==6 and len(rows)==2*3*6 and len(s["arms"])==2
           and all(len(s["per_seed_test150"][a])==3 for a in s["arms"]))
