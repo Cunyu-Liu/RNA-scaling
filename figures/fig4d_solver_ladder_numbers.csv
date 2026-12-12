@@ -1,0 +1,7 @@
+item,value,source
+random_floor_S0,0.0317,P2_28 summary arms.S0.test150.f1
+v8,0.5668,P2_28 summary arms.v8.test150.f1
+v10,0.6117,P2_32 summary aggregate.poolaware.f1.mean
+candidate_oracle_K10,0.9303,P2_25 candidate_recall K10 eligible
+true_oracle,1.0000,P2_28 oracle_by_construction
+recovery_pct,59.9,(v10-S0)/(oracle-S0)*100
