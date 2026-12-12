@@ -227,10 +227,37 @@ def main():
         lines.append("")
         lines.append("（smoke/运行中，待收口）")
 
+
+    lines.append("")
+    lines.append("## S9. T-P2.41 交互特征增强打分器（刷分杠杆①）")
+    p41 = load("P2_41_interaction_scorer")
+    if p41:
+        d = p41["paired_bootstrap_test150"]["delta_IX_PW"]
+        lines.append("")
+        lines.append("刷分杠杆①：显式端点交互特征 [h_i,h_j,h_i*h_j,|h_i-h_j|,dist,bases] + 更宽 InteractionMLP(4d+9→768→256) vs v10 点级 JointMLP(2d+9)。同种子{2701,2702,2703}（PW 精确复现 v10），同 pool-BCE/老师top-10池/扩展网格校准/非交叉DP，freeze后test一次。")
+        lines.append("")
+        lines.append("| arm | F1 | precision | recall |")
+        lines.append("|---|---:|---:|---:|")
+        for arm in p41["arms"]:
+            a = p41["aggregate_test150"][arm]
+            lines.append(f"| {arm} | {a['f1']['mean']:.4f}±{a['f1']['sd']:.4f} | {a['precision']['mean']:.4f} | {a['recall']['mean']:.4f} |")
+            rows.append([f"P2.41 {arm} test150 F1 mean", f"{a['f1']['mean']:.4f}", f"project:补证_P2_20261125/results/P2_41_interaction_scorer/summary.json:aggregate_test150.{arm}.f1.mean", "seeds 2701-2703; freeze-before-test"])
+        lines.append("")
+        lines.append(f"主端点 Δ_IX−PW {d['mean_delta']:+.4f} CI[{d['ci95'][0]:+.4f},{d['ci95'][1]:+.4f}]；逐种子 IX>PW {p41['seed_wins_IX_over_PW']}/3；PW mean {p41['aggregate_test150']['PW']['f1']['mean']:.4f}（v10 登记 0.6117，一致性闸过）。")
+        rows.append(["P2.41 delta_IX_PW", f"{d['mean_delta']:+.4f}", "project:补证_P2_20261125/results/P2_41_interaction_scorer/summary.json:paired_bootstrap_test150.delta_IX_PW.mean_delta", "interaction vs pointwise; paired sequence-bootstrap"])
+        lines.append("")
+        if p41["pass"]:
+            lines.append(f"裁决 pass=TRUE：交互特征增强升分，v13 为协议内提出 SOTA（{p41['aggregate_test150']['IX']['f1']['mean']:.4f}）。")
+        else:
+            failed = [g for g, v in p41["gates"].items() if not v]
+            lines.append(f"裁决 pass=FALSE（未过闸：{', '.join(failed)}）：显式交互特征+更宽网络**反而略降**（IX {p41['aggregate_test150']['IX']['f1']['mean']:.4f} < v10 {p41['aggregate_test150']['PW']['f1']['mean']:.4f}），种子胜0/3。打分器架构调整（交互特征/宽度）无稳健增益——确证**冻结表征限制是瓶颈**，端点特征已饱和。v10 保持。下一刷分杠杆：端到端微调 encoder（T-P2.43，适应配对任务表征，高杠杆）。")
+    else:
+        lines.append("")
+        lines.append("（运行中，待收口）")
+
     OUT.write_text("\n".join(lines) + "\n")
     CSV.write_text("\n".join(",".join(r) for r in rows) + "\n")
-    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36), "p38", bool(p38), "p39", bool(p39), "p39v2", bool(p39v2))
-
+    print("SUPPLEMENT_WRITTEN", "p30", bool(p30), "p34", bool(p34), "p29", bool(p29), "p35", bool(p35), "p36", bool(p36), "p38", bool(p38), "p39", bool(p39), "p39v2", bool(p39v2), "p41", bool(p41))
 
 if __name__ == "__main__":
     main()

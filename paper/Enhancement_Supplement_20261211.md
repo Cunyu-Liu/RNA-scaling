@@ -107,3 +107,16 @@ P2.36 次要信号的前瞻性确认：新训练种子{2704,2705,2706}（独立 
 主端点 Δ_SP−PW -0.2536 CI[-0.2910,-0.2189]；逐种子 SP>PW 0/3；PW mean 0.6117（v10 登记 0.6117）。
 
 裁决 pass=FALSE（未过闸：SP_f1_ge_PW_plus_margin, delta_SP_PW_ci_lower_gt_0, SP_precision_ge_PW_minus_margin, SP_recall_ge_PW_minus_margin, seed_wins_SP_over_PW_ge_2of3）：修复早停伪影+同种子后，结构化 DP-aware 目标仍未稳健优于点级 pool-BCE——**结构粒度失配非剩余 oracle gap 主因**（干净阴性，区别于 P2.39 退化）。回扣 P2.25/P2.32：pool-aware 分布匹配是已确认因果杠杆，点级→全局匹配的结构粒度在其上无额外稳健增益。v10 保持提出求解器。
+
+## S9. T-P2.41 交互特征增强打分器（刷分杠杆①）
+
+刷分杠杆①：显式端点交互特征 [h_i,h_j,h_i*h_j,|h_i-h_j|,dist,bases] + 更宽 InteractionMLP(4d+9→768→256) vs v10 点级 JointMLP(2d+9)。同种子{2701,2702,2703}（PW 精确复现 v10），同 pool-BCE/老师top-10池/扩展网格校准/非交叉DP，freeze后test一次。
+
+| arm | F1 | precision | recall |
+|---|---:|---:|---:|
+| PW | 0.6117±0.0105 | 0.6005 | 0.6681 |
+| IX | 0.5992±0.0037 | 0.5811 | 0.6613 |
+
+主端点 Δ_IX−PW -0.0125 CI[-0.0216,-0.0033]；逐种子 IX>PW 0/3；PW mean 0.6117（v10 登记 0.6117，一致性闸过）。
+
+裁决 pass=FALSE（未过闸：IX_f1_ge_PW_plus_margin, delta_IX_PW_ci_lower_gt_0, seed_wins_IX_over_PW_ge_2of3）：显式交互特征+更宽网络**反而略降**（IX 0.5992 < v10 0.6117），种子胜0/3。打分器架构调整（交互特征/宽度）无稳健增益——确证**冻结表征限制是瓶颈**，端点特征已饱和。v10 保持。下一刷分杠杆：端到端微调 encoder（T-P2.43，适应配对任务表征，高杠杆）。
