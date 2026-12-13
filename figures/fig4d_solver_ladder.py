@@ -45,10 +45,11 @@ def main():
     y = np.arange(len(vals))
     plt.rcParams.update({"font.family": ["Arial", "Helvetica", "DejaVu Sans", "sans-serif"],
                          "font.size": 11, "axes.spines.top": False, "axes.spines.right": False,
-                         "axes.labelsize": 12, "ytick.labelsize": 9.5, "xtick.labelsize": 10})
+                         "axes.labelsize": 12, "ytick.labelsize": 9.5, "xtick.labelsize": 10,
+                         "axes.linewidth": 1.0, "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none"})
     fig, ax = plt.subplots(figsize=(8.2, 4.2))
     fig.subplots_adjust(left=0.30, right=0.97, bottom=0.14, top=0.90)
-    bars = ax.barh(y, vals, color=colors, edgecolor=DARK, linewidth=0.6, height=0.62, zorder=3)
+    bars = ax.barh(y, vals, color=colors, edgecolor=DARK, linewidth=1.2, height=0.62, zorder=3)
     bars[4].set_hatch("xx"); bars[4].set_alpha(0.75)
     bars[5].set_hatch("//"); bars[5].set_alpha(0.55)
     bars[6].set_alpha(0.30)
