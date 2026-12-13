@@ -19,7 +19,7 @@ import numpy as np
 
 ROOT = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_迁移学习机理研究")
 OUT = ROOT / "figs_v6"
-B = Path("/Volumes/orico-disc/A100 大量项目文件备份/03_RNA迁移学习_rna-sc/eval_evidence_logs")
+B = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_迁移学习机理研究/backup_mirror/eval_evidence_logs")
 PROBE = B / "eval" / "probe_results.jsonl"
 P1 = B / "evidence" / "p1_derna_discriminator.json"
 BLUE = "#0F4D92"; BLUE2 = "#3775BA"; GREEN = "#42949E"; RED = "#B64342"; GREY = "#767676"; ORANGE = "#E0A458"; PURPLE = "#8E6C8A"
@@ -60,7 +60,7 @@ def main():
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10,
                          "axes.spines.top": False, "axes.spines.right": False})
     fig, axes = plt.subplots(2, 2, figsize=(12.6, 8.4))
-    fig.subplots_adjust(hspace=0.42, wspace=0.30, left=0.07, right=0.95, bottom=0.08, top=0.90)
+    fig.subplots_adjust(hspace=0.42, wspace=0.30, left=0.07, right=0.95, bottom=0.08, top=0.86)
 
     # (a) main 2B 3-seed band vs 5.9B
     ax = axes[0, 0]
@@ -117,6 +117,10 @@ def main():
 
     fig.suptitle("Where family signal is readable: depth shifts with scale, budget, corpus and time",
                  fontsize=13, fontweight="bold", x=0.07, ha="left", y=0.97)
+    fig.text(0.07, 0.935,
+             "TAKEAWAY: the best readout layer is not fixed — it migrates deep with scale, then reverses shallow at 650M "
+             "(rRNA-dominated); removing rRNA restores deep readout. Readout position is a protocol/scale-dependent coordinate, not a stable model property.",
+             fontsize=9.5, color=BLUE, fontweight="bold", ha="left", wrap=True)
     fig.savefig(OUT / "fig3c_rel_depth_lines.png", dpi=300, bbox_inches="tight")
     fig.savefig(OUT / "fig3c_rel_depth_lines.pdf", bbox_inches="tight")
     plt.close(fig)
