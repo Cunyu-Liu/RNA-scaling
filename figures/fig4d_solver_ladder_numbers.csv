@@ -4,9 +4,11 @@ v8,0.5668,P2_28 summary arms.v8.test150.f1
 v10,0.6117,P2_32 summary aggregate.poolaware.f1.mean
 v14,0.6413,P2_43 summary aggregate.FT.f1.mean
 v15,0.6588,P2_50 summary aggregate.FTseq.f1.mean
+focal_K20_stacking,0.6641,P2_58 summary aggregate.FT20Fstack.f1.mean
 candidate_oracle_K20,0.9640,P2_25 candidate_recall K20 eligible
 true_oracle,1.0000,P2_28 oracle_by_construction
-recovery_pct_v15,64.8,(v15-S0)/(oracle-S0)*100
+recovery_pct_focal,65.3,(focal-S0)/(oracle-S0)*100
 v14_gain_over_v10_pp,2.97,(v14-v10)*100
 v15_gain_over_v14_pp,1.75,(v15-v14)*100
 v15_gain_over_v10_pp,4.71,(v15-v10)*100
+focal_gain_over_v15_pp,0.53,(focal-v15)*100
