@@ -1,0 +1,2358 @@
+{
+ "protocol": "P2.57; joint coordinate-ascent calibration (w_base, temperature, length_thresholds, distance_offsets) for GC-stacking DP (2 pass, init v14 params+w_base=0) vs v15 repro (fixed v14 temp/threshold + w_base val-calibrated); reuse P2.43 top-4 ckpts; K10 fixed teacher pool; freeze-before-test; test once per arm per seed",
+ "smoke": false,
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "FTv15",
+  "FTjoint"
+ ],
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "w_base_grid": [
+  0.0,
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "joint_passes": 2,
+ "thresholds": [
+  -1.0,
+  -0.5,
+  0.0,
+  0.5,
+  1.0,
+  1.5,
+  2.0
+ ],
+ "candidate_arm_prespecified": "FTjoint",
+ "top_layers": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "pools": {
+  "recall": {
+   "train": 0.8124441938060999,
+   "val": 0.7740483012689316,
+   "test": 0.8459783228750714
+  },
+  "no_true_in_pool": {
+   "train": 2,
+   "val": 2,
+   "test": 1
+  }
+ },
+ "models": {
+  "FT_seed2701": {
+   "checkpoint": "finetune_FT_seed2701.pt",
+   "checkpoint_sha256": "2dabf1c926fea7f1a615de841a7050579cac840ab7183dabc3ab42d4a80fa8b5",
+   "params_v14": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     -0.5,
+     -0.5,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_v15": 0.5,
+   "w_base_val_curve": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.3811287192936599
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.39237761795512227
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.3880159153664149
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.37710439143411173
+    }
+   ],
+   "params_joint": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     -0.5,
+     -0.5,
+     -0.5
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_joint": 0.5,
+   "joint_val_curve": [
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.0,
+     "val_f1": 0.3811287192936599
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.25,
+     "val_f1": 0.39237761795512227
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.5,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 1.0,
+     "val_f1": 0.3880159153664149
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 2.0,
+     "val_f1": 0.37710439143411173
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.25,
+     "val_f1": 0.24009646806273602
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.5,
+     "val_f1": 0.26006554944571036
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.75,
+     "val_f1": 0.28296255133027765
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 1.0,
+     "val_f1": 0.30686593196994316
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 1.5,
+     "val_f1": 0.35064956450514073
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 2.0,
+     "val_f1": 0.3647364664806056
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 4.0,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 8.0,
+     "val_f1": 0.3771498939843685
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": -1.0,
+     "val_f1": 0.3946495447287942
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": -0.5,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 0.0,
+     "val_f1": 0.3843945689091058
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 0.5,
+     "val_f1": 0.3808854071949309
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 1.0,
+     "val_f1": 0.357325046133495
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 1.5,
+     "val_f1": 0.33231999858508915
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 2.0,
+     "val_f1": 0.29658713189988817
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": -1.0,
+     "val_f1": 0.39044939800455575
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": -0.5,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 0.0,
+     "val_f1": 0.38923003313037474
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 0.5,
+     "val_f1": 0.31227418331702095
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 1.0,
+     "val_f1": 0.24823518913448742
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 1.5,
+     "val_f1": 0.230366030299905
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 2.0,
+     "val_f1": 0.2100882220866129
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": -1.0,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": -0.5,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 0.0,
+     "val_f1": 0.38420248017665115
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 0.5,
+     "val_f1": 0.35088160191309625
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 1.0,
+     "val_f1": 0.3294762434711609
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 1.5,
+     "val_f1": 0.3189627579533071
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 2.0,
+     "val_f1": 0.3108410730500475
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": -1.0,
+     "val_f1": 0.3262921404822924
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": -0.5,
+     "val_f1": 0.3516071463465821
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 0.0,
+     "val_f1": 0.37689143582528367
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 0.5,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 1.0,
+     "val_f1": 0.3819344702935922
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 1.5,
+     "val_f1": 0.37538810722037497
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 2.0,
+     "val_f1": 0.3692263464851169
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": -1.0,
+     "val_f1": 0.38099287661643766
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": -0.5,
+     "val_f1": 0.3916278737412204
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 0.0,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 0.5,
+     "val_f1": 0.3728028586882373
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 1.0,
+     "val_f1": 0.3327090803022444
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 1.5,
+     "val_f1": 0.3068081070318408
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 2.0,
+     "val_f1": 0.2822138240885096
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": -1.0,
+     "val_f1": 0.3427815767145408
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": -0.5,
+     "val_f1": 0.3777081451148725
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 0.0,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 0.5,
+     "val_f1": 0.37458949951492587
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 1.0,
+     "val_f1": 0.32361893810343906
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 1.5,
+     "val_f1": 0.286066153053326
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 2.0,
+     "val_f1": 0.2752518933497432
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.0,
+     "val_f1": 0.38070924884481316
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.25,
+     "val_f1": 0.3909708091809228
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.5,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 1.0,
+     "val_f1": 0.3885424449897061
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 2.0,
+     "val_f1": 0.38337001996214404
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.25,
+     "val_f1": 0.23774901404534707
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.5,
+     "val_f1": 0.2553705810329683
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.75,
+     "val_f1": 0.2733172943293475
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 1.0,
+     "val_f1": 0.29642516068715596
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 1.5,
+     "val_f1": 0.3395756350996138
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 2.0,
+     "val_f1": 0.3574919407779599
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 4.0,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 8.0,
+     "val_f1": 0.3806922863394713
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": -1.0,
+     "val_f1": 0.39539501712811065
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": -0.5,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 0.0,
+     "val_f1": 0.38514004130842233
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 0.5,
+     "val_f1": 0.3816308795942474
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 1.0,
+     "val_f1": 0.35807051853281147
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 1.5,
+     "val_f1": 0.3330654709844056
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 2.0,
+     "val_f1": 0.2973326042992046
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": -1.0,
+     "val_f1": 0.3911948704038722
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": -0.5,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 0.0,
+     "val_f1": 0.38997550552969124
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 0.5,
+     "val_f1": 0.3130196557163374
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 1.0,
+     "val_f1": 0.2489806615338039
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 1.5,
+     "val_f1": 0.23111150269922145
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 2.0,
+     "val_f1": 0.21083369448592942
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": -1.0,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": -0.5,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 0.0,
+     "val_f1": 0.38420248017665115
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 0.5,
+     "val_f1": 0.35088160191309625
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 1.0,
+     "val_f1": 0.3294762434711609
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 1.5,
+     "val_f1": 0.3189627579533071
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 2.0,
+     "val_f1": 0.3108410730500475
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": -1.0,
+     "val_f1": 0.3262921404822924
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": -0.5,
+     "val_f1": 0.3516071463465821
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 0.0,
+     "val_f1": 0.37689143582528367
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 0.5,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 1.0,
+     "val_f1": 0.3819344702935922
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 1.5,
+     "val_f1": 0.37538810722037497
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 2.0,
+     "val_f1": 0.3692263464851169
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": -1.0,
+     "val_f1": 0.38099287661643766
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": -0.5,
+     "val_f1": 0.3916278737412204
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 0.0,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 0.5,
+     "val_f1": 0.3728028586882373
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 1.0,
+     "val_f1": 0.3327090803022444
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 1.5,
+     "val_f1": 0.3068081070318408
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 2.0,
+     "val_f1": 0.2822138240885096
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": -1.0,
+     "val_f1": 0.3427815767145408
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": -0.5,
+     "val_f1": 0.3777081451148725
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 0.0,
+     "val_f1": 0.3985806810239337
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 0.5,
+     "val_f1": 0.37458949951492587
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 1.0,
+     "val_f1": 0.32361893810343906
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 1.5,
+     "val_f1": 0.286066153053326
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 2.0,
+     "val_f1": 0.2752518933497432
+    },
+    {
+     "pass": 2,
+     "coord": "final",
+     "value": 0.5,
+     "val_f1": 0.3985806810239337
+    }
+   ]
+  },
+  "FT_seed2702": {
+   "checkpoint": "finetune_FT_seed2702.pt",
+   "checkpoint_sha256": "0b0166ad2e9babac57e70bd6ca1527021647fb47327100b009428b1cde376797",
+   "params_v14": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     0.0,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_v15": 0.5,
+   "w_base_val_curve": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.3916438060200925
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.3985983066666268
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.3870376724267105
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.38228952619183887
+    }
+   ],
+   "params_joint": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     0.0,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_joint": 0.5,
+   "joint_val_curve": [
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.0,
+     "val_f1": 0.3916438060200925
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.25,
+     "val_f1": 0.3985983066666268
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.5,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 1.0,
+     "val_f1": 0.3870376724267105
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 2.0,
+     "val_f1": 0.38228952619183887
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.25,
+     "val_f1": 0.31050319606507587
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.5,
+     "val_f1": 0.33368561446792305
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.75,
+     "val_f1": 0.34894255330205526
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 1.0,
+     "val_f1": 0.3615239968712099
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 1.5,
+     "val_f1": 0.39485719082819676
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 2.0,
+     "val_f1": 0.39574334834835523
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 4.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 8.0,
+     "val_f1": 0.3876512783384459
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": -1.0,
+     "val_f1": 0.3904954870204276
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": -0.5,
+     "val_f1": 0.39351701107484033
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 0.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 0.5,
+     "val_f1": 0.38837062117962917
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 1.0,
+     "val_f1": 0.3676346483663956
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 1.5,
+     "val_f1": 0.34393349918832217
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 2.0,
+     "val_f1": 0.3069352840857592
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": -1.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": -0.5,
+     "val_f1": 0.40211148727653806
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 0.0,
+     "val_f1": 0.40030667111144214
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 0.5,
+     "val_f1": 0.3546856119501707
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 1.0,
+     "val_f1": 0.28827358043709156
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 1.5,
+     "val_f1": 0.25122989845015714
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 2.0,
+     "val_f1": 0.22967926070967593
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": -1.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": -0.5,
+     "val_f1": 0.3994675216533916
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 0.0,
+     "val_f1": 0.39561850763572304
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 0.5,
+     "val_f1": 0.37376136477279504
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 1.0,
+     "val_f1": 0.33511389962323507
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 1.5,
+     "val_f1": 0.3143633380334415
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 2.0,
+     "val_f1": 0.3110035496736532
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": -1.0,
+     "val_f1": 0.33615474006310664
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": -0.5,
+     "val_f1": 0.3581543346896499
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 0.0,
+     "val_f1": 0.38234943274818134
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 0.5,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 1.0,
+     "val_f1": 0.3945536721757221
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 1.5,
+     "val_f1": 0.3898717344194324
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 2.0,
+     "val_f1": 0.38109242080496514
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": -1.0,
+     "val_f1": 0.38124536672817655
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": -0.5,
+     "val_f1": 0.3905670218595257
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 0.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 0.5,
+     "val_f1": 0.3880997852886855
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 1.0,
+     "val_f1": 0.35435080541614977
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 1.5,
+     "val_f1": 0.317081392313309
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 2.0,
+     "val_f1": 0.28970078286701584
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": -1.0,
+     "val_f1": 0.3596876981860704
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": -0.5,
+     "val_f1": 0.3802015326056952
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 0.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 0.5,
+     "val_f1": 0.3772239028067931
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 1.0,
+     "val_f1": 0.35720560498502624
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 1.5,
+     "val_f1": 0.30918028374458273
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 2.0,
+     "val_f1": 0.2773616840861783
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.0,
+     "val_f1": 0.3916438060200925
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.25,
+     "val_f1": 0.3985983066666268
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.5,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 1.0,
+     "val_f1": 0.3870376724267105
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 2.0,
+     "val_f1": 0.38228952619183887
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.25,
+     "val_f1": 0.31050319606507587
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.5,
+     "val_f1": 0.33368561446792305
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.75,
+     "val_f1": 0.34894255330205526
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 1.0,
+     "val_f1": 0.3615239968712099
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 1.5,
+     "val_f1": 0.39485719082819676
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 2.0,
+     "val_f1": 0.39574334834835523
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 4.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 8.0,
+     "val_f1": 0.3876512783384459
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": -1.0,
+     "val_f1": 0.3904954870204276
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": -0.5,
+     "val_f1": 0.39351701107484033
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 0.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 0.5,
+     "val_f1": 0.38837062117962917
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 1.0,
+     "val_f1": 0.3676346483663956
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 1.5,
+     "val_f1": 0.34393349918832217
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 2.0,
+     "val_f1": 0.3069352840857592
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": -1.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": -0.5,
+     "val_f1": 0.40211148727653806
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 0.0,
+     "val_f1": 0.40030667111144214
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 0.5,
+     "val_f1": 0.3546856119501707
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 1.0,
+     "val_f1": 0.28827358043709156
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 1.5,
+     "val_f1": 0.25122989845015714
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 2.0,
+     "val_f1": 0.22967926070967593
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": -1.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": -0.5,
+     "val_f1": 0.3994675216533916
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 0.0,
+     "val_f1": 0.39561850763572304
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 0.5,
+     "val_f1": 0.37376136477279504
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 1.0,
+     "val_f1": 0.33511389962323507
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 1.5,
+     "val_f1": 0.3143633380334415
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 2.0,
+     "val_f1": 0.3110035496736532
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": -1.0,
+     "val_f1": 0.33615474006310664
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": -0.5,
+     "val_f1": 0.3581543346896499
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 0.0,
+     "val_f1": 0.38234943274818134
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 0.5,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 1.0,
+     "val_f1": 0.3945536721757221
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 1.5,
+     "val_f1": 0.3898717344194324
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 2.0,
+     "val_f1": 0.38109242080496514
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": -1.0,
+     "val_f1": 0.38124536672817655
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": -0.5,
+     "val_f1": 0.3905670218595257
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 0.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 0.5,
+     "val_f1": 0.3880997852886855
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 1.0,
+     "val_f1": 0.35435080541614977
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 1.5,
+     "val_f1": 0.317081392313309
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 2.0,
+     "val_f1": 0.28970078286701584
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": -1.0,
+     "val_f1": 0.3596876981860704
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": -0.5,
+     "val_f1": 0.3802015326056952
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 0.0,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 0.5,
+     "val_f1": 0.3772239028067931
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 1.0,
+     "val_f1": 0.35720560498502624
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 1.5,
+     "val_f1": 0.30918028374458273
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 2.0,
+     "val_f1": 0.2773616840861783
+    },
+    {
+     "pass": 2,
+     "coord": "final",
+     "value": 0.5,
+     "val_f1": 0.40269222295437657
+    }
+   ]
+  },
+  "FT_seed2703": {
+   "checkpoint": "finetune_FT_seed2703.pt",
+   "checkpoint_sha256": "24969023bb9ad4509c3ed0caa07b61fea14681b50855b1e1914903ef238167bb",
+   "params_v14": {
+    "temperature": 8.0,
+    "length_thresholds": [
+     0.0,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_v15": 0.5,
+   "w_base_val_curve": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.378472844998348
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.37857671747907673
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.38441334461386245
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.3765364351754689
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.3830209618232418
+    }
+   ],
+   "params_joint": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     -1.0,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_joint": 0.5,
+   "joint_val_curve": [
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.0,
+     "val_f1": 0.378472844998348
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.25,
+     "val_f1": 0.37857671747907673
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 0.5,
+     "val_f1": 0.38441334461386245
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 1.0,
+     "val_f1": 0.3765364351754689
+    },
+    {
+     "pass": 0,
+     "coord": "w_base",
+     "value": 2.0,
+     "val_f1": 0.3830209618232418
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.25,
+     "val_f1": 0.2622826670803575
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.5,
+     "val_f1": 0.2836588975839862
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 0.75,
+     "val_f1": 0.30271485883869353
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 1.0,
+     "val_f1": 0.31728015527967496
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 1.5,
+     "val_f1": 0.33934414871913776
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 2.0,
+     "val_f1": 0.35241507844043857
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 4.0,
+     "val_f1": 0.385994233611059
+    },
+    {
+     "pass": 0,
+     "coord": "temperature",
+     "value": 8.0,
+     "val_f1": 0.38441334461386245
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": -1.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": -0.5,
+     "val_f1": 0.39220152014528326
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 0.0,
+     "val_f1": 0.385994233611059
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 0.5,
+     "val_f1": 0.37600745797186846
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 1.0,
+     "val_f1": 0.3570714316106674
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 1.5,
+     "val_f1": 0.3283662063169375
+    },
+    {
+     "pass": 0,
+     "coord": "length_0",
+     "value": 2.0,
+     "val_f1": 0.2925539226892073
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": -1.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": -0.5,
+     "val_f1": 0.3883655985681353
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 0.0,
+     "val_f1": 0.3677920735525306
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 0.5,
+     "val_f1": 0.32147728617389437
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 1.0,
+     "val_f1": 0.2825916175272834
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 1.5,
+     "val_f1": 0.251807467161947
+    },
+    {
+     "pass": 0,
+     "coord": "length_1",
+     "value": 2.0,
+     "val_f1": 0.20954328695528276
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": -1.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": -0.5,
+     "val_f1": 0.393037216313169
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 0.0,
+     "val_f1": 0.38536287726608165
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 0.5,
+     "val_f1": 0.34904647789574467
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 1.0,
+     "val_f1": 0.33036096396277936
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 1.5,
+     "val_f1": 0.314201825869366
+    },
+    {
+     "pass": 0,
+     "coord": "length_2",
+     "value": 2.0,
+     "val_f1": 0.3093181246247197
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": -1.0,
+     "val_f1": 0.34196739010553046
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": -0.5,
+     "val_f1": 0.3624088386220944
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 0.0,
+     "val_f1": 0.37626992748274035
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 0.5,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 1.0,
+     "val_f1": 0.3859930013783989
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 1.5,
+     "val_f1": 0.3784527219703081
+    },
+    {
+     "pass": 0,
+     "coord": "distance_0",
+     "value": 2.0,
+     "val_f1": 0.37012241188670386
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": -1.0,
+     "val_f1": 0.3878846109713427
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": -0.5,
+     "val_f1": 0.39178747444852813
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 0.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 0.5,
+     "val_f1": 0.37697906195151704
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 1.0,
+     "val_f1": 0.3592652238493641
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 1.5,
+     "val_f1": 0.34061669101488173
+    },
+    {
+     "pass": 0,
+     "coord": "distance_1",
+     "value": 2.0,
+     "val_f1": 0.31649932029721906
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": -1.0,
+     "val_f1": 0.37240338227759784
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": -0.5,
+     "val_f1": 0.37643445645405876
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 0.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 0.5,
+     "val_f1": 0.38424938723645474
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 1.0,
+     "val_f1": 0.34927686988399514
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 1.5,
+     "val_f1": 0.3205262686784973
+    },
+    {
+     "pass": 0,
+     "coord": "distance_2",
+     "value": 2.0,
+     "val_f1": 0.30160444969653993
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.0,
+     "val_f1": 0.37920464108186264
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.25,
+     "val_f1": 0.38791021779380386
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 0.5,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 1.0,
+     "val_f1": 0.39262847049846994
+    },
+    {
+     "pass": 1,
+     "coord": "w_base",
+     "value": 2.0,
+     "val_f1": 0.3864768276673789
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.25,
+     "val_f1": 0.2630181596579554
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.5,
+     "val_f1": 0.28655445213799374
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 0.75,
+     "val_f1": 0.3073799729184053
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 1.0,
+     "val_f1": 0.32470526065636673
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 1.5,
+     "val_f1": 0.3501422323660864
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 2.0,
+     "val_f1": 0.36315630614512323
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 4.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "temperature",
+     "value": 8.0,
+     "val_f1": 0.3867699410075812
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": -1.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": -0.5,
+     "val_f1": 0.39220152014528326
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 0.0,
+     "val_f1": 0.385994233611059
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 0.5,
+     "val_f1": 0.37600745797186846
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 1.0,
+     "val_f1": 0.3570714316106674
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 1.5,
+     "val_f1": 0.3283662063169375
+    },
+    {
+     "pass": 1,
+     "coord": "length_0",
+     "value": 2.0,
+     "val_f1": 0.2925539226892073
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": -1.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": -0.5,
+     "val_f1": 0.3883655985681353
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 0.0,
+     "val_f1": 0.3677920735525306
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 0.5,
+     "val_f1": 0.32147728617389437
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 1.0,
+     "val_f1": 0.2825916175272834
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 1.5,
+     "val_f1": 0.251807467161947
+    },
+    {
+     "pass": 1,
+     "coord": "length_1",
+     "value": 2.0,
+     "val_f1": 0.20954328695528276
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": -1.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": -0.5,
+     "val_f1": 0.393037216313169
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 0.0,
+     "val_f1": 0.38536287726608165
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 0.5,
+     "val_f1": 0.34904647789574467
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 1.0,
+     "val_f1": 0.33036096396277936
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 1.5,
+     "val_f1": 0.314201825869366
+    },
+    {
+     "pass": 1,
+     "coord": "length_2",
+     "value": 2.0,
+     "val_f1": 0.3093181246247197
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": -1.0,
+     "val_f1": 0.34196739010553046
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": -0.5,
+     "val_f1": 0.3624088386220944
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 0.0,
+     "val_f1": 0.37626992748274035
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 0.5,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 1.0,
+     "val_f1": 0.3859930013783989
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 1.5,
+     "val_f1": 0.3784527219703081
+    },
+    {
+     "pass": 1,
+     "coord": "distance_0",
+     "value": 2.0,
+     "val_f1": 0.37012241188670386
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": -1.0,
+     "val_f1": 0.3878846109713427
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": -0.5,
+     "val_f1": 0.39178747444852813
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 0.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 0.5,
+     "val_f1": 0.37697906195151704
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 1.0,
+     "val_f1": 0.3592652238493641
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 1.5,
+     "val_f1": 0.34061669101488173
+    },
+    {
+     "pass": 1,
+     "coord": "distance_1",
+     "value": 2.0,
+     "val_f1": 0.31649932029721906
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": -1.0,
+     "val_f1": 0.37240338227759784
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": -0.5,
+     "val_f1": 0.37643445645405876
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 0.0,
+     "val_f1": 0.393735033149106
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 0.5,
+     "val_f1": 0.38424938723645474
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 1.0,
+     "val_f1": 0.34927686988399514
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 1.5,
+     "val_f1": 0.3205262686784973
+    },
+    {
+     "pass": 1,
+     "coord": "distance_2",
+     "value": 2.0,
+     "val_f1": 0.30160444969653993
+    },
+    {
+     "pass": 2,
+     "coord": "final",
+     "value": 0.5,
+     "val_f1": 0.393735033149106
+    }
+   ]
+  }
+ },
+ "aggregate_test150": {
+  "FTv15": {
+   "f1": {
+    "mean": 0.6587967157938267,
+    "sd": 0.006699418330232544,
+    "per_seed": [
+     0.6587630438329848,
+     0.6655129066396616,
+     0.6521141969088337
+    ]
+   },
+   "precision": {
+    "mean": 0.6409313636973625,
+    "sd": 0.008483381122149516,
+    "per_seed": [
+     0.6372277495047979,
+     0.6506368442461202,
+     0.6349294973411692
+    ]
+   },
+   "recall": {
+    "mean": 0.7199309403004458,
+    "sd": 0.0027278361201778308,
+    "per_seed": [
+     0.7188021795717403,
+     0.7230419879598228,
+     0.7179486533697743
+    ]
+   }
+  },
+  "FTjoint": {
+   "f1": {
+    "mean": 0.6587667259703243,
+    "sd": 0.007116375971868393,
+    "per_seed": [
+     0.6594568353299214,
+     0.6655129066396616,
+     0.65133043594139
+    ]
+   },
+   "precision": {
+    "mean": 0.6398950880103164,
+    "sd": 0.012305450626075241,
+    "per_seed": [
+     0.6425793399248038,
+     0.6506368442461202,
+     0.626469079860025
+    ]
+   },
+   "recall": {
+    "mean": 0.7177555340689823,
+    "sd": 0.004674235141331903,
+    "per_seed": [
+     0.7141696894378189,
+     0.7230419879598228,
+     0.7160549248093055
+    ]
+   }
+  }
+ },
+ "per_seed_test150": {
+  "FTv15": {
+   "2701": {
+    "f1": 0.6587630438329848,
+    "precision": 0.6372277495047979,
+    "recall": 0.7188021795717403
+   },
+   "2702": {
+    "f1": 0.6655129066396616,
+    "precision": 0.6506368442461202,
+    "recall": 0.7230419879598228
+   },
+   "2703": {
+    "f1": 0.6521141969088337,
+    "precision": 0.6349294973411692,
+    "recall": 0.7179486533697743
+   }
+  },
+  "FTjoint": {
+   "2701": {
+    "f1": 0.6594568353299214,
+    "precision": 0.6425793399248038,
+    "recall": 0.7141696894378189
+   },
+   "2702": {
+    "f1": 0.6655129066396616,
+    "precision": 0.6506368442461202,
+    "recall": 0.7230419879598228
+   },
+   "2703": {
+    "f1": 0.65133043594139,
+    "precision": 0.626469079860025,
+    "recall": 0.7160549248093055
+   }
+  }
+ },
+ "v8_reference": {
+  "source": "P2_28_solver_benchmark/predictions.jsonl (v8_calibrated_frozen)",
+  "f1": 0.5668250313991023,
+  "precision": 0.5481117087165231,
+  "recall": 0.6316089873330749
+ },
+ "v15_reference_mean": 0.6588,
+ "paired_bootstrap_test150": {
+  "delta_FTjoint_FTv15": {
+   "mean_delta": -2.99898235023723e-05,
+   "ci95": [
+    -0.005441917244606773,
+    0.0057620334444162735
+   ]
+  },
+  "delta_FTjoint_v8": {
+   "mean_delta": 0.09194169457122205,
+   "ci95": [
+    0.07385904165894222,
+    0.11131044744696497
+   ]
+  }
+ },
+ "seed_wins_FTjoint_over_FTv15": 1,
+ "gates": {
+  "FTjoint_f1_ge_FTv15_plus_margin": false,
+  "delta_FTjoint_FTv15_ci_lower_gt_0": false,
+  "FTjoint_precision_ge_FTv15_minus_margin": true,
+  "FTjoint_recall_ge_FTv15_minus_margin": true,
+  "seed_wins_FTjoint_over_FTv15_ge_2of3": false,
+  "FTv15_mean_within_v15_tol": true
+ },
+ "pass": false,
+ "freeze_manifest_sha256": "37b693d4e7a4a9a3848f16c1c966cd2c0a4d0d77f97c26576b206fc10e537be7",
+ "draws": 2000
+}
