@@ -1,0 +1,133 @@
+{
+ "protocol": "P2.44",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "FT10",
+  "FT20"
+ ],
+ "arm_k": {
+  "FT10": 10,
+  "FT20": 20
+ },
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "candidate_arm_prespecified": "FT20",
+ "top_layers": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "pool_signatures": {
+  "10": {
+   "train": "d39e01aa4d8cde6f173b55d2dbcf043094228df8309e1617aac2cd5c78e6ecce",
+   "val": "faddfcc21e58e61b02f99d8ead5f08185496b3882dea9c1366128055c2d71de8",
+   "test": "f84df770dee871bed32722188b1b5d4dfe13c2d7440165ad104374c66f277c78"
+  },
+  "20": {
+   "train": "a212cadc638d2c1f025b217530348d00d63c4b029c970432a36f9307ee4d496f",
+   "val": "c05ba63250f3dba95f493e9a5b29f4c1e58606f61ffd3327ed5aa0700ed47da5",
+   "test": "1cc2260956500a0410c3af135b53d1ba39c88d6ec29031fb22a90fa5d4aa66f7"
+  }
+ },
+ "checkpoints": {
+  "FT10_seed2701": "64c4abdc717306ae93f70b0e49567bc84cd681ca1cab83267141e94b537dbe04",
+  "FT20_seed2701": "c26c6149be5451cc4ac3ba2abf564e7b3b28df25391618b22fc033abc791747b",
+  "FT10_seed2702": "0780f3afc9454c01301e3fcb1382de3eb56f2b7129d0cba834418d58fa0571c4",
+  "FT20_seed2702": "7071346427d7d2b5aae974d6a8cf051a9cce3ca7770d5206d96b7abcfe351f7e",
+  "FT10_seed2703": "82e6ff89504eab46c29a0a9ce95fbf5052ff0a65ed0f322e84c16286c23817c0",
+  "FT20_seed2703": "c1662357d087f6150366f4c00ae989ee39de003a8df7180722284eabc4c17eaa"
+ },
+ "calibration": {
+  "FT10_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FT20_seed2701": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    0.0,
+    -1.0,
+    -0.5
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FT10_seed2702": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FT20_seed2702": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.0,
+    -0.5,
+    -1.0
+   ]
+  },
+  "FT10_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FT20_seed2703": {
+   "temperature": 4.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -0.5
+   ],
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+}
