@@ -877,3 +877,10 @@
 - **诚实解读**：新绝对最高+3/3 种子+focal 隔离显著；但主端点 vs v15（K10）+0.53pp CI 跨零（v15 K10 已强，池差异加方差）→pass=FALSE，v15 保持稳健提出。focal K20+堆叠为新绝对峰值，**focal 读出是突破选择 gap 的确证显著杠杆**。S25 登记。
 - 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT20Fstack 行+机制链 19/20 更新。
 - **下一步**：focal K10+堆叠 vs v15（同 K10 池隔离 focal，cleaner 确认）；或强化 focal（γ>2）/focal K20+堆叠+联合校准刷更高。
+
+## 3.97 T-P2.59 focal K10 读出 × 堆叠部署（同池隔离 focal，刷分杠杆⑱·cleaner 确认，v16 候选，2026-12-14）
+- **缘起**：P2.58 focal K20+堆叠=0.6641 新绝对最高（3/3 种子），focal 隔离效应（vs BCE K20+堆叠）+2.30pp CI 下界>0 显著——focal 读出确证杠杆。但主端点 vs v15（K10）+0.53pp CI 跨零（池混淆）。本卡**同 K10 池隔离 focal**：focal K10 读出+堆叠 vs v15（BCE K10+堆叠），唯一差异读出损失（focal γ2,α0.5 vs BCE），cleaner 确认。
+- **预注册冻结** prereg/P2_59_focal_k10_stack.md：FTv15=v15 复现（P2.43 FT BCE-K10 ckpt+K10+GC 堆叠）vs FT10Fstack（focal K10 train_ft_focal top-4 微调 val 早停+K10+GC 堆叠，温度/阈值 p31.calibrate_grid+w_base K10 val 校准）；freeze 后 test 一次；pass 六条。CI 种子 5901/5902。
+- **部署**：p2_59_focal_k10_stack.py + run_p2_59.sh + watch_p2_59_pull.sh（bash-dknzo07m，含 FT10F ckpt 拉回）+ p2_59_report.py。**smoke 通过**（结构核验 2 臂×3 种子，进程干净退出含重跑拒绝）。formal 直接 GPU 启动 18:52Z（绕过驱动冗余 CPU smoke）。
+- **实现注记**：①p45.reset_top/train_ft_focal 用 p45.TOP_LAYERS（非 p43），smoke 须设 p45.TOP_LAYERS=p43.TOP_LAYERS=[2,3]（TinyEnc 4 块），否则 index24 越界。②smoke focal 训练在 CPU 多种子慢（~20min，torch 多线程开销），formal GPU 快；故 smoke 手动验证后 formal 直接启动绕过驱动冗余 smoke。
+- **杠杆链**：…⑯联合校准(中性)→⑰focal×K20×堆叠(方向阳性·新绝对最高 0.6641)→⑱focal K10×堆叠(运行·同池 cleaner 确认)。
