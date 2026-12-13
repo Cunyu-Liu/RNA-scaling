@@ -706,3 +706,8 @@
 - **P2.45 formal**：smoke SMOKE_VERIFY_OK，02:12:47Z 启动训练（FT10_2701 复现 v14 val~0.079）。29874 GPU 与另一 modification 泳道（rnafteval.finetune_base 30M/100M，已跑 5h+ CPU）共享算力，epoch ~2-3min，预计 ~2.5h。守望 bash-yg4pw4r6 待回收。
 - **P2.46（杠杆⑤ top-8 L20-27，v16 候选）就绪**：prereg 冻结 + 脚本 smoke 通过（P2_46_SMOKE_OK）+ 校验器/驱动/守望齐全，推 GitHub 6c4ef52。待 P2.45 裁决后部署（避免 GPU 竞争）。机制＝读出适应深度轴延伸 v14。
 - **刷分杠杆链**：①交互(阴)→②top-4 v14(+2.97pp)→③K20 供给(阴)→④focal 硬负例(运行)→⑤top-8 深度(就绪)。
+
+## 3.69 T-P2.40 可行性核查（p9 (c) nt 轴密集探针，2026-12-13）
+- **核查结论**：10M/650M b59 的**中间 nt checkpoint 未保留**——服务器 weights/RNA-Sc-{30M,100M,300M,650M}_s17_b59 各仅 1 个终末 ckpt（5.9B），10M b59 目录不存在。p9 (c) 现有人为历史探针 ledger 中已probe的稀疏 nt 点。
+- **含义**：p9 (c) 密集 nt 覆盖**无法从保留 ckpt 直接探针**，需 P2.37 式重训（10M/650M 保留 100M-nt 网格 ckpt）→重 GPU（数天）。登记 T-P2.40 为重训型补实验，待 GPU 空闲+授权。当前 p9 已含自明 takeaway banner，稀疏点诚实标注为历史探针。
+- **对比**：p13 面板 C 的密集轨迹由 P2.37（30M 重训，100M-nt 网格）提供，运行中（47%）。p9 (c) 与 p13 C 是不同模型/不同补实验。
