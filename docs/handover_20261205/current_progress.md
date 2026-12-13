@@ -852,3 +852,9 @@
 - **机制（信息丰富）**：描述性 FT20stack（0.6411）较 P2.44 K20 标准 DP（0.6341）**+0.70pp**——**堆叠拒假对 K20 也有增益（供给×决策交互真实）**，但 K20 precision 仍稀释（0.6132 vs K10 0.6409），净 F1 仍<K10+堆叠。**K10 供给已足**；选择 gap（oracle 0.93 vs 0.66）非池召回问题，在读出打分判别力。
 - 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT20stack 行+机制链 17/18 更新。
 - **十五杠杆链终态**：…⑨GC 缩放堆叠 v15(范式突破 0.6588)→⑩完整最近邻近似表(阴)→⑪学习式 16 权重(中性)→⑫GC 调制独立校准(中性)→⑬真实 Turner 参数(中性)→⑭MEA 解码(阴)→⑮K20×堆叠(阴)。**v15 提出求解器**；决策层热力学/解码目标/供给交互三方向均饱和。进一步增益需更优读出（打分判别力）或跨模型泛化 T-P2.42。
+
+## 3.93 T-P2.57 堆叠 DP 联合校准部署（刷分杠杆⑯·决策校准适应，v16 候选，2026-12-14）
+- **缘起**：v15 为决策层热力学/解码目标/供给交互三方向饱和后峰值（P2.51–P2.56 全阴/中性）。v15 复用 v14 温度/阈值（为**标准 Nussinov** 校准）+仅 w_base 为堆叠 DP 校准。**决策层已变（加堆叠）但基础校准未随之适应**。本卡为堆叠 DP **联合重校准** (temperature, length_thresholds, distance_offsets, w_base) 坐标上升 2 pass，检验更优 precision/recall 工作点。
+- **预注册冻结** prereg/P2_57_joint_calib.md：复用 P2.43 v14 ckpt；FTv15=v15 复现（v14 温度/阈值固定+w_base val 校准）vs FTjoint=联合坐标上升（w_base 5→temperature 8→length 3bin×7→distance 3bin×7，2 pass，bin 计数门控，堆叠 DP val (f1,precision) 严格大于才更新）；K10 同池；freeze 后 test 一次；pass 六条。CI 种子 5701/5702。
+- **部署**：p2_57_joint_calib.py + run_p2_57.sh + watch_p2_57_pull.sh（bash-xyn27rpj）+ p2_57_report.py（joint final==max 曲线一致性+联合 params/w_base freeze）。已 scp 29874，**smoke 通过 P2_57_SMOKE_OK**，formal 启动 17:46Z。~25-35min。
+- **杠杆链**：…⑭MEA 解码(阴)→⑮K20×堆叠(阴)→⑯堆叠 DP 联合校准(运行·决策校准适应)。
