@@ -897,3 +897,10 @@
 - **预注册冻结** prereg/P2_60_focal_k30_stack.md：FT20Fstack=focal K20 复现（P2.45 FT20F+K20+GC 堆叠，P2.58 复现）vs FT30Fstack（focal K30 train_ft_focal top-4 val 早停+K30 池 p36.make_pools_k+GC 堆叠，温度/阈值 calibrate_grid+w_base K30 val 校准）；唯一差异池大小 K30 vs K20；freeze 后 test 一次；pass 六条。CI 种子 6001/6002。FT20Fstack∈[0.6541,0.6741]（P2.58 复现）。
 - **部署**：p2_60_focal_k30_stack.py + run_p2_60.sh + watch_p2_60_pull.sh（bash-9ew43azd，含 FT30F ckpt 拉回）+ p2_60_report.py。**smoke 通过 P2_60_SMOKE_OK**，formal 直接 GPU 启动 20:13Z。~40-70min。
 - **杠杆链**：…⑰focal×K20×堆叠(方向阳性·0.6641)→⑱focal K10(阴·K20 特异)→⑲focal K30×堆叠(运行·硬负例剂量响应)。
+
+## 3.100 T-P2.60 focal K30 剂量响应收口 pass=FALSE（阴性）：K20 为 focal 最优剂量（2026-12-14）
+- **P2.60 裁决 pass=FALSE（阴性）**：FT30Fstack（focal K30+堆叠）**0.6548**（P 0.6258/R 0.7281）< FT20Fstack（focal K20+堆叠）**0.6641**（P2.58 精确复现），Δ**−0.0093 CI[−0.0183,−0.0007] 上界<0 显著负**，**种子胜 0/3**。校验 **4615 项 0 失败**（含 FT30F ckpt sha，1.16GB 拉回）。S27 登记。
+- **机制（剂量响应闭环）**：K30 池召回 0.9515>K20 0.9181 但 recall 未升（0.7281≈0.7275）precision 稀释（0.6258<0.6423）——K30 额外候选多为假阳性，稀释超召回增益。**硬负例剂量响应 K10(0.6472)<K30(0.6548)<K20(0.6641)，K20 为 focal 最优剂量**。
+- **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，K20 最优剂量；主端点 vs v15 +0.53pp n.s.）。
+- 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT30Fstack 行+机制链 21/22 更新。
+- **focal 方向闭环**：读出判别力（focal 硬负例）是突破选择 gap 的确证显著杠杆，K20 最优剂量。focal K20+堆叠 0.6641 为新绝对峰值。进一步：强化 focal（γ4）/更优读出架构/跨模型泛化 T-P2.42。

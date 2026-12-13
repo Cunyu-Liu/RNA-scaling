@@ -1,0 +1,146 @@
+{
+ "protocol": "P2.60",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "FT20Fstack",
+  "FT30Fstack"
+ ],
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "w_base_grid": [
+  0.0,
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "candidate_arm_prespecified": "FT30Fstack",
+ "top_layers": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "focal_gamma": 2.0,
+ "focal_alpha": 0.5,
+ "pool_signatures": {
+  "K20": {
+   "train": "a212cadc638d2c1f025b217530348d00d63c4b029c970432a36f9307ee4d496f",
+   "val": "c05ba63250f3dba95f493e9a5b29f4c1e58606f61ffd3327ed5aa0700ed47da5",
+   "test": "1cc2260956500a0410c3af135b53d1ba39c88d6ec29031fb22a90fa5d4aa66f7"
+  },
+  "K30": {
+   "train": "17148329a97068839b976fb25cbac8701c19d86b579832bc04e42df155406564",
+   "val": "bf25b95a90afc170a9cc6437339176dcb23e12454b763a0b670510d9c3976d9a",
+   "test": "aa49225a1e19c917c10b711b9a298902387ec502ac6526fe57cabcbc5f493d25"
+  }
+ },
+ "checkpoints": {
+  "FT20Fstack_seed2701": "e881d130ac4ec45654a7cae76a40c09c19772eb07566160d7d860f37d6f9655d",
+  "FT20Fstack_seed2702": "1d1c3c73c33c7560555a1139b7946cc9d850f75e7c06bf410f7dac9cc1ca3c30",
+  "FT20Fstack_seed2703": "8bd30c7308e9042c96e67f3d71d663c7a575c3d77a6797cf85c1fa1c95737616",
+  "FT30Fstack_seed2701": "c255dfbe03631cef9f669abefa39fd5db16431e6f7291baf719c0d2af908eb06",
+  "FT30Fstack_seed2702": "9429d1368edf542458e4db7d1509b9c0916522d8c45925427ebe0e9f53e41cbf",
+  "FT30Fstack_seed2703": "5d8852cf7004a8e492bc9c10eaab4a7e0f66c3f0fa7dc6407b855262a084d767"
+ },
+ "calibration": {
+  "FT20Fstack_seed2701": {
+   "temperature": 1.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FT20Fstack_seed2702": {
+   "temperature": 0.5,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "FT20Fstack_seed2703": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FT30Fstack_seed2701": {
+   "temperature": 1.5,
+   "length_thresholds": [
+    -0.5,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FT30Fstack_seed2702": {
+   "temperature": 0.5,
+   "length_thresholds": [
+    -1.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -1.0,
+    -0.5
+   ]
+  },
+  "FT30Fstack_seed2703": {
+   "temperature": 1.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    1.0,
+    -0.5,
+    -0.5
+   ]
+  }
+ },
+ "w_base_selected": {
+  "FT20Fstack_2701": 0.25,
+  "FT20Fstack_2702": 1.0,
+  "FT20Fstack_2703": 0.25,
+  "FT30Fstack_2701": 0.5,
+  "FT30Fstack_2702": 0.5,
+  "FT30Fstack_2703": 0.25
+ }
+}
