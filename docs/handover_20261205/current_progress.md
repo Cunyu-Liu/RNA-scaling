@@ -884,3 +884,10 @@
 - **部署**：p2_59_focal_k10_stack.py + run_p2_59.sh + watch_p2_59_pull.sh（bash-dknzo07m，含 FT10F ckpt 拉回）+ p2_59_report.py。**smoke 通过**（结构核验 2 臂×3 种子，进程干净退出含重跑拒绝）。formal 直接 GPU 启动 18:52Z（绕过驱动冗余 CPU smoke）。
 - **实现注记**：①p45.reset_top/train_ft_focal 用 p45.TOP_LAYERS（非 p43），smoke 须设 p45.TOP_LAYERS=p43.TOP_LAYERS=[2,3]（TinyEnc 4 块），否则 index24 越界。②smoke focal 训练在 CPU 多种子慢（~20min，torch 多线程开销），formal GPU 快；故 smoke 手动验证后 formal 直接启动绕过驱动冗余 smoke。
 - **杠杆链**：…⑯联合校准(中性)→⑰focal×K20×堆叠(方向阳性·新绝对最高 0.6641)→⑱focal K10×堆叠(运行·同池 cleaner 确认)。
+
+## 3.98 T-P2.59 focal K10 同池隔离收口 pass=FALSE（阴性）：focal 增益 K20 特异（2026-12-14）
+- **P2.59 裁决 pass=FALSE（阴性）**：FT10Fstack（focal K10+堆叠）**0.6472±0.0112**（P 0.6425/R 0.6908）< FTv15 **0.6588**（精确复现），Δ**−0.0116 CI[−0.0217,−0.0004] 上界<0 显著负**，**种子胜 1/3**。校验 **4615 项 0 失败**（含 FT10F ckpt sha，1.16GB 拉回）。recall 闸败。S26 登记。v15 保持（0.6588）。
+- **机制（关键边界）**：同 K10 池隔离 focal，focal K10+堆叠显著劣于 BCE K10+堆叠——**focal 在 K10 反而有害（recall 0.720→0.691）**。与 P2.58（focal K20+堆叠 +2.3pp 显著）对照：**focal 增益依赖 K20 大池硬负例数量**，K10 不足致过度聚焦伤召回。focal benefit K20 特异，非通用读出改进。
+- **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，但主端点 vs v15 n.s.）。
+- 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT10Fstack 行+机制链 20/21 更新。
+- **下一步选项**：强化 focal K20（γ4/K30 更多硬负例）刷更高；或 focal K20+堆叠+联合校准；或巩固 focal K20+堆叠为新提出并推进泛化 T-P2.42。
