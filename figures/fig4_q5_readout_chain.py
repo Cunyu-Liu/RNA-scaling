@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
 
 OUT = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_迁移学习机理研究/figs_v6")
-EVIDENCE = Path("/Volumes/orico-disc/A100 大量项目文件备份/03_RNA迁移学习_rna-sc/eval_evidence_logs/evidence")
+EVIDENCE = Path("/Users/liucunyu/Documents/课题idea 数据 结论/浙江大学/RNA 相关模型/RNA_LM_迁移学习机理研究/backup_mirror/eval_evidence_logs/evidence")
 INPUTS = {
     "cov": (EVIDENCE / "covariation_test.json", "85f2203d74f5162f03347512ff32c7491489adca428248b66522f9956a6d7f25"),
     "cov650": (EVIDENCE / "covariation_test_650M.json", "f5f967cfbc8a56ae47f49189855813973565c0340cf736ecebaaaeb751d2f047"),
@@ -173,18 +173,10 @@ def main():
     ax_f.text(0.03, 0.93, "Unified interpretation", transform=ax_f.transAxes,
               fontsize=11, fontweight="bold", color=DARK)
     ax_f.text(0.03, 0.73, "Knowledge is present.\nA pairing solver is missing.",
-              transform=ax_f.transAxes, fontsize=17, fontweight="bold", color=BLUE,
+              transform=ax_f.transAxes, fontsize=19, fontweight="bold", color=BLUE,
               va="top", linespacing=1.35)
-    chain_labels = ["Composition\nfloor", "Forward\ncovariance", "Readout\nwall", "Partner\nOracle", "Prior-corrected\npair probe"]
-    chain_colors = [GREY, BLUE2, RED, GREEN, BLUE]
-    for i, (label, color) in enumerate(zip(chain_labels, chain_colors)):
-        y = 0.49 - i * 0.095
-        ax_f.scatter([0.07], [y], s=60, color=color, transform=ax_f.transAxes, clip_on=False)
-        ax_f.text(0.15, y, label, transform=ax_f.transAxes, va="center", fontsize=9.2, color=DARK)
-        if i < len(chain_labels) - 1:
-            ax_f.add_patch(FancyArrowPatch((0.07, y - 0.027), (0.07, y - 0.068),
-                                           transform=ax_f.transAxes, arrowstyle="-|>",
-                                           mutation_scale=9, lw=0.8, color=LIGHT))
+    ax_f.text(0.03, 0.40, "COV grows with scale & randinit≈0\n→ knowledge is pretraining-derived.\nStandard readouts wall at ~0.64;\nsupplying the partner removes the wall\n→ a solver, not more pretraining, is needed.",
+              transform=ax_f.transAxes, fontsize=9.5, color=DARK, va="top", linespacing=1.5)
     ax_f.text(0.98, 0.04, "Oracle is an upper bound,\nnot a deployable predictor.",
               transform=ax_f.transAxes, ha="right", va="bottom", fontsize=8.5, color=GREY)
 
