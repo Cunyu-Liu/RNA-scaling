@@ -694,3 +694,10 @@
 - **下一杠杆方向（由此阴性导出）**：既然 K20 供给已足（召回 0.918）但读出拒干扰不足，应**针对决策层硬负例**——用 K20 池中的干扰配对做 hard-negative-aware 训练，把 K20 的召回优势转化为 F1 增益（供给×读出的真正联合优化）。或更深读出适应/排序目标。须预注册+多种子+独立校验。
 - **产物**：远端 `results/P2_44_ft_k20/`（summary/predictions/freeze/provenance + 6 ckpt）→ 本地 `补证_P2_20261125/results/P2_44_ft_k20/`，小文件 sha256 逐件核验 OK，ckpt 后台拉取（bash-p5jx67ut）。独立校验器 `p2_44_report.py`（仿 p2_43，ARMS FT20/FT10、delta_FT20_FT10/v8、CI_SEEDS 4401/4402、六闸 FT20 vs FT10、V14_MEAN 0.6413±0.01）。
 - **呈现**：v14 保持提出求解器（ladder 顶端）；P2.44 阴性入 S11 + sec45 讨论（供给天花板检验）。ladder 图加 K20 阴性标注（"more supply ≠ better, decision-layer bound"）。
+
+## 3.67 T-P2.45 硬负例感知读出训练部署（刷分杠杆④，v15 候选，2026-12-13）
+- **由 P2.44 阴性导出**：K20 供给已足（召回 0.918）但读出拒干扰不足→决策层是绑定约束。P2.45 用 focal loss（γ=2,α=0.5，硬例聚焦）替代 plain pool-BCE 训 K20 读出头，针对性补强干扰拒绝判别，把 K20 召回优势转 F1，目标超越 v14。
+- **预注册冻结** prereg/P2_45_focal_k20.md：FT10=v14 复现（K10 BCE）vs FT20F（K20 focal）；种子{2701,2702,2703}；focal 仅改训练损失，校准/DP/评估一致；pass 六条（FT20F≥FT10+0.01、ΔCI 下界>0、P/R 边际、种子胜≥2/3、FT10∈v14±0.01）。
+- **部署**：p2_45_focal_k20.py + run_p2_45.sh（fail-closed smoke→formal）+ watch_p2_45_pull.sh（bash-yg4pw4r6）+ p2_45_report.py。29874 启动 09:48，smoke 进行中（FT10/FT20F 均正常训练），formal ~2.5h。代码推 GitHub 02a9d75。
+- **P2.44 收口已推**：16973ee（阴性 sec45/S11/DRAFT/ladder）+ d84fc04（PPT11 K20 阶梯，stretch 1.00/0.985，PDF 重渲染 slide11 核验）。本地校验 4601 项 0 失败。结果共享路径 29375 可见（sha 一致）。
+- **P2.37 长程**：29375 nt~2.7B/5.9B（46%），27 ckpt，GPU 100% 自主推进。
