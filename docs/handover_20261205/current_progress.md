@@ -701,3 +701,8 @@
 - **部署**：p2_45_focal_k20.py + run_p2_45.sh（fail-closed smoke→formal）+ watch_p2_45_pull.sh（bash-yg4pw4r6）+ p2_45_report.py。29874 启动 09:48，smoke 进行中（FT10/FT20F 均正常训练），formal ~2.5h。代码推 GitHub 02a9d75。
 - **P2.44 收口已推**：16973ee（阴性 sec45/S11/DRAFT/ladder）+ d84fc04（PPT11 K20 阶梯，stretch 1.00/0.985，PDF 重渲染 slide11 核验）。本地校验 4601 项 0 失败。结果共享路径 29375 可见（sha 一致）。
 - **P2.37 长程**：29375 nt~2.7B/5.9B（46%），27 ckpt，GPU 100% 自主推进。
+
+## 3.68 T-P2.46 更深读出适应就绪 + P2.45 formal 运行中（2026-12-13）
+- **P2.45 formal**：smoke SMOKE_VERIFY_OK，02:12:47Z 启动训练（FT10_2701 复现 v14 val~0.079）。29874 GPU 与另一 modification 泳道（rnafteval.finetune_base 30M/100M，已跑 5h+ CPU）共享算力，epoch ~2-3min，预计 ~2.5h。守望 bash-yg4pw4r6 待回收。
+- **P2.46（杠杆⑤ top-8 L20-27，v16 候选）就绪**：prereg 冻结 + 脚本 smoke 通过（P2_46_SMOKE_OK）+ 校验器/驱动/守望齐全，推 GitHub 6c4ef52。待 P2.45 裁决后部署（避免 GPU 竞争）。机制＝读出适应深度轴延伸 v14。
+- **刷分杠杆链**：①交互(阴)→②top-4 v14(+2.97pp)→③K20 供给(阴)→④focal 硬负例(运行)→⑤top-8 深度(就绪)。
