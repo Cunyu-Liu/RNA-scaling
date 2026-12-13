@@ -98,6 +98,21 @@ def evaluate_stack(scores, bonuses, records, pools, w_stack, temperature, length
             "per_sequence": {"f1": f1s, "precision": precs, "recall": recs}}
 
 
+def prediction_rows_stack(split, seed, arm, raw, recs, pools, params, metrics, w_stack):
+    rows = []
+    for idx, (scores, rec, pool) in enumerate(zip(raw, recs, pools)):
+        bonus = p26.bonus_matrix(rec["ids"])
+        dm = p26.decision_matrix(scores, bonus, rec["ids"], pool, **params)
+        pred = {(int(i), int(j)) for i, j in p25.normalize_pairs(stacking_nussinov(dm, w_stack))}
+        true = {(int(i), int(j)) for i, j in p25.normalize_pairs(rec["pairs"])}
+        rows.append({"split": split, "seed": seed, "arm": arm, "index": idx, "n": len(rec["ids"]),
+                     "ids": rec["ids"], "true": sorted(true), "pred": sorted(pred), "candidate": sorted(pool),
+                     "candidate_raw_scores": {f"{i},{j}": float(scores[i, j]) for i, j in sorted(pool)},
+                     "f1": metrics["per_sequence"]["f1"][idx], "precision": metrics["per_sequence"]["precision"][idx],
+                     "recall": metrics["per_sequence"]["recall"][idx]})
+    return rows
+
+
 def load_model(enc, head, ckpt_path, device):
     ck = torch.load(ckpt_path, map_location=device)
     for li in TOP_LAYERS:
@@ -161,7 +176,10 @@ def run_pipeline(ctx):
         for arm, m in (("FT", m_ft_test), ("FTstack", m_stack_test)):
             test_metrics[arm][seed] = {k: float(m[k]) for k in METRICS}
             per_seq[arm][seed] = {k: [float(x) for x in m["per_sequence"][k]] for k in METRICS}
-            pred_rows += v9.prediction_rows("test", seed, arm, raw_test, te, pools["test"], params, m)
+            if arm == "FTstack":
+                pred_rows += prediction_rows_stack("test", seed, arm, raw_test, te, pools["test"], params, m, best_w)
+            else:
+                pred_rows += v9.prediction_rows("test", seed, arm, raw_test, te, pools["test"], params, m)
     v9.write_predictions(out / "predictions.jsonl", pred_rows)
 
     freeze = {
