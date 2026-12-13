@@ -784,3 +784,9 @@
 - **prereg/P2_42_generalize.md 设计冻结**：三层泛化检验 v15 机制——层A 跨外部模型（RiNALMo micro/mega/giga + NucleicBERT 表征上跑 v10/v14/v15，≥2/3 模型 ΔCI 下界>0）；层B 跨数据集（bpRNA 训练/校准→ArchiveII/RNAStralign 零样本，≥2 数据集 ΔCI 下界>0）；层C 因果干预（P2.9 擦除/P1 去 rRNA 跨模型）。
 - **目的**：回应用户"模糊不泛化结论不能发 Nat Commun"——证 v15 因果杠杆（分布匹配+读出适应+决策结构先验）跨模型/数据集稳健，方法学贡献泛化成立。
 - **前置**：外部模型权重 + bpRNA hidden cache 生成；协调 rna-ft-eval 泳道 GPU；用户授权重 GPU 多模型实验。待授权部署。
+
+## 3.82 T-P2.52 学习式堆叠权重部署（刷分杠杆⑪，v16 候选，2026-12-13）
+- **缘起**：P2.51 手工最近邻表阴性（劣于 GC 缩放 v15）。本卡改数据驱动：16 步堆叠权重验证集坐标上升学习 + L2 收缩向 GC 先验（防 100 序列过拟合）→捕捉真实堆叠偏好→升 F1 beyond v15。
+- **预注册冻结** prereg/P2_52_learn_stack.md：复用 P2.43 v14 ckpt；FTv15=GC 缩放复现 vs FTlearn=学习式权重（w_base 网格+学习权重 val 校准，λ=0.02 收缩，2 pass 坐标上升）；K10 同池；freeze 后 test 一次；pass 六条。
+- **部署**：p2_52_learn_stack.py（learn_weights 坐标上升）+ run_p2_52.sh + watch_p2_52_pull.sh（bash-mu1g126v）+ p2_52_report.py + 自动校验 bash-8v1juaeu。29874 启动 15:37Z（smoke 通过 P2_52_SMOKE_OK）。代码推 GitHub。~15-30min。
+- **杠杆链**：…⑨GC 缩放堆叠 v15(范式突破)→⑩完整最近邻近似表(阴)→⑪学习式堆叠权重(运行·数据驱动)。
