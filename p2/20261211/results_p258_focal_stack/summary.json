@@ -1,0 +1,432 @@
+{
+ "protocol": "P2.58; focal hard-neg readout x K20 x GC-stacking triple interaction: FT20Fstack (P2.45 FT20F focal-K20-trained ckpt gamma2 alpha0.5 + K20 pool + GC stacking, w_base K20 val-calibrated, P2.45 FT20F temp/threshold) vs FTv15 (P2.43 FT K10-trained ckpt + K10 pool + GC stacking, v15 repro); tests whether focal readout unlocks K20 higher recall with stacking; reuse ckpts no retrain; freeze-before-test; test once per arm per seed",
+ "smoke": false,
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "FTv15",
+  "FT20Fstack"
+ ],
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "w_base_grid": [
+  0.0,
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "candidate_arm_prespecified": "FT20Fstack",
+ "top_layers": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "pools": {
+  "K10": {
+   "recall": {
+    "train": 0.8124441938060999,
+    "val": 0.7740483012689316,
+    "test": 0.8459783228750714
+   },
+   "no_true_in_pool": {
+    "train": 2,
+    "val": 2,
+    "test": 1
+   }
+  },
+  "K20": {
+   "recall": {
+    "train": 0.911274026035058,
+    "val": 0.8788374948833402,
+    "test": 0.9181403308613805
+   },
+   "no_true_in_pool": {
+    "train": 1,
+    "val": 2,
+    "test": 1
+   }
+  }
+ },
+ "models": {
+  "seed2701": {
+   "ckpt_v15": "finetune_FT_seed2701.pt",
+   "ckpt_v15_sha256": "2dabf1c926fea7f1a615de841a7050579cac840ab7183dabc3ab42d4a80fa8b5",
+   "ckpt_ft20f": "finetune_FT20F_seed2701.pt",
+   "ckpt_ft20f_sha256": "e881d130ac4ec45654a7cae76a40c09c19772eb07566160d7d860f37d6f9655d",
+   "params_v15": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     -0.5,
+     -0.5,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "params_ft20f": {
+    "temperature": 1.0,
+    "length_thresholds": [
+     -0.5,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_v15": 0.5,
+   "w_base_val_curve_v15": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.3811287192936599
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.39237761795512227
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.3978352086246172
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.3880159153664149
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.37710439143411173
+    }
+   ],
+   "w_base_ft20f": 0.25,
+   "w_base_val_curve_ft20f": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.40393482064537667
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.41178357172494806
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.4086150822591385
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.39258437954364905
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.3821706302163582
+    }
+   ]
+  },
+  "seed2702": {
+   "ckpt_v15": "finetune_FT_seed2702.pt",
+   "ckpt_v15_sha256": "0b0166ad2e9babac57e70bd6ca1527021647fb47327100b009428b1cde376797",
+   "ckpt_ft20f": "finetune_FT20F_seed2702.pt",
+   "ckpt_ft20f_sha256": "1d1c3c73c33c7560555a1139b7946cc9d850f75e7c06bf410f7dac9cc1ca3c30",
+   "params_v15": {
+    "temperature": 4.0,
+    "length_thresholds": [
+     0.0,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "params_ft20f": {
+    "temperature": 0.5,
+    "length_thresholds": [
+     -0.5,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     -0.5,
+     0.0
+    ]
+   },
+   "w_base_v15": 0.5,
+   "w_base_val_curve_v15": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.3916438060200925
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.3985983066666268
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.40269222295437657
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.3870376724267105
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.38228952619183887
+    }
+   ],
+   "w_base_ft20f": 1.0,
+   "w_base_val_curve_ft20f": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.3785569451822354
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.3827988866973906
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.3839790097730769
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.39250097902986036
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.3919701198292589
+    }
+   ]
+  },
+  "seed2703": {
+   "ckpt_v15": "finetune_FT_seed2703.pt",
+   "ckpt_v15_sha256": "24969023bb9ad4509c3ed0caa07b61fea14681b50855b1e1914903ef238167bb",
+   "ckpt_ft20f": "finetune_FT20F_seed2703.pt",
+   "ckpt_ft20f_sha256": "8bd30c7308e9042c96e67f3d71d663c7a575c3d77a6797cf85c1fa1c95737616",
+   "params_v15": {
+    "temperature": 8.0,
+    "length_thresholds": [
+     0.0,
+     -1.0,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "params_ft20f": {
+    "temperature": 2.0,
+    "length_thresholds": [
+     0.0,
+     -0.5,
+     -1.0
+    ],
+    "distance_offsets": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "w_base_v15": 0.5,
+   "w_base_val_curve_v15": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.378472844998348
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.37857671747907673
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.38441334461386245
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.3765364351754689
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.3830209618232418
+    }
+   ],
+   "w_base_ft20f": 0.25,
+   "w_base_val_curve_ft20f": [
+    {
+     "w_base": 0.0,
+     "val_f1": 0.3976817078228143
+    },
+    {
+     "w_base": 0.25,
+     "val_f1": 0.4150504079336566
+    },
+    {
+     "w_base": 0.5,
+     "val_f1": 0.40542449765277694
+    },
+    {
+     "w_base": 1.0,
+     "val_f1": 0.3833194688438234
+    },
+    {
+     "w_base": 2.0,
+     "val_f1": 0.3690122861268024
+    }
+   ]
+  }
+ },
+ "aggregate_test150": {
+  "FTv15": {
+   "f1": {
+    "mean": 0.6587967157938267,
+    "sd": 0.006699418330232544,
+    "per_seed": [
+     0.6587630438329848,
+     0.6655129066396616,
+     0.6521141969088337
+    ]
+   },
+   "precision": {
+    "mean": 0.6409313636973625,
+    "sd": 0.008483381122149516,
+    "per_seed": [
+     0.6372277495047979,
+     0.6506368442461202,
+     0.6349294973411692
+    ]
+   },
+   "recall": {
+    "mean": 0.7199309403004458,
+    "sd": 0.0027278361201778308,
+    "per_seed": [
+     0.7188021795717403,
+     0.7230419879598228,
+     0.7179486533697743
+    ]
+   }
+  },
+  "FT20Fstack": {
+   "f1": {
+    "mean": 0.6640884470122043,
+    "sd": 0.0026583821235052828,
+    "per_seed": [
+     0.66206514497265,
+     0.6670992683991898,
+     0.6631009276647729
+    ]
+   },
+   "precision": {
+    "mean": 0.6423223964810263,
+    "sd": 0.008707447514331994,
+    "per_seed": [
+     0.637224803559678,
+     0.6523765611552534,
+     0.6373658247281475
+    ]
+   },
+   "recall": {
+    "mean": 0.7275008032191513,
+    "sd": 0.013429148555468553,
+    "per_seed": [
+     0.7257133614860177,
+     0.7150548906588646,
+     0.741734157512572
+    ]
+   }
+  }
+ },
+ "per_seed_test150": {
+  "FTv15": {
+   "2701": {
+    "f1": 0.6587630438329848,
+    "precision": 0.6372277495047979,
+    "recall": 0.7188021795717403
+   },
+   "2702": {
+    "f1": 0.6655129066396616,
+    "precision": 0.6506368442461202,
+    "recall": 0.7230419879598228
+   },
+   "2703": {
+    "f1": 0.6521141969088337,
+    "precision": 0.6349294973411692,
+    "recall": 0.7179486533697743
+   }
+  },
+  "FT20Fstack": {
+   "2701": {
+    "f1": 0.66206514497265,
+    "precision": 0.637224803559678,
+    "recall": 0.7257133614860177
+   },
+   "2702": {
+    "f1": 0.6670992683991898,
+    "precision": 0.6523765611552534,
+    "recall": 0.7150548906588646
+   },
+   "2703": {
+    "f1": 0.6631009276647729,
+    "precision": 0.6373658247281475,
+    "recall": 0.741734157512572
+   }
+  }
+ },
+ "v8_reference": {
+  "source": "P2_28_solver_benchmark/predictions.jsonl (v8_calibrated_frozen)",
+  "f1": 0.5668250313991023,
+  "precision": 0.5481117087165231,
+  "recall": 0.6316089873330749
+ },
+ "v15_reference_mean": 0.6588,
+ "ft20f_nussinov_reference_mean": 0.6522,
+ "ft20stack_reference_mean": 0.6411,
+ "paired_bootstrap_test150": {
+  "delta_FT20Fstack_FTv15": {
+   "mean_delta": 0.005291731218377606,
+   "ci95": [
+    -0.006243897763831574,
+    0.01776898091461796
+   ]
+  },
+  "delta_FT20Fstack_v8": {
+   "mean_delta": 0.09726341561310205,
+   "ci95": [
+    0.07787500940426965,
+    0.11910168219428122
+   ]
+  }
+ },
+ "seed_wins_FT20Fstack_over_FTv15": 3,
+ "gates": {
+  "FT20Fstack_f1_ge_FTv15_plus_margin": false,
+  "delta_FT20Fstack_FTv15_ci_lower_gt_0": false,
+  "FT20Fstack_precision_ge_FTv15_minus_margin": true,
+  "FT20Fstack_recall_ge_FTv15_minus_margin": true,
+  "seed_wins_FT20Fstack_over_FTv15_ge_2of3": true,
+  "FTv15_mean_within_v15_tol": true
+ },
+ "pass": false,
+ "freeze_manifest_sha256": "3e399753a52de148efe41f185276a5b457232c6324fc669d5e93dd925a7991c4",
+ "draws": 2000
+}

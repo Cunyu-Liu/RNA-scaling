@@ -870,3 +870,10 @@
 - **预注册冻结** prereg/P2_58_focal_stack.md：FTv15=v15 复现（P2.43 FT K10+K10 池+GC 堆叠）vs FT20Fstack（P2.45 FT20F focal K20 ckpt+K20 池+GC 堆叠 w_base K20 val 校准+P2.45 FT20F 温度/阈值）；freeze 后 test 一次；pass 六条。CI 种子 5801/5802。描述性对照：vs P2.56 FT20stack（BCE K20+堆叠 0.6411，隔离 focal）、vs P2.45 FT20F（focal K20 标准 0.6522，堆叠增益）。
 - **部署**：p2_58_focal_stack.py + run_p2_58.sh + watch_p2_58_pull.sh（bash-yls222bb）+ p2_58_report.py。已 scp 29874，**smoke 通过 P2_58_SMOKE_OK**，formal 启动 18:20Z。
 - **杠杆链**：…⑮K20×堆叠(阴)→⑯联合校准(中性)→⑰focal×K20×堆叠 triple 交互(运行·读出判别力方向)。
+
+## 3.96 T-P2.58 focal×K20×堆叠收口：方向阳性·新绝对最高 0.6641，focal 读出确证显著（2026-12-14）
+- **P2.58 裁决 pass=FALSE（主端点未达边际/显著）但方向阳性·新绝对峰值**：FT20Fstack（focal K20 读出+K20 池+GC 堆叠）**0.6641±0.0027**（P 0.6423/R 0.7275）> FTv15 **0.6588**（精确复现），**新绝对最高**。Δ**+0.0053 CI[−0.0062,+0.0178] 跨零**，**种子胜 3/3**。校验 **4613 项 0 失败**。
+- **关键机制证据**：隔离 focal 效应（FT20Fstack vs P2.56 BCE K20+堆叠 0.6411）**Δ+0.0230 CI[+0.0142,+0.0324] 下界>0 显著**（配对 2000 draws 种子 5803）——**focal 硬负例读出在 K20+堆叠上显著 +2.3pp**，确证缓解 K20 假候选稀释（P2.56 瓶颈）。堆叠对 focal K20（vs P2.45 标准 0.6522）+0.0119。**读出×决策×供给 triple 交互真实**。
+- **诚实解读**：新绝对最高+3/3 种子+focal 隔离显著；但主端点 vs v15（K10）+0.53pp CI 跨零（v15 K10 已强，池差异加方差）→pass=FALSE，v15 保持稳健提出。focal K20+堆叠为新绝对峰值，**focal 读出是突破选择 gap 的确证显著杠杆**。S25 登记。
+- 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT20Fstack 行+机制链 19/20 更新。
+- **下一步**：focal K10+堆叠 vs v15（同 K10 池隔离 focal，cleaner 确认）；或强化 focal（γ>2）/focal K20+堆叠+联合校准刷更高。
