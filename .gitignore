@@ -3,3 +3,4 @@
 finetune_FT*.pt
 finetune_FT10*.pt
 finetune_FT20*.pt
+finetune_IXFT*.pt
