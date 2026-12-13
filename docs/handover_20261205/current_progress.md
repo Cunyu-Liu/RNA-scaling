@@ -891,3 +891,9 @@
 - **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，但主端点 vs v15 n.s.）。
 - 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT10Fstack 行+机制链 20/21 更新。
 - **下一步选项**：强化 focal K20（γ4/K30 更多硬负例）刷更高；或 focal K20+堆叠+联合校准；或巩固 focal K20+堆叠为新提出并推进泛化 T-P2.42。
+
+## 3.99 T-P2.60 focal K30 读出 × 堆叠部署（硬负例剂量响应，刷分杠杆⑲·读出判别强化，v16 候选，2026-12-14）
+- **缘起**：P2.58 focal K20+堆叠=0.6641 新绝对最高（focal 隔离 +2.30pp 显著）；P2.59 确证 focal 增益 K20 特异（K10 有害）。机制＝focal 硬负例判别需足够多硬负例。本卡沿**硬负例剂量响应**：K30 池（更多硬负例+更高召回~0.95）+focal+GC 堆叠，检验是否超越 focal K20（0.6641）。复用 P2.45 FT20F ckpt 作 K20 基线（无重训），仅训练 focal K30。
+- **预注册冻结** prereg/P2_60_focal_k30_stack.md：FT20Fstack=focal K20 复现（P2.45 FT20F+K20+GC 堆叠，P2.58 复现）vs FT30Fstack（focal K30 train_ft_focal top-4 val 早停+K30 池 p36.make_pools_k+GC 堆叠，温度/阈值 calibrate_grid+w_base K30 val 校准）；唯一差异池大小 K30 vs K20；freeze 后 test 一次；pass 六条。CI 种子 6001/6002。FT20Fstack∈[0.6541,0.6741]（P2.58 复现）。
+- **部署**：p2_60_focal_k30_stack.py + run_p2_60.sh + watch_p2_60_pull.sh（bash-9ew43azd，含 FT30F ckpt 拉回）+ p2_60_report.py。**smoke 通过 P2_60_SMOKE_OK**，formal 直接 GPU 启动 20:13Z。~40-70min。
+- **杠杆链**：…⑰focal×K20×堆叠(方向阳性·0.6641)→⑱focal K10(阴·K20 特异)→⑲focal K30×堆叠(运行·硬负例剂量响应)。
