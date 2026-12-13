@@ -729,3 +729,9 @@
 - **机制**：logit-mean 集成降方差但均值 F1 收敛于成员平均（理论预期），非升分杠杆。v14 保持。
 - **六杠杆链终态**：①交互(阴)→②top-4 v14(+2.97pp 提出)→③K20(阴)→④focal(阴方向信号)→⑤top-8(阴更差)→⑥集成(阴中性)。**v14 为冻结+DP 范式内稳健峰值**，决策层 oracle gap 需范式突破（上下文配对打分器/热力学先验/可微结构预测）。
 - 小文件 sha256 核验拉回 OK（无新 ckpt，复用 P2.43）；结果同步 29375 共享路径。
+
+## 3.73 T-P2.48 交互增强打分器+顶层微调部署（刷分杠杆⑦，v15 候选，2026-12-13）
+- **缘起**：P2.41 交互特征在冻结表征阴性（0.5992）；v14 确证微调顶层是杠杆。本卡检验交互项（h_i*h_j,|h_i-h_j|）+**微调顶层**是否超越 v14（端点拼接+微调）。机制＝微调表征适应配对后交互项给头更强判别表达。
+- **预注册冻结** prereg/P2_48_ix_finetune.md：FT=v14 复现（base JointMLP 2d+9+top-4）vs IXFT（InteractionJointMLP 4d+9+top-4）；K10 同池；种子{2701,2702,2703}；pass 六条（IXFT≥FT+0.01、ΔCI 下界>0、P/R 边际、种子胜≥2/3、FT∈v14±0.01）。
+- **部署**：p2_48_ix_finetune.py + run_p2_48.sh（smoke→GPU free→formal）+ watch_p2_48_pull.sh（bash-siyjjctg）+ p2_48_report.py + 自动校验任务 bash-ty9g72xo。29874 启动 12:09Z（smoke 进行中）。代码推 GitHub。gitignore finetune_IXFT*.pt。
+- **杠杆链**：①交互冻结(阴)→②top-4 v14(提出)→③K20(阴)→④focal(阴方向)→⑤top-8(阴更差)→⑥集成(阴中性)→⑦交互+微调(运行)。
