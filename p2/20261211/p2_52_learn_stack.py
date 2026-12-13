@@ -139,6 +139,18 @@ def evaluate_weights(scores, bonuses, records, pools, weights, w_base, temperatu
             "per_sequence": {"f1": f1s, "precision": precs, "recall": recs}}
 
 
+def evaluate_gc(scores, bonuses, records, pools, w_base, temperature, length_thresholds, distance_offsets):
+    f1s, precs, recs = [], [], []
+    for raw, bonus, rec, pool in zip(scores, bonuses, records, pools):
+        dm = p26.decision_matrix(raw, bonus, rec["ids"], pool, temperature, length_thresholds, distance_offsets)
+        sb = gc_stack_bonus(rec["ids"], w_base)
+        pred = p25.normalize_pairs(stacking_nussinov(dm, sb))
+        f1, precision, recall = p26.prf(pred, set(rec["pairs"]))
+        f1s.append(f1); precs.append(precision); recs.append(recall)
+    return {"f1": float(np.mean(f1s)), "precision": float(np.mean(precs)), "recall": float(np.mean(recs)),
+            "per_sequence": {"f1": f1s, "precision": precs, "recall": recs}}
+
+
 def learn_weights(raw_val, bonus_val, val, pools_val, params, w_base, prior):
     weights = dict(prior)
     for _ in range(LEARN_PASSES):
@@ -235,7 +247,7 @@ def run_pipeline(ctx):
         # calibrate w_base for FTv15 (GC scaled)
         best_w15, best_key = 0.0, (-1, -1)
         for w in W_BASE_GRID:
-            mv = evaluate_weights(raw_val, bonus_val, val, pools["val"], prior, w, **params)
+            mv = evaluate_gc(raw_val, bonus_val, val, pools["val"], w, **params)
             k = (mv["f1"], mv["precision"])
             if k > best_key:
                 best_key, best_w15 = k, w
@@ -246,7 +258,7 @@ def run_pipeline(ctx):
                         "learned_weights": {f"{a},{b}": learned[(a, b)] for (a, b) in STEPS},
                         "prior_weights": {f"{a},{b}": prior[(a, b)] for (a, b) in STEPS},
                         "shrink_lam": SHRINK_LAM, "learn_passes": LEARN_PASSES}
-        m_v15 = evaluate_weights(raw_test, bonus_test, te, pools["test"], prior, best_w15, **params)
+        m_v15 = evaluate_gc(raw_test, bonus_test, te, pools["test"], best_w15, **params)
         m_learn = evaluate_weights(raw_test, bonus_test, te, pools["test"], learned, best_w15, **params)
         for arm, m in (("FTv15", m_v15), ("FTlearn", m_learn)):
             test_metrics[arm][seed] = {k: float(m[k]) for k in METRICS}

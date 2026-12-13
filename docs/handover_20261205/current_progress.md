@@ -790,3 +790,15 @@
 - **预注册冻结** prereg/P2_52_learn_stack.md：复用 P2.43 v14 ckpt；FTv15=GC 缩放复现 vs FTlearn=学习式权重（w_base 网格+学习权重 val 校准，λ=0.02 收缩，2 pass 坐标上升）；K10 同池；freeze 后 test 一次；pass 六条。
 - **部署**：p2_52_learn_stack.py（learn_weights 坐标上升）+ run_p2_52.sh + watch_p2_52_pull.sh（bash-mu1g126v）+ p2_52_report.py + 自动校验 bash-8v1juaeu。29874 启动 15:37Z（smoke 通过 P2_52_SMOKE_OK）。代码推 GitHub。~15-30min。
 - **杠杆链**：…⑨GC 缩放堆叠 v15(范式突破)→⑩完整最近邻近似表(阴)→⑪学习式堆叠权重(运行·数据驱动)。
+
+## 3.83 T-P2.52 FTv15 臂不一致 BUG 修复+重跑（2026-12-14）
+- **BUG**：首版 p2_52_learn_stack.py 的 FTv15 臂指标用 `evaluate_weights(...,prior=gc_prior_weights)`（2 碱基/2 缩放：1+0.5×GC_top/2），但 `prediction_rows_gc` 用 `gc_stack_bonus`（4 碱基/4 缩放：1+0.5×GC4/4，与 P2.50 一致）→指标(0.6518)≠忠实 v15 复现(0.6588)，且 pred 与 f1 逐行不一致（校验必败）。同 P2.49 旧 bug 类型。
+- **修复**：新增 `evaluate_gc`（用 gc_stack_bonus，仿 P2.50 evaluate_seq）；FTv15 臂指标与 w_base 校准均改用 `evaluate_gc`（4 碱基/4，与 P2.50 完全一致）；prediction_rows_gc 本就用 gc_stack_bonus（一致）。FTlearn 臂（evaluate_weights+prediction_rows_weights 均 stack_bonus_from_weights+learned）本一致，未改。预注册设计（FTv15=v15 复现）不变，修复使实现对齐预注册。
+- **重跑**：旧 buggy 输出远端/本地均存档 `P2_52_learn_stack_buggy_v1`；修复版 scp 29874，smoke 通过（SMOKE_VERIFY_OK 16:18Z），formal fresh 启动 16:18Z（free=19581MiB）。守望 bash-9iz39v32 拉回+sha 核验。修复后 FTv15 复现应≈0.6588，FTlearn 0.6512→Δ约−0.0076（学习式权重更差，科学结论方向不变但数值修正）。
+- **教训**：指标计算与预测落盘必须共用同一 bonus 函数；独立校验逐行 pred↔f1 重算是捕获此类不一致的闸。
+
+## 3.84 T-P2.53 GC 调制分量独立校准部署（刷分杠杆⑫，v16 候选，2026-12-14）
+- **缘起**：P2.49 均匀堆叠(v=0)0.6542→P2.50 GC 缩放(v=u/2，斜率 0.5 手拍)0.6588 单调梯度；P2.51 完整 16 步表更差、P2.52 学习式 16 权重中性/更差→**高维热力学参数不可学，低维机制参数或可校准**。本卡把堆叠 bonus 分解为均匀分量 u 与 GC 调制分量 v 两独立自由度，验证集联合校准，检验更深 GC 调制是否继续升分。
+- **预注册冻结** prereg/P2_53_uv_stack.md：复用 P2.43 v14 ckpt；FTv15=v15 复现（w_base 网格 val 校准）vs FTuv=分解堆叠 bonus=u+v×GC/4（u∈{0,0.25,0.5,1,2}×v∈{0,0.25,0.5,1,2} 共 25 组合 val 联合校准，v15 嵌套于 v=u/2、均匀嵌套于 v=0）；K10 同池；v14 温度/阈值 per-seed；freeze 后 test 一次；pass 六条（FTuv≥FTv15+0.01、ΔCI 下界>0、P/R 边际、种子胜≥2/3、FTv15∈v15±0.01）。CI 种子 5301/5302。
+- **部署**：p2_53_uv_stack.py + run_p2_53.sh + watch_p2_53_pull.sh + p2_53_report.py（含 val 曲线选择一致性校验）。已 scp 29874 待命（P2.52 完成后启动，避免 GPU 争用）。
+- **杠杆链**：…⑨GC 缩放堆叠 v15(范式突破 0.6588)→⑩完整最近邻近似表(阴)→⑪学习式堆叠权重(修复重跑中)→⑫GC 调制分量独立校准(待命·机制参数精度深化)。
