@@ -740,3 +740,9 @@
 - **P2.48 交互+微调裁决 pass=FALSE**：IXFT（4d+9 交互头+top-4）**0.6331±0.0147** < FT（base 2d+9+top-4=v14 复现）**0.6457±0.0079**，Δ**−0.0126 CI[−0.0253,−0.0006]** 上界<0 显著负，**种子胜 1/3**。交互项即便微调仍劣于端点拼接（确证 P2.41 延伸：小数据交互头过拟合）。S15 登记。v14 保持。
 - 小文件 sha256 核验拉回 OK；6 ckpt 后台拉取（bash-wwwo8kyj）；校验任务 bash-ty9g72xo 待 ckpt 就绪自动运行 p2_48_report.py。
 - **七杠杆链终态**：①交互冻结(阴)→②top-4 v14(+2.97pp 提出)→③K20(阴)→④focal(阴方向)→⑤top-8(阴更差)→⑥集成(阴中性)→⑦交互+微调(阴更差)。**v14（pool-aware+base 端点拼接+top-4 适应）为冻结+DP 范式内稳健峰值**；决策层 oracle gap 需范式突破（上下文配对打分器/热力学先验/可微结构预测）。
+
+## 3.75 T-P2.49 热力学堆叠先验 DP 部署（刷分杠杆⑧·范式突破，v15 候选，2026-12-13）
+- **缘起**：七增量杠杆确证 v14 为冻结+DP 范式内峰值，决策层 oracle gap 需范式突破。本卡引入热力学堆叠先验：相邻堆叠配对（(i,j)+(i+1,j-1)）形成螺旋能量稳定，stacking-aware Nussinov 加 w_stack bonus（验证集校准）→偏好螺旋、拒绝孤立假配对。首次在读出端外引入结构先验，突破独立配对 DP。
+- **预注册冻结** prereg/P2_49_stack_prior.md：复用 P2.43 三个 v14 ckpt；FT=v14 复现（标准 Nussinov）vs FTstack（stacking-aware，w_stack∈{0,0.25,0.5,1,2} val 校准）；K10 同池；v14 温度/阈值 per-seed 复用；pass 六条。
+- **部署**：p2_49_stack_prior.py（stacking_nussinov+paired 指示表）+ run_p2_49.sh + watch_p2_49_pull.sh（bash-0adikcsb）+ p2_49_report.py + 自动校验 bash-j03ua19n。29874 启动 14:53Z（smoke 通过 P2_49_SMOKE_OK）。代码推 GitHub。~30-60min（复用 ckpt 推理+stacking DP）。
+- **杠杆链**：①交互冻结(阴)→②top-4 v14(提出)→③K20(阴)→④focal(阴方向)→⑤top-8(阴更差)→⑥集成(阴中性)→⑦交互+微调(阴更差)→⑧堆叠先验 DP(运行·范式突破)。
