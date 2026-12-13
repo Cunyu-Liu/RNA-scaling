@@ -916,3 +916,10 @@
 - **预注册冻结** prereg/P2_61_focal_gamma4_stack.md：FT20F2stack=focal γ2 K20 复现（P2.45 FT20F+K20+GC 堆叠，P2.58 复现）vs FT20F4stack（focal γ4 K20 train_ft_focal top-4 val 早停+K20+GC 堆叠，calibrate_grid+w_base K20 val 校准）；唯一差异 focal γ（4 vs 2）；freeze 后 test 一次；pass 六条。CI 种子 6101/6102。FT20F2stack∈[0.6541,0.6741]（P2.58 复现）。
 - **部署**：p2_61_focal_gamma4_stack.py + run_p2_61.sh + watch_p2_61_pull.sh（bash-26crzln5，含 FT20F4 ckpt 拉回）+ p2_61_report.py。**smoke 通过 P2_61_SMOKE_OK**，formal 直接 GPU 启动 21:46Z。~40-70min。
 - **杠杆链**：…⑱focal K10(阴)→⑲focal K30(阴)→⑳focal γ4 K20(运行·focal 强度剂量响应)。
+
+## 3.103 T-P2.61 focal γ4 强度响应收口 pass=FALSE（阴性）：γ2 为 focal 最优强度（2026-12-14）
+- **P2.61 裁决 pass=FALSE（阴性）**：FT20F4stack（focal γ4 K20+堆叠）**0.6484**（P 0.6262/R 0.7216）< FT20F2stack（focal γ2 K20+堆叠）**0.6641**（P2.58 精确复现），Δ**−0.0157 CI[−0.0257,−0.0067] 上界<0 显著负**，**种子胜 0/3**。校验 **4615 项 0 失败**（含 FT20F4 ckpt sha，1.16GB 拉回）。S28 登记。
+- **机制（focal 方向闭环）**：γ4 更强硬负例聚焦反过拟合伤 F1（P/R 均降）——900 序列小数据过度聚焦难例。**γ2 为 focal 最优强度**。focal 方向闭环：**池剂量 K20 最优（P2.59/60）+ 强度 γ2 最优（P2.61）**。
+- **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal γ2 K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，K20+γ2 最优；主端点 vs v15 +0.53pp n.s.）。
+- 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT20F4stack 行+机制链 22/23 更新。
+- **二十杠杆链终态**：focal 方向闭环（K20+γ2 最优）。读出判别力（focal）是突破选择 gap 的确证显著杠杆。进一步增益需更优读出架构/更多训练数据/跨模型泛化 T-P2.42。
