@@ -923,3 +923,9 @@
 - **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal γ2 K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，K20+γ2 最优；主端点 vs v15 +0.53pp n.s.）。
 - 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT20F4stack 行+机制链 22/23 更新。
 - **二十杠杆链终态**：focal 方向闭环（K20+γ2 最优）。读出判别力（focal）是突破选择 gap 的确证显著杠杆。进一步增益需更优读出架构/更多训练数据/跨模型泛化 T-P2.42。
+
+## 3.104 T-P2.62 学习式层加权读出 × focal K20 × 堆叠部署（读出表征精细化，刷分杠杆㉑·读出判别强化，v16 候选，2026-12-14）
+- **缘起**：focal γ2 K20+堆叠=0.6641 新绝对最高（P2.58，K20+γ2 最优）。选择 gap 在读出判别力。Q5 确证配对知识**分布 L24-27**，当前 avg4 简单平均。本卡**学习式 softmax 层加权**替代 avg4（强调信息量最大层），检验是否提升判别→升 F1 beyond 0.6641。复用 P2.45 FT20F（avg4）ckpt 作基线（无重训），仅训练层加权读出。
+- **预注册冻结** prereg/P2_62_layerweight_stack.md：FTavg4Fstack=avg4 复现（P2.45 FT20F+K20+GC 堆叠，P2.58 复现）vs FTlwFstack（layer_logits 4 维 softmax 加权 L24-27，top-4+头+layer_logits 联合 focal γ2 训练，K20 池 val 早停+K20+GC 堆叠，calibrate_grid+w_base K20 val 校准）；唯一差异读出聚合（学习加权 vs avg4）；freeze 后 test 一次；pass 六条。CI 种子 6201/6202。FTavg4Fstack∈[0.6541,0.6741]（P2.58 复现）。
+- **部署**：p2_62_layerweight_stack.py + run_p2_62.sh + watch_p2_62_pull.sh（bash-c6dg3oyz，含 FTlwF ckpt 拉回）+ p2_62_report.py（layer_weights freeze+sum=1 校验）。**smoke 通过 P2_62_SMOKE_OK**（层权重学习正常 lw≈[0.5,0.5]），formal 直接 GPU 启动 23:20Z。~40-70min。
+- **杠杆链**：…⑲focal K30(阴)→⑳focal γ4(阴)→㉑学习层加权读出(运行·读出表征精细化)。
