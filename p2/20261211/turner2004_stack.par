@@ -1,0 +1,15 @@
+# Turner 2004 RNA nearest-neighbor stacking free energies (ΔG°37, units 0.01 kcal/mol)
+# Source: ViennaRNA rna_turner2004.par, # stack section
+# https://raw.githubusercontent.com/ViennaRNA/ViennaRNA/master/misc/rna_turner2004.par
+# Fetched 2026-12-14. Indexed by (closing pair type row, inner pair type col).
+# Pair types: CG=0, GC=1, GU=2, UG=3, AU=4, UA=5, NN=6 (non-canonical).
+# More negative = more stable. stability bonus = -value/100 (kcal/mol).
+# stack
+/*  CG    GC    GU    UG    AU    UA    NN          */
+  -240  -330  -210  -140  -210  -210  -140    /* CG */
+  -330  -340  -250  -150  -220  -240  -150    /* GC */
+  -210  -250   130   -50  -140  -130   130    /* GU */
+  -140  -150   -50    30   -60  -100    30    /* UG */
+  -210  -220  -140   -60  -110   -90   -60    /* AU */
+  -210  -240  -130  -100   -90  -130   -90    /* UA */
+  -140  -150   130    30   -60   -90   130    /* NN */

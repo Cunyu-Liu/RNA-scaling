@@ -802,3 +802,9 @@
 - **预注册冻结** prereg/P2_53_uv_stack.md：复用 P2.43 v14 ckpt；FTv15=v15 复现（w_base 网格 val 校准）vs FTuv=分解堆叠 bonus=u+v×GC/4（u∈{0,0.25,0.5,1,2}×v∈{0,0.25,0.5,1,2} 共 25 组合 val 联合校准，v15 嵌套于 v=u/2、均匀嵌套于 v=0）；K10 同池；v14 温度/阈值 per-seed；freeze 后 test 一次；pass 六条（FTuv≥FTv15+0.01、ΔCI 下界>0、P/R 边际、种子胜≥2/3、FTv15∈v15±0.01）。CI 种子 5301/5302。
 - **部署**：p2_53_uv_stack.py + run_p2_53.sh + watch_p2_53_pull.sh + p2_53_report.py（含 val 曲线选择一致性校验）。已 scp 29874 待命（P2.52 完成后启动，避免 GPU 争用）。
 - **杠杆链**：…⑨GC 缩放堆叠 v15(范式突破 0.6588)→⑩完整最近邻近似表(阴)→⑪学习式堆叠权重(修复重跑中)→⑫GC 调制分量独立校准(待命·机制参数精度深化)。
+
+## 3.85 T-P2.54 真实 Turner 2004 堆叠自由能部署（刷分杠杆⑬，v16 候选，2026-12-14）
+- **缘起**：v15 GC 缩放是堆叠稳定性粗代理；P2.51 手工"Turner-inspired"表阴性（权重不准）。本卡改用**权威 Turner 2004 最近邻堆叠 ΔG°37**（ViennaRNA rna_turner2004.par `# stack`，已存 prereg/turner2004_stack.par 带来源+sha 67701480…），按 (闭合配对类型,内层配对类型) 索引（正是堆叠 bonus 几何），真实热力学替代 GC 代理。与 P2.53（调 GC 代理参数）互补：P2.53 调代理、P2.54 换真实参数。
+- **预注册冻结** prereg/P2_54_turner_stack.md：复用 P2.43 v14 ckpt；FTv15=v15 复现 vs FTturner=真实 Turner 堆叠（stack_bonus=w_base×(−STACK[outer][inner]/100)，pair_type CG/GC/GU/UG/AU/UA/NN，同 P2.50 门控，w_base∈{0,0.25,0.5,1,2} val 校准）；K10 同池；freeze 后 test 一次；pass 六条。CI 种子 5401/5402。STACK 表 sha 入 provenance（fail-closed verify_stack_par）。
+- **部署**：p2_54_turner_stack.py + run_p2_54.sh + watch_p2_54_pull.sh + p2_54_report.py（含 STACK sha+val 曲线选择一致性校验）。已 scp 29874（含 .par），**smoke 通过 P2_54_SMOKE_OK**。待命（P2.53 完成后启动）。
+- **杠杆链**：…⑨GC 缩放堆叠 v15(范式突破 0.6588)→⑩完整最近邻近似表(阴)→⑪学习式堆叠权重(修复重跑中)→⑫GC 调制分量独立校准(待命)→⑬真实 Turner 堆叠自由能(待命·热力学精度深化)。
