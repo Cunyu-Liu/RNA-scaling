@@ -910,3 +910,9 @@
 - **PPT11**：标题/副标题/右栏更新为 v15→focal 新峰值 0.664；嵌新阶梯图（fit 6.05×2.96 @(0.97,2.10) 保宽高比）；右栏 6 段精简+10pt/1.15 行距/4pt 段后，PDF 核验 max y=6.36in<框底 6.68in 无溢出。改前备份 _before_focal_*。
 - **sec45_q5/DRAFT_v2**：v15 段后插入 P2.51–P2.60 边界测绘+focal 读出判别突破段（focal 隔离 +2.3pp CI 下界>0，K20 最优剂量，诚实标注 vs v15 +0.53pp n.s.，v15 仍为稳健显著范式突破）。
 - 代码/图/PPT/PDF/sec45/DRAFT 推 GitHub。
+
+## 3.102 T-P2.61 focal γ4 K20 读出 × 堆叠部署（focal 强度剂量响应，刷分杠杆⑳·读出判别强化，v16 候选，2026-12-14）
+- **缘起**：P2.58 focal γ2 K20+堆叠=0.6641 新绝对最高（focal 隔离 +2.30pp 显著）；P2.59/60 确证 K20 最优硬负例剂量。本卡沿 **focal 强度剂量响应**：γ2→γ4（更强硬负例聚焦）在最优 K20 池，检验是否超越 focal γ2（0.6641）。复用 P2.45 FT20F（γ2）ckpt 作基线（无重训），仅训练 focal γ4 K20。
+- **预注册冻结** prereg/P2_61_focal_gamma4_stack.md：FT20F2stack=focal γ2 K20 复现（P2.45 FT20F+K20+GC 堆叠，P2.58 复现）vs FT20F4stack（focal γ4 K20 train_ft_focal top-4 val 早停+K20+GC 堆叠，calibrate_grid+w_base K20 val 校准）；唯一差异 focal γ（4 vs 2）；freeze 后 test 一次；pass 六条。CI 种子 6101/6102。FT20F2stack∈[0.6541,0.6741]（P2.58 复现）。
+- **部署**：p2_61_focal_gamma4_stack.py + run_p2_61.sh + watch_p2_61_pull.sh（bash-26crzln5，含 FT20F4 ckpt 拉回）+ p2_61_report.py。**smoke 通过 P2_61_SMOKE_OK**，formal 直接 GPU 启动 21:46Z。~40-70min。
+- **杠杆链**：…⑱focal K10(阴)→⑲focal K30(阴)→⑳focal γ4 K20(运行·focal 强度剂量响应)。
