@@ -936,3 +936,9 @@
 - **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal γ2 K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，K20+γ2 最优，avg4 已近最优；主端点 vs v15 +0.53pp n.s.）。
 - 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FTlwFstack 行+机制链 23/24 更新。
 - **二十一杠杆链终态**：读出表征聚合（avg4→学习加权）中性。focal 方向闭环（K20+γ2 最优，avg4 已近最优）。进一步增益需更优读出架构/更多训练数据/跨模型泛化 T-P2.42。
+
+## 3.106 T-P2.63 发夹环惩罚 × focal K20 × 堆叠部署（环热力学先验，刷分杠杆㉒·决策结构先验深化，v16 候选，2026-12-14）
+- **缘起**：focal γ2 K20+堆叠=0.6641 新绝对最高（P2.58）。堆叠先验捕获螺旋稳定，但**环热力学成本**是另一独立物理项（发夹环闭合 destabilizing，Turner 短环尤甚）。当前 DP 无环惩罚。本卡加**发夹环长度依赖惩罚**（npairs 跟踪，闭合发夹扣 w_loop×hairpin_cost(L)），拒短假发夹→升 precision/F1 beyond 0.6641。复用 P2.45 FT20F ckpt（无重训），仅 DP 加环惩罚。
+- **预注册冻结** prereg/P2_63_hairpin_stack.md：FT20Fstack=focal γ2 K20+堆叠复现（P2.58，无环惩罚）vs FT20Fhp（同 ckpt/池/堆叠+发夹环惩罚，hairpin_cost Turner 近似表 L3-9+对数外推，w_loop∈{0,0.1,0.25,0.5,1}×w_base 联合 K20 val 校准）；唯一差异环惩罚；freeze 后 test 一次；pass 六条。CI 种子 6301/6302。FT20Fstack∈[0.6541,0.6741]（P2.58 复现）。
+- **部署**：p2_63_hairpin_stack.py + run_p2_63.sh + watch_p2_63_pull.sh（bash-694m0nnp）+ p2_63_report.py（hp_val_curve 选择一致性+hairpin_table 校验）。**smoke 通过 P2_63_SMOKE_OK**，formal 启动 00:37Z。~15-30min。
+- **杠杆链**：…⑳focal γ4(阴)→㉑学习层加权(中性)→㉒发夹环惩罚(运行·环热力学先验)。
