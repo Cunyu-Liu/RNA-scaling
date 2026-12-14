@@ -1025,3 +1025,9 @@
 - **发现真实内存 bug**：P2.64 attempt=1 到 seed2703 后 OOM（P2.64 占 20.05GB+micro 8.74GB，GPU 仅 6.94MiB free）。根因：run_pipeline 把 6 个臂-种子的 enc/head 全存 models dict（6×~3GB 编码器累积不释放）。attempt=2 重训仍会再 OOM。
 - **修复**：训练循环 calibrate 后存 ckpt 路径（不存 enc/head）+ `del enc,head; torch.cuda.empty_cache()` 释放；test 循环逐个从 ckpt 重载 enc（fresh_encoder）+head（用 p43.TOP_LAYERS 加载 ckpt["top"]/["head"]，避免 p58.TOP_LAYERS smoke 不匹配），算完释放。一次仅一个编码器在 GPU。freeze-before-test 保持（训练全校准→freeze→test 重载）。
 - **修复 smoke 通过**（P2_64_SMOKE_OK，重载逻辑正确含 smoke TOP_LAYERS=[2,3]）。杀旧 python（2261745 旧脚本）+重启驱动 pid 2278788（修复脚本+OOM 重试）。
+
+## 3.121 T-P2.42 首个跨模型泛化结果（RiNALMo-micro seed2701，2026-12-14）
+- **micro seed2701 三臂**：baseline_frozen 0.7080 → v10_frozen 0.7371 → v14_ft 0.7307 → **v15_ft_stack 0.7376**（w_base 0.25，P 0.7005/R 0.8221）。**Δv15−baseline +0.0296**，因果杠杆（pool-aware 读出 v10 / top-4 FT v14 / GC 堆叠 v15）泛化到 RiNALMo-micro，v15>baseline 方向与 RNA-Sc 一致。
+- 注意：micro 绝对 F1（baseline 0.708）高于 RNA-Sc（v8~0.567）——RiNALMo-micro 表征对该任务更优（不同表征质量），跨模型比较看**增益方向**而非绝对值（预注册层A 判据）。
+- 首个泛化数据点（单种子，待 3 种子配对 CI）。micro runner 续 seed2702/2703 → micro summary（带 CI）→ mega/giga/NucleicBERT。层A 全 4 模型×3 种子完成后评估预注册 pass（≥3 模型方向一致 且 ≥2/3 ΔCI 下界>0）。
+- P2.64 crossfit seed2701 推进；p13 训练。GPU 100% 争用下慢但健康。
