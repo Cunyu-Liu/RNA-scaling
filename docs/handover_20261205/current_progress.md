@@ -998,3 +998,9 @@
 - **回归 PASS**：通用 runner（p2_42_run_solver.py）冻结 v10 臂指向 RNA-Sc-650M 真实 P2.28 cache（dim1408 avg4[9,14,18,27]），3 种子 per-seed v10_f1=0.6099/0.6034/0.6056，**mean 0.6063 vs 参考 0.6117，Δ−0.0054 在±0.01 容差内，pass=true**。解释：runner frozen-arm 接线忠实于已验证 RNA-Sc 管线（微小差异源于每种子重置编码器独立 FT vs p43 累积/GPU 浮点，容差内）。
 - 意义：通用 runner 跨模型应用可信（每模型独立冻结老师→池→pool-aware 头→val 校准→test 接线正确）。回归 GPU 运行（efg 争用下 ~37min，3 种子 elapsed 722/1487/2247s 累积）。results/P2_42_generalize/regression_rnasc.json 已拉回本地 sha 校验 OK。
 - P2.64 formal FT 运行中（insample seed2701，GPU 争用慢推进），守望 bash-ghgdpnec。p13 长程训练 29375 自主推进。
+
+## 3.116 守望/保活恢复 + P2.64 OOM 修复重试（2026-12-14）
+- **背景**：目标 blocked 期间本地后台任务被清理（p13 守望 bash-2r5jutjb、48h 保活 bash-lrgn3iza、P2.64 守望 bash-ghgdpnec 均 killed；8h 保活 bash-32446456 自然到期）。目标恢复 active 后重建保护基础设施。
+- **恢复**：48h 保活重启 bash-l1sn99b5；p13 守望重启 bash-jxo9g470；P2.64 守望重启 bash-bl3oqhvg。远端实验独立 nohup 不受本地守望影响：p13 健康（nt 4368M/5.9B ~74%，driver 存活）。
+- **P2.64 首次 formal OOM 失败**（rc=1，crossfit seed2701 ep0 opt.step）：efg 泳道内存波动挤占（GPU 仅 39MB free，P2.64 需~10GB）。编码器默认已用梯度检查点（use_checkpoint=True），OOM 纯因 efg 争用非代码 bug。insample seed2701 已完成（ep8 早停）。
+- **修复**：run_p2_64.sh formal 段加 OOM 重试循环（attempt 1–8，wait_gpu≥10GB 缓冲，失败 sleep120 重试，要求 P2_64_DONE 标记），重启 pid 2233408。GPU 现 12.9GB 空闲（efg 释放）。

@@ -29,13 +29,20 @@ PYEOF
 )
 echo "P2_64_SMOKE rc=$smoke_rc verdict=$verdict $(date -u +%FT%TZ)" >> "$LOG"
 [ "$verdict" = "SMOKE_VERIFY_OK" ] || { echo "P2_64_SMOKE_FAILED_NOT_DEPLOYED" >> "$LOG"; exit 1; }
-while true; do
-  free=$(/usr/bin/nvidia-smi --query-gpu=memory.total,memory.used --format=csv,noheader,nounits | awk -F", " "{s+=\$1-\$2} END{print s+0}")
-  test "${free:-0}" -ge 8000 && break
-  sleep 60
+ok=0
+for attempt in 1 2 3 4 5 6 7 8; do
+  while true; do
+    free=$(/usr/bin/nvidia-smi --query-gpu=memory.total,memory.used --format=csv,noheader,nounits | awk -F", " "{s+=\$1-\$2} END{print s+0}")
+    test "${free:-0}" -ge 10000 && break
+    sleep 60
+  done
+  echo "P2_64_START attempt=$attempt $(date -u +%FT%TZ) free=$free" >> "$LOG"
+  PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY p2_64_crossfit_pool.py --device cuda:0 >> "$LOG" 2>&1
+  rc=$?
+  if [ $rc -eq 0 ] && grep -q "P2_64_DONE" "$LOG"; then ok=1; break; fi
+  echo "P2_64_RETRY attempt=$attempt rc=$rc $(date -u +%FT%TZ)" >> "$LOG"
+  sleep 120
 done
-echo "P2_64_START $(date -u +%FT%TZ) free=$free" >> "$LOG"
-PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True $PY p2_64_crossfit_pool.py --device cuda:0 >> "$LOG" 2>&1
-rc=$?
-echo "P2_64_EXIT rc=$rc $(date -u +%FT%TZ)" >> "$LOG"
-exit $rc
+[ "$ok" = 1 ] || { echo "P2_64_FAILED_ALL_ATTEMPTS" >> "$LOG"; exit 1; }
+echo "P2_64_EXIT rc=0 $(date -u +%FT%TZ)" >> "$LOG"
+exit 0
