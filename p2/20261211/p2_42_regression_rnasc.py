@@ -11,6 +11,9 @@ import time
 from pathlib import Path
 
 import numpy as np
+import torch
+
+torch.set_num_threads(1)  # CPU 逐序列微型 MLP：单线程避免多线程同步开销灾难
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
