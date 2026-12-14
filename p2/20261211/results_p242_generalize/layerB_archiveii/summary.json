@@ -1,0 +1,31 @@
+{
+ "source": "/teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA\u8fc1\u79fb\u5b66\u4e60_rna-sc/data_corpus/archiveii.parquet",
+ "source_rows": 3975,
+ "n_records": 2466,
+ "filtered_short_lt8": 0,
+ "filtered_long_gt256": 1509,
+ "pair_convention": "canonical () nested only; pseudoknot []{}<> treated unpaired (matches bpRNA 0-crossing)",
+ "crossing_self_check": 0,
+ "len_min_med_max": [
+  28,
+  116,
+  256
+ ],
+ "pairs_min_med_max": [
+  0,
+  32,
+  81
+ ],
+ "n_families": 8,
+ "family_counts": {
+  "5S_rRNA": 1283,
+  "SRP": 558,
+  "tRNA": 557,
+  "16S_rRNA": 27,
+  "RNaseP": 25,
+  "group_I_intron": 10,
+  "tmRNA": 4,
+  "23S_rRNA": 2
+ },
+ "finished_utc": "2026-12-14T01:58:42Z"
+}

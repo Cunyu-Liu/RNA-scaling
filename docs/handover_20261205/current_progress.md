@@ -970,3 +970,9 @@
 - **`staging/p2_42_run_solver.py` 建成**：三臂 v10_frozen（pool-aware pointwise K10）/v14_ft（外部编码器 top-4 相对深度微调，复用 p43.train_ft + `p43.TOP_LAYERS` 按模型 override）/v15_ft_stack（FT 打分+GC 堆叠 DP，p58.calibrate_w/evaluate_gc）。每模型×3 种子，val 校准，freeze 后 test 一次。
 - **冒烟（CPU 合成 cache+合成编码器）**：baseline/v10/v14/v15 四臂端到端跑通，FT 找到合法 checkpoint（池非退化），summary 写出；F1=0 为随机合成特征无信号（预期，仅验证接线）。prereg P2_42 §6 部署就绪补充已登记。
 - **T-P2.42 层A 现已部署就绪**：抽取（双架构冒烟过）+ runner（三臂冒烟过）+ 每模型老师设计完备。重 GPU 多模型前向/微调 + 协调 rna-ft-eval 泳道仍待用户授权；层 B/C 待层 A 授权后接续。
+
+## 3.111 T-P2.42 层B ArchiveII 零样本集就绪 + runner 回归校验运行中（2026-12-14）
+- **层B ArchiveII 解析完成**（`staging/p2_42_parse_archiveii.py`，CPU）：源 `/teams/.../sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/data_corpus/archiveii.parquet`（3975 条，id/sequence/secondary_structure/family）。**bpRNA 约定已核：12317 条 0 crossing pairs（全嵌套，去假结）**；ArchiveII 含假结 []{}<>，为公平对齐只取 canonical () 嵌套对（假结字符视为未配对）。长度过滤 8≤len≤256（避免截断伪影）。
+- **产出 2466 条零样本记录**（8 家族，长度 28–256 中位 116，对数 0–81 中位 32，嵌套自检 0 crossing），存 `results/P2_42_generalize/layerB_archiveii/records.json`（1.7MB）+summary.json（已拉回本地）。独立于 bpRNA 训练域，作零样本测试集#1。
+- **层B 缺口**：RNAStralign 未按名定位（foldnar testsetb 属另一实验非 RNAStralign）；层B pass 需≥2 独立数据集，第二数据集待获取（RNAStralign 公开 bpseq 下载或其他）。零样本 GPU 评测（RNA-Sc-650M 前向 ArchiveII + 已训 v15 头）待授权。
+- **runner 回归校验运行中**（`p2_42_regression_rnasc.py`，29874 CPU pid 2095550）：通用 runner 冻结 v10 臂指向 RNA-Sc-650M 真实 P2.28 cache（dim1408 avg4[9,14,18,27]），3 种子复现已知 v10=0.6117（±0.01），证新接线忠实。守望 bash-cs7iwj2t 完成即拉回 regression_rnasc.json 通知。
