@@ -949,3 +949,8 @@
 - **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal γ2 K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，K20+γ2 最优；主端点 vs v15 +0.53pp n.s.）。
 - 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FT20Fhp 行+机制链 24/25 更新。
 - **二十二杠杆链终态**：环热力学先验中性。读出判别力（focal）确证，K20+γ2 最优，avg4/环惩罚已饱和。进一步增益需更优读出架构/更多训练数据/跨模型泛化 T-P2.42。
+
+## 3.108 T-P2.42 泛化前置确认：外部模型权重全部可用（2026-12-14）
+- **29874 外部权重核查（read-only）**：RiNALMo micro（model.safetensors 134MB）/mega（592MB）/giga（2.6GB）均在 `/root/hf_home/hub/models--multimolecule--rinalmo-{micro,mega,giga}/snapshots/`（mega/giga 为 /dev/shm blobs 符号链接，目标存在完整）；NucleicBERT pretrained.pt（1.6GB）在 `/root/hf_home/models--nucleicbert/snapshots/main/`，代码 `/root/hf_home/nucleicbert-code`，loader `rna-ft-eval/rnafteval/models/nucleicbert_loader.py`。
+- **T-P2.42 三层泛化（跨模型 RiNALMo micro/mega/giga+NucleicBERT、跨数据集 ArchiveII/RNAStralign、因果干预）前置权重已就绪**；重 GPU 多模型实验+协调 rna-ft-eval 泳道仍待用户授权。设计冻结 prereg/P2_42_generalize.md。
+- 求解器新绝对峰值 focal γ2 K20+堆叠 0.6641（P2.58）；v15 0.6588 稳健提出。22 杠杆系统测绘完毕。
