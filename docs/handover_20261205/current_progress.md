@@ -1010,3 +1010,8 @@
 - **层A 部署**：run_p2_42.sh 增强 OOM 韧性（每模型抽取 wait_gpu≥8GB + runner wait_gpu≥12GB，各 attempt 1–8 失败重试，fail-closed 要求 CACHE_OK/MODEL_DONE 标记），逐模型 RiNALMo-micro/mega/giga/NucleicBERT 抽取 P2.28 兼容 cache→通用 runner 三臂（v10/v14/v15，每模型独立冻结老师）。pid 2268441，守望 bash-x9twc3wp（轮询 DEPLOY_DONE 拉回各模型 summary+sha 校验）。
 - P2.64 同步运行（crossfit seed2701 ep1，已越过首次 OOM 点，OOM 重试保护）。GPU 7.3GB 空闲（efg+P2.64 占用），T-P2.42 机会调度等空闲。
 - 层B（ArchiveII/testsetB 零样本 harness）待层A 完成后接续；层C 设计冻结。runner 回归已验证忠实（pass）。
+
+## 3.118 T-P2.42 层B 跨数据集零样本部署（2026-12-14）
+- **层B 独立部署**（与层A 并行，已授权）：run_p2_42_layerb.sh（wait_gpu≥8GB 机会调度 + OOM 重试 attempt 1–8 + fail-closed P2_42_LAYERB_DONE 标记），p2_42_layerb_zeroshot.py 用 bpRNA 训练的 v15（P2.50 FT ckpt+selected_params+w_base）零样本应用到 ArchiveII 2466/testsetB 428（RNA-Sc-650M 前向，冻结 PW 老师生成池→FT 打分→bpRNA 校准 GC 堆叠解码→pair-F1 vs 冻结 baseline，不在目标集重训/重校准）。pid 2268958，守望 bash-1vpvj6ol。
+- 层B 用 RNA-Sc-650M+已训 v15，独立于层A 外部模型 cache，可并行。GPU 争用下机会调度等空闲。
+- 当前并行实验：T-P2.42 层A（外部模型，bash-x9twc3wp）+ 层B（跨数据集，bash-1vpvj6ol）+ P2.64（cross-fit，bash-bl3oqhvg）+ p13（轨迹，bash-jxo9g470），均机会调度/自主运行，守望通知收口。
