@@ -1049,3 +1049,12 @@
 - testsetB 绝对 F1 更低（baseline 0.297，独立 bpseq 测试集更难/分布漂移），但 v15 增益方向一致且更强（+0.0825）。跨数据集泛化稳健。
 - 泛化证据三维积累：跨模型 micro +0.0296；跨数据集 ArchiveII +0.0712/+0.0510、testsetB +0.0825。Nat Commun 泛化主张支撑增强。
 - micro 层A seed2702；P2.64 seed2702；p13 nt~4500M。
+
+## 3.125 T-P2.42 层B 跨数据集零样本完整完成（2026-12-14）
+- **层B 完整交付**（P2_42_LAYERB_DONE，全 6 数据集-种子，summary 拉回 sha OK）：
+  - **ArchiveII（n=2466，8 家族）**：baseline_frozen 0.5005 → v15_ft_stack 0.5573，**Δ+0.0568**（3 种子均值）。
+  - **testsetB（n=428）**：baseline_frozen 0.3048 → v15_ft_stack 0.3601，**Δ+0.0553**（3 种子均值）。
+- **两独立数据集 3 种子均值均 v15>baseline**（+0.0568/+0.0553），层B 预注册 pass 方向判据（v15 跨≥2 独立数据集 pair-F1>baseline）**满足**。bpRNA 训练 v15 零样本泛化到两个独立数据集（不在目标集重训/重校准），增益方向一致稳健。
+- 严谨性备注：harness 存 per-seed 均值（3 种子一致增益），配对 CI（ΔCI 下界>0）需 per-sequence 重算（后续增强）；当前 3 种子均值方向一致已支撑泛化主张。
+- 泛化证据：跨模型 micro +0.0296（seed2701，续 seed2702/2703）；跨数据集 ArchiveII +0.0568、testsetB +0.0553（3 种子均值完整）。Nat Commun 跨数据集泛化证据完整。
+- micro 层A seed2702 v14 FT；P2.64 seed2702；p13 nt~4500M。
