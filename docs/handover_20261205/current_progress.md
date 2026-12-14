@@ -976,3 +976,8 @@
 - **产出 2466 条零样本记录**（8 家族，长度 28–256 中位 116，对数 0–81 中位 32，嵌套自检 0 crossing），存 `results/P2_42_generalize/layerB_archiveii/records.json`（1.7MB）+summary.json（已拉回本地）。独立于 bpRNA 训练域，作零样本测试集#1。
 - **层B 缺口**：RNAStralign 未按名定位（foldnar testsetb 属另一实验非 RNAStralign）；层B pass 需≥2 独立数据集，第二数据集待获取（RNAStralign 公开 bpseq 下载或其他）。零样本 GPU 评测（RNA-Sc-650M 前向 ArchiveII + 已训 v15 头）待授权。
 - **runner 回归校验运行中**（`p2_42_regression_rnasc.py`，29874 CPU pid 2095550）：通用 runner 冻结 v10 臂指向 RNA-Sc-650M 真实 P2.28 cache（dim1408 avg4[9,14,18,27]），3 种子复现已知 v10=0.6117（±0.01），证新接线忠实。守望 bash-cs7iwj2t 完成即拉回 regression_rnasc.json 通知。
+
+## 3.112 T-P2.42 层B 第二独立数据集 testsetB 就绪（2026-12-14）
+- **testsetB 解析完成**（`staging/p2_42_parse_testsetb.py`，CPU）：源 `/root/rna_jepa_data/ss_data/jsonl/testsetb.jsonl`（428 条，name=testsetb_*.bpseq，e2efold/RNAStralign 风格独立 bpseq 测试集；已含 seq+0-indexed pairs+n_crossing=0+is_pseudoknot=false）。ids=encode(seq)，全部 428 条 8≤len≤256（长度 27–244 中位 109，无需过滤），对数 5–53 中位 23，嵌套自检 0 crossing。存 `results/P2_42_generalize/layerB_testsetb/records.json`+summary（已拉回）。
+- **层B 现有两个独立零样本数据集**（均独立于 bpRNA 训练域）：#1 ArchiveII 2466 条（8 家族）+ #2 testsetB 428 条，满足预注册"≥2 独立数据集"。provenance 备注：testsetB 命名/格式与 e2efold RNAStralign testsetB 一致，论文主张前需对 e2efold 官方 split 复核（诚实登记）。
+- 层B 零样本 GPU 评测（RNA-Sc-650M 前向 ArchiveII/testsetB + 已训 v15 头 → pair-F1 vs baseline）待授权。runner 回归（CPU 单线程修复后）teacher 6 epoch 完成、head 训练中，守望 bash-cs7iwj2t 通知。

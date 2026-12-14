@@ -1,0 +1,20 @@
+{
+ "source": "/root/rna_jepa_data/ss_data/jsonl/testsetb.jsonl",
+ "source_rows": 428,
+ "dataset": "testsetB (e2efold/RNAStralign-style independent bpseq test set; verify vs official split before paper claim)",
+ "n_records": 428,
+ "filtered_short_lt8": 0,
+ "pair_convention": "source pairs already 0-indexed nested (n_crossing=0, is_pseudoknot=false); filtered to len(ids)",
+ "crossing_self_check": 0,
+ "len_min_med_max": [
+  27,
+  109,
+  244
+ ],
+ "pairs_min_med_max": [
+  5,
+  23,
+  53
+ ],
+ "finished_utc": "2026-12-14T02:06:06Z"
+}
