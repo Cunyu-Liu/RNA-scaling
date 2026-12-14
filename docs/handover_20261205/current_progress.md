@@ -1004,3 +1004,9 @@
 - **恢复**：48h 保活重启 bash-l1sn99b5；p13 守望重启 bash-jxo9g470；P2.64 守望重启 bash-bl3oqhvg。远端实验独立 nohup 不受本地守望影响：p13 健康（nt 4368M/5.9B ~74%，driver 存活）。
 - **P2.64 首次 formal OOM 失败**（rc=1，crossfit seed2701 ep0 opt.step）：efg 泳道内存波动挤占（GPU 仅 39MB free，P2.64 需~10GB）。编码器默认已用梯度检查点（use_checkpoint=True），OOM 纯因 efg 争用非代码 bug。insample seed2701 已完成（ep8 早停）。
 - **修复**：run_p2_64.sh formal 段加 OOM 重试循环（attempt 1–8，wait_gpu≥10GB 缓冲，失败 sleep120 重试，要求 P2_64_DONE 标记），重启 pid 2233408。GPU 现 12.9GB 空闲（efg 释放）。
+
+## 3.117 T-P2.42 获用户授权 + 层A 多模型泛化部署（2026-12-14）
+- **用户授权**："授权重 GPU 多模型实验，但是不能协调泳道，只能等着卡空闲下来有显存再跑。"→ T-P2.42 阻塞解除，机会调度（wait_gpu 等卡空闲，不干预 efg 泳道）。
+- **层A 部署**：run_p2_42.sh 增强 OOM 韧性（每模型抽取 wait_gpu≥8GB + runner wait_gpu≥12GB，各 attempt 1–8 失败重试，fail-closed 要求 CACHE_OK/MODEL_DONE 标记），逐模型 RiNALMo-micro/mega/giga/NucleicBERT 抽取 P2.28 兼容 cache→通用 runner 三臂（v10/v14/v15，每模型独立冻结老师）。pid 2268441，守望 bash-x9twc3wp（轮询 DEPLOY_DONE 拉回各模型 summary+sha 校验）。
+- P2.64 同步运行（crossfit seed2701 ep1，已越过首次 OOM 点，OOM 重试保护）。GPU 7.3GB 空闲（efg+P2.64 占用），T-P2.42 机会调度等空闲。
+- 层B（ArchiveII/testsetB 零样本 harness）待层A 完成后接续；层C 设计冻结。runner 回归已验证忠实（pass）。

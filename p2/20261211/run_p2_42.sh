@@ -1,13 +1,14 @@
 #!/bin/bash
-# P2.42 层A 部署驱动（需用户授权重 GPU + 协调 rna-ft-eval 泳道后运行）。
+# P2.42 层A 部署驱动（用户已授权重 GPU 多模型；不能协调泳道，wait_gpu 机会调度等卡空闲）。
 # 对每个外部模型：抽取 P2.28 兼容 cache（冻结前向）→ 通用 runner 三臂（v10/v14/v15，每模型独立冻结老师）。
-# fail-closed：任一步失败即停；GPU 空闲等待；结果写共享 NFS（29375 自动可见）。
-# 用法（29874）：bash run_p2_42.sh [models逗号分隔，默认全部] [device，默认cuda:0]
+# OOM 韧性：efg 泳道内存波动，每步 wait_gpu 缓冲 + 失败重试（attempt 1-8）。fail-closed：要求 CACHE_OK/MODEL_DONE 标记。
+# 结果写共享 NFS（29375 自动可见）。用法：bash run_p2_42.sh [models逗号分隔] [device]
 set -u
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=/root/rna-ft-eval/pypath:/home/cunyuliu/rna-ft-eval:/home/cunyuliu/rna-sc-p2
 export HF_HOME=/root/hf_home
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
 PY=/home/cunyuliu/llr_env/bin/python
 BASE=/teams/HoulabData_1788502323/liucunyu/rna-sc-p2
 L=$BASE/logs
@@ -21,18 +22,28 @@ IFS=',' read -ra ARR <<< "$MODELS"
 for mk in "${ARR[@]}"; do
   mk=$(echo "$mk" | xargs)
   [ -z "$mk" ] && continue
-  echo "P2_42_EXTRACT_BEGIN $mk $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
-  wait_gpu 6000
-  $PY p2_42_extract_external.py --models "$mk" --device "$DEV" >> "$L/p2_42_extract_$mk.log" 2>&1
-  rc=$?
-  if [ $rc -ne 0 ]; then echo "P2_42_EXTRACT_FAIL $mk rc=$rc" >> "$L/p2_42_deploy.log"; exit 1; fi
-  grep -q "P2_42_CACHE_OK $mk" "$L/p2_42_extract_$mk.log" || { echo "P2_42_EXTRACT_NO_CACHE_OK $mk" >> "$L/p2_42_deploy.log"; exit 1; }
-  echo "P2_42_RUN_BEGIN $mk $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
-  wait_gpu 8000
-  $PY p2_42_run_solver.py --model "$mk" --device "$DEV" >> "$L/p2_42_run_$mk.log" 2>&1
-  rc=$?
-  if [ $rc -ne 0 ]; then echo "P2_42_RUN_FAIL $mk rc=$rc" >> "$L/p2_42_deploy.log"; exit 1; fi
-  grep -q "P2_42_MODEL_DONE $mk" "$L/p2_42_run_$mk.log" || { echo "P2_42_RUN_NO_DONE $mk" >> "$L/p2_42_deploy.log"; exit 1; }
+  # 抽取（冻结前向）：wait_gpu 8GB + 重试
+  eok=0
+  for attempt in 1 2 3 4 5 6 7 8; do
+    wait_gpu 8000
+    echo "P2_42_EXTRACT_BEGIN $mk attempt=$attempt $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
+    $PY p2_42_extract_external.py --models "$mk" --device "$DEV" >> "$L/p2_42_extract_$mk.log" 2>&1
+    if grep -q "P2_42_CACHE_OK $mk" "$L/p2_42_extract_$mk.log"; then eok=1; break; fi
+    echo "P2_42_EXTRACT_RETRY $mk attempt=$attempt $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
+    sleep 120
+  done
+  [ "$eok" = 1 ] || { echo "P2_42_EXTRACT_FAILED $mk" >> "$L/p2_42_deploy.log"; exit 1; }
+  # runner 三臂（FT 需~10GB）：wait_gpu 12GB + 重试
+  rok=0
+  for attempt in 1 2 3 4 5 6 7 8; do
+    wait_gpu 12000
+    echo "P2_42_RUN_BEGIN $mk attempt=$attempt $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
+    $PY p2_42_run_solver.py --model "$mk" --device "$DEV" >> "$L/p2_42_run_$mk.log" 2>&1
+    if grep -q "P2_42_MODEL_DONE $mk" "$L/p2_42_run_$mk.log"; then rok=1; break; fi
+    echo "P2_42_RUN_RETRY $mk attempt=$attempt $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
+    sleep 120
+  done
+  [ "$rok" = 1 ] || { echo "P2_42_RUN_FAILED $mk" >> "$L/p2_42_deploy.log"; exit 1; }
   echo "P2_42_MODEL_OK $mk $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
 done
 echo "P2_42_DEPLOY_DONE $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
