@@ -22,10 +22,10 @@ IFS=',' read -ra ARR <<< "$MODELS"
 for mk in "${ARR[@]}"; do
   mk=$(echo "$mk" | xargs)
   [ -z "$mk" ] && continue
-  # 抽取（冻结前向）：wait_gpu 8GB + 重试
+  # 抽取（冻结前向，轻量 micro~1GB/mega~2GB/giga~5GB）：wait_gpu 5GB 用可用显存 + 重试
   eok=0
   for attempt in 1 2 3 4 5 6 7 8; do
-    wait_gpu 8000
+    wait_gpu 5000
     echo "P2_42_EXTRACT_BEGIN $mk attempt=$attempt $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
     $PY p2_42_extract_external.py --models "$mk" --device "$DEV" >> "$L/p2_42_extract_$mk.log" 2>&1
     if grep -q "P2_42_CACHE_OK $mk" "$L/p2_42_extract_$mk.log"; then eok=1; break; fi
