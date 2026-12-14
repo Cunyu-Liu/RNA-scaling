@@ -1036,3 +1036,9 @@
 - **层B 首次部署失败**（8 次重试同 bug）：TypeError unhashable type 'list'——ArchiveII/testsetB records.json 的 pairs 经 JSON 序列化为 list（不可哈希），p26.evaluate 的 set(rec["pairs"]) 需 tuple。bpRNA records 用 tuple（p25.load_records），跨数据集 JSON records 用 list 不匹配。
 - **修复**：p2_42_layerb_zeroshot.py load_target 加 r["pairs"]=[tuple(p) for p in r["pairs"]]（JSON list→tuple）。编译 OK。层B 驱动重启 pid 2288913（修复 harness+wait_gpu+OOM 重试），守望重设 bash-2vei6699（旧 bash-1vpvj6ol 检测到 FAILED 退出）。
 - micro 层A seed2702 推进；P2.64 crossfit seed2701 ep7；p13 训练。
+
+## 3.123 T-P2.42 首个跨数据集泛化结果（ArchiveII 零样本 seed2701，2026-12-14）
+- **层B ArchiveII 零样本 seed2701**：baseline_frozen 0.4970 → **v15_ft_stack 0.5682**（P 0.5732/R 0.5679）。**Δv15−baseline +0.0712**——bpRNA 训练的 v15 零样本泛化到 ArchiveII（独立数据集，不在目标集重训/重校准），v15>baseline 强增益。
+- 这是继跨模型（micro v15>baseline +0.0296）后的**第二个泛化证据维度（跨数据集）**。层B 修复后运行产出（pairs list→tuple 修复生效）。testsetB 零样本待出（层B 续）。
+- 注意 ArchiveII 绝对 F1（baseline 0.497）低于 bpRNA（分布漂移，独立数据集更难），但 v15 增益方向一致（+0.0712）。预注册层B pass：v15 跨≥2 独立数据集 pair-F1>baseline（ΔCI 下界>0）；ArchiveII#1 方向阳性，testsetB#2 待出。
+- micro 层A seed2702 推进；P2.64 crossfit seed2701 calibrate；p13 训练。
