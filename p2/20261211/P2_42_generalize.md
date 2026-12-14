@@ -54,3 +54,18 @@
 ### 6.4 部署仍待
 - 重 GPU 多模型前向（mega/giga 2.6GB）+ top-4 微调 + 协调 rna-ft-eval 泳道（现有 efg_s2/rra_scheduler 在跑），需用户授权。
 - 层 B（ArchiveII/RNAStralign 零样本）/层 C（P2.9/P1 因果干预跨模型）按 §2 设计，待层 A 授权后接续。
+
+## 7. 层C 因果干预跨模型设计（2026-12-14，准备文档闭环，待授权）
+### 7.1 基础（P2.9/P1 单模型证据）
+- P2.9 INLP 线性擦除（prereg/P2_9.md）：rel 深度{0.3,0.5,0.7,0.9}迭代投影掉家族/结构可线性读出方向 vs 等秩随机方向对照，度量 ΔMLM masked-token loss。**RNA-Sc 上弱/阴性**：擦除不完全（AUC0.64）、ΔMLM 仅+0.003 → 降级 E1"擦除不完全、因果弱"，弱佐证 Q5。
+- P1 去 rRNA：650M 回浅消失，最佳层 L27/rel1.00，de-rRNA F1 0.4585 全档最高。
+### 7.2 跨模型设计
+- 在外部模型（RiNALMo micro/mega/giga、NucleicBERT）表征上重复 INLP 擦除（用 p2_42_external_adapter 取逐层 hidden，rel 深度按各模型 L 换算），随机方向对照在位，度量 ΔMLM（各模型原生 MLM 头）+ 探针可读深度并置。
+- 检验"可读早于因果可用"/读出墙机制（Q5）是否跨模型定性一致。
+### 7.3 边界与优先级
+- **诚实 caveat**：P2.9 在 RNA-Sc 即弱（擦除不完全），层C 为探索性/定性互证，非强 pass 闸；若跨模型擦除仍不完全→诚实登记"线性擦除因果判决受限"，不夸大。
+- 实现需 INLP 投影 + 各模型 MLM loss（适配器已就绪）；重 GPU，待授权 + 协调泳道。层A/B 为强泛化主检验，层C 优先级低于 A/B。
+### 7.4 三层准备状态
+- 层A：抽取+runner+每模型老师+部署驱动 run_p2_42.sh（建成，冒烟过）。
+- 层B：ArchiveII 2466 + testsetB 428 两独立数据集 + 零样本 harness p2_42_layerb_zeroshot.py（建成）。
+- 层C：设计冻结（本节），实现待授权。回归校验 p2_42_regression_rnasc.py 运行中（验证 runner 忠实）。
