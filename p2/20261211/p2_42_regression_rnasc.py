@@ -14,6 +14,8 @@ import numpy as np
 import torch
 
 torch.set_num_threads(1)  # CPU 逐序列微型 MLP：单线程避免多线程同步开销灾难
+import os
+DEVICE = os.environ.get("REGRESSION_DEVICE", "cuda:0")  # 冻结臂用现有 cache+小 MLP，GPU 轻量（<1GB）；CPU 全矩阵打分过慢
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -41,7 +43,7 @@ def main():
     per = {}
     t0 = time.time()
     for seed in SEEDS:
-        metrics, *_ = frozen_arm(hidden, records, "cpu", seed, K=10)
+        metrics, *_ = frozen_arm(hidden, records, DEVICE, seed, K=10)
         per[seed] = metrics["f1"]
         print(f"REGRESSION_SEED {seed} v10_f1={metrics['f1']:.4f} P={metrics['precision']:.4f} "
               f"R={metrics['recall']:.4f} elapsed={time.time()-t0:.0f}s", flush=True)

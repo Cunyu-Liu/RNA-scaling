@@ -981,3 +981,8 @@
 - **testsetB 解析完成**（`staging/p2_42_parse_testsetb.py`，CPU）：源 `/root/rna_jepa_data/ss_data/jsonl/testsetb.jsonl`（428 条，name=testsetb_*.bpseq，e2efold/RNAStralign 风格独立 bpseq 测试集；已含 seq+0-indexed pairs+n_crossing=0+is_pseudoknot=false）。ids=encode(seq)，全部 428 条 8≤len≤256（长度 27–244 中位 109，无需过滤），对数 5–53 中位 23，嵌套自检 0 crossing。存 `results/P2_42_generalize/layerB_testsetb/records.json`+summary（已拉回）。
 - **层B 现有两个独立零样本数据集**（均独立于 bpRNA 训练域）：#1 ArchiveII 2466 条（8 家族）+ #2 testsetB 428 条，满足预注册"≥2 独立数据集"。provenance 备注：testsetB 命名/格式与 e2efold RNAStralign testsetB 一致，论文主张前需对 e2efold 官方 split 复核（诚实登记）。
 - 层B 零样本 GPU 评测（RNA-Sc-650M 前向 ArchiveII/testsetB + 已训 v15 头 → pair-F1 vs baseline）待授权。runner 回归（CPU 单线程修复后）teacher 6 epoch 完成、head 训练中，守望 bash-cs7iwj2t 通知。
+
+## 3.113 T-P2.42 层B 零样本 harness 建成 + 回归改 GPU（2026-12-14）
+- **层B 零样本 harness 建成**（`staging/p2_42_layerb_zeroshot.py`，导入校验过）：bpRNA 训练的 v15（P2.50 models[FT_seed].checkpoint=finetune_FT_seed*.pt + selected_params + w_base，top4[24-27]）零样本应用到 ArchiveII/testsetB。协议与 RNA-Sc 管线一致：冻结 PW 老师（jointmlp_PW_seed）在目标 frozen avg4[9,14,18,27] 生成 K10 池→v15 FT 头在目标 FT top4 打分→bpRNA val 校准 params+w_base 直接 GC 堆叠解码→pair-F1；baseline=冻结 PW 同池解码。零样本=不在目标集重训/重校准。checkpoint 相对路径已修（join P43_OUT）。真实运行需 GPU（RNA-Sc-650M 前向 2466+428）+授权。
+- **runner 回归改 GPU**：CPU 单线程虽修复训练卡顿，但 make_pools 全矩阵打分（1150 记录×n² MLP）单线程 CPU 极慢（数小时级）。回归是轻量冻结臂校验（用现有 P2.28 cache+小 MLP，无编码器前向、非重多模型），改 GPU（REGRESSION_DEVICE=cuda:0，占用~500MB，GPU 空闲 4.8GB 安全）。p2_42_regression_rnasc.py 加 DEVICE env。重启 pid 2103121，守望重设 bash-iu7y12en（旧 bash-cs7iwj2t 在杀进程窗口期 exit2 已废）。
+- T-P2.42 三层前置现已全部建成：层A（抽取+runner+每模型老师）、层B（ArchiveII 2466+testsetB 428 两数据集+零样本 harness）、回归校验运行中。重 GPU 真实实验（层A 多模型前向/微调、层B 零样本前向）+协调 rna-ft-eval 泳道仍待用户授权。
