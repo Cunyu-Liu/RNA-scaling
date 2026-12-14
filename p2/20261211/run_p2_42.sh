@@ -33,10 +33,17 @@ for mk in "${ARR[@]}"; do
     sleep 120
   done
   [ "$eok" = 1 ] || { echo "P2_42_EXTRACT_FAILED $mk" >> "$L/p2_42_deploy.log"; exit 1; }
-  # runner 三臂（FT 需~10GB）：wait_gpu 12GB + 重试
+  # runner 三臂 FT 显存按模型规模分级（micro 30M~3GB/mega 148M~5GB/giga 650M~12GB/NucleicBERT~8GB）+ 重试
+  case "$mk" in
+    RiNALMo-micro) rmem=3000;;
+    RiNALMo-mega) rmem=5000;;
+    RiNALMo-giga) rmem=12000;;
+    NucleicBERT) rmem=8000;;
+    *) rmem=12000;;
+  esac
   rok=0
   for attempt in 1 2 3 4 5 6 7 8; do
-    wait_gpu 12000
+    wait_gpu "$rmem"
     echo "P2_42_RUN_BEGIN $mk attempt=$attempt $(date -u +%FT%TZ)" >> "$L/p2_42_deploy.log"
     $PY p2_42_run_solver.py --model "$mk" --device "$DEV" >> "$L/p2_42_run_$mk.log" 2>&1
     if grep -q "P2_42_MODEL_DONE $mk" "$L/p2_42_run_$mk.log"; then rok=1; break; fi
