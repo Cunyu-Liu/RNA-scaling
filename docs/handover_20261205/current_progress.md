@@ -1042,3 +1042,10 @@
 - 这是继跨模型（micro v15>baseline +0.0296）后的**第二个泛化证据维度（跨数据集）**。层B 修复后运行产出（pairs list→tuple 修复生效）。testsetB 零样本待出（层B 续）。
 - 注意 ArchiveII 绝对 F1（baseline 0.497）低于 bpRNA（分布漂移，独立数据集更难），但 v15 增益方向一致（+0.0712）。预注册层B pass：v15 跨≥2 独立数据集 pair-F1>baseline（ΔCI 下界>0）；ArchiveII#1 方向阳性，testsetB#2 待出。
 - micro 层A seed2702 推进；P2.64 crossfit seed2701 calibrate；p13 训练。
+
+## 3.124 T-P2.42 第二跨数据集泛化结果（testsetB 零样本 seed2701，2026-12-14）
+- **层B testsetB 零样本 seed2701**：baseline_frozen 0.2972 → **v15_ft_stack 0.3797**（P 0.3550/R 0.4181）。**Δv15−baseline +0.0825**。
+- **两个独立数据集均 v15>baseline**：ArchiveII +0.0712（s2701）/+0.0510（s2702）；testsetB +0.0825（s2701）。层B 预注册 pass 方向判据（v15 跨≥2 独立数据集 pair-F1>baseline）**方向满足**，待 3 种子配对 CI（ΔCI 下界>0）确认。
+- testsetB 绝对 F1 更低（baseline 0.297，独立 bpseq 测试集更难/分布漂移），但 v15 增益方向一致且更强（+0.0825）。跨数据集泛化稳健。
+- 泛化证据三维积累：跨模型 micro +0.0296；跨数据集 ArchiveII +0.0712/+0.0510、testsetB +0.0825。Nat Commun 泛化主张支撑增强。
+- micro 层A seed2702；P2.64 seed2702；p13 nt~4500M。
