@@ -1015,3 +1015,8 @@
 - **层B 独立部署**（与层A 并行，已授权）：run_p2_42_layerb.sh（wait_gpu≥8GB 机会调度 + OOM 重试 attempt 1–8 + fail-closed P2_42_LAYERB_DONE 标记），p2_42_layerb_zeroshot.py 用 bpRNA 训练的 v15（P2.50 FT ckpt+selected_params+w_base）零样本应用到 ArchiveII 2466/testsetB 428（RNA-Sc-650M 前向，冻结 PW 老师生成池→FT 打分→bpRNA 校准 GC 堆叠解码→pair-F1 vs 冻结 baseline，不在目标集重训/重校准）。pid 2268958，守望 bash-1vpvj6ol。
 - 层B 用 RNA-Sc-650M+已训 v15，独立于层A 外部模型 cache，可并行。GPU 争用下机会调度等空闲。
 - 当前并行实验：T-P2.42 层A（外部模型，bash-x9twc3wp）+ 层B（跨数据集，bash-1vpvj6ol）+ P2.64（cross-fit，bash-bl3oqhvg）+ p13（轨迹，bash-jxo9g470），均机会调度/自主运行，守望通知收口。
+
+## 3.119 T-P2.42 runner 严谨性增强：配对 CI + cache 复用（2026-12-14）
+- **发现并修复严谨性缺口**：预注册层A pass 需"≥2/3 模型 ΔCI 下界>0"，但原 runner run_model 只存均值 f1（丢弃 p26.evaluate 的 per_sequence），无法算配对 CI。增强 run_model：捕获各臂 per_sequence f1 → seed-mean 逐序列 → 配对 bootstrap CI（delta_v15_baseline 种子 4201 / delta_v15_v10 4202，2000 draws）+ gates（ΔCI 下界>0、v15≥baseline）+ per_sequence_f1 入 summary。
+- **抽取 cache 复用**：extract_model 加"manifest 存在且 load_p28_hidden 校验通过→CACHE_OK reused 跳过"，避免重启重复抽取。micro cache 复用成功（EXTRACT_DONE 即时）。
+- 层A 驱动重启（pid 新，11:31:33Z），全模型用增强 runner（带 CI），micro runner 重跑（带 CI），mega/giga/NucleicBERT 接续。守望 bash-x9twc3wp。

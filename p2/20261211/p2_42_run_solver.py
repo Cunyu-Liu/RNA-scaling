@@ -141,9 +141,21 @@ def build_records():
     return {"train": trn, "val": val, "test": te}
 
 
+def paired_ci(deltas, seed, draws=2000):
+    rng = np.random.default_rng(seed)
+    arr = np.asarray(deltas, dtype=float)
+    idx = rng.integers(0, len(arr), size=(draws, len(arr)))
+    est = arr[idx].mean(axis=1)
+    return [float(np.quantile(est, 0.025)), float(np.quantile(est, 0.975))]
+
+
+ARMS4 = ["baseline_frozen", "v10_frozen", "v14_ft", "v15_ft_stack"]
+
+
 def run_model(model_key, records, hidden, enc, top4, device, seeds, out_dir):
     d = hidden["train"][0].shape[1]
     results = {}
+    per_seq = {arm: {} for arm in ARMS4}
     for seed in seeds:
         # v10 冻结 pool-aware（K10），同时产出冻结老师 K10 池供 FT 复用
         m10, raw10, bon10, pte10, params10, rv10, bv10, pv10 = frozen_arm(hidden, records, device, seed, K=10)
@@ -161,15 +173,26 @@ def run_model(model_key, records, hidden, enc, top4, device, seeds, out_dir):
         results[seed] = {"baseline_frozen": m_base["f1"], "v10_frozen": m10["f1"],
                          "v14_ft": m14["f1"], "v15_ft_stack": m15["f1"], "w_base_v15": w15,
                          "v15_precision": m15["precision"], "v15_recall": m15["recall"]}
+        for arm, m in (("baseline_frozen", m_base), ("v10_frozen", m10), ("v14_ft", m14), ("v15_ft_stack", m15)):
+            per_seq[arm][seed] = [float(x) for x in m["per_sequence"]["f1"]]
         print(f"P2_42_RUN {model_key} seed{seed} {json.dumps(results[seed])}", flush=True)
-    agg = {arm: float(np.mean([results[s][arm] for s in seeds]))
-           for arm in ["baseline_frozen", "v10_frozen", "v14_ft", "v15_ft_stack"]}
+    agg = {arm: float(np.mean([results[s][arm] for s in seeds])) for arm in ARMS4}
+    n = len(records["test"])
+    seedmean = {arm: [float(np.mean([per_seq[arm][s][i] for s in seeds])) for i in range(n)] for arm in ARMS4}
+    d_v15_base = [seedmean["v15_ft_stack"][i] - seedmean["baseline_frozen"][i] for i in range(n)]
+    d_v15_v10 = [seedmean["v15_ft_stack"][i] - seedmean["v10_frozen"][i] for i in range(n)]
+    paired = {"delta_v15_baseline": {"mean_delta": float(np.mean(d_v15_base)), "ci95": paired_ci(d_v15_base, 4201)},
+              "delta_v15_v10": {"mean_delta": float(np.mean(d_v15_v10)), "ci95": paired_ci(d_v15_v10, 4202)}}
+    gates = {"delta_v15_baseline_ci_lower_gt_0": bool(paired["delta_v15_baseline"]["ci95"][0] > 0),
+             "v15_mean_ge_baseline": bool(agg["v15_ft_stack"] >= agg["baseline_frozen"])}
     summary = {"model": model_key, "top4": top4, "hidden_dim": d, "seeds": seeds,
                "per_seed": results, "aggregate_test150": agg,
+               "per_sequence_f1": {arm: {str(s): per_seq[arm][s] for s in seeds} for arm in ARMS4},
+               "paired_bootstrap_test150": paired, "gates": gates,
                "delta_v15_baseline": agg["v15_ft_stack"] - agg["baseline_frozen"]}
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / f"summary_{model_key}.json").write_text(json.dumps(summary, indent=1))
-    print(f"P2_42_MODEL_DONE {model_key} {json.dumps(agg)}", flush=True)
+    print(f"P2_42_MODEL_DONE {model_key} {json.dumps(agg)} delta_v15_baseline_ci={paired['delta_v15_baseline']['ci95']}", flush=True)
     return summary
 
 

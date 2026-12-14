@@ -60,8 +60,22 @@ def build_records(smoke: bool):
 
 
 def extract_model(model_key, records, device, out_dir):
-    enc, weight_sha, top4 = load_external(model_key, device)
     cache = out_dir / model_key / "hidden_cache"
+    manifest_path = cache / "manifest.json"
+    if manifest_path.exists():
+        try:
+            m = json.loads(manifest_path.read_text())
+            hidden, _ = v9.load_p28_hidden(cache, records, m["layers"]["avg4"], m["encoder_weight_sha256"], model_key)
+            d = hidden["train"][0].shape[1]
+            prov = {"model": model_key, "weight_sha256": m["encoder_weight_sha256"], "top4": m["layers"]["avg4"],
+                    "hidden_dim": d, "split_sizes": {k: len(v) for k, v in records.items()},
+                    "cache_dir": str(cache), "manifest_sha256": p28.sha256_file(manifest_path), "reused": True}
+            (out_dir / model_key / "provenance.json").write_text(json.dumps(prov, indent=1))
+            print(f"P2_42_CACHE_OK {model_key} top4={m['layers']['avg4']} dim={d} sha={m['encoder_weight_sha256'][:12]} (reused)", flush=True)
+            return prov
+        except Exception:
+            pass  # cache invalid -> re-extract
+    enc, weight_sha, top4 = load_external(model_key, device)
     cache.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     for split, recs in records.items():
