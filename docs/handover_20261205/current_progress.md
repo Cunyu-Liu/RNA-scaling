@@ -954,3 +954,13 @@
 - **29874 外部权重核查（read-only）**：RiNALMo micro（model.safetensors 134MB）/mega（592MB）/giga（2.6GB）均在 `/root/hf_home/hub/models--multimolecule--rinalmo-{micro,mega,giga}/snapshots/`（mega/giga 为 /dev/shm blobs 符号链接，目标存在完整）；NucleicBERT pretrained.pt（1.6GB）在 `/root/hf_home/models--nucleicbert/snapshots/main/`，代码 `/root/hf_home/nucleicbert-code`，loader `rna-ft-eval/rnafteval/models/nucleicbert_loader.py`。
 - **T-P2.42 三层泛化（跨模型 RiNALMo micro/mega/giga+NucleicBERT、跨数据集 ArchiveII/RNAStralign、因果干预）前置权重已就绪**；重 GPU 多模型实验+协调 rna-ft-eval 泳道仍待用户授权。设计冻结 prereg/P2_42_generalize.md。
 - 求解器新绝对峰值 focal γ2 K20+堆叠 0.6641（P2.58）；v15 0.6588 稳健提出。22 杠杆系统测绘完毕。
+
+## 3.109 p13 守望就位 + T-P2.42 抽取基础设施冒烟通过（2026-12-14）
+- **p13（P2.37 密集轨迹）自主推进**：29375 30M s17 b59 重训 nt≈4100M/5.9B（69.5%），40 ckpt（100M-nt 网格），GPU 99%，远端 watchdog（run_p2_37_watchdog.sh，pid 存活）自愈续训，完成后自动跑 p2_37_probe.py 写 summary.json。按当前速率（~1.48B nt/天）ETA≈30h（约 12-15 午后）+探针。
+- **本地完成守望已设**：`staging/watch_p2_37_pull.sh`（后台 bash-2r5jutjb，无超时）每 10min 轮询共享 NFS summary+provenance，出现即 scp summary/provenance/trajectory 回 `results/P2_37_trajectory_30M/` 并 sha256 校验、打印 verdict 后退出通知；日志静默>3h 报停滞、SSH master 断 6 轮报错（SSHPASS env 回退重连，脚本不存凭证）。收口管线就绪：拉回→`figs_v6/fig5_q6_supply_p237.py` 面板C（全 0–6.15B 横轴）→嵌 PPT13→推送。
+- **T-P2.42 层A 抽取基础设施建成并双架构冒烟通过**（纯代码+轻量 CPU，未动重 GPU，部署仍待授权）：
+  - `staging/p2_42_external_adapter.py`：把 RiNALMo(micro/mega/giga)/NucleicBERT 包成 RNA-Sc 编码器接口（`enc(x,return_all_hiddens=True)`→hiddens[li]=[B,nt,d]；`enc.blocks[li]` 可单独微调）。forward hook 捕获**原始 block 输出（最终 LN 之前）**，与 RNA-Sc model.py `hiddens.append(x)`（ln_f 前）约定逐字一致；[CLS]+seq+[SEP] 剥 [1:-1]。梯度可流通（支持 top-4 微调）。
+  - `staging/p2_42_extract_external.py`：在相同 bpRNA train900/val100/test150（p28.build_split seed17）上抽取末四层相对深度 top4=[L-4..L-1] 均值，存 P2.28 兼容 cache（avg4_{split}_{idx}.npy+manifest），manifest 与 v9.load_p28_hidden fail-closed 校验逐字对齐，写完读回校验。
+  - **冒烟证据**：RiNALMo-micro CPU 抽取 train6/val3/test3，top4=[8,9,10,11] dim480，`P2_42_CACHE_OK`（load_p28_hidden 读回全过）；NucleicBERT CPU load+前向 32 层 top4=[28,29,30,31] dim1024 avg(9,1024) finite、blocks 可微调。mega L30/giga L33 同接口（config 已核）。运行环境 llr_env（pyarrow25+multimolecule via pypath），PYTHONPATH 含 rna-ft-eval/rna-sc-p2。
+  - **剩余前置（下一切片）**：通用求解器 runner（v10/v14/v15 跑外部 cache）+ **每模型冻结老师**设计——v7 候选池老师训于 RNA-Sc avg4，外部模型需各自训 v7 等价老师（prereg 层A "各模型冻结 baseline v7/v8" 已含此意，需细化预注册）。重 GPU 多模型前向+微调+协调 rna-ft-eval 泳道仍待用户授权。
+- 求解器峰值保持 focal γ2 K20+堆叠 0.6641（P2.58）；22 杠杆测绘完毕，well-motivated 杠杆已穷尽。
