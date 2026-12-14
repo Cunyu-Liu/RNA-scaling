@@ -9,6 +9,7 @@ mkdir -p "$BASE/logs"
 cd /home/cunyuliu/rna-sc-p2 || exit 1
 export PYTHONDONTWRITEBYTECODE=1
 export PYTHONPATH=/home/cunyuliu/rna-sc-p2:/home/cunyuliu/rna-sc-p2/code_git
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1  # 逐序列微型算子单线程避免多线程同步开销
 echo "P2_64_SMOKE_START $(date -u +%FT%TZ)" >> "$LOG"
 rm -rf /tmp/p2_64_smoke_out
 $PY p2_64_crossfit_pool.py --smoke --out /tmp/p2_64_smoke_out > "$BASE/logs/p2_64_smoke.log" 2>&1
