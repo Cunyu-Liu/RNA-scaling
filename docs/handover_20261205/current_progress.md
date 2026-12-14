@@ -1031,3 +1031,8 @@
 - 注意：micro 绝对 F1（baseline 0.708）高于 RNA-Sc（v8~0.567）——RiNALMo-micro 表征对该任务更优（不同表征质量），跨模型比较看**增益方向**而非绝对值（预注册层A 判据）。
 - 首个泛化数据点（单种子，待 3 种子配对 CI）。micro runner 续 seed2702/2703 → micro summary（带 CI）→ mega/giga/NucleicBERT。层A 全 4 模型×3 种子完成后评估预注册 pass（≥3 模型方向一致 且 ≥2/3 ΔCI 下界>0）。
 - P2.64 crossfit seed2701 推进；p13 训练。GPU 100% 争用下慢但健康。
+
+## 3.122 T-P2.42 层B pairs 类型 bug 修复（2026-12-14）
+- **层B 首次部署失败**（8 次重试同 bug）：TypeError unhashable type 'list'——ArchiveII/testsetB records.json 的 pairs 经 JSON 序列化为 list（不可哈希），p26.evaluate 的 set(rec["pairs"]) 需 tuple。bpRNA records 用 tuple（p25.load_records），跨数据集 JSON records 用 list 不匹配。
+- **修复**：p2_42_layerb_zeroshot.py load_target 加 r["pairs"]=[tuple(p) for p in r["pairs"]]（JSON list→tuple）。编译 OK。层B 驱动重启 pid 2288913（修复 harness+wait_gpu+OOM 重试），守望重设 bash-2vei6699（旧 bash-1vpvj6ol 检测到 FAILED 退出）。
+- micro 层A seed2702 推进；P2.64 crossfit seed2701 ep7；p13 训练。

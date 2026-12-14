@@ -51,7 +51,10 @@ def encode_hidden(enc, recs, layers, device):
 
 
 def load_target(name):
-    return json.loads(DATASETS[name].read_text())
+    recs = json.loads(DATASETS[name].read_text())
+    for r in recs:
+        r["pairs"] = [tuple(p) for p in r["pairs"]]  # JSON list -> tuple (p26.evaluate set() hashable)
+    return recs
 
 
 def run_real(device, seeds, out_root):
