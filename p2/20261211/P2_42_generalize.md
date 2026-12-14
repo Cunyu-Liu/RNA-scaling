@@ -39,3 +39,18 @@
 - 确认外部模型权重可用（RiNALMo micro/mega/giga、NucleicBERT）+ bpRNA hidden cache 生成。
 - 协调 rna-ft-eval 泳道 GPU（避免与 modification 任务冲突）。
 - 用户授权重 GPU 多模型实验。
+## 6. 部署就绪补充（2026-12-14，基础设施建成+冒烟通过，重 GPU 仍待授权）
+### 6.1 每模型冻结老师（消除 v7 池老师混杂）
+- 关键发现：`v9.train_teacher(hidden_tr, recs_tr, d, device, seed, tag)` 为 **cache-generic** v7-recipe 老师（hard-neg BCE，固定 6 epoch，无 val 访问），不依赖 RNA-Sc。故每外部模型在**其自身 avg4 cache** 上独立训老师 → 生成候选池，彻底消除"v7 池老师训于 RNA-Sc avg4"的跨模型混杂。基线臂 = 该模型冻结老师 pointwise（v7 等价）。
+### 6.2 通用 runner（p2_42_run_solver.py，已建成）
+- 三臂（每模型×3 种子{2701,2702,2703}，val 校准，freeze 后 test 一次）：
+  - **v10_frozen**：pool-aware pointwise 头（冻结外部 avg4，K10）；
+  - **v14_ft**：外部编码器 top-4 相对深度微调 + JointMLP 头（复用 p43.train_ft，`p43.TOP_LAYERS` 按模型 override 为 [L-4..L-1]，适配器 enc.blocks 接口一致）；
+  - **v15_ft_stack**：v14 FT 打分 + GC 缩放序列依赖堆叠 DP（p58.calibrate_w/evaluate_gc，w_base val 校准）。
+- 抽取（p2_42_extract_external.py）→ P2.28 兼容 cache（top4 相对深度，pre-final-LN block 输出，[CLS]/[SEP] 剥离）→ v9.load_p28_hidden fail-closed 读回校验。
+### 6.3 冒烟证据（CPU，非真实指标）
+- 抽取：RiNALMo-micro top4[8-11] dim480 `CACHE_OK`（读回全过）；NucleicBERT 32 层 top4[28-31] dim1024 finite、blocks 可微调。
+- runner --smoke（合成 cache+合成编码器）：baseline/v10/v14/v15 四臂端到端跑通，FT 找到合法 checkpoint（池非退化），summary 写出。F1=0 为随机合成特征无信号所致（预期，仅验证接线）。
+### 6.4 部署仍待
+- 重 GPU 多模型前向（mega/giga 2.6GB）+ top-4 微调 + 协调 rna-ft-eval 泳道（现有 efg_s2/rra_scheduler 在跑），需用户授权。
+- 层 B（ArchiveII/RNAStralign 零样本）/层 C（P2.9/P1 因果干预跨模型）按 §2 设计，待层 A 授权后接续。

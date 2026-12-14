@@ -964,3 +964,9 @@
   - **冒烟证据**：RiNALMo-micro CPU 抽取 train6/val3/test3，top4=[8,9,10,11] dim480，`P2_42_CACHE_OK`（load_p28_hidden 读回全过）；NucleicBERT CPU load+前向 32 层 top4=[28,29,30,31] dim1024 avg(9,1024) finite、blocks 可微调。mega L30/giga L33 同接口（config 已核）。运行环境 llr_env（pyarrow25+multimolecule via pypath），PYTHONPATH 含 rna-ft-eval/rna-sc-p2。
   - **剩余前置（下一切片）**：通用求解器 runner（v10/v14/v15 跑外部 cache）+ **每模型冻结老师**设计——v7 候选池老师训于 RNA-Sc avg4，外部模型需各自训 v7 等价老师（prereg 层A "各模型冻结 baseline v7/v8" 已含此意，需细化预注册）。重 GPU 多模型前向+微调+协调 rna-ft-eval 泳道仍待用户授权。
 - 求解器峰值保持 focal γ2 K20+堆叠 0.6641（P2.58）；22 杠杆测绘完毕，well-motivated 杠杆已穷尽。
+
+## 3.110 T-P2.42 通用求解器 runner 建成 + 三臂冒烟通过（2026-12-14）
+- **每模型冻结老师混杂已解**：`v9.train_teacher` 为 cache-generic v7-recipe 老师（hard-neg BCE 6epoch 无 val），不依赖 RNA-Sc → 每外部模型在其自身 avg4 cache 独立训老师生成池，基线=该模型冻结老师 pointwise。彻底消除 v7 池老师训于 RNA-Sc 的跨模型混杂。
+- **`staging/p2_42_run_solver.py` 建成**：三臂 v10_frozen（pool-aware pointwise K10）/v14_ft（外部编码器 top-4 相对深度微调，复用 p43.train_ft + `p43.TOP_LAYERS` 按模型 override）/v15_ft_stack（FT 打分+GC 堆叠 DP，p58.calibrate_w/evaluate_gc）。每模型×3 种子，val 校准，freeze 后 test 一次。
+- **冒烟（CPU 合成 cache+合成编码器）**：baseline/v10/v14/v15 四臂端到端跑通，FT 找到合法 checkpoint（池非退化），summary 写出；F1=0 为随机合成特征无信号（预期，仅验证接线）。prereg P2_42 §6 部署就绪补充已登记。
+- **T-P2.42 层A 现已部署就绪**：抽取（双架构冒烟过）+ runner（三臂冒烟过）+ 每模型老师设计完备。重 GPU 多模型前向/微调 + 协调 rna-ft-eval 泳道仍待用户授权；层 B/C 待层 A 授权后接续。
