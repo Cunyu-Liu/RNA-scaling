@@ -929,3 +929,10 @@
 - **预注册冻结** prereg/P2_62_layerweight_stack.md：FTavg4Fstack=avg4 复现（P2.45 FT20F+K20+GC 堆叠，P2.58 复现）vs FTlwFstack（layer_logits 4 维 softmax 加权 L24-27，top-4+头+layer_logits 联合 focal γ2 训练，K20 池 val 早停+K20+GC 堆叠，calibrate_grid+w_base K20 val 校准）；唯一差异读出聚合（学习加权 vs avg4）；freeze 后 test 一次；pass 六条。CI 种子 6201/6202。FTavg4Fstack∈[0.6541,0.6741]（P2.58 复现）。
 - **部署**：p2_62_layerweight_stack.py + run_p2_62.sh + watch_p2_62_pull.sh（bash-c6dg3oyz，含 FTlwF ckpt 拉回）+ p2_62_report.py（layer_weights freeze+sum=1 校验）。**smoke 通过 P2_62_SMOKE_OK**（层权重学习正常 lw≈[0.5,0.5]），formal 直接 GPU 启动 23:20Z。~40-70min。
 - **杠杆链**：…⑲focal K30(阴)→⑳focal γ4(阴)→㉑学习层加权读出(运行·读出表征精细化)。
+
+## 3.105 T-P2.62 学习式层加权读出收口 pass=FALSE（中性）：avg4 已近最优（2026-12-14）
+- **P2.62 裁决 pass=FALSE（中性阴性）**：FTlwFstack（学习 softmax 层加权+focal K20+堆叠）**0.6643±0.0027**（P 0.6479/R 0.7124）≈ FTavg4Fstack **0.6641**（P2.58 精确复现），Δ**+0.0002 CI[−0.0073,+0.0075] 跨零本质持平**，**种子胜 1/3**。校验 **4621 项 0 失败**（含 FTlwF ckpt sha，1.16GB 拉回）。S29 登记。
+- **机制**：学习层权重近均匀（~[0.262,0.262,0.250,0.225]）——**四层 L24-27 配对信息量均衡，avg4 简单平均已近最优**，学习加权无额外增益。与 P2.43（top-4 深度最优）一致。
+- **求解器现状**：v15（BCE K10+堆叠）0.6588 稳健提出；**focal γ2 K20+堆叠（P2.58）0.6641 新绝对峰值**（3/3 种子胜 v15，focal 隔离显著 +2.3pp，K20+γ2 最优，avg4 已近最优；主端点 vs v15 +0.53pp n.s.）。
+- 小文件 sha256 核验拉回 OK；结果同步 29375 共享路径。对照总表 FTlwFstack 行+机制链 23/24 更新。
+- **二十一杠杆链终态**：读出表征聚合（avg4→学习加权）中性。focal 方向闭环（K20+γ2 最优，avg4 已近最优）。进一步增益需更优读出架构/更多训练数据/跨模型泛化 T-P2.42。

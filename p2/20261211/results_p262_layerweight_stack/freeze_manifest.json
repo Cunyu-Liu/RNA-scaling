@@ -1,0 +1,159 @@
+{
+ "protocol": "P2.62",
+ "seeds": [
+  2701,
+  2702,
+  2703
+ ],
+ "arms": [
+  "FTavg4Fstack",
+  "FTlwFstack"
+ ],
+ "grid_ext": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.5,
+  2.0,
+  4.0,
+  8.0
+ ],
+ "w_base_grid": [
+  0.0,
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "candidate_arm_prespecified": "FTlwFstack",
+ "top_layers": [
+  24,
+  25,
+  26,
+  27
+ ],
+ "focal_gamma": 2.0,
+ "focal_alpha": 0.5,
+ "pool_signatures": {
+  "train": "a212cadc638d2c1f025b217530348d00d63c4b029c970432a36f9307ee4d496f",
+  "val": "c05ba63250f3dba95f493e9a5b29f4c1e58606f61ffd3327ed5aa0700ed47da5",
+  "test": "1cc2260956500a0410c3af135b53d1ba39c88d6ec29031fb22a90fa5d4aa66f7"
+ },
+ "checkpoints": {
+  "FTavg4Fstack_seed2701": "e881d130ac4ec45654a7cae76a40c09c19772eb07566160d7d860f37d6f9655d",
+  "FTavg4Fstack_seed2702": "1d1c3c73c33c7560555a1139b7946cc9d850f75e7c06bf410f7dac9cc1ca3c30",
+  "FTavg4Fstack_seed2703": "8bd30c7308e9042c96e67f3d71d663c7a575c3d77a6797cf85c1fa1c95737616",
+  "FTlwFstack_seed2701": "fe3e9cd91f41de4ce5d45b4f29f8224ac294476eff72a76da68f49199165f810",
+  "FTlwFstack_seed2702": "196af9ad3a9b6c992c372af3ba15557411b8c2774e5d04a5200e08008c5099d9",
+  "FTlwFstack_seed2703": "dc2e423e546a296da29827e921bb9bbe2fed290a0839fc951a2f9d563f953326"
+ },
+ "calibration": {
+  "FTavg4Fstack_seed2701": {
+   "temperature": 1.0,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FTavg4Fstack_seed2702": {
+   "temperature": 0.5,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "FTavg4Fstack_seed2703": {
+   "temperature": 2.0,
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ]
+  },
+  "FTlwFstack_seed2701": {
+   "temperature": 1.0,
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "FTlwFstack_seed2702": {
+   "temperature": 0.5,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ]
+  },
+  "FTlwFstack_seed2703": {
+   "temperature": 0.75,
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "distance_offsets": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "w_base_selected": {
+  "FTavg4Fstack_2701": 0.25,
+  "FTavg4Fstack_2702": 1.0,
+  "FTavg4Fstack_2703": 0.25,
+  "FTlwFstack_2701": 0.5,
+  "FTlwFstack_2702": 1.0,
+  "FTlwFstack_2703": 2.0
+ },
+ "layer_weights": {
+  "2701": [
+   0.26187,
+   0.26205,
+   0.24864,
+   0.22744
+  ],
+  "2702": [
+   0.26365,
+   0.26332,
+   0.25324,
+   0.21979
+  ],
+  "2703": [
+   0.26154,
+   0.2608,
+   0.25327,
+   0.22439
+  ]
+ }
+}
