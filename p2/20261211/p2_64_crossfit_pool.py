@@ -77,9 +77,12 @@ def run_pipeline(ctx, args):
             raw_val, bonus_val = p43.arm_scores_ft(enc, head, val, device)
             params, vm, _, bnd = p31.calibrate_grid(raw_val, bonus_val, val, pools_val, GRID_EXT)
             w_base, wcurve = p58.calibrate_w(raw_val, bonus_val, val, pools_val, params)
-            models[(seed, arm)] = {"enc": enc, "head": head, "training": info, "checkpoint": ck.name,
+            models[(seed, arm)] = {"training": info, "checkpoint": ck.name,
                                    "checkpoint_sha256": p28.sha256_file(ck), "selected_params": params,
                                    "val_metrics": vm, "boundary": bnd, "w_base": w_base, "w_base_val_curve": wcurve}
+            del enc, head
+            if str(device).startswith("cuda"):
+                torch.cuda.empty_cache()
     freeze = {"protocol": "P2.64", "seeds": SEEDS, "arms": ARMS, "grid_ext": GRID_EXT,
               "candidate_arm_prespecified": CANDIDATE, "top_layers": p43.TOP_LAYERS,
               "pool_signatures": {arm: v9.pool_signature(pools_train[arm]) for arm in ARMS},
@@ -97,7 +100,14 @@ def run_pipeline(ctx, args):
     for seed in SEEDS:
         for arm in ARMS:
             m = models[(seed, arm)]
-            raw, _ = p43.arm_scores_ft(m["enc"], m["head"], te, device)
+            enc = fresh_encoder(ctx, args)
+            head = p25.JointMLP(d).to(device)
+            ck = torch.load(out / m["checkpoint"], map_location=device)
+            for li in p43.TOP_LAYERS:
+                enc.blocks[li].load_state_dict(ck["top"][li])
+            head.load_state_dict(ck["head"])
+            enc.eval(); head.eval()
+            raw, _ = p43.arm_scores_ft(enc, head, te, device)
             params = m["selected_params"]
             metrics = p26.evaluate(raw, bonus_test, te, pools_test, **params)
             test_metrics[arm][seed] = {k: float(metrics[k]) for k in METRICS}
@@ -106,6 +116,9 @@ def run_pipeline(ctx, args):
             ms = p58.evaluate_gc(raw, bonus_test, te, pools_test, m["w_base"], **params)
             test_stack[arm][seed] = {k: float(ms[k]) for k in METRICS}
             per_seq_stack[arm][seed] = {k: [float(x) for x in ms["per_sequence"][k]] for k in METRICS}
+            del enc, head, ck
+            if str(device).startswith("cuda"):
+                torch.cuda.empty_cache()
     v9.write_predictions(out / "predictions.jsonl", pred_rows)
     agg = {arm: {k: p31.mean_sd([float(np.mean(per_seq[arm][s][k])) for s in SEEDS]) for k in METRICS} for arm in ARMS}
     agg_stack = {arm: {k: p31.mean_sd([float(np.mean(per_seq_stack[arm][s][k])) for s in SEEDS]) for k in METRICS} for arm in ARMS}
