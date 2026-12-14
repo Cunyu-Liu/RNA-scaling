@@ -986,3 +986,10 @@
 - **层B 零样本 harness 建成**（`staging/p2_42_layerb_zeroshot.py`，导入校验过）：bpRNA 训练的 v15（P2.50 models[FT_seed].checkpoint=finetune_FT_seed*.pt + selected_params + w_base，top4[24-27]）零样本应用到 ArchiveII/testsetB。协议与 RNA-Sc 管线一致：冻结 PW 老师（jointmlp_PW_seed）在目标 frozen avg4[9,14,18,27] 生成 K10 池→v15 FT 头在目标 FT top4 打分→bpRNA val 校准 params+w_base 直接 GC 堆叠解码→pair-F1；baseline=冻结 PW 同池解码。零样本=不在目标集重训/重校准。checkpoint 相对路径已修（join P43_OUT）。真实运行需 GPU（RNA-Sc-650M 前向 2466+428）+授权。
 - **runner 回归改 GPU**：CPU 单线程虽修复训练卡顿，但 make_pools 全矩阵打分（1150 记录×n² MLP）单线程 CPU 极慢（数小时级）。回归是轻量冻结臂校验（用现有 P2.28 cache+小 MLP，无编码器前向、非重多模型），改 GPU（REGRESSION_DEVICE=cuda:0，占用~500MB，GPU 空闲 4.8GB 安全）。p2_42_regression_rnasc.py 加 DEVICE env。重启 pid 2103121，守望重设 bash-iu7y12en（旧 bash-cs7iwj2t 在杀进程窗口期 exit2 已废）。
 - T-P2.42 三层前置现已全部建成：层A（抽取+runner+每模型老师）、层B（ArchiveII 2466+testsetB 428 两数据集+零样本 harness）、回归校验运行中。重 GPU 真实实验（层A 多模型前向/微调、层B 零样本前向）+协调 rna-ft-eval 泳道仍待用户授权。
+
+## 3.114 P2.64 cross-fit 候选池去老师混杂杠杆建成+冒烟通过（2026-12-14）
+- **缘起（有据，非投机）**：总表 §10.5 明确登记混杂——train 候选池由同 train900 训过的 v7 老师生成，负例分布被老师偏置；v14/v15/v16 FT 读出均用 in-sample v7 池（混杂未除）。cross-fit 池已由 P2.27 v9 产出（candidate_pools.json，fold=i%3），P2.31 仅用于归因未用于 FT 训练。
+- **机制假设**：in-sample 负例=老师特异性假阳性→读出学拒"老师的"假配对而非通用→泛化受限；cross-fit（fold 外老师）去偏置→通用拒干扰→test F1 升。回扣读出判别力机制；与 focal 正交（focal 改负例权重，cross-fit 改负例来源分布）。
+- **`staging/p2_64_crossfit_pool.py` 建成+冒烟通过**：双臂 FT_insample（v14 复现）vs FT_crossfit（cross-fit train 池），val/test 池均冻结 v7（无混杂），每次 FT 前重置编码器保证独立，3 种子，扩展网格 val 校准，freeze 后 test 一次；次要臂+GC 堆叠。主端点 Δ_crossfit−insample 配对 CI（6401）+严格六闸（含 insample∈v14 0.6413±0.01 复现）。smoke 双臂×3 种子端到端跑通、重跑闸拒绝（P2_64_SMOKE_OK）。预注册 prereg/P2_64_crossfit_pool.md 冻结。
+- **待部署**：重 GPU FT（~P2.43 量级），需协调 rna-ft-eval 泳道。pass→cross-fit 纳入求解器训练协议（去混杂+升分，方法学严谨性贡献）；fail→诚实登记"老师偏置非该协议 F1 绑定约束"。
+- runner 回归推进至 seed 2702（seed 2701 完成），守望 bash-iu7y12en 通知。
