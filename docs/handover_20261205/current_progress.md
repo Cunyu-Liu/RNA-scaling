@@ -993,3 +993,8 @@
 - **`staging/p2_64_crossfit_pool.py` 建成+冒烟通过**：双臂 FT_insample（v14 复现）vs FT_crossfit（cross-fit train 池），val/test 池均冻结 v7（无混杂），每次 FT 前重置编码器保证独立，3 种子，扩展网格 val 校准，freeze 后 test 一次；次要臂+GC 堆叠。主端点 Δ_crossfit−insample 配对 CI（6401）+严格六闸（含 insample∈v14 0.6413±0.01 复现）。smoke 双臂×3 种子端到端跑通、重跑闸拒绝（P2_64_SMOKE_OK）。预注册 prereg/P2_64_crossfit_pool.md 冻结。
 - **待部署**：重 GPU FT（~P2.43 量级），需协调 rna-ft-eval 泳道。pass→cross-fit 纳入求解器训练协议（去混杂+升分，方法学严谨性贡献）；fail→诚实登记"老师偏置非该协议 F1 绑定约束"。
 - runner 回归推进至 seed 2702（seed 2701 完成），守望 bash-iu7y12en 通知。
+
+## 3.115 T-P2.42 runner 回归校验通过（runner 忠实性验证，2026-12-14）
+- **回归 PASS**：通用 runner（p2_42_run_solver.py）冻结 v10 臂指向 RNA-Sc-650M 真实 P2.28 cache（dim1408 avg4[9,14,18,27]），3 种子 per-seed v10_f1=0.6099/0.6034/0.6056，**mean 0.6063 vs 参考 0.6117，Δ−0.0054 在±0.01 容差内，pass=true**。解释：runner frozen-arm 接线忠实于已验证 RNA-Sc 管线（微小差异源于每种子重置编码器独立 FT vs p43 累积/GPU 浮点，容差内）。
+- 意义：通用 runner 跨模型应用可信（每模型独立冻结老师→池→pool-aware 头→val 校准→test 接线正确）。回归 GPU 运行（efg 争用下 ~37min，3 种子 elapsed 722/1487/2247s 累积）。results/P2_42_generalize/regression_rnasc.json 已拉回本地 sha 校验 OK。
+- P2.64 formal FT 运行中（insample seed2701，GPU 争用慢推进），守望 bash-ghgdpnec。p13 长程训练 29375 自主推进。

@@ -1,0 +1,14 @@
+{
+ "protocol": "P2.42 runner regression on RNA-Sc-650M P2.28 cache; frozen v10 arm vs known 0.6117",
+ "per_seed_v10_f1": {
+  "2701": 0.6098808107793351,
+  "2702": 0.6034040234730884,
+  "2703": 0.6056090645065457
+ },
+ "mean_v10_f1": 0.6062979662529897,
+ "reference_v10": 0.6117,
+ "delta": -0.005402033747010315,
+ "tol": 0.01,
+ "pass": true,
+ "interpretation": "runner frozen-arm wiring faithful to validated RNA-Sc pipeline"
+}
