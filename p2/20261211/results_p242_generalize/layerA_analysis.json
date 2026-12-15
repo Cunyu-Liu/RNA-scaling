@@ -1,0 +1,60 @@
+{
+ "models_present": [
+  "RiNALMo-micro",
+  "RiNALMo-mega",
+  "RiNALMo-giga",
+  "NucleicBERT"
+ ],
+ "n_models": 4,
+ "n_direction_positive": 4,
+ "n_ci_lower_gt_0": 4,
+ "direction_consistent_ge3": true,
+ "ci_pass_ge2of3": true,
+ "layerA_pass": true,
+ "per_model": {
+  "RiNALMo-micro": {
+   "delta": 0.03471567811797395,
+   "ci": [
+    0.020797974433445884,
+    0.04969596278615653
+   ],
+   "direction_positive": true,
+   "ci_lower_gt_0": true,
+   "v15": 0.7447538829416714,
+   "baseline": 0.7100382048236975
+  },
+  "RiNALMo-mega": {
+   "delta": 0.02723507893743596,
+   "ci": [
+    0.016016093769281307,
+    0.03845899360986103
+   ],
+   "direction_positive": true,
+   "ci_lower_gt_0": true,
+   "v15": 0.7959009808961847,
+   "baseline": 0.7686659019587486
+  },
+  "RiNALMo-giga": {
+   "delta": 0.02125386316151168,
+   "ci": [
+    0.009415378975424842,
+    0.03412757131220877
+   ],
+   "direction_positive": true,
+   "ci_lower_gt_0": true,
+   "v15": 0.8049194335245451,
+   "baseline": 0.7836655703630333
+  },
+  "NucleicBERT": {
+   "delta": 0.06913936309596141,
+   "ci": [
+    0.054758503146231166,
+    0.08471621965046412
+   ],
+   "direction_positive": true,
+   "ci_lower_gt_0": true,
+   "v15": 0.5271416413414097,
+   "baseline": 0.45800227824544826
+  }
+ }
+}

@@ -1058,3 +1058,14 @@
 - 严谨性备注：harness 存 per-seed 均值（3 种子一致增益），配对 CI（ΔCI 下界>0）需 per-sequence 重算（后续增强）；当前 3 种子均值方向一致已支撑泛化主张。
 - 泛化证据：跨模型 micro +0.0296（seed2701，续 seed2702/2703）；跨数据集 ArchiveII +0.0568、testsetB +0.0553（3 种子均值完整）。Nat Commun 跨数据集泛化证据完整。
 - micro 层A seed2702 v14 FT；P2.64 seed2702；p13 nt~4500M。
+
+## 3.126 T-P2.42 层A 跨模型泛化 PASS（全 4 模型显著，2026-12-15）
+- **层A 完整裁决 PASS**（p2_42_analysis.py，全 4 模型 3 种子配对 CI）：
+  - RiNALMo-micro：v15 0.7448，Δ+0.0347 CI[0.0208,0.0497]。
+  - RiNALMo-mega：v15 0.7959，Δ+0.0272 CI[0.0160,0.0385]。
+  - RiNALMo-giga：v15 0.8049，Δ+0.0213 CI[0.0094,0.0341]。
+  - NucleicBERT：v15 0.5271，Δ+0.0691 CI[0.0548,0.0847]。
+- **全 4 模型 v15>baseline 方向一致（4/4）且全 4 模型 ΔCI 下界>0（4/4 显著）**。预注册层A pass（≥3 方向一致 且 ≥2/3 ΔCI>0）**满足（layerA_pass=True）**。因果杠杆（pool-aware 读出/top-4 FT/GC 堆叠）跨模型泛化获配对 CI 显著性确认。
+- 图 figs_v6/fig6_q7_crossmodel_generalize.png/pdf（每模型四臂 F1 分组柱 + v15−baseline 配对 CI 误差棒）。
+- **泛化证据三维完整且显著**：跨模型层A 4 模型显著（PASS）；跨数据集层B ArchiveII +0.0568/testsetB +0.0553（3 种子均值，方向满足）；runner 回归 pass。Nat Commun 级泛化主张强支撑。
+- P2.64 cross-fit：Δ+0.0206 CI[0.012,0.029] 显著（5/6 闸），insample 复现闸因 FT 协议差异（重置 vs 累积）失败→pass=false，需统一协议重测或诚实登记 caveat。
