@@ -65,6 +65,14 @@
 24. **发夹环惩罚**（P2.63，中性阴性）：环长依赖惩罚（npairs 跟踪 DP，Turner 近似成本）加于 focal K20+堆叠，FT20Fhp 0.6654≈FT20Fstack 0.6641（Δ+0.0013 CI 跨零，1/3 种子）；val 2/3 种子选 w_loop=0——**模型打分已编码环成本，短假发夹非主瓶颈**。环热力学先验无额外增益。
 25. **边界测绘终态（22 杠杆）**：base 端点拼接 + top-4 深度最优 / K10 供给已足（BCE）/ **focal 读出显著（+2.3pp）解锁 K20，K10 有害、K30 稀释、γ4 过拟合，K20+γ2 最优** / 集成中性 / 交互项有害 / 均匀堆叠显著未达边际 / **GC 缩放序列依赖堆叠 v15 范式突破（0.6588）** / 热力学参数（手工/学习/低维/真实 Turner）均饱和 / MEA 解码阴性 / BCE K20×堆叠阴性 / 联合校准中性 / **focal γ2×K20×堆叠新绝对最高 0.6641（3/3 种子，focal 显著）** / focal K10/K30/γ4 均阴性 / 学习层加权中性 / 发夹环惩罚中性。supply×readout×decision-structure×readout-discrimination 四级联合；**v15 为稳健提出求解器，focal γ2 K20+堆叠（0.6641）为新绝对峰值**；读出判别力（focal）是突破选择 gap 的确证方向，K20+γ2 最优，avg4/环惩罚已饱和。
 
+26. **cross-fit 候选池去老师混杂**（P2.64，pass=false 协议 caveat）：cross-fit（fold 外老师生成 train 池，去 v7 老师偏置）vs in-sample v7 池，FT_crossfit 0.6380 vs FT_insample 0.6174，**Δ+0.0206 CI[0.0120,0.0292] 下界>0 显著**（5/6 闸过），crossfit+堆叠 0.6465。唯一失败 insample 复现闸（0.6174 vs 登记 v14 0.6413）：P2.64 每臂-种子重置编码器独立 FT vs P2.43 跨种子累积 FT 协议差异降低两臂绝对值。**cross-fit 去偏置显著相对增益（rigor 价值）但绝对 0.6465<峰值 0.6641**；峰值保持 0.6641。登记 S31 协议 caveat。
+
+## 跨模型/跨数据集泛化（T-P2.42，已确认，Nat Commun 级）
+- **层A 跨模型 PASS**（全 4 外部模型 3 种子配对 CI，每模型独立冻结老师消除 v7 池混杂）：v15>baseline 方向一致 **4/4** 且 **ΔCI 下界>0 4/4 显著**——RiNALMo-micro +0.0347[0.0208,0.0497]（v15 0.7448）、mega +0.0272[0.0160,0.0385]（0.7959）、giga +0.0213[0.0094,0.0341]（0.8049）、NucleicBERT +0.0691[0.0548,0.0847]（0.5271）。预注册 pass（≥3 方向一致 且 ≥2/3 ΔCI>0）满足。图 fig6_q7_crossmodel_generalize。
+- **层B 跨数据集**（bpRNA 训练 v15 零样本，不在目标集重训/重校准）：ArchiveII（n2466）baseline 0.5005→v15 0.5573 **Δ+0.0568**；testsetB（n428）baseline 0.3048→v15 0.3601 **Δ+0.0553**（3 种子均值，两独立数据集 v15>baseline，方向判据满足）。
+- **runner 回归 pass**（通用 runner 冻结 v10 臂复现 RNA-Sc v10 0.6063 vs 0.6117 容差内，跨模型应用可信）。
+- **机制升华**：supply×readout×decision-structure×readout-discrimination 四级因果杠杆**跨模型（4 外部模型显著）+跨数据集（2 独立数据集）泛化**，非 650M_s17/bpRNA 协议内巧合→方法学贡献成立（Nat Commun 级泛化证据）。绝对 F1 随表征质量/分布漂移各异（micro 0.74/giga 0.80/NucleicBERT 0.53/ArchiveII 0.56/testsetB 0.36），但 v15 增益方向跨域一致。
+
 ## 阴性杠杆（系统排除，强化严谨性）
 - 交互特征增强打分器（P2.41）：IX 0.5992 < v10，冻结表征瓶颈。
 - listwise 软目标（P2.27）：Δ−0.0106 CI 跨零，不优于点级。
@@ -74,4 +82,4 @@
 - K20 大池供给（P2.44）：显著负。
 
 ## 边界
-限冻结 650M_s17 + bpRNA test150 协议内 solver 比较，**非通用结构预测 SOTA**。900 序列小数据过拟合 caveat（val 早停）；test150 held-out 证协议内泛化。跨数据集/跨模型泛化待 T-P2.42。v10 headline 附种子不确定度（跨种子集差 ~0.02，P2.39 登记）。
+限冻结 650M_s17 + bpRNA test150 协议内 solver 比较，**非通用结构预测 SOTA**。900 序列小数据过拟合 caveat（val 早停）；test150 held-out 证协议内泛化。**跨模型（T-P2.42 层A 4 外部模型配对 CI 显著 PASS）+跨数据集（层B ArchiveII/testsetB 零样本 v15>baseline）泛化已确认**（见上节）。v10 headline 附种子不确定度（跨种子集差 ~0.02，P2.39 登记）。
