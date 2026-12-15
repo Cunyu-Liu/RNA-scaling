@@ -1069,3 +1069,9 @@
 - 图 figs_v6/fig6_q7_crossmodel_generalize.png/pdf（每模型四臂 F1 分组柱 + v15−baseline 配对 CI 误差棒）。
 - **泛化证据三维完整且显著**：跨模型层A 4 模型显著（PASS）；跨数据集层B ArchiveII +0.0568/testsetB +0.0553（3 种子均值，方向满足）；runner 回归 pass。Nat Commun 级泛化主张强支撑。
 - P2.64 cross-fit：Δ+0.0206 CI[0.012,0.029] 显著（5/6 闸），insample 复现闸因 FT 协议差异（重置 vs 累积）失败→pass=false，需统一协议重测或诚实登记 caveat。
+
+## 3.127 P2.64 cross-fit 裁决诚实登记（pass=false，协议 caveat，2026-12-15）
+- **独立校验**（p2_64_report.py，4587 项 8 失败）：6 ckpt_exists 为本地无 ckpt 伪影（远端 6 ckpt 已确认存在）；grid_ext 为 summary 漏录键（次要记录缺口，GRID_EXT 实际使用）；**insample_protocol_consistency 真实失败**（insample 0.6174 vs 登记 v14 0.6413，差 0.0239>0.01）。
+- **裁决 pass=false（5/6 闸过）**：crossfit 0.6380 vs insample 0.6174，**Δ+0.0206 CI[0.0120,0.0292] 下界>0 显著**，crossfit+堆叠 0.6465；precision/recall/种子胜闸过。唯一失败：insample 复现闸。
+- **根因（协议差异）**：P2.64 用每臂-种子重置编码器独立 FT（insample 0.6174），原 v14（P2.43）跨种子累积 FT（0.6413）。fresh-reset 降低两臂绝对值；cross-fit 显著增益是相对 P2.64 自身 insample 基线，非相对登记 v14。crossfit 绝对 0.6380/堆叠 0.6465 **均低于峰值 0.6641**（P2.58 focal γ2 K20+堆叠）。
+- **诚实结论**：cross-fit 去老师偏置给出显著相对增益（+0.0206 CI>0，rigor 价值），但 fresh-reset 协议混淆与 v14 绝对比较，且绝对未超峰值。**峰值保持 0.6641**。P2.64 登记为 pass=false 带协议 caveat（S31）；后续若统一 FT 协议（累积匹配 v14）可重测复现闸，但 cross-fit 绝对升分潜力有限（0.6465<0.6641）。
