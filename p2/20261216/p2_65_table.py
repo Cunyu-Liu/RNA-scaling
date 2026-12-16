@@ -116,6 +116,16 @@ def main():
                     per[ds] = dj
         if per:
             rows["RiNALMo-giga-MEA/mea"] = {ds: per.get(ds, {}).get("aggregate", {}).get("mea") for ds in DATASETS}
+    # BPfold SOTA baseline (Nature Commun 2025)
+    bp_dir = ROOT / "bpfold"
+    if bp_dir.exists():
+        per = {}
+        for ds in DATASETS:
+            dj = load(bp_dir / f"{ds}.json")
+            if dj:
+                per[ds] = dj.get("f1")
+        if per:
+            rows["BPfold-SOTA"] = {ds: per.get(ds) for ds in DATASETS}
     # inject in-domain test150 reference column
     for label, vals in rows.items():
         vals["bprna_test150"] = ref_val(label)
@@ -144,7 +154,7 @@ def main():
         cells = [f"{vals[ds]:.4f}" if vals[ds] is not None else "—" for ds in DATASETS]
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
     # Section C: best solver vs RNAfold-MFE verdict (answers request #2)
-    solver_models = {m: v for m, v in models.items() if not m.startswith("RNAfold")}
+    solver_models = {m: v for m, v in models.items() if not (m.startswith("RNAfold") or m.startswith("BPfold"))}
     rf_mfe = rows.get("RNAfold-MFE", {})
     lines += ["", "## C. 最佳求解器 vs RNAfold-MFE（能否超专用热力学模型）", "",
               "| 数据集 | 最佳求解器 | 求解器F1 | RNAfold-MFE | Δ | 裁决 |", "|---|---|---|---|---|---|"]
@@ -169,6 +179,28 @@ def main():
         else:
             n_lose += 1
         lines.append(f"| {DS_LABEL[ds]} | {best_m} | {best_v:.4f} | {rf:.4f} | {delta:+.4f} | {verdict} |")
+    # Section D: best solver vs BPfold-SOTA
+    bp_s = rows.get("BPfold-SOTA", {})
+    lines += ["", "## D. 最佳求解器 vs BPfold-SOTA（Nature Commun 2025）", "",
+              "| 数据集 | 最佳求解器 | 求解器F1 | BPfold-SOTA | Δ | 裁决 |", "|---|---|---|---|---|---|"]
+    nb2 = nl2 = np2 = 0
+    for ds in DATASETS:
+        if ds == "bprna_test150":
+            continue
+        best_m, best_v = None, None
+        for m, v in solver_models.items():
+            if v[ds] is not None and (best_v is None or v[ds] > best_v):
+                best_m, best_v = m, v[ds]
+        bpv = bp_s.get(ds)
+        if best_v is None or bpv is None:
+            bstr = f"{bpv:.4f}" if bpv is not None else "—"
+            lines.append(f"| {DS_LABEL[ds]} | — | — | {bstr} | — | 待产出 |"); np2 += 1; continue
+        delta = best_v - bpv
+        verdict = "达/超 SOTA ✓" if delta > 0 else "不及"
+        if delta > 0: nb2 += 1
+        else: nl2 += 1
+        lines.append(f"| {DS_LABEL[ds]} | {best_m} | {best_v:.4f} | {bpv:.4f} | {delta:+.4f} | {verdict} |")
+    lines += ["", f"小结：达/超 BPfold {nb2} 集 / 不及 {nl2} 集 / 待产出 {np2} 集。"]
     lines += ["", f"小结：超 RNAfold {n_beat} 集 / 不及 {n_lose} 集 / 待产出 {n_pending} 集。",
               "诚实结论：求解器能否超专用热力学模型是数据集依赖的；同域(bpRNA)占优，独立跨域需强表征(giga)方才有望反超。",
               "", "注：— = 该臂结果尚未产出（GPU 排队中），非 0 分。零样本=目标集不重训/不重校准。"]

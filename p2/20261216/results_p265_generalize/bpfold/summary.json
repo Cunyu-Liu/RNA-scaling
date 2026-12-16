@@ -1,0 +1,11 @@
+{
+ "model": "BPfold (Nature Commun 2025, SOTA); canonical nested pairs protocol",
+ "per_dataset_f1": {
+  "pdb_ts1": {
+   "f1": 0.7749,
+   "n": 63,
+   "sec": 251.2
+  }
+ },
+ "finished_utc": "2026-12-16T14:38:49Z"
+}
