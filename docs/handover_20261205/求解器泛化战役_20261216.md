@@ -122,3 +122,4 @@
 - 诚实 caveat：并非纯噪声——跨种子搬运 argmax 会损失 0.01–0.05 F1（300M 峰较尖，within-0.005 仅 1 层），说明不同训练种子确把家族判别信息放在略不同深度，叠加在宽平顶部上。但**可达最佳 F1 稳定**，"选错层"的代价有界（~0.01–0.05），故 rel_depth 的大 SD 夸大了实际影响。
 - 回扣：单一 best-layer 坐标不是稳定模型属性，是协议/种子依赖坐标 → 方法用固定多层平均（avg4）/layer-lock 而非逐 run argmax，正是为此。**大 argmax SD = 真实但良性，反映宽平最优 + 轻度真实种子差异，不是读出质量不稳。**
 - 2026-12-16（续14）：**BPfold rfam_temporal F1=0.8693**（已测 6 集 0.70–0.87，均 >> 我方）。**p2_70 修正版 archiveii seed2701：lm_only 0.759（复现 G4fast 0.7596 ✓）、hybrid 0.7454<lm_only（w_bpm=0.1）→ motif energy 先验未提升 archiveii，混合思路 archiveii 阴性**。BPfold 续 ts0/archiveii；p2_70 续其余种子/集。
+- 2026-12-16（续15）：**p2_70 混合思路一致阴性**（seed2701 三集 hybrid<lm_only：archiveii 0.7454<0.759、testsetb 0.5428<0.5508、rfam 0.726<0.7328，w_bpm=0.1）→ BPfold motif energy 作决策加性先验无益；停 p2_70。**p2_71 上下文窗口打分启动**（思路④：配对特征扩展 h_{i±1},h_{j±1} 邻域上下文，K20 池在 giga 冻结 cache 训头，bpRNA val 校准，零样本 8 数据集，3 种子；针对已确认的选择 gap 瓶颈）。BPfold 续 bprna_ts0（随后 archiveii）。
