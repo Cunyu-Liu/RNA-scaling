@@ -100,7 +100,7 @@ def main():
         calib = json.loads((GIGA / f"calib_seed{seed}.json").read_text())
         params, w_base = calib["params20"], calib["w20"]
         for nm in names:
-            recs = targets[nm]; hids_ = hids
+            recs = targets[nm]; hids_ = tgt[nm]
             pk20 = make_pools_k(teacher, hids_, recs, args.device, 20)
             pk50 = make_pools_k(teacher, hids_, recs, args.device, 50)
             if seed == seeds[0]:
