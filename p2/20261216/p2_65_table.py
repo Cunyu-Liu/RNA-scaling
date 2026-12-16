@@ -89,6 +89,21 @@ def main():
                 continue
             for arm in ["baseline_frozen", "v15_ft_stack", "v16_focal_stack"]:
                 rows[f"{mdir.name}/{arm}"] = {ds: per.get(ds, {}).get("aggregate", {}).get(arm) for ds in DATASETS}
+    # External fast (frozen pool-aware + stack, giga)
+    extf_root = ROOT / "external_fast"
+    if extf_root.exists():
+        for mdir in sorted(extf_root.iterdir()):
+            s = load(mdir / "summary.json")
+            per = s["datasets"] if s else {}
+            if not s:
+                for ds in DATASETS:
+                    dj = load(mdir / f"{ds}.json")
+                    if dj:
+                        per[ds] = dj
+            if not per:
+                continue
+            for arm in ["baseline_frozen", "frozen_K10_stack", "frozen_K20_stack"]:
+                rows[f"{mdir.name}-frozen/{arm}"] = {ds: per.get(ds, {}).get("aggregate", {}).get(arm) for ds in DATASETS}
     # inject in-domain test150 reference column
     for label, vals in rows.items():
         vals["bprna_test150"] = ref_val(label)
