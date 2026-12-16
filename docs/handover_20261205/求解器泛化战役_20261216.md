@@ -103,7 +103,8 @@
 - 2026-12-16（续2）：**用户澄清 giga 为最佳 backbone**。G4 增强：加 v16/focal K20+GC堆叠臂（--focal，复用 p45.train_ft_focal，模型自适应 top4，base_top 重置），守护改 **giga 优先带 --focal**，其余模型 v15。G6 外部臂加 v16。e50a25c/1f9d02d 推送落地（443）。
 - 2026-12-16（续3）：**G3 OOM 修复**——根因＝每种子 load_frozen_encoder 重载整 650M 不释放→显存累积。修复＝base_top 重置 top4 替代重载 + del head + empty_cache + expandable_segments；G4 同类修复。守护 pgrep 自匹配修复（bin/python 前缀）+ 内存安全门控 free≥6GB。14:56 修复版启动，越过 seed2702 无 OOM。
 - 2026-12-16（续4）：**G3 全部完成（8 数据集，无 OOM）**。RNA-Sc 零样本最佳：test150† 0.6641、TS0‡ 0.4347、ArchiveII 0.6112、testsetB 0.3941、Rfam-temp 0.6983、PDB-TS1/2/3/hard 0.582/0.588/0.496/0.523。**关键：bprna_ts0 与 test150 零序列重叠（0/150）、更长（中位102 vs 79）→ ts0 准独立（cohort‡）**。G6 裁决：RNA-Sc 全 8 独立集不及 RNAfold（ArchiveII Δ-0.068 最近）。giga 迭代是反超路径。test150 验证臂 records 已建。
-- 2026-12-16（续5）：**G4-giga 改在 29375 启动**（29874 被新 rna-ft-eval 任务占满 free1.3GB；29375 free10.8GB 更宽裕，giga FT 峰值~5-6GB 可容）。从 29874 拉全 74 个 p2_*.py 补到 29375（修首次 ModuleNotFoundError p2_24），导入 OK。15:42:52 **giga --focal 启动**（pid 1780317，RiNALMo-giga v15+v16/focal K20+GC堆叠，bpRNA 训→8 数据集零样本）。停 29874 G4 守护防双跑。G7 PPT 泛化页构建脚本就绪（幂等，嵌 G6 热力图+裁决）。G4 轮询监视 giga summary（NFS 共享）。
+- 2026-12-16（续5）：**G4-giga 改在 29375 启动**（29874 free1.3GB 满；29375 free10.8GB）。从 29874 拉全 74 p2_*.py 补 29375（修 p2_24 导入）。15:42 giga --focal 启动。G7 PPT 构建脚本就绪。
+- 2026-12-16（续6）：**G4 改快速冻结法**——FT 路径诊断过慢（v9.calibrate 98 evaluate×val100 CPU O(n³) 解码 ~25min/次 + giga FT 反向重，3 种子×2FT×3校准 ≈ 6-10h）。依据 P2.42 giga FT 增益极小（test150 frozen 0.8042 vs FT 0.8049，+0.0007）→ 改 **冻结 pool-aware 头+GC堆叠**（无编码器 FT，头在 bpRNA cache 训快；目标冻结 hidden 只编码一次共享各种子；校准 val[:25] 子集提速，登记近似 caveat）。停 FT G4，写 p2_65_frozen_stack.py（两臂 frozen_K10/K20_stack + baseline），29375 启动（pid 运行，编码目标中），全程~1h15m。产物 external_fast/RiNALMo-giga/。
 
 ## 6. #5 p20 读出深度种子敏感性——证据回答
 **结论：合理，且正是 Q6 layer-lock 的动机；跳动的是 argmax 坐标，不是读出性能。**
