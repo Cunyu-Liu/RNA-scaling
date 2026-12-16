@@ -1,0 +1,23 @@
+{
+ "dataset": "archiveii",
+ "source": "/root/rna_jepa_data/ss_data/jsonl/archiveii.jsonl",
+ "source_rows": 3966,
+ "cohort": "independent",
+ "n_records": 2466,
+ "filtered_short_lt8": 0,
+ "filtered_long_gt256": 1500,
+ "dropped_nonACGU_chars_total": 0,
+ "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+ "crossing_self_check_first300": 0,
+ "len_min_med_max": [
+  28,
+  116,
+  256
+ ],
+ "pairs_min_med_max": [
+  7,
+  34,
+  82
+ ],
+ "finished_utc": "2026-12-16T06:07:38Z"
+}

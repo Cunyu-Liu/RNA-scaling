@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+"""T-P2.65 G4：外部模型（RiNALMo micro/mega/giga、NucleicBERT）求解器零样本到多数据集。
+
+每模型按 P2.42 协议在 bpRNA train900/val100 训冻结老师+FT头并**持久化**（P2.42 未存头），
+校准 params/w_base 在 bpRNA val 选定冻结；零样本 v15（FT top4 + K10 池 + GC 堆叠）到 9 数据集。
+模型自适应：top4=末四层[L-4..L-1]，avg4=[L//3,L//2,2L//3,L-1]（与 P2.42 cache manifest 一致）。
+关键：目标集冻结 avg4 hidden 在 FT 修改 enc 之前用新鲜冻结 enc 预算（FT 改 top4 含 L-1∈avg4）。
+3 种子，逐序列 pair-F1 macro，配对 CI。需 GPU + llr_env（multimolecule/rna-ft-eval）。
+产物 results/P2_65_generalize/external/<model>/<ds>.json + 头 ckpt + summary。
+"""
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+import torch
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import p2_25_solver_candidate_recall as p25  # noqa: E402
+import p2_26_solver_v8_calibration as p26  # noqa: E402
+import p2_28_solver_benchmark as p28  # noqa: E402
+import p2_27_solver_v9_listwise_v2 as v9  # noqa: E402
+import p2_43_top_finetune as p43  # noqa: E402
+import p2_58_focal_stack as p58  # noqa: E402
+from p2_42_external_adapter import load_external  # noqa: E402
+from p2_42_run_solver import make_pools_k, paired_ci  # noqa: E402
+
+BASE = p25.BASE
+OUT_ROOT = BASE / "results" / "P2_65_generalize"
+P42_ROOT = BASE / "results" / "P2_42_generalize"
+SEEDS = [2701, 2702, 2703]
+
+
+def encode_hidden(enc, recs, layers, device):
+    p43.TOP_LAYERS = layers
+    out = []
+    with torch.no_grad():
+        for rec in recs:
+            out.append(p43.encode_ft(enc, rec["ids"], device, False).float().cpu().numpy())
+    return out
+
+
+def load_target(name):
+    recs = json.loads((OUT_ROOT / name / "records.json").read_text())
+    for r in recs:
+        r["pairs"] = [tuple(p) for p in r["pairs"]]
+    return recs
+
+
+def build_bpRNA():
+    train_pool, test_pool = p25.load_records()
+    trn, val, te = p28.build_split(train_pool, test_pool)
+    if len(trn) != 900 or len(val) != 100 or len(te) != 150:
+        raise RuntimeError(f"split sizes {len(trn)}/{len(val)}/{len(te)}")
+    return {"train": trn, "val": val, "test": te}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model", required=True)
+    ap.add_argument("--device", default="cuda:0")
+    ap.add_argument("--seeds", default=",".join(map(str, SEEDS)))
+    ap.add_argument("--datasets", default=None)
+    args = ap.parse_args()
+    seeds = [int(s) for s in args.seeds.split(",")]
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA required")
+    model = args.model
+    out_dir = OUT_ROOT / "external" / model
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if (out_dir / "summary.json").exists():
+        print(f"G4 SKIP {model} (summary exists)", flush=True)
+        return
+    enc, sha, top4 = load_external(model, args.device)
+    L = enc.n_layers
+    avg4 = [L // 3, L // 2, (2 * L) // 3, L - 1]
+    d = {"RiNALMo-micro": 480, "RiNALMo-mega": 640, "RiNALMo-giga": 1280}.get(model)
+    records = build_bpRNA()
+    cache = P42_ROOT / model / "hidden_cache"
+    manifest = json.loads((cache / "manifest.json").read_text())
+    if manifest["encoder_weight_sha256"] != sha:
+        raise RuntimeError(f"{model} encoder sha mismatch vs P2.42 cache")
+    hidden, _ = v9.load_p28_hidden(cache, records, manifest["layers"]["avg4"], sha, model)
+    if d is None:
+        d = hidden["train"][0].shape[1]
+    names = args.datasets.split(",") if args.datasets else sorted(
+        [x.name for x in OUT_ROOT.iterdir() if x.is_dir() and (x / "records.json").exists()])
+    targets = {nm: load_target(nm) for nm in names}
+    # 预算目标集冻结 avg4 hidden（FT 之前，新鲜冻结 enc）
+    p43.TOP_LAYERS = avg4
+    tgt_frozen = {nm: encode_hidden(enc, recs, avg4, args.device) for nm, recs in targets.items()}
+    print(f"G4 {model} L={L} d={d} top4={top4} avg4={avg4} targets={names}", flush=True)
+
+    per_ds = {nm: {"per_seed": {}, "per_seq": {}} for nm in names}
+    for seed in seeds:
+        enc, _, _ = load_external(model, args.device)  # 新鲜冻结 enc
+        teacher, _ = v9.train_teacher(hidden["train"], records["train"], d, args.device, seed, f"teacher_{model}")
+        pools = {s: make_pools_k(teacher, hidden[s], records[s], args.device, 10) for s in records}
+        torch.save(teacher.state_dict(), out_dir / f"teacher_seed{seed}.pt")
+        # baseline frozen teacher pointwise (bpRNA test)
+        rb, bb = v9.arm_scores(teacher, hidden["test"], records["test"], args.device)
+        pb, _, _, _ = v9.calibrate(*v9.arm_scores(teacher, hidden["val"], records["val"], args.device), records["val"], pools["val"])
+        # FT arm (修改 enc top4)
+        p43.TOP_LAYERS = top4
+        for p in enc.parameters():
+            p.requires_grad = False
+        for li in top4:
+            for p in enc.blocks[li].parameters():
+                p.requires_grad = True
+        head = p25.JointMLP(d).to(args.device)
+        p43.train_ft(enc, head, records["train"], pools["train"], records["val"], pools["val"], args.device, seed, f"FT_{model}")
+        torch.save({"head": head.state_dict(), "top": {li: enc.blocks[li].state_dict() for li in top4}},
+                   out_dir / f"finetune_FT_seed{seed}.pt")
+        rv, bv = p43.arm_scores_ft(enc, head, records["val"], args.device)
+        params, _, _, _ = v9.calibrate(rv, bv, records["val"], pools["val"])
+        w_base, _ = p58.calibrate_w(rv, bv, records["val"], pools["val"], params)
+        (out_dir / f"calib_seed{seed}.json").write_text(json.dumps({"params": params, "w_base": w_base, "top4": top4, "avg4": avg4}))
+        # 零样本到各目标集
+        for nm in names:
+            recs = targets[nm]
+            pool_t = make_pools_k(teacher, tgt_frozen[nm], recs, args.device, 10)
+            raw_t, bon_t = p43.arm_scores_ft(enc, head, recs, args.device)
+            m15 = p58.evaluate_gc(raw_t, bon_t, recs, pool_t, w_base, **params)
+            m_base = p26.evaluate(*v9.arm_scores(teacher, tgt_frozen[nm], recs, args.device), recs, pool_t, **pb)
+            per_ds[nm]["per_seed"][seed] = {"baseline_frozen": m_base["f1"], "v15_ft_stack": m15["f1"],
+                                            "v15_precision": m15["precision"], "v15_recall": m15["recall"]}
+            per_ds[nm]["per_seq"].setdefault("v15_ft_stack", {})[seed] = [float(x) for x in m15["per_sequence"]["f1"]]
+            per_ds[nm]["per_seq"].setdefault("baseline_frozen", {})[seed] = [float(x) for x in m_base["per_sequence"]["f1"]]
+            print(f"G4 {model} {nm} seed{seed} {json.dumps(per_ds[nm]['per_seed'][seed])}", flush=True)
+    summary = {"model": model, "n_layers": L, "hidden_dim": d, "top4": top4, "avg4": avg4,
+               "encoder_sha256": sha, "seeds": seeds, "datasets": {}}
+    for nm in names:
+        ps = per_ds[nm]["per_seed"]
+        n = len(targets[nm])
+        agg = {a: float(np.mean([ps[s][a] for s in seeds])) for a in ["baseline_frozen", "v15_ft_stack"]}
+        sd = {a: float(np.std([ps[s][a] for s in seeds], ddof=1)) for a in ["baseline_frozen", "v15_ft_stack"]}
+        sm15 = [float(np.mean([per_ds[nm]["per_seq"]["v15_ft_stack"][s][i] for s in seeds])) for i in range(n)]
+        smb = [float(np.mean([per_ds[nm]["per_seq"]["baseline_frozen"][s][i] for s in seeds])) for i in range(n)]
+        delta = [sm15[i] - smb[i] for i in range(n)]
+        summary["datasets"][nm] = {"n_records": n, "per_seed": ps, "aggregate": agg, "sd": sd,
+                                   "delta_v15_baseline": {"mean": float(np.mean(delta)), "ci95": paired_ci(delta, 6521)}}
+        (out_dir / f"{nm}.json").write_text(json.dumps(summary["datasets"][nm], indent=1))
+    summary["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+    (out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
+    print(f"G4_MODEL_DONE {model} {json.dumps({nm: summary['datasets'][nm]['aggregate'] for nm in names})}", flush=True)
+
+
+if __name__ == "__main__":
+    main()

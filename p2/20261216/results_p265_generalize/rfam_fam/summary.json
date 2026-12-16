@@ -1,0 +1,23 @@
+{
+ "dataset": "rfam_fam",
+ "source": "/root/rna_jepa_data/ss_data/jsonl/rfam_fam.jsonl",
+ "source_rows": 10790,
+ "cohort": "independent (large; optional/subset)",
+ "n_records": 10420,
+ "filtered_short_lt8": 0,
+ "filtered_long_gt256": 370,
+ "dropped_nonACGU_chars_total": 0,
+ "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+ "crossing_self_check_first300": 0,
+ "len_min_med_max": [
+  26,
+  84,
+  256
+ ],
+ "pairs_min_med_max": [
+  2,
+  24,
+  100
+ ],
+ "finished_utc": "2026-12-16T06:07:39Z"
+}

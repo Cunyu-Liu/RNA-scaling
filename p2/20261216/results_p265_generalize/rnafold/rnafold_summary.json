@@ -1,0 +1,52 @@
+{
+ "baseline": "ViennaRNA RNAfold (thermodynamic, no training)",
+ "vienna_version": "2.7.2",
+ "per_dataset_f1": {
+  "archiveii": {
+   "mfe": 0.6796,
+   "mea": 0.6935,
+   "centroid": 0.6912
+  },
+  "bprna_ts0": {
+   "mfe": 0.5172,
+   "mea": 0.5296,
+   "centroid": 0.5363
+  },
+  "pdb_ts1": {
+   "mfe": 0.7244,
+   "mea": 0.7232,
+   "centroid": 0.7168
+  },
+  "pdb_ts2": {
+   "mfe": 0.8505,
+   "mea": 0.8469,
+   "centroid": 0.8454
+  },
+  "pdb_ts3": {
+   "mfe": 0.7738,
+   "mea": 0.7777,
+   "centroid": 0.7759
+  },
+  "pdb_ts_hard": {
+   "mfe": 0.748,
+   "mea": 0.7641,
+   "centroid": 0.7463
+  },
+  "rfam_fam": {
+   "mfe": 0.716,
+   "mea": 0.7317,
+   "centroid": 0.7362
+  },
+  "rfam_temporal": {
+   "mfe": 0.8259,
+   "mea": 0.8478,
+   "centroid": 0.851
+  },
+  "testsetb": {
+   "mfe": 0.543,
+   "mea": 0.5548,
+   "centroid": 0.5577
+  }
+ },
+ "finished_utc": "2026-12-16T06:14:28Z"
+}

@@ -1,0 +1,23 @@
+{
+ "dataset": "pdb_ts_hard",
+ "source": "/root/rna_jepa_data/ss_data/jsonl/ref_pdb_ts_hard.jsonl",
+ "source_rows": 28,
+ "cohort": "independent_experimental_hard",
+ "n_records": 28,
+ "filtered_short_lt8": 0,
+ "filtered_long_gt256": 0,
+ "dropped_nonACGU_chars_total": 0,
+ "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+ "crossing_self_check_first300": 0,
+ "len_min_med_max": [
+  34,
+  50,
+  189
+ ],
+ "pairs_min_med_max": [
+  5,
+  13,
+  46
+ ],
+ "finished_utc": "2026-12-16T06:07:40Z"
+}

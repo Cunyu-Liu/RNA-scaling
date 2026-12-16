@@ -1,0 +1,209 @@
+{
+ "bprna_ts0": {
+  "dataset": "bprna_ts0",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/bprna_ts0.jsonl",
+  "source_rows": 1288,
+  "cohort": "in_domain_extended (bpRNA TS0, same corpus as test150; NOT independent)",
+  "n_records": 1171,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 117,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   22,
+   102,
+   256
+  ],
+  "pairs_min_med_max": [
+   1,
+   21,
+   75
+  ],
+  "finished_utc": "2026-12-16T06:07:37Z"
+ },
+ "archiveii": {
+  "dataset": "archiveii",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/archiveii.jsonl",
+  "source_rows": 3966,
+  "cohort": "independent",
+  "n_records": 2466,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 1500,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   28,
+   116,
+   256
+  ],
+  "pairs_min_med_max": [
+   7,
+   34,
+   82
+  ],
+  "finished_utc": "2026-12-16T06:07:38Z"
+ },
+ "testsetb": {
+  "dataset": "testsetb",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/testsetb.jsonl",
+  "source_rows": 428,
+  "cohort": "independent (e2efold/RNAStralign-style; verify official split before paper claim)",
+  "n_records": 428,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 0,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   27,
+   109,
+   244
+  ],
+  "pairs_min_med_max": [
+   5,
+   23,
+   53
+  ],
+  "finished_utc": "2026-12-16T06:07:38Z"
+ },
+ "rfam_temporal": {
+  "dataset": "rfam_temporal",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/rfam_temporal.jsonl",
+  "source_rows": 436,
+  "cohort": "independent (temporal split; primary Rfam representative)",
+  "n_records": 436,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 0,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   26,
+   78,
+   210
+  ],
+  "pairs_min_med_max": [
+   5,
+   26,
+   56
+  ],
+  "finished_utc": "2026-12-16T06:07:38Z"
+ },
+ "rfam_fam": {
+  "dataset": "rfam_fam",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/rfam_fam.jsonl",
+  "source_rows": 10790,
+  "cohort": "independent (large; optional/subset)",
+  "n_records": 10420,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 370,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   26,
+   84,
+   256
+  ],
+  "pairs_min_med_max": [
+   2,
+   24,
+   100
+  ],
+  "finished_utc": "2026-12-16T06:07:39Z"
+ },
+ "pdb_ts1": {
+  "dataset": "pdb_ts1",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/ref_pdb_ts1.jsonl",
+  "source_rows": 63,
+  "cohort": "independent_experimental",
+  "n_records": 63,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 0,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   33,
+   70,
+   189
+  ],
+  "pairs_min_med_max": [
+   5,
+   20,
+   57
+  ],
+  "finished_utc": "2026-12-16T06:07:40Z"
+ },
+ "pdb_ts2": {
+  "dataset": "pdb_ts2",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/ref_pdb_ts2.jsonl",
+  "source_rows": 39,
+  "cohort": "independent_experimental",
+  "n_records": 39,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 0,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   33,
+   42,
+   155
+  ],
+  "pairs_min_med_max": [
+   3,
+   14,
+   53
+  ],
+  "finished_utc": "2026-12-16T06:07:40Z"
+ },
+ "pdb_ts3": {
+  "dataset": "pdb_ts3",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/ref_pdb_ts3.jsonl",
+  "source_rows": 19,
+  "cohort": "independent_experimental",
+  "n_records": 19,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 0,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   38,
+   69,
+   167
+  ],
+  "pairs_min_med_max": [
+   2,
+   20,
+   46
+  ],
+  "finished_utc": "2026-12-16T06:07:40Z"
+ },
+ "pdb_ts_hard": {
+  "dataset": "pdb_ts_hard",
+  "source": "/root/rna_jepa_data/ss_data/jsonl/ref_pdb_ts_hard.jsonl",
+  "source_rows": 28,
+  "cohort": "independent_experimental_hard",
+  "n_records": 28,
+  "filtered_short_lt8": 0,
+  "filtered_long_gt256": 0,
+  "dropped_nonACGU_chars_total": 0,
+  "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+  "crossing_self_check_first300": 0,
+  "len_min_med_max": [
+   34,
+   50,
+   189
+  ],
+  "pairs_min_med_max": [
+   5,
+   13,
+   46
+  ],
+  "finished_utc": "2026-12-16T06:07:40Z"
+ }
+}

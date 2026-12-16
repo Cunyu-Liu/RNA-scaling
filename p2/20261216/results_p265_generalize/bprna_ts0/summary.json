@@ -1,0 +1,23 @@
+{
+ "dataset": "bprna_ts0",
+ "source": "/root/rna_jepa_data/ss_data/jsonl/bprna_ts0.jsonl",
+ "source_rows": 1288,
+ "cohort": "in_domain_extended (bpRNA TS0, same corpus as test150; NOT independent)",
+ "n_records": 1171,
+ "filtered_short_lt8": 0,
+ "filtered_long_gt256": 117,
+ "dropped_nonACGU_chars_total": 0,
+ "pair_convention": "0-indexed nested; keep-mask remap (== p2_25 naive when 0 drops); filtered to len(ids)",
+ "crossing_self_check_first300": 0,
+ "len_min_med_max": [
+  22,
+  102,
+  256
+ ],
+ "pairs_min_med_max": [
+  1,
+  21,
+  75
+ ],
+ "finished_utc": "2026-12-16T06:07:37Z"
+}
