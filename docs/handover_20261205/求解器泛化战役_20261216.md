@@ -100,7 +100,8 @@
 ## 7. 进度日志
 - 2026-12-16：G1/G2 完成（CPU）；G3/G4 脚本就绪+编译过+wait_gpu 守护在岗（29874 GPU 被 rna-ft-eval 占，等 free≥12GB&util<40）。p20 已证据回答（§6）。G1/G2 代码+结果推 GitHub p2/20261216/。
 - 2026-12-16（续）：**GitHub 22 端口超时 → 改用 ssh.github.com:443 fallback 推送成功**。**PPT p20 已补答案文本框**（左下 L0.5/T5.55/W7.95/H1.75，11pt 雅黑深蓝；备份 _before_p20answer_*；PDF 重渲染 p20 yMax469.5<540 无溢出）。**G6 表脚本就绪+测通**，已补 bpRNA-test150 同域参考列（RNA-Sc v16 0.6641 / RiNALMo-micro 0.7448 / mega 0.7959 / giga 0.8049 / NucleicBERT 0.5271，与 P2.42 Δ 逐字吻合）；零样本列待 G3/G4。G5 MEA 预注册冻结（prereg/P2_65_mea_generalize.md）。
-- 2026-12-16（续2）：**用户澄清 giga 为最佳 backbone**。G4 增强：加 v16/focal K20+GC堆叠臂（--focal，复用 p45.train_ft_focal，模型自适应 top4，base_top 重置），守护改 **giga 优先带 --focal**，其余模型 v15。G6 外部臂加 v16。**G3 守护阈值再放宽 free≥8GB&util<50&单轮**（推理内存安全），14:35 趁 util33%/free9.2GB 空闲窗**已启动 G3**（pid 3068808，6.4GB GPU，Rl 运行；大任务恢复争用致慢，archiveii 首种子需数分钟）。e50a25c 推送落地（443）。
+- 2026-12-16（续2）：**用户澄清 giga 为最佳 backbone**。G4 增强：加 v16/focal K20+GC堆叠臂（--focal，复用 p45.train_ft_focal，模型自适应 top4，base_top 重置），守护改 **giga 优先带 --focal**，其余模型 v15。G6 外部臂加 v16。e50a25c/1f9d02d 推送落地（443）。
+- 2026-12-16（续3）：**G3 OOM 修复**——根因＝run_dataset 每种子 load_frozen_encoder 重载整 650M 却不释放→显存累积（G3 7.6GB+大任务22GB 撑满）。修复＝base_top 重置 top4（FT 只改 top4，load_model 已覆盖）替代重载 + del head + empty_cache + PYTORCH_CUDA_ALLOC_CONF=expandable_segments；G4 同类修复。守护守卫 pgrep 自匹配陷阱修复（匹配 bin/python 前缀）；门控改 free≥6GB（修复后 G3 显存稳定~4GB 内存安全，util 窗短难捕捉故去 util 门控）。**14:56 修复版 G3 启动，越过 seed2702 无 OOM（grep=0），已完成 pdb_ts1/2/3/hard**：RNA-Sc 零样本 v16/baseline TS1 0.582/TS2 0.588/TS3 0.496/TS-hard 0.523，均大幅低于 RNAfold 0.72–0.85（诚实：RNA-Sc 跨域弱，giga 必要）。G3 续跑 testsetb/rfam_temp/ts0/archiveii。
 
 ## 6. #5 p20 读出深度种子敏感性——证据回答
 **结论：合理，且正是 Q6 layer-lock 的动机；跳动的是 argmax 坐标，不是读出性能。**

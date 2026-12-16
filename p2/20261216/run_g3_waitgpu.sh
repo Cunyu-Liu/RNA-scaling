@@ -4,7 +4,8 @@
 cd /home/cunyuliu/rna-sc-p2 || exit 9
 LOG=g3_waitgpu.log
 PY=/home/cunyuliu/rna-sc-p2/venv-core/bin/python
-if pgrep -f "p2_65_zeroshot_rnasc.py" >/dev/null 2>&1; then echo "$(date) G3 already running, exit" >> $LOG; exit 0; fi
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+if pgrep -f "bin/python p2_65_zeroshot_rnasc[.]py" >/dev/null 2>&1; then echo "$(date) G3 already running, exit" >> $LOG; exit 0; fi
 ok=0
 while true; do
   line=$(nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv,noheader,nounits | head -1)
@@ -12,9 +13,9 @@ while true; do
   total=$(echo "$line" | awk -F', ' '{print $2}')
   util=$(echo "$line" | awk -F', ' '{print $3}')
   free=$((total-used))
-  if [ "$free" -ge 8000 ] && [ "$util" -lt 50 ]; then ok=$((ok+1)); else ok=0; fi
+  if [ "$free" -ge 6000 ]; then ok=$((ok+1)); else ok=0; fi
   if [ "$ok" -ge 1 ]; then
-    echo "$(date) GPU free=${free}MiB util=${util}% -> launch G3 (inference ~4GB, mem-safe)" >> $LOG
+    echo "$(date) GPU free=${free}MiB util=${util}% -> launch G3 (fixed mem-stable ~4GB, no OOM)" >> $LOG
     OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 $PY p2_65_zeroshot_rnasc.py >> g3_run.log 2>&1
     rc=$?
     if [ $rc -eq 0 ]; then echo "$(date) G3 DONE rc=0" >> $LOG; break; fi
@@ -24,5 +25,5 @@ while true; do
       echo "$(date) G3 FAILED rc=$rc (non-OOM) -> stop" >> $LOG; break
     fi
   fi
-  sleep 45
+  sleep 10
 done

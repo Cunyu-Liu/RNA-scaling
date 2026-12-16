@@ -7,6 +7,7 @@ PY=/home/cunyuliu/llr_env/bin/python
 export PYTHONPATH=/root/rna-ft-eval/pypath:/home/cunyuliu/rna-ft-eval:/home/cunyuliu/rna-sc-p2
 export HF_HOME=/root/hf_home
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 G3SUM=/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_65_generalize/rnasc/rnasc_summary.json
 ok=0
 while true; do

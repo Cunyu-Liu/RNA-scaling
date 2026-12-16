@@ -90,8 +90,8 @@ def main():
     hidden, _ = v9.load_p28_hidden(cache, records, manifest["layers"]["avg4"], sha, model)
     if d is None:
         d = hidden["train"][0].shape[1]
-    names = args.datasets.split(",") if args.datasets else sorted(
-        [x.name for x in OUT_ROOT.iterdir() if x.is_dir() and (x / "records.json").exists()])
+    _order = ["pdb_ts1", "pdb_ts2", "pdb_ts3", "pdb_ts_hard", "testsetb", "rfam_temporal", "bprna_ts0", "archiveii"]
+    names = args.datasets.split(",") if args.datasets else [n for n in _order if (OUT_ROOT / n / "records.json").exists()]
     targets = {nm: load_target(nm) for nm in names}
     # 预算目标集冻结 avg4 hidden（FT 之前，新鲜冻结 enc）
     p43.TOP_LAYERS = avg4
@@ -112,9 +112,10 @@ def main():
             for p in enc.blocks[li].parameters():
                 p.requires_grad = True
 
+    base_top = {li: {kk: vv.detach().clone() for kk, vv in enc.blocks[li].state_dict().items()} for li in top4}
     for seed in seeds:
-        enc, _, _ = load_external(model, args.device)  # 新鲜冻结 enc
-        base_top = {li: {kk: vv.detach().clone() for kk, vv in enc.blocks[li].state_dict().items()} for li in top4}
+        reset_top(enc, base_top)  # 还原冻结 top4，不重载整编码器（避免显存累积 OOM）
+        torch.cuda.empty_cache()
         teacher, _ = v9.train_teacher(hidden["train"], records["train"], d, args.device, seed, f"teacher_{model}")
         pools10 = {s: make_pools_k(teacher, hidden[s], records[s], args.device, 10) for s in records}
         pools20 = {s: make_pools_k(teacher, hidden[s], records[s], args.device, 20) for s in records} if args.focal else None

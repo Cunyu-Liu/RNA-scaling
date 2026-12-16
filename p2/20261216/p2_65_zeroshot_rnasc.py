@@ -56,8 +56,15 @@ def load_target(name):
     return recs
 
 
-def run_dataset(name, enc, v7_net, v8_params, p58models, device, seeds):
+def reset_top(enc, base_top):
+    for li in TOP4:
+        enc.blocks[li].load_state_dict(base_top[li])
+
+
+def run_dataset(name, enc, base_top, v7_net, v8_params, p58models, device, seeds):
     recs = load_target(name)
+    reset_top(enc, base_top)  # 还原冻结 top4（avg4 含 L27∈top4，须先还原再编码冻结 hidden）
+    torch.cuda.empty_cache()
     p43.TOP_LAYERS = AVG4
     frozen_hidden = encode_hidden(enc, recs, AVG4, device)
     pools10 = make_pools_k(v7_net, frozen_hidden, recs, device, 10)
@@ -87,8 +94,10 @@ def run_dataset(name, enc, v7_net, v8_params, p58models, device, seeds):
                           "v16_precision": m16["precision"], "v16_recall": m16["recall"]}
         for a, mm in (("baseline_frozen", m_base), ("v15_ft_stack", m15), ("v16_focal_stack", m16)):
             per_seq[a][seed] = [float(x) for x in mm["per_sequence"]["f1"]]
-        # 还原冻结权重供下一 seed
-        enc, _ = p43.load_frozen_encoder(device)
+        # 还原冻结 top4 供下一 seed（不重载整编码器，避免显存累积 OOM）
+        del head, head20
+        reset_top(enc, base_top)
+        torch.cuda.empty_cache()
         p43.TOP_LAYERS = AVG4
         print(f"G3 {name} seed{seed} {json.dumps(per_seed[seed])}", flush=True)
     n = len(recs)
@@ -122,13 +131,16 @@ def main():
     p58models = json.loads(P58_SUM.read_text())["models"]
     v8_params = json.loads(V8_JSON.read_text())["selected_params"]
     enc, _ = p43.load_frozen_encoder(args.device)
+    base_top = {li: {kk: vv.detach().clone() for kk, vv in enc.blocks[li].state_dict().items()} for li in TOP4}
     v7_net = p25.JointMLP(1408).to(args.device)
     v7_net.load_state_dict(torch.load(p25.V7_DIR / "jointmlp_best.pt", map_location=args.device))
     v7_net.eval()
     if args.datasets:
         names = args.datasets.split(",")
     else:
-        names = sorted([d.name for d in OUT_ROOT.iterdir() if d.is_dir() and (d / "records.json").exists()])
+        # 小数据集优先，rfam_fam(10420) 默认排除（Rfam 用 rfam_temporal 代表；rfam_fam 需显式 --datasets）
+        order = ["pdb_ts1", "pdb_ts2", "pdb_ts3", "pdb_ts_hard", "testsetb", "rfam_temporal", "bprna_ts0", "archiveii"]
+        names = [n for n in order if (OUT_ROOT / n / "records.json").exists()]
     summary = {}
     for name in names:
         ds_out = out_root / f"{name}.json"
@@ -136,8 +148,7 @@ def main():
             print(f"G3 SKIP {name} (exists)", flush=True)
             summary[name] = json.loads(ds_out.read_text())["aggregate"]
             continue
-        enc, _ = p43.load_frozen_encoder(args.device)
-        res = run_dataset(name, enc, v7_net, v8_params, p58models, args.device, seeds)
+        res = run_dataset(name, enc, base_top, v7_net, v8_params, p58models, args.device, seeds)
         ds_out.write_text(json.dumps(res, indent=1))
         summary[name] = res["aggregate"]
         print(f"G3_DATASET_DONE {name} {json.dumps(res['aggregate'])} best={res['best_arm']}", flush=True)
