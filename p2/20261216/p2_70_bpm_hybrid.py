@@ -59,7 +59,8 @@ def decode(raw, prior, rec, w_lm, w_bpm, T, w_base):
     n = len(rec["ids"])
     dm = np.full((n, n), -1e9, dtype=np.float64)
     p = 1.0 / (1.0 + np.exp(-raw / T))
-    tot = w_lm * p + w_bpm * prior
+    bon = p26.bonus_matrix(rec["ids"])
+    tot = w_lm * p + w_bpm * prior + bon
     for i in range(n):
         for j in range(i + 4, n):
             if tot[i, j] > 0:
@@ -118,7 +119,7 @@ def main():
         head = p25.JointMLP(D).to(args.device); head.load_state_dict(ck["head20"]); head.eval()
         calib = json.loads((GIGA / f"calib_seed{seed}.json").read_text())
         T = calib["params20"]["temperature"]; w_base = calib["w20"]
-        rv = [p25.score_all(head, torch.tensor(h, device=args.device), r["ids"], 0.5) for h, r in zip(hidden_val["val"], val)]
+        rv = [p25.score_all(head, torch.tensor(h, device=args.device), r["ids"], 0.0) for h, r in zip(hidden_val["val"], val)]
         best = (1.0, 0.25); best_key = (-1, -1)
         for w_lm in W_LM_GRID:
             for w_bpm in W_BPM_GRID:
@@ -128,7 +129,7 @@ def main():
         w_lm, w_bpm = best
         for nm in names:
             recs = targets[nm]
-            raw = [p25.score_all(head, torch.tensor(h, device=args.device), r["ids"], 0.5) for h, r in zip(tgt[nm], recs)]
+            raw = [p25.score_all(head, torch.tensor(h, device=args.device), r["ids"], 0.0) for h, r in zip(tgt[nm], recs)]
             m_hyb = evaluate(raw, priors[nm], recs, w_lm, w_bpm, T, w_base)
             m_bpm = evaluate(raw, priors[nm], recs, 0.0, 1.0, T, w_base)
             m_lm = evaluate(raw, priors[nm], recs, 1.0, 0.0, T, w_base)
