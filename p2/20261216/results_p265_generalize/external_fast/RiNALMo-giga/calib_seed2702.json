@@ -1,0 +1,1 @@
+{"params10": {"temperature": 2.0, "length_thresholds": [-1.0, -1.0, -1.0], "distance_offsets": [0.0, 0.0, 0.0]}, "w10": 0.5, "params20": {"temperature": 2.0, "length_thresholds": [-1.0, -1.0, -1.0], "distance_offsets": [1.0, 0.0, 0.0]}, "w20": 0.25, "pb": {"temperature": 2.0, "length_thresholds": [2.0, 2.0, 2.0], "distance_offsets": [0.0, 0.0, 0.0]}, "val_sub": 25}
