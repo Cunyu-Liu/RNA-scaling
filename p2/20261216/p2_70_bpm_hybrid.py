@@ -55,24 +55,24 @@ def bpm_prior(ids, BPM):
     return out
 
 
-def decode(raw, prior, rec, w_lm, w_bpm, T, w_base):
+def decode(raw, prior, rec, w_bpm, T, w_base, params):
     n = len(rec["ids"])
     dm = np.full((n, n), -1e9, dtype=np.float64)
-    p = 1.0 / (1.0 + np.exp(-raw / T))
+    lb = p26.length_bin(n)
     bon = p26.bonus_matrix(rec["ids"])
-    tot = w_lm * p + w_bpm * prior + bon
+    lt = params["length_thresholds"]; do = params["distance_offsets"]
     for i in range(n):
         for j in range(i + 4, n):
-            if tot[i, j] > 0:
-                dm[i, j] = tot[i, j]
+            db = p26.distance_bin(j - i)
+            dm[i, j] = raw[i, j] / T + bon[i, j] - lt[lb] - do[db] + w_bpm * prior[i, j]
     sb = p58.gc_stack_bonus(rec["ids"], w_base)
     return p25.normalize_pairs(p58.stacking_nussinov(dm, sb))
 
 
-def evaluate(raws, priors, recs, w_lm, w_bpm, T, w_base):
+def evaluate(raws, priors, recs, w_bpm, T, w_base, params):
     f1s, prs, rcs = [], [], []
     for raw, prior, rec in zip(raws, priors, recs):
-        pred = decode(raw, prior, rec, w_lm, w_bpm, T, w_base)
+        pred = decode(raw, prior, rec, w_bpm, T, w_base, params)
         f1, pr, rc = p26.prf(pred, set(rec["pairs"]))
         f1s.append(f1); prs.append(pr); rcs.append(rc)
     return {"f1": float(np.mean(f1s)), "precision": float(np.mean(prs)), "recall": float(np.mean(rcs)),
@@ -120,33 +120,30 @@ def main():
         calib = json.loads((GIGA / f"calib_seed{seed}.json").read_text())
         T = calib["params20"]["temperature"]; w_base = calib["w20"]
         rv = [p25.score_all(head, torch.tensor(h, device=args.device), r["ids"], 0.0) for h, r in zip(hidden_val["val"], val)]
-        best = (1.0, 0.25); best_key = (-1, -1)
-        for w_lm in W_LM_GRID:
-            for w_bpm in W_BPM_GRID:
-                mv = evaluate(rv, val_prior, val, w_lm, w_bpm, T, w_base)
-                if (mv["f1"], mv["precision"]) > best_key:
-                    best_key = (mv["f1"], mv["precision"]); best = (w_lm, w_bpm)
-        w_lm, w_bpm = best
+        best_key = (-1, -1); w_bpm = 0.0
+        for g in W_BPM_GRID:
+            mv = evaluate(rv, val_prior, val, g, T, w_base, calib["params20"])
+            if (mv["f1"], mv["precision"]) > best_key:
+                best_key = (mv["f1"], mv["precision"]); w_bpm = g
         for nm in names:
             recs = targets[nm]
             raw = [p25.score_all(head, torch.tensor(h, device=args.device), r["ids"], 0.0) for h, r in zip(tgt[nm], recs)]
-            m_hyb = evaluate(raw, priors[nm], recs, w_lm, w_bpm, T, w_base)
-            m_bpm = evaluate(raw, priors[nm], recs, 0.0, 1.0, T, w_base)
-            m_lm = evaluate(raw, priors[nm], recs, 1.0, 0.0, T, w_base)
-            per_ds[nm]["per_seed"][seed] = {"hybrid": m_hyb["f1"], "bpm_only": m_bpm["f1"], "lm_only": m_lm["f1"], "w_lm": w_lm, "w_bpm": w_bpm}
-            for a, mm in (("hybrid", m_hyb), ("bpm_only", m_bpm), ("lm_only", m_lm)):
+            m_hyb = evaluate(raw, priors[nm], recs, w_bpm, T, w_base, calib["params20"])
+            m_lm = evaluate(raw, priors[nm], recs, 0.0, T, w_base, calib["params20"])
+            per_ds[nm]["per_seed"][seed] = {"hybrid": m_hyb["f1"], "lm_only": m_lm["f1"], "w_bpm": w_bpm}
+            for a, mm in (("hybrid", m_hyb), ("lm_only", m_lm)):
                 per_ds[nm]["per_seq"].setdefault(a, {})[seed] = [float(x) for x in mm["per_sequence"]["f1"]]
-            print(f"P2.70 {nm} seed{seed} " + json.dumps({k: round(per_ds[nm]['per_seed'][seed][k], 4) for k in ('hybrid', 'bpm_only', 'lm_only')}) + f" w=({w_lm},{w_bpm})", flush=True)
-    summary = {"seeds": seeds, "w_lm_grid": W_LM_GRID, "w_bpm_grid": W_BPM_GRID, "datasets": {}}
+            print(f"P2.70 {nm} seed{seed} " + json.dumps({"hybrid": round(m_hyb["f1"], 4), "lm_only": round(m_lm["f1"], 4)}) + f" w_bpm={w_bpm}", flush=True)
+    summary = {"seeds": seeds, "w_bpm_grid": W_BPM_GRID, "datasets": {}}
     for nm in names:
         ps = per_ds[nm]["per_seed"]
-        agg = {a: float(np.mean([ps[s][a] for s in seeds])) for a in ("hybrid", "bpm_only", "lm_only")}
+        agg = {a: float(np.mean([ps[s][a] for s in seeds])) for a in ("hybrid", "lm_only")}
         summary["datasets"][nm] = {"n_records": len(targets[nm]), "per_seed": ps, "aggregate": agg,
-                                   "weights_per_seed": {str(s): [ps[s]["w_lm"], ps[s]["w_bpm"]] for s in seeds}}
+                                   "w_bpm_per_seed": {str(s): ps[s]["w_bpm"] for s in seeds}}
         (OUT / f"{nm}.json").write_text(json.dumps(summary["datasets"][nm], indent=1))
     summary["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     (OUT / "summary.json").write_text(json.dumps(summary, indent=1))
-    print(f"P2.70_DONE {json.dumps({nm: {a: round(summary['datasets'][nm]['aggregate'][a], 4) for a in ('hybrid', 'bpm_only', 'lm_only')} for nm in names})}", flush=True)
+    print(f"P2.70_DONE {json.dumps({nm: {a: round(summary['datasets'][nm]['aggregate'][a], 4) for a in ('hybrid', 'lm_only')} for nm in names})}", flush=True)
 
 
 if __name__ == "__main__":
