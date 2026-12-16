@@ -1075,3 +1075,8 @@
 - **裁决 pass=false（5/6 闸过）**：crossfit 0.6380 vs insample 0.6174，**Δ+0.0206 CI[0.0120,0.0292] 下界>0 显著**，crossfit+堆叠 0.6465；precision/recall/种子胜闸过。唯一失败：insample 复现闸。
 - **根因（协议差异）**：P2.64 用每臂-种子重置编码器独立 FT（insample 0.6174），原 v14（P2.43）跨种子累积 FT（0.6413）。fresh-reset 降低两臂绝对值；cross-fit 显著增益是相对 P2.64 自身 insample 基线，非相对登记 v14。crossfit 绝对 0.6380/堆叠 0.6465 **均低于峰值 0.6641**（P2.58 focal γ2 K20+堆叠）。
 - **诚实结论**：cross-fit 去老师偏置给出显著相对增益（+0.0206 CI>0，rigor 价值），但 fresh-reset 协议混淆与 v14 绝对比较，且绝对未超峰值。**峰值保持 0.6641**。P2.64 登记为 pass=false 带协议 caveat（S31）；后续若统一 FT 协议（累积匹配 v14）可重测复现闸，但 cross-fit 绝对升分潜力有限（0.6465<0.6641）。
+
+## 3.128 p13（P2.37）收口完成：密集轨迹全横轴入 PPT13（2026-12-16）
+- **P2.37 完整完成**（58 ckpt 全 0–5.9B，summary 拉回 sha OK）：family 峰@2.6B f1 0.3527→终 0.2117（峰后侵蚀），random 终 0.5603（持续涨）→记忆兑现 vs 家族转移背离。status pattern_not_reproduced（诚实：重训峰 2.6B 非历史≤2B，峰位偏移但背离形态稳健；family_terminal≤peak−0.05 ✓、random_terminal≥1B+0.02 ✓）。
+- **收口完成**（closeout_p13.py）：fig5_q6_supply_p237 重生成面板C（58 ckpt 密集全 0–6.15B 横轴，解决 p13"曲线覆盖不了横轴"）→重嵌 PPT slide13（7.10×3.68 fit）；右栏(c)更新为密集轨迹结果（family 峰2.6B→终0.212/random 0.560/诚实峰位偏移），pdftotext 核验无溢出（yMax6.62<6.68）。PPT+PDF 同步。
+- **全部 PPT 交付完成**：p5/p6/p9/p10/p11/p12 信息量整改 + p12 跨模型 fig6 严格证据 + p13 密集轨迹全横轴。求解器峰值 0.6641，泛化证据三维完整显著入主线。
