@@ -75,7 +75,7 @@ def main():
             s = load(mdir / "summary.json")
             if not s:
                 continue
-            for arm in ["baseline_frozen", "v15_ft_stack"]:
+            for arm in ["baseline_frozen", "v15_ft_stack", "v16_focal_stack"]:
                 rows[f"{mdir.name}/{arm}"] = {ds: s["datasets"].get(ds, {}).get("aggregate", {}).get(arm) for ds in DATASETS}
     # inject in-domain test150 reference column
     for label, vals in rows.items():

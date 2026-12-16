@@ -16,10 +16,11 @@ while true; do
   free=$((total-used))
   if [ "$free" -ge 12000 ] && [ "$util" -lt 40 ]; then ok=$((ok+1)); else ok=0; fi
   if [ "$ok" -ge 2 ]; then
-    for M in RiNALMo-micro RiNALMo-mega RiNALMo-giga NucleicBERT; do
+    for M in RiNALMo-giga RiNALMo-mega RiNALMo-micro NucleicBERT; do
       if [ -f "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_65_generalize/external/$M/summary.json" ]; then echo "$(date) $M exists skip" >> $LOG; continue; fi
-      echo "$(date) GPU free=${free} util=${util} -> G4 $M" >> $LOG
-      $PY p2_65_zeroshot_external.py --model $M >> g4_run_$M.log 2>&1
+      FOCAL=""; [ "$M" = "RiNALMo-giga" ] && FOCAL="--focal"
+      echo "$(date) GPU free=${free} util=${util} -> G4 $M $FOCAL" >> $LOG
+      $PY p2_65_zeroshot_external.py --model $M $FOCAL >> g4_run_$M.log 2>&1
       rc=$?
       if [ $rc -ne 0 ] && grep -qiE "out of memory|CUDA error|cudaErrorMemoryAllocation" g4_run_$M.log; then
         echo "$(date) G4 $M OOM rc=$rc -> wait 600s" >> $LOG; sleep 600; ok=0

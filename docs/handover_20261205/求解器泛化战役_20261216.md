@@ -1,11 +1,11 @@
 # T-P2.65 求解器跨数据集泛化战役（实验卡 + 执行顺序）_20261216
 
 ## 0. 任务来源（用户五条）
-1. 多数据集泛化：ArchiveII / Rfam / ts0 / testsetB / PDB TS1/TS2/TS3/TS-hard 全测。
+1. 多数据集泛化：ArchiveII / Rfam / ts0 / testsetB / PDB TS1/TS2/TS3/TS-hard 全测。**用户澄清：最佳求解器应在 RiNALMo-giga 表征上迭代（giga test150 0.8049 最强），giga 是头部 backbone；RNA-Sc 作对照。**
 2. 找专用 RNA 二级结构预测 baseline 对照，看求解器能否超过专用模型。
-3. 继续提高求解器在所有数据集上的分数。
-4. 最终表格：不同模型 × 不同数据集，用我们求解器的最高分。
-5. PPT p20 读出深度为何受种子影响这么大、是否合理（**已用证据回答，见 §6**）。
+3. 继续提高求解器在所有数据集上的分数（giga 基础上迭代 v16/focal + G5）。
+4. 最终表格：不同模型 × 不同数据集，用我们求解器的最高分（giga 为 headline）。
+5. PPT p20 读出深度为何受种子影响这么大、是否合理（**已用证据回答并补入 PPT，见 §6**）。
 
 ## 1. 现状盘点（已核实，2026-12-16）
 - **GPU**：29874 GPU0 被 3 个 rna-ft-eval `finetune_regseq`（ERNIE-RNA / RiNALMo-650M-full / RNA-FM）占满（~25GB/32GB，100%）。**约束：不协调泳道，等卡空闲有显存再跑（wait_gpu 机会调度 + OOM 重试）**。
@@ -99,7 +99,8 @@
 
 ## 7. 进度日志
 - 2026-12-16：G1/G2 完成（CPU）；G3/G4 脚本就绪+编译过+wait_gpu 守护在岗（29874 GPU 被 rna-ft-eval 占，等 free≥12GB&util<40）。p20 已证据回答（§6）。G1/G2 代码+结果推 GitHub p2/20261216/。
-- 2026-12-16（续）：**GitHub 22 端口超时 → 改用 ssh.github.com:443 fallback 推送成功**（origin=c1657bf）。**PPT p20 已补答案文本框**（左下 L0.5/T5.55/W7.95/H1.75，11pt 雅黑深蓝；备份 _before_p20answer_*；PDF 重渲染 p20 yMax469.5<540 无溢出）。G3 守护阈值放宽为 free≥7GB&util<30（推理~4GB 内存安全），但 GPU 持续 100%（RiNALMo-650M-full 占 22GB 连续训练），空闲窗未现，G3 仍排队。**G6 表脚本就绪+测通**，已补 bpRNA-test150 同域参考列（RNA-Sc v16 0.6641 / RiNALMo-micro 0.7448 / mega 0.7959 / giga 0.8049 / NucleicBERT 0.5271，与 P2.42 Δ 逐字吻合）；零样本列待 G3/G4。G5 MEA 预注册冻结（prereg/P2_65_mea_generalize.md）。
+- 2026-12-16（续）：**GitHub 22 端口超时 → 改用 ssh.github.com:443 fallback 推送成功**。**PPT p20 已补答案文本框**（左下 L0.5/T5.55/W7.95/H1.75，11pt 雅黑深蓝；备份 _before_p20answer_*；PDF 重渲染 p20 yMax469.5<540 无溢出）。**G6 表脚本就绪+测通**，已补 bpRNA-test150 同域参考列（RNA-Sc v16 0.6641 / RiNALMo-micro 0.7448 / mega 0.7959 / giga 0.8049 / NucleicBERT 0.5271，与 P2.42 Δ 逐字吻合）；零样本列待 G3/G4。G5 MEA 预注册冻结（prereg/P2_65_mea_generalize.md）。
+- 2026-12-16（续2）：**用户澄清 giga 为最佳 backbone**。G4 增强：加 v16/focal K20+GC堆叠臂（--focal，复用 p45.train_ft_focal，模型自适应 top4，base_top 重置），守护改 **giga 优先带 --focal**，其余模型 v15。G6 外部臂加 v16。**G3 守护阈值再放宽 free≥8GB&util<50&单轮**（推理内存安全），14:35 趁 util33%/free9.2GB 空闲窗**已启动 G3**（pid 3068808，6.4GB GPU，Rl 运行；大任务恢复争用致慢，archiveii 首种子需数分钟）。e50a25c 推送落地（443）。
 
 ## 6. #5 p20 读出深度种子敏感性——证据回答
 **结论：合理，且正是 Q6 layer-lock 的动机；跳动的是 argmax 坐标，不是读出性能。**
