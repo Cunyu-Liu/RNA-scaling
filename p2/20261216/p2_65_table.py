@@ -63,20 +63,32 @@ def main():
     if rf:
         for arm in ["mfe", "mea", "centroid"]:
             rows[f"RNAfold-{arm.upper()}"] = {ds: rf["per_dataset_f1"].get(ds, {}).get(arm) for ds in DATASETS}
-    # RNA-Sc
+    # RNA-Sc (summary or per-dataset files fallback)
     rnasc_sum = load(ROOT / "rnasc" / "rnasc_summary.json")
-    if rnasc_sum:
+    rnasc_per = rnasc_sum["per_dataset"] if rnasc_sum else {}
+    if not rnasc_sum:
+        for ds in DATASETS:
+            dj = load(ROOT / "rnasc" / f"{ds}.json")
+            if dj:
+                rnasc_per[ds] = dj.get("aggregate", {})
+    if rnasc_per:
         for arm in ["baseline_frozen", "v15_ft_stack", "v16_focal_stack"]:
-            rows[f"RNA-Sc-650M/{arm}"] = {ds: rnasc_sum["per_dataset"].get(ds, {}).get(arm) for ds in DATASETS}
-    # External
+            rows[f"RNA-Sc-650M/{arm}"] = {ds: rnasc_per.get(ds, {}).get(arm) for ds in DATASETS}
+    # External (summary or per-dataset files fallback)
     ext_root = ROOT / "external"
     if ext_root.exists():
         for mdir in sorted(ext_root.iterdir()):
             s = load(mdir / "summary.json")
+            per = s["datasets"] if s else {}
             if not s:
+                for ds in DATASETS:
+                    dj = load(mdir / f"{ds}.json")
+                    if dj:
+                        per[ds] = dj
+            if not per:
                 continue
             for arm in ["baseline_frozen", "v15_ft_stack", "v16_focal_stack"]:
-                rows[f"{mdir.name}/{arm}"] = {ds: s["datasets"].get(ds, {}).get("aggregate", {}).get(arm) for ds in DATASETS}
+                rows[f"{mdir.name}/{arm}"] = {ds: per.get(ds, {}).get("aggregate", {}).get(arm) for ds in DATASETS}
     # inject in-domain test150 reference column
     for label, vals in rows.items():
         vals["bprna_test150"] = ref_val(label)
@@ -104,7 +116,35 @@ def main():
     for label, vals in rows.items():
         cells = [f"{vals[ds]:.4f}" if vals[ds] is not None else "—" for ds in DATASETS]
         lines.append(f"| {label} | " + " | ".join(cells) + " |")
-    lines += ["", "注：— = 该臂结果尚未产出（GPU 排队中），非 0 分。零样本=目标集不重训/不重校准。"]
+    # Section C: best solver vs RNAfold-MFE verdict (answers request #2)
+    solver_models = {m: v for m, v in models.items() if not m.startswith("RNAfold")}
+    rf_mfe = rows.get("RNAfold-MFE", {})
+    lines += ["", "## C. 最佳求解器 vs RNAfold-MFE（能否超专用热力学模型）", "",
+              "| 数据集 | 最佳求解器 | 求解器F1 | RNAfold-MFE | Δ | 裁决 |", "|---|---|---|---|---|---|"]
+    n_beat = n_lose = n_pending = 0
+    for ds in DATASETS:
+        if ds == "bprna_test150":
+            continue
+        best_m, best_v = None, None
+        for m, v in solver_models.items():
+            if v[ds] is not None and (best_v is None or v[ds] > best_v):
+                best_m, best_v = m, v[ds]
+        rf = rf_mfe.get(ds)
+        if best_v is None or rf is None:
+            rf_str = f"{rf:.4f}" if rf is not None else "—"
+            lines.append(f"| {DS_LABEL[ds]} | — | — | {rf_str} | — | 待产出 |")
+            n_pending += 1
+            continue
+        delta = best_v - rf
+        verdict = "超 ✓" if delta > 0 else "不及 ✗"
+        if delta > 0:
+            n_beat += 1
+        else:
+            n_lose += 1
+        lines.append(f"| {DS_LABEL[ds]} | {best_m} | {best_v:.4f} | {rf:.4f} | {delta:+.4f} | {verdict} |")
+    lines += ["", f"小结：超 RNAfold {n_beat} 集 / 不及 {n_lose} 集 / 待产出 {n_pending} 集。",
+              "诚实结论：求解器能否超专用热力学模型是数据集依赖的；同域(bpRNA)占优，独立跨域需强表征(giga)方才有望反超。",
+              "", "注：— = 该臂结果尚未产出（GPU 排队中），非 0 分。零样本=目标集不重训/不重校准。"]
     (OUT / "SOLVER_GENERALIZATION_TABLE_20261216.md").write_text("\n".join(lines))
     print("\n".join(lines[:14]))
     # heatmap (best-per-model)
