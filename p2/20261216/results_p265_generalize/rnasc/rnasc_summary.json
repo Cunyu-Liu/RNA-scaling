@@ -1,0 +1,51 @@
+{
+ "model": "RNA-Sc-650M_s17",
+ "arms": [
+  "baseline_frozen",
+  "v15_ft_stack",
+  "v16_focal_stack"
+ ],
+ "per_dataset": {
+  "pdb_ts1": {
+   "baseline_frozen": 0.542747830526761,
+   "v15_ft_stack": 0.5601369595525753,
+   "v16_focal_stack": 0.582075046668639
+  },
+  "pdb_ts2": {
+   "baseline_frozen": 0.5878795870414649,
+   "v15_ft_stack": 0.48456187921569766,
+   "v16_focal_stack": 0.51690648197137
+  },
+  "pdb_ts3": {
+   "baseline_frozen": 0.4458409542723835,
+   "v15_ft_stack": 0.48768060335997165,
+   "v16_focal_stack": 0.4955116880353519
+  },
+  "pdb_ts_hard": {
+   "baseline_frozen": 0.47642198655807727,
+   "v15_ft_stack": 0.522604053165528,
+   "v16_focal_stack": 0.5155521414651613
+  },
+  "testsetb": {
+   "baseline_frozen": 0.3260653371147295,
+   "v15_ft_stack": 0.37543277110281026,
+   "v16_focal_stack": 0.3941056444073019
+  },
+  "rfam_temporal": {
+   "baseline_frozen": 0.671210440821025,
+   "v15_ft_stack": 0.6888829193428014,
+   "v16_focal_stack": 0.6982759035668558
+  },
+  "bprna_ts0": {
+   "baseline_frozen": 0.37701078943386285,
+   "v15_ft_stack": 0.42191817053831615,
+   "v16_focal_stack": 0.4346872371016756
+  },
+  "archiveii": {
+   "baseline_frozen": 0.5090951282266927,
+   "v15_ft_stack": 0.6041540083465912,
+   "v16_focal_stack": 0.6111901791811931
+  }
+ },
+ "finished_utc": "2026-12-16T07:29:48Z"
+}

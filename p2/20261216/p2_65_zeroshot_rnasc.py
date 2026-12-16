@@ -139,7 +139,7 @@ def main():
         names = args.datasets.split(",")
     else:
         # 小数据集优先，rfam_fam(10420) 默认排除（Rfam 用 rfam_temporal 代表；rfam_fam 需显式 --datasets）
-        order = ["pdb_ts1", "pdb_ts2", "pdb_ts3", "pdb_ts_hard", "testsetb", "rfam_temporal", "bprna_ts0", "archiveii"]
+        order = ["bprna_test150", "pdb_ts1", "pdb_ts2", "pdb_ts3", "pdb_ts_hard", "testsetb", "rfam_temporal", "bprna_ts0", "archiveii"]
         names = [n for n in order if (OUT_ROOT / n / "records.json").exists()]
     summary = {}
     for name in names:

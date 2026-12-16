@@ -21,10 +21,10 @@ ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/tmp/p265_results")
 OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT
 DATASETS = ["bprna_test150", "bprna_ts0", "archiveii", "testsetb", "rfam_temporal", "rfam_fam",
             "pdb_ts1", "pdb_ts2", "pdb_ts3", "pdb_ts_hard"]
-DS_LABEL = {"bprna_test150": "bpRNA-test150†", "bprna_ts0": "bpRNA-ts0*", "archiveii": "ArchiveII", "testsetb": "testsetB",
+DS_LABEL = {"bprna_test150": "bpRNA-test150†", "bprna_ts0": "bpRNA-TS0‡", "archiveii": "ArchiveII", "testsetb": "testsetB",
             "rfam_temporal": "Rfam-temp", "rfam_fam": "Rfam-fam", "pdb_ts1": "PDB-TS1",
             "pdb_ts2": "PDB-TS2", "pdb_ts3": "PDB-TS3", "pdb_ts_hard": "PDB-TS-hard"}
-COHORT = {"bprna_test150": "in-domain-ref", "bprna_ts0": "in-domain-ext", "archiveii": "indep", "testsetb": "indep",
+COHORT = {"bprna_test150": "in-domain-ref", "bprna_ts0": "indep-alt-processing", "archiveii": "indep", "testsetb": "indep",
           "rfam_temporal": "indep", "rfam_fam": "indep", "pdb_ts1": "indep",
           "pdb_ts2": "indep", "pdb_ts3": "indep", "pdb_ts_hard": "indep"}
 REF = None
@@ -102,7 +102,7 @@ def main():
                 models[model][ds] = v
     # markdown
     lines = ["# T-P2.65 求解器跨数据集泛化表（pair-F1，3 种子均值）", "",
-             "cohort：bpRNA-test150† = 同域参考（bpRNA train900/val100 训练，非零样本）；bpRNA-ts0* = 同域扩大 held-out（与 test150 同语料）；其余为独立跨域零样本。",
+             "cohort：bpRNA-test150† = 同域参考（bpRNA train900/val100 训练，非零样本）；bpRNA-TS0‡ = bpRNA TS0 另一处理（与 test150 零序列重叠、序列更长，准独立）；其余为独立跨域零样本。",
              "RNAfold = ViennaRNA 热力学专用 baseline（无训练）；其余 = 冻结 LM 表征 + 我方求解器（bpRNA 训，零样本）。", "",
              "## A. 每模型跨变体最高分", "",
              "| 模型 | " + " | ".join(DS_LABEL[ds] for ds in DATASETS) + " |",
