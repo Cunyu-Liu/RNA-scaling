@@ -99,6 +99,7 @@
 
 ## 7. 进度日志
 - 2026-12-16：G1/G2 完成（CPU）；G3/G4 脚本就绪+编译过+wait_gpu 守护在岗（29874 GPU 被 rna-ft-eval 占，等 free≥12GB&util<40）。p20 已证据回答（§6）。G1/G2 代码+结果推 GitHub p2/20261216/。
+- 2026-12-16（续）：**GitHub 22 端口超时 → 改用 ssh.github.com:443 fallback 推送成功**（origin=c1657bf）。**PPT p20 已补答案文本框**（左下 L0.5/T5.55/W7.95/H1.75，11pt 雅黑深蓝；备份 _before_p20answer_*；PDF 重渲染 p20 yMax469.5<540 无溢出）。G3 守护阈值放宽为 free≥7GB&util<30（推理~4GB 内存安全），但 GPU 持续 100%（RiNALMo-650M-full 占 22GB 连续训练），空闲窗未现，G3 仍排队。**G6 表脚本就绪+测通**，已补 bpRNA-test150 同域参考列（RNA-Sc v16 0.6641 / RiNALMo-micro 0.7448 / mega 0.7959 / giga 0.8049 / NucleicBERT 0.5271，与 P2.42 Δ 逐字吻合）；零样本列待 G3/G4。G5 MEA 预注册冻结（prereg/P2_65_mea_generalize.md）。
 
 ## 6. #5 p20 读出深度种子敏感性——证据回答
 **结论：合理，且正是 Q6 layer-lock 的动机；跳动的是 argmax 坐标，不是读出性能。**

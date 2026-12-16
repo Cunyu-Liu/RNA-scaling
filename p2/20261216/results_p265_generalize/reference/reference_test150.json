@@ -1,0 +1,32 @@
+{
+ "dataset": "bprna_test150",
+ "note": "in-domain reference (bpRNA train900/val100/test150); NOT zero-shot",
+ "RNA-Sc-650M": {
+  "v15_ft_stack": 0.6587967157938267,
+  "v16_focal_stack": 0.6640884470122043
+ },
+ "RiNALMo-micro": {
+  "baseline_frozen": 0.7100382048236975,
+  "v10_frozen": 0.7321419426807484,
+  "v14_ft": 0.7435050635660109,
+  "v15_ft_stack": 0.7447538829416714
+ },
+ "RiNALMo-mega": {
+  "baseline_frozen": 0.7686659019587486,
+  "v10_frozen": 0.7826527098120369,
+  "v14_ft": 0.7937435789383027,
+  "v15_ft_stack": 0.7959009808961847
+ },
+ "RiNALMo-giga": {
+  "baseline_frozen": 0.7836655703630333,
+  "v10_frozen": 0.8041651001221807,
+  "v14_ft": 0.8042877798822965,
+  "v15_ft_stack": 0.8049194335245451
+ },
+ "NucleicBERT": {
+  "baseline_frozen": 0.45800227824544826,
+  "v10_frozen": 0.5762761392368024,
+  "v14_ft": 0.5104558546144603,
+  "v15_ft_stack": 0.5271416413414097
+ }
+}
