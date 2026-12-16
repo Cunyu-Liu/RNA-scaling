@@ -110,6 +110,7 @@
 - 2026-12-16（续9）：**G5 MEA 完成——混合/部分阳性**。ArchiveII MEA 0.7412 vs MFE 0.7016 Δ+0.040 CI>0 六闸pass（超 RNAfold +0.062）；其余集 MEA 有增有减，平均 Δ+0.003 主端点 fail 诚实登记。G6 表纳入 giga-MEA。
 - 2026-12-16（续10）：**用户新目标：继续换思路迭代求解器**，缩小/反超与 RNAfold 跨域差距（部分数据集未超不算达标）**。历史：bpRNA 域内热力学堆叠/MEA 饱和（选择 gap 瓶颈），跨域不同（G5 MEA ArchiveII +0.04）。p2_66 全矩阵诊断+迭代（pool recall K10/20/50 + full_MFE/full_MEA vs pooled_K20，去候选池限制）29375 运行。计划 p2_67 跨 backbone 集成（giga+RNA-Sc 互补）+ 种子集成。
 - 2026-12-16（续11）：**接入 BPfold SOTA 对照**。装 heqin-zhu/BPfold（Nature Commun 2025, base pair motif energy；pip BPfold 入 llr_env + releases v0.2 model_predict 6×pth 本地下→scp 29375）。冒烟 OK（CI 0.913/0.892 与官方一致）。**pdb_ts1：BPfold F1=0.7749**（> RNAfold 0.7244 > 我方 giga-MEA 0.5881）——BPfold 确为当前 SOTA。其余 7 集评测后台运行（~4s/seq 争用慢）。p2_66 修 bug（hids_=tgt[nm]）后运行中。计划：BPfold 全结果→G6 表纳入 SOTA 对照；迭代升级为 LM 读出 + BPfold motif energy 先验融合。
+- 2026-12-16（续12）：**BPfold PDB 评测**：pdb_ts1 0.7749 / pdb_ts2 0.8173 / pdb_ts3 0.7485 / pdb_ts_hard 0.7007（vs RNAfold 0.724/0.851/0.774/0.748——BPfold 仅 ts1 超 RNAfold，ts2/ts3/hard RNAfold 略高；BPfold 远高于我方 giga）。**p2_70 hybrid 启动（29874）**：LM 读出 + BPfold motif energy（BPM_energy 已验证 (2,L,L)）+ GC堆叠，权重 bpRNA val 校准，消融 LM-only/BPM-only/hybrid。p2_66（29375）编码尾声。BPfold 续跑 testsetb/rfam_temp/ts0/archiveii。后台轮询监视 p2_70/BPfold。
 
 ## 6. #5 p20 读出深度种子敏感性——证据回答
 **结论：合理，且正是 Q6 layer-lock 的动机；跳动的是 argmax 坐标，不是读出性能。**
