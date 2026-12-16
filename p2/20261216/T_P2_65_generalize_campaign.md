@@ -106,7 +106,8 @@
 - 2026-12-16（续5）：**G4-giga 改在 29375 启动**（29874 free1.3GB 满；29375 free10.8GB）。从 29874 拉全 74 p2_*.py 补 29375（修 p2_24 导入）。15:42 giga --focal 启动。G7 PPT 构建脚本就绪。
 - 2026-12-16（续6）：**G4 改快速冻结法**——FT 路径 ~6-10h 过慢（校准 CPU O(n³)×98 + giga 反向）；依据 P2.42 giga FT 增益极小（0.8042→0.8049）改冻结 pool-aware 头+GC堆叠（目标冻结 hidden 只编码一次共享，校准 val[:25] 子集）。p2_65_frozen_stack.py。
 - 2026-12-16（续7）：**G4fast 3 种子完整完成**。giga frozen_K20_stack 3 种子均值：ArchiveII 0.7016（超 RNAfold 0.6796 +0.022 SD0.065）、testsetB 0.5222（interim 反超不稳健）、Rfam-temp 0.7444、TS0 0.4629、PDB-TS1/2/3/hard 0.566/0.684/0.493/0.517。诚实：仅 ArchiveII 超 RNAfold；小 PDB 集 RNA-Sc v16 略胜 giga frozen，大集 giga 全面更强。G6 全表（10 模型）+裁决完成。
-- 2026-12-16（续8）：**G5 MEA 启动**（#3 有界提升）。复用 G4fast giga 冻结头（head20+teacher，params20/w20），MEA 期望精度读出（gamma*sigmoid(raw/T)+bonus+GC堆叠）vs MFE-DP，gamma val[:25] 校准，六闸（Δ≥0.01/CI下界>0/种子胜≥2/3）+阴性诚实登记。29375 运行（编码目标中，~1h）。**G7 PPT 第22页泛化页已嵌入**（最终 3 种子热力图+诚实裁决，p22 yMax371.8 无溢出），PPT/PDF 提交推送。**G4fast 3 种子诚实结论**：giga 仅 ArchiveII 超 RNAfold(+0.022)，testsetB interim 不稳健；G6 全表+裁决已交付推送。
+- 2026-12-16（续8）：**G5 MEA 启动**；**G7 PPT 第22页泛化页嵌入**（最终热力图+裁决，p22 yMax371.8 无溢出）PPT/PDF 推送。G6 全表+裁决推送。
+- 2026-12-16（续9）：**G5 MEA 完成——混合/部分阳性（主端点 fail，数据集级 ArchiveII 显著 pass）**。3 种子 MEA vs MFE(giga frozen K20)：ArchiveII **MEA 0.7412 vs MFE 0.7016 Δ+0.0395 CI[0.0363,0.0426]>0 种子胜2/3 六闸pass**；PDB-TS3 +0.051/TS1 +0.022（CI 跨零）/TS2 +0.002；testsetB -0.021/Rfam -0.038/TS0 -0.015 负。平均 Δ+0.003 < 预注册主端点 +0.01 → **整体 pass=false（诚实登记）**。**ArchiveII 全局最佳 = giga-MEA 0.7412，超 RNAfold 0.6796 +0.062**。G6 表纳入 giga-MEA 行（ArchiveII 超 1/8 +0.062）。**任务收口**：第1问多数据集(rna-sc+giga)、第2问 RNAfold 对照、第3问 giga K20+GC堆叠最佳+MEA ArchiveII 提升、第4问 G6 模型×数据集最高分表、第5问 p20 已全部交付推送。
 
 ## 6. #5 p20 读出深度种子敏感性——证据回答
 **结论：合理，且正是 Q6 layer-lock 的动机；跳动的是 argmax 坐标，不是读出性能。**

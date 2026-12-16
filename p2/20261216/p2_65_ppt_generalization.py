@@ -40,12 +40,12 @@ def main():
         s.shapes.add_picture(fig, Inches(0.4), Inches(1.1), width=Inches(8.6))
     # 裁决文本（右栏）
     verdict = ("pair-F1，3 种子均值；零样本=目标集不重训/不重校准。\n\n"
-               "最佳求解器（RiNALMo-giga 冻结+K20+GC堆叠）在 ArchiveII 3 种子均值 0.7016 > RNAfold 0.6796"
-               "（+0.022，种子 SD0.065 波动大需谨慎）。其余独立集仍不及 RNAfold"
-               "（Rfam-temp -0.082、PDB -0.10~-0.17、TS0 -0.054），但全面远优于 RNA-Sc-650M（大集 +0.03~+0.13）。\n\n"
-               "诚实结论：求解器能否超专用热力学模型是数据集依赖的——ArchiveII 均值超，其余接近/不及；"
-               "小 PDB 集（19-63 条）RNA-Sc v16 略胜 giga frozen（FT 在小集更有效），大集 giga 全面更强。"
-               "giga 强表征+K20+GC堆叠是跨域上限的正确路径，但不宣称通用 SOTA。\n\n"
+               "最佳求解器（giga-MEA）在 ArchiveII 3 种子均值 0.7412 > RNAfold 0.6796（+0.062，"
+               "MEA vs MFE Δ+0.040 CI>0 显著）。其余独立集仍不及 RNAfold（Rfam -0.082、PDB -0.09~-0.23、"
+               "TS0 -0.054、testsetB -0.021），但全面远优于 RNA-Sc-650M（大集 +0.03~+0.13）。\n\n"
+               "诚实结论：求解器能否超专用热力学模型是数据集依赖的——ArchiveII 显著超（giga+MEA），其余接近/不及；"
+               "MEA 读出数据集依赖（ArchiveII 显著升，其余 MFE-DP 更优，平均主端点未达 +0.01 → 诚实登记）；"
+               "小 PDB 集 RNA-Sc v16 略胜 giga frozen。giga 强表征+K20+GC堆叠是跨域上限路径，不宣称通用 SOTA。\n\n"
                "cohort：test150†同域参考；bpRNA-TS0‡与 test150 零序列重叠（另一处理、更长，准独立）；其余独立。")
     vb = s.shapes.add_textbox(Inches(9.2), Inches(1.1), Inches(3.9), Inches(5.9))
     tf = vb.text_frame; tf.word_wrap = True

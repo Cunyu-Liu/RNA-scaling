@@ -16,6 +16,7 @@ RNAfold = ViennaRNA 热力学专用 baseline（无训练）；其余 = 冻结 LM
 | RNAfold-MEA | — | 0.5296 | 0.6935 | 0.5548 | 0.8478 | 0.7317 | 0.7232 | 0.8469 | 0.7777 | 0.7641 |
 | RNAfold-CENTROID | — | 0.5363 | 0.6912 | 0.5577 | 0.8510 | 0.7362 | 0.7168 | 0.8454 | 0.7759 | 0.7463 |
 | RiNALMo-giga-frozen | — | 0.4629 | 0.7016 | 0.5222 | 0.7444 | — | 0.5662 | 0.6839 | 0.4930 | 0.5165 |
+| RiNALMo-giga-MEA | — | 0.4478 | 0.7412 | 0.5011 | 0.7062 | — | 0.5881 | 0.6862 | 0.5438 | 0.5017 |
 
 ## B. 分变体明细
 
@@ -38,19 +39,20 @@ RNAfold = ViennaRNA 热力学专用 baseline（无训练）；其余 = 冻结 LM
 | RiNALMo-giga-frozen/baseline_frozen | — | 0.3249 | 0.4711 | 0.3472 | 0.5096 | — | 0.3310 | 0.3641 | 0.3291 | 0.2932 |
 | RiNALMo-giga-frozen/frozen_K10_stack | — | 0.4522 | 0.6989 | 0.5041 | 0.7210 | — | 0.5389 | 0.6513 | 0.4709 | 0.4769 |
 | RiNALMo-giga-frozen/frozen_K20_stack | — | 0.4629 | 0.7016 | 0.5222 | 0.7444 | — | 0.5662 | 0.6839 | 0.4930 | 0.5165 |
+| RiNALMo-giga-MEA/mea | — | 0.4478 | 0.7412 | 0.5011 | 0.7062 | — | 0.5881 | 0.6862 | 0.5438 | 0.5017 |
 
 ## C. 最佳求解器 vs RNAfold-MFE（能否超专用热力学模型）
 
 | 数据集 | 最佳求解器 | 求解器F1 | RNAfold-MFE | Δ | 裁决 |
 |---|---|---|---|---|---|
 | bpRNA-TS0‡ | RiNALMo-giga-frozen | 0.4629 | 0.5172 | -0.0543 | 不及 ✗ |
-| ArchiveII | RiNALMo-giga-frozen | 0.7016 | 0.6796 | +0.0220 | 超 ✓ |
+| ArchiveII | RiNALMo-giga-MEA | 0.7412 | 0.6796 | +0.0616 | 超 ✓ |
 | testsetB | RiNALMo-giga-frozen | 0.5222 | 0.5430 | -0.0208 | 不及 ✗ |
 | Rfam-temp | RiNALMo-giga-frozen | 0.7444 | 0.8259 | -0.0815 | 不及 ✗ |
 | Rfam-fam | — | — | 0.7160 | — | 待产出 |
-| PDB-TS1 | RNA-Sc-650M | 0.5821 | 0.7244 | -0.1423 | 不及 ✗ |
-| PDB-TS2 | RiNALMo-giga-frozen | 0.6839 | 0.8505 | -0.1666 | 不及 ✗ |
-| PDB-TS3 | RNA-Sc-650M | 0.4955 | 0.7738 | -0.2783 | 不及 ✗ |
+| PDB-TS1 | RiNALMo-giga-MEA | 0.5881 | 0.7244 | -0.1363 | 不及 ✗ |
+| PDB-TS2 | RiNALMo-giga-MEA | 0.6862 | 0.8505 | -0.1643 | 不及 ✗ |
+| PDB-TS3 | RiNALMo-giga-MEA | 0.5438 | 0.7738 | -0.2300 | 不及 ✗ |
 | PDB-TS-hard | RNA-Sc-650M | 0.5226 | 0.7480 | -0.2254 | 不及 ✗ |
 
 小结：超 RNAfold 1 集 / 不及 7 集 / 待产出 1 集。

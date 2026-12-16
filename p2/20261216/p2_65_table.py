@@ -104,6 +104,18 @@ def main():
                 continue
             for arm in ["baseline_frozen", "frozen_K10_stack", "frozen_K20_stack"]:
                 rows[f"{mdir.name}-frozen/{arm}"] = {ds: per.get(ds, {}).get("aggregate", {}).get(arm) for ds in DATASETS}
+    # G5 MEA (giga frozen K20 head, MEA expected-accuracy decode)
+    mea_dir = ROOT / "mea" / "RiNALMo-giga"
+    if mea_dir.exists():
+        s = load(mea_dir / "summary.json")
+        per = s["datasets"] if s else {}
+        if not s:
+            for ds in DATASETS:
+                dj = load(mea_dir / f"{ds}.json")
+                if dj:
+                    per[ds] = dj
+        if per:
+            rows["RiNALMo-giga-MEA/mea"] = {ds: per.get(ds, {}).get("aggregate", {}).get("mea") for ds in DATASETS}
     # inject in-domain test150 reference column
     for label, vals in rows.items():
         vals["bprna_test150"] = ref_val(label)
