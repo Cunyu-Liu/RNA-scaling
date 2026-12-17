@@ -206,32 +206,59 @@ def select_v7_threshold(raw: list[np.ndarray], recs: list[dict]) -> tuple[float,
 def evaluate_probes(hidden: dict, records: dict, target_hidden: list[np.ndarray], target_records: list[dict], device: str, seeds: list[int], out_dir: Path) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     result = {arm: {"per_seed": {}, "per_sequence_f1": {}} for arm in PROBE_ARMS}
+    d = hidden["train"][0].shape[1]
     for seed in seeds:
-        lin, s0_info = train_s0(hidden, records, device, seed)
+        s0_meta_path = out_dir / f"S0_seed{seed}.json"
+        if s0_meta_path.exists():
+            lin = nn.Linear(d, 2).to(device)
+            lin.load_state_dict(torch.load(out_dir / f"S0_seed{seed}.pt", map_location=device))
+            s0_info = json.loads(s0_meta_path.read_text())
+            lin.eval()
+        else:
+            lin, s0_info = train_s0(hidden, records, device, seed)
+            torch.save(lin.state_dict(), out_dir / f"S0_seed{seed}.pt")
+            atomic_json(s0_meta_path, s0_info)
         s0_preds = p28.s0_preds(lin, target_hidden, target_records, device)
         s0_metrics = p28.evaluate_preds(s0_preds, target_records)
         result[PROBE_ARMS[0]]["per_seed"][str(seed)] = {"f1": s0_metrics["f1"], "precision": s0_metrics["precision"], "recall": s0_metrics["recall"], "training": s0_info}
         result[PROBE_ARMS[0]]["per_sequence_f1"][str(seed)] = [float(x) for x in s0_metrics["per_sequence"]["f1"]]
-        torch.save(lin.state_dict(), out_dir / f"S0_seed{seed}.pt")
 
-        s2, s2_info = train_s2(hidden, records, device, seed)
-        s2_val_raw = raw_bilinear(s2, hidden["val"], records["val"], device)
-        s2_thr, s2_sweep = p28.select_threshold(s2_val_raw, records["val"], "dp")
+        s2_meta_path = out_dir / f"S2_seed{seed}.json"
+        if s2_meta_path.exists():
+            s2 = p28.p20.Bilinear(d).to(device)
+            s2.load_state_dict(torch.load(out_dir / f"S2_seed{seed}.pt", map_location=device))
+            s2_meta = json.loads(s2_meta_path.read_text())
+            s2_info, s2_thr, s2_sweep = s2_meta["training"], s2_meta["threshold"], s2_meta["threshold_sweep"]
+            s2.eval()
+        else:
+            s2, s2_info = train_s2(hidden, records, device, seed)
+            s2_val_raw = raw_bilinear(s2, hidden["val"], records["val"], device)
+            s2_thr, s2_sweep = p28.select_threshold(s2_val_raw, records["val"], "dp")
+            torch.save(s2.state_dict(), out_dir / f"S2_seed{seed}.pt")
+            atomic_json(s2_meta_path, {"training": s2_info, "threshold": s2_thr, "threshold_sweep": s2_sweep})
         s2_raw = raw_bilinear(s2, target_hidden, target_records, device)
         s2_preds = [p28.decode_eff(mat, s2_thr, "dp") for mat in s2_raw]
         s2_metrics = p28.evaluate_preds(s2_preds, target_records)
         result[PROBE_ARMS[1]]["per_seed"][str(seed)] = {"f1": s2_metrics["f1"], "precision": s2_metrics["precision"], "recall": s2_metrics["recall"], "threshold": s2_thr, "threshold_sweep": s2_sweep, "training": s2_info}
         result[PROBE_ARMS[1]]["per_sequence_f1"][str(seed)] = [float(x) for x in s2_metrics["per_sequence"]["f1"]]
-        torch.save(s2.state_dict(), out_dir / f"S2_seed{seed}.pt")
 
-        v7, v7_info = train_v7(hidden, records, device, seed)
-        v7_val_raw = raw_v7(v7, hidden["val"], records["val"], device)
-        v7_thr, v7_sweep = select_v7_threshold(v7_val_raw, records["val"])
+        v7_meta_path = out_dir / f"naive_pair_MLP_seed{seed}.json"
+        if v7_meta_path.exists():
+            v7 = p25.JointMLP(d).to(device)
+            v7.load_state_dict(torch.load(out_dir / f"naive_pair_MLP_seed{seed}.pt", map_location=device))
+            v7_meta = json.loads(v7_meta_path.read_text())
+            v7_info, v7_thr, v7_sweep = v7_meta["training"], v7_meta["threshold"], v7_meta["threshold_sweep"]
+            v7.eval()
+        else:
+            v7, v7_info = train_v7(hidden, records, device, seed)
+            v7_val_raw = raw_v7(v7, hidden["val"], records["val"], device)
+            v7_thr, v7_sweep = select_v7_threshold(v7_val_raw, records["val"])
+            torch.save(v7.state_dict(), out_dir / f"naive_pair_MLP_seed{seed}.pt")
+            atomic_json(v7_meta_path, {"training": v7_info, "threshold": v7_thr, "threshold_sweep": v7_sweep})
         v7_raw = raw_v7(v7, target_hidden, target_records, device)
         v7_metrics = p28.evaluate_preds(decode_v7(v7_raw, target_records, v7_thr), target_records)
         result[PROBE_ARMS[2]]["per_seed"][str(seed)] = {"f1": v7_metrics["f1"], "precision": v7_metrics["precision"], "recall": v7_metrics["recall"], "threshold": v7_thr, "threshold_sweep": v7_sweep, "training": v7_info}
         result[PROBE_ARMS[2]]["per_sequence_f1"][str(seed)] = [float(x) for x in v7_metrics["per_sequence"]["f1"]]
-        torch.save(v7.state_dict(), out_dir / f"naive_pair_MLP_seed{seed}.pt")
         print("PROBES_DONE", seed, {a: result[a]["per_seed"][str(seed)]["f1"] for a in PROBE_ARMS}, flush=True)
     for arm in PROBE_ARMS:
         vals = [result[arm]["per_seed"][str(s)]["f1"] for s in seeds]
@@ -349,7 +376,7 @@ def run_giga(args) -> None:
             summary["datasets"][name] = json.loads((out_dir / f"{name}.json").read_text())["comparisons"]
             print("GIGA_DATASET_CACHE", name, flush=True)
             continue
-        probes = evaluate_probes(hidden, records, target_hidden[name], targets[name], args.device, args.seeds, out_dir / "heads" / name)
+        probes = evaluate_probes(hidden, records, target_hidden[name], targets[name], args.device, args.seeds, out_dir / "heads")
         atomic_json(out_dir / f"{name}.json", {"dataset": name, "n_records": len(targets[name]), "probes": probes, "solvers": solver[name], "comparisons": compare(probes, solver[name], args.seeds)})
         summary["datasets"][name] = json.loads((out_dir / f"{name}.json").read_text())["comparisons"]
         print("GIGA_DATASET_DONE", name, flush=True)
@@ -373,7 +400,7 @@ def run_rnasc(args) -> None:
             summary["datasets"][name] = json.loads((out_dir / f"{name}.json").read_text())["comparisons"]
             print("RNASC_DATASET_CACHE", name, flush=True)
             continue
-        probes = evaluate_probes(hidden, records, target_hidden[name], targets[name], args.device, args.seeds, out_dir / "heads" / name)
+        probes = evaluate_probes(hidden, records, target_hidden[name], targets[name], args.device, args.seeds, out_dir / "heads")
         solver_path = BASE / "results/P2_65_generalize/rnasc" / f"{name}.json"
         solver = {arm: load_json_arm(solver_path, arm) for arm in ["baseline_frozen", "v15_ft_stack", "v16_focal_stack"]}
         atomic_json(out_dir / f"{name}.json", {"dataset": name, "n_records": len(targets[name]), "probes": probes, "solvers": solver, "comparisons": compare(probes, solver, args.seeds), "solver_caveat": "v15/v16 include top-4 encoder fine-tuning; baseline uses matched frozen avg4"})
