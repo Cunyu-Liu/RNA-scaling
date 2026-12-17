@@ -1106,3 +1106,10 @@
 - pair AUC 0.9524；matched prior 0.922；净 AUC +0.0304。
 - NFS `results/P2_80_floor_table/` → 本地 `p2/20261217/results_p280_floor/`，3 文件 sha256 一致；summary `6d7673e9…a5485`。
 - COV s29/s43 训练种子重复已写预注册/脚本并在 29874 排队，待 T-P2.78 完成后运行。
+
+## 3.132 T-P2.81/T-P2.82 预注册冻结与 GPU 队列部署（2026-12-17）
+- **T-P2.81**：30M budget {2B,5.9B}×seed{17,29,43} 六 run；主端点改为 selection/locked 半集 5.9B−2B，best-full 仅敏感性；预注册 `prereg/T_P2_81_q6_trainseed_locked.md`。
+- **T-P2.82**：recovered split 1M/10M/30M/100M×3=12 run；20k/4k、all-layer、8ep、layer_seed=17+layer、test 一次；30→100M t(2) CI、100→300→650 plateau、+0.06 泄漏敏感性；预注册 `prereg/T_P2_82_recovered_lowscale.md`。
+- **去重**：30M 2B 三种子共享，合计 15 个唯一训练 run。NFS 剩余 443GB。
+- **队列**：`run_p2_81_82_after_p80.sh`，pid 3702396；待 T-P2.80 后且 free≥12GB/util<40 启动，先 1M smoke，再训练→T-P2.82 probe→T-P2.81 六臂 layer-lock+配对 summary。
+- **脚本**：`p2_82_probe.py`；复用 `q6_layer_lock.py` 与 `q6_layer_lock_pair.py`。截至登记时尚未开始训练。
