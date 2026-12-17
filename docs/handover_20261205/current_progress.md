@@ -1133,3 +1133,7 @@
 - T-P2.78 改为模型级 bpRNA 探针缓存，8 集只训练一次；首次训练/二次复用冒烟均通过，commit `c0dcd41`。
 - T-P2.83 新增 8 集 corrected giga gap 汇总脚本 `p2_83_gap_eight.py`，commit `4445bd5`。
 - 29375 只读确认 NFS `P2_79_locked_layer`、`P2_80_floor_table`、`P2_83_gap_decomposition` 三目录均可见。
+
+## 3.137 收口脚本 schema 冒烟与守护存活核验（2026-12-17）
+- `p2_78_analysis.py` 与 `p2_83_gap_eight.py` 已用合成 schema 端到端跑通：pass 裁决、bootstrap CI、差分图、8 集汇总均正常。
+- 29874 四个守护 pid 3698005/3699266/3702396/3705892 均存活；GPU 仍被其他课题占用，尚未进入正式实验。
