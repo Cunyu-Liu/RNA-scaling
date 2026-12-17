@@ -1128,3 +1128,8 @@
 - 发现历史 giga fast/MEA 表征层错配：训练/校准 `[29,30,31,32]`，目标编码 `[11,16,22,32]`；confirmatory 对照将用一致层重评，历史 P2.65 数字标 superseded。
 - 预注册 `prereg/T_P2_78_probe_solver.md`；普通 probe S0/S2/naive pair-MLP，3 种子；giga 主 solver K20+GC+MEA，RNA-Sc v16 第二锚点，4 模型 test150 主对比 v10_frozen。
 - CPU 冒烟通过；守护 pid 3698005，free≥14GB/util<40 后依次跑 giga→RNA-Sc→crossmodel；脚本 `p2_78_probe_solver.py`。
+
+## 3.136 T-P2.78 探针缓存优化 + 29375 结果可见性核验（2026-12-17）
+- T-P2.78 改为模型级 bpRNA 探针缓存，8 集只训练一次；首次训练/二次复用冒烟均通过，commit `c0dcd41`。
+- T-P2.83 新增 8 集 corrected giga gap 汇总脚本 `p2_83_gap_eight.py`，commit `4445bd5`。
+- 29375 只读确认 NFS `P2_79_locked_layer`、`P2_80_floor_table`、`P2_83_gap_decomposition` 三目录均可见。
