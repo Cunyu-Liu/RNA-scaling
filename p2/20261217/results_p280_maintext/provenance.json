@@ -1,0 +1,11 @@
+{
+ "backup": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/\u8bba\u6587/NMI_MainText_20261211_before_v16_20261217_233327.md",
+ "assertions": 12,
+ "all_pass": true,
+ "source_sha256": {
+  "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/backup_mirror/code_git_p228_sync/p2/20261211/results_p258_focal_stack/summary.json": "f9e021ab40c7843f039b59ccef7c6100da986d6a16acfe11cbc0c07c961fe13c",
+  "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/backup_mirror/code_git_p228_sync/p2/20261211/results_p242_generalize/layerA_analysis.json": "2522506819305da7eea8a995f521ea6063fcb25e69bbc5b1e2267a8e7a44d21e",
+  "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/backup_mirror/code_git_p228_sync/p2/20261217/results_p280_floor/summary.json": "6d7673e941b0dae1a434b492824401ff4188f12875243096a5bac5ec223a5485",
+  "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/backup_mirror/code_git_p228_sync/p2/20261217/results_p283_gap/summary.json": "291b58595c994cebfccfbf21e130a8a9e4f36141dbe5ea87cab8c322ce8872c3"
+ }
+}

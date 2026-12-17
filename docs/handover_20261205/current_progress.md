@@ -1118,3 +1118,8 @@
 - 第 24 页：Q5 per-token raw/de-floor/AUC 三口径表，明确随机旋转不分离、naive-probe ceiling 非硬上限。
 - 第 25 页：solver gap 归因图与 94.7% scoring/basic decode 决策。
 - 备份 `_before_q5gap_20261217_233146.pptx`；PDF 重渲染 25 页，p24/p25 文本 bbox 无越界；脚本 `p2/20261217/p2_80_83_update_ppt.py`。
+
+## 3.134 NMI 主文更新至 v15/v16 + 跨模型 + 地板口径（2026-12-17）
+- `论文/NMI_MainText_20261211.md` 与 repo mirror 已同步更新：S2 0.5349→v16 0.6641（+0.129）、v15 0.6588、跨模型 4/4 配对 CI、per-token raw/de-floor/AUC 三口径、naive-probe ceiling 措辞。
+- 12 项源 JSON 数字断言全过；备份 `NMI_MainText_20261211_before_v16_20261217_233327.md`；断言/ provenance 在 `p2/20261217/results_p280_maintext/`。
+- 跨集 giga 0.3713→0.5895 暂未回填，待 T-P2.78 修正历史 `[29,30,31,32]` 训练 / `[11,16,22,32]` 目标层错配后重评。
