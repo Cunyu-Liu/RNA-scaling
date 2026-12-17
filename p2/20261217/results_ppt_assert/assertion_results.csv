@@ -1,0 +1,22 @@
+check,pass,observed
+slide_count,True,25
+slide23:Q4 locked-layer,True,Q4 locked-layer
+slide23:0.0114,True,0.0114
+slide23:0.0625,True,0.0625
+slide23:−0.1398,True,−0.1398
+slide23:seed/split,True,seed/split
+slide24:Q5 口径审计,True,Q5 口径审计
+slide24:0.5562,True,0.5562
+slide24:0.5417,True,0.5417
+slide24:0.0316,True,0.0316
+slide24:0.9524,True,0.9524
+slide24:+0.0304,True,+0.0304
+slide25:94.7%,True,94.7%
+slide25:0.9904,True,0.9904
+slide25:0.9611,True,0.9611
+slide25:0.0293,True,0.0293
+slide25:0.3089,True,0.3089
+slide25:0.6641,True,0.6641
+slide23:font,True,['微软雅黑']
+slide24:font,True,['微软雅黑']
+slide25:font,True,['微软雅黑']
