@@ -1,0 +1,20 @@
+{
+  "note": "v4 pair-level probe: candidate-pair scoring, AUC + top-L P@L + position recovery",
+  "models": {
+    "30M": {
+      "auc": 0.9319,
+      "topL_precision": 0.0319,
+      "position_recovery_macroF1": 0.2643
+    },
+    "100M": {
+      "auc": 0.9397,
+      "topL_precision": 0.0563,
+      "position_recovery_macroF1": 0.2642
+    },
+    "650M": {
+      "auc": 0.9524,
+      "topL_precision": 0.0641,
+      "position_recovery_macroF1": 0.2642
+    }
+  }
+}

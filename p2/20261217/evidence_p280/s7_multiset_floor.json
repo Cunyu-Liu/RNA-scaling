@@ -1,0 +1,55 @@
+{
+  "note": "v2: label-shuffle bug fixed; floors on exact eval subsets",
+  "bug_fixed": "v1 shuffled seqs/pairs with different seeds",
+  "floors": {
+    "bpRNA-TS0": {
+      "n_tokens": 164418,
+      "paired_rate": 0.3874,
+      "gc_floor_macro_f1": 0.5761
+    },
+    "bpRNA-val": {
+      "n_tokens": 21470,
+      "paired_rate": 0.4255,
+      "gc_floor_macro_f1": 0.6079
+    },
+    "ArchiveII": {
+      "n_tokens": 243297,
+      "paired_rate": 0.4686,
+      "gc_floor_macro_f1": 0.599
+    }
+  },
+  "models": {
+    "1M": {
+      "layer": 13,
+      "per_set": {
+        "bpRNA-TS0": 0.5923,
+        "bpRNA-val": 0.61,
+        "ArchiveII": 0.6246
+      }
+    },
+    "10M": {
+      "layer": 6,
+      "per_set": {
+        "bpRNA-TS0": 0.605,
+        "bpRNA-val": 0.6166,
+        "ArchiveII": 0.6405
+      }
+    },
+    "30M": {
+      "layer": 3,
+      "per_set": {
+        "bpRNA-TS0": 0.6161,
+        "bpRNA-val": 0.6372,
+        "ArchiveII": 0.6543
+      }
+    },
+    "100M": {
+      "layer": 22,
+      "per_set": {
+        "bpRNA-TS0": 0.608,
+        "bpRNA-val": 0.6266,
+        "ArchiveII": 0.6529
+      }
+    }
+  }
+}

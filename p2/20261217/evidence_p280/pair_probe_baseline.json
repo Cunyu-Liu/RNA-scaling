@@ -1,0 +1,8 @@
+{
+  "note": "distance/composition baselines for pair probe",
+  "modes": {
+    "dist_only": 0.7756,
+    "dist_gc": 0.8288,
+    "dist_ident": 0.922
+  }
+}

@@ -1,0 +1,13 @@
+metric,value
+raw_per_token_f1,0.5562
+randinit_f1,0.5356
+random_rotation_f1,0.5478
+empirical_floor,0.5417
+defloor_f1,0.031638664630155064
+paired_rate,0.3874
+majority_class_floor,0.5584546633991639
+defloor_majority_sensitivity,-0.005106301012079685
+pair_auc,0.9524
+matched_prior_auc,0.922
+net_auc,0.030399999999999983
+gc_floor_macro_f1,0.5761

@@ -1091,3 +1091,18 @@
 - **产物与核验**：NFS `results/P2_79_locked_layer/` → 本地 `p2/20261217/results_p279_locked_layer/`，4 文件 sha256 逐一一致；summary `c69d0e53…a2e38`。图 `figs_v6/fig_q4_locked_layer.png/pdf`，PDF 文本 bbox 无越界。
 - **代码**：`p2/20261217/p2_79_locked_layer.py`、`p2_79_locked_layer_figure.py`；结果、预注册、图与交接文档一并提交 GitHub。
 - PPT 第 23 页已补 locked-layer 证据（备份 `_before_q4locked_20261217_231825.pptx`），PDF 重渲染 23 页且文本 bbox 无越界；脚本 `p2/20261217/p2_79_update_ppt.py`。
+
+## 3.130 T-P2.83 阶段一 test150 gap 分解完成（2026-12-17）
+- **输入与复现门**：P2.58/P2.45 predictions、P2.25 candidate recall 哈希通过；450/450 序列-种子对齐；v16 复现 0.6640884470（<1e-9）。
+- **三源归因**：eligible oracle 0.990428 → K20 candidate oracle 0.961125（recall loss 0.029303）→ no-stack FT20F 0.652230（scoring/basic decode loss 0.308895）→ stacked v16 0.664088（global decode loss −0.011858，即堆叠增益 +0.0119）。
+- **占比**：recall 8.98%、scoring/basic decode 94.65%、global decode −3.63%；perfect-F1 gap 0.335912。
+- **决策**：主优先级=读出判别/listwise/pairwise/迭代重打分；候选扩增次要；global stacking 是小而正的解码增益。
+- **产物**：NFS `results/P2_83_gap_decomposition/` → 本地 `p2/20261217/results_p283_gap/`，3 文件 sha256 一致；summary `291b5859…2c3`。图 `figs_v6/fig_solver_gap_decomposition.png/pdf`，bbox 无越界。
+- **待续**：8 集扩展复用 T-P2.78 corrected giga target cache/solver cache；阶段二候选按本诊断优先级独立预注册。
+
+## 3.131 T-P2.80 地板口径子任务完成（2026-12-17）
+- raw per-token F1 0.5562；randinit 0.5356；rotation 0.5478；经验地板 0.5417；去地板 F1 0.031639。
+- paired rate 0.3874；理论多数类地板 0.558455；去地板敏感性 −0.005106 → per-token 协议高地板、随机旋转不分离。
+- pair AUC 0.9524；matched prior 0.922；净 AUC +0.0304。
+- NFS `results/P2_80_floor_table/` → 本地 `p2/20261217/results_p280_floor/`，3 文件 sha256 一致；summary `6d7673e9…a5485`。
+- COV s29/s43 训练种子重复已写预注册/脚本并在 29874 排队，待 T-P2.78 完成后运行。

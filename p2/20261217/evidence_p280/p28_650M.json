@@ -1,0 +1,51 @@
+{
+  "tag": "650M",
+  "layer": 15,
+  "randinit": null,
+  "n_train_tokens": 1006208,
+  "n_eval_tokens": 164418,
+  "paired_rate_train": 0.3894,
+  "paired_rate_eval": 0.3874,
+  "positions": {
+    "resid_post": {
+      "f1": 0.5562,
+      "precision": 0.5509,
+      "recall": 0.5615,
+      "acc": 0.6528,
+      "epochs": 36,
+      "final_train_loss": 0.62433
+    },
+    "attn_query": {
+      "f1": 0.5835,
+      "precision": 0.4864,
+      "recall": 0.7291,
+      "acc": 0.5968,
+      "epochs": 40,
+      "final_train_loss": 0.64524
+    },
+    "attn_key": {
+      "f1": 0.5461,
+      "precision": 0.5239,
+      "recall": 0.5703,
+      "acc": 0.6328,
+      "epochs": 22,
+      "final_train_loss": 0.64538
+    },
+    "ffn_up": {
+      "f1": 0.4687,
+      "precision": 0.5734,
+      "recall": 0.3963,
+      "acc": 0.6519,
+      "epochs": 6,
+      "final_train_loss": 0.67707
+    },
+    "resid_rot17": {
+      "f1": 0.5478,
+      "precision": 0.5602,
+      "recall": 0.5359,
+      "acc": 0.6572,
+      "epochs": 21,
+      "final_train_loss": 0.6253
+    }
+  }
+}

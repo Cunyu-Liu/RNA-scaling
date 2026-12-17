@@ -1,0 +1,23 @@
+{
+ "task": "T-P2.80 floor-corrected readout table",
+ "raw_per_token_f1": 0.5562,
+ "randinit_f1": 0.5356,
+ "random_rotation_f1": 0.5478,
+ "empirical_floor": 0.5417,
+ "defloor_f1": 0.031638664630155064,
+ "paired_rate": 0.3874,
+ "majority_class_floor": 0.5584546633991639,
+ "defloor_majority_sensitivity": -0.005106301012079685,
+ "pair_auc": 0.9524,
+ "matched_prior_auc": 0.922,
+ "net_auc": 0.030399999999999983,
+ "gc_floor_macro_f1": 0.5761,
+ "interpretation": "The per-token metric has limited discriminability; random rotation does not separate from trained readout. Use pair AUC with matched-prior subtraction and the solver benchmark for structural-readout claims.",
+ "input_sha256": {
+  "p28_650M.json": "a7e6b904eec5fb4b5d39a4e294516fd41a4babc3d009168c91c054b465a83700",
+  "p28_650M_randinit17.json": "ef08293d829a2c7aa2c6d21136508438391d75e556d911c8ebb473a3f8d19ccd",
+  "pair_probe_v4.json": "6e0a18a6b2c2e7367d718ccb59f2cc8780bbe823dc8f8bab68b230f76d58ca9d",
+  "pair_probe_baseline.json": "7b69562a41a703ad8cba2ec756615344396ad71ae12b603a6a1b2bd122390458",
+  "s7_multiset_floor.json": "8b1756ec275bc4984caa3d0259079050f2661b2a9d59ddda18951a8065a1f963"
+ }
+}
