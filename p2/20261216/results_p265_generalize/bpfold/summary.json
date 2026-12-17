@@ -1,11 +1,41 @@
 {
  "model": "BPfold (Nature Commun 2025, SOTA); canonical nested pairs protocol",
  "per_dataset_f1": {
-  "pdb_ts1": {
-   "f1": 0.7749,
-   "n": 63,
-   "sec": 251.2
+  "pdb_ts2": {
+   "f1": 0.8173,
+   "n": 39,
+   "sec": 128.1
+  },
+  "pdb_ts3": {
+   "f1": 0.7485,
+   "n": 19,
+   "sec": 102.2
+  },
+  "pdb_ts_hard": {
+   "f1": 0.7007,
+   "n": 28,
+   "sec": 118.6
+  },
+  "testsetb": {
+   "f1": 0.7939,
+   "n": 428,
+   "sec": 1520.9
+  },
+  "rfam_temporal": {
+   "f1": 0.8693,
+   "n": 436,
+   "sec": 1169.7
+  },
+  "bprna_ts0": {
+   "f1": 0.7336,
+   "n": 1171,
+   "sec": 3812.6
+  },
+  "archiveii": {
+   "f1": 0.8953,
+   "n": 2466,
+   "sec": 6986.7
   }
  },
- "finished_utc": "2026-12-16T14:38:49Z"
+ "finished_utc": "2026-12-16T18:32:36Z"
 }
