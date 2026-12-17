@@ -1,0 +1,10 @@
+metric,value
+eligible_oracle_f1,0.990428060799144
+candidate_oracle_f1,0.9611253774083596
+no_stack_f1,0.6522301092778005
+stacked_f1,0.6640884470122044
+candidate_recall_loss,0.02930268339078446
+scoring_basic_decode_loss,0.30889526813055895
+global_decode_loss,-0.011858337734403755
+eligible_oracle_gap,0.32633961378693965
+perfect_f1_gap,0.33591155298779574
