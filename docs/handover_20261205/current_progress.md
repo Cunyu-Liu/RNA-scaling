@@ -1090,3 +1090,4 @@
 - **不可执行臂**：sample split-half 缺逐样本预测，状态 `NOT_EXECUTABLE_FROM_EXISTING_AGGREGATES`；未伪造结果。
 - **产物与核验**：NFS `results/P2_79_locked_layer/` → 本地 `p2/20261217/results_p279_locked_layer/`，4 文件 sha256 逐一一致；summary `c69d0e53…a2e38`。图 `figs_v6/fig_q4_locked_layer.png/pdf`，PDF 文本 bbox 无越界。
 - **代码**：`p2/20261217/p2_79_locked_layer.py`、`p2_79_locked_layer_figure.py`；结果、预注册、图与交接文档一并提交 GitHub。
+- PPT 第 23 页已补 locked-layer 证据（备份 `_before_q4locked_20261217_231825.pptx`），PDF 重渲染 23 页且文本 bbox 无越界；脚本 `p2/20261217/p2_79_update_ppt.py`。
