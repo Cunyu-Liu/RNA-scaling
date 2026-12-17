@@ -1123,3 +1123,8 @@
 - `论文/NMI_MainText_20261211.md` 与 repo mirror 已同步更新：S2 0.5349→v16 0.6641（+0.129）、v15 0.6588、跨模型 4/4 配对 CI、per-token raw/de-floor/AUC 三口径、naive-probe ceiling 措辞。
 - 12 项源 JSON 数字断言全过；备份 `NMI_MainText_20261211_before_v16_20261217_233327.md`；断言/ provenance 在 `p2/20261217/results_p280_maintext/`。
 - 跨集 giga 0.3713→0.5895 暂未回填，待 T-P2.78 修正历史 `[29,30,31,32]` 训练 / `[11,16,22,32]` 目标层错配后重评。
+
+## 3.135 T-P2.78 协议审计与 GPU 队列部署（2026-12-17）
+- 发现历史 giga fast/MEA 表征层错配：训练/校准 `[29,30,31,32]`，目标编码 `[11,16,22,32]`；confirmatory 对照将用一致层重评，历史 P2.65 数字标 superseded。
+- 预注册 `prereg/T_P2_78_probe_solver.md`；普通 probe S0/S2/naive pair-MLP，3 种子；giga 主 solver K20+GC+MEA，RNA-Sc v16 第二锚点，4 模型 test150 主对比 v10_frozen。
+- CPU 冒烟通过；守护 pid 3698005，free≥14GB/util<40 后依次跑 giga→RNA-Sc→crossmodel；脚本 `p2_78_probe_solver.py`。
