@@ -1,0 +1,39 @@
+{
+  "task": "T-P2.79",
+  "status": "validated",
+  "created_unix": 1797519945.8836212,
+  "script_sha256": "ec2f0a7d9dbb05d197e3e15a9af6e7922219acf80a19e307d2a8d43ce5f82406",
+  "inputs": {
+    "depth": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_33_depth_profiles/depth_profiles.json",
+      "sha256": "70e3785391bdfa3e49e0c63615f66f615c22ce06c4dfdbd56911e9cae459fa54"
+    },
+    "depth_provenance": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_33_depth_profiles/provenance.json",
+      "sha256": "b2013c2f8966101c196b52e14ca2f0e6941ec26a76b813f7cca8434786f0e220"
+    },
+    "probe": {
+      "path": "probe_results.jsonl",
+      "sha256": "a9bc5f93232ed51d094e66634e2609794e1221af6667d20beafc5a778e0e0315"
+    },
+    "p1": {
+      "path": "p1_derna_discriminator.json",
+      "sha256": "d3d42da799f9c6db772c7ab205d1f2315a1f9cebead45eaad8af07a33fd5daea"
+    },
+    "verdict": {
+      "path": "s1_final_verdict.json",
+      "sha256": "757b78ab77f2609ac294826b287d3bb6885fcb2a82e64de6d4a622800e460018"
+    }
+  },
+  "prereg": {
+    "path": "T_P2_79_locked_layer.md",
+    "sha256": "70a126fee379105574264e5dc45e2d3851bb0feb5db99a7da72dfb7f9fea7fcb"
+  },
+  "assertions": {
+    "source_hashes": true,
+    "p233_p218_consistency": true,
+    "scale_anchors": true,
+    "p1_anchors": true,
+    "trajectory_anchors": true
+  }
+}

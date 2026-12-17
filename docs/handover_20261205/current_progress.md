@@ -1080,3 +1080,13 @@
 - **P2.37 完整完成**（58 ckpt 全 0–5.9B，summary 拉回 sha OK）：family 峰@2.6B f1 0.3527→终 0.2117（峰后侵蚀），random 终 0.5603（持续涨）→记忆兑现 vs 家族转移背离。status pattern_not_reproduced（诚实：重训峰 2.6B 非历史≤2B，峰位偏移但背离形态稳健；family_terminal≤peak−0.05 ✓、random_terminal≥1B+0.02 ✓）。
 - **收口完成**（closeout_p13.py）：fig5_q6_supply_p237 重生成面板C（58 ckpt 密集全 0–6.15B 横轴，解决 p13"曲线覆盖不了横轴"）→重嵌 PPT slide13（7.10×3.68 fit）；右栏(c)更新为密集轨迹结果（family 峰2.6B→终0.212/random 0.560/诚实峰位偏移），pdftotext 核验无溢出（yMax6.62<6.68）。PPT+PDF 同步。
 - **全部 PPT 交付完成**：p5/p6/p9/p10/p11/p12 信息量整改 + p12 跨模型 fig6 严格证据 + p13 密集轨迹全横轴。求解器峰值 0.6641，泛化证据三维完整显著入主线。
+
+## 3.129 T-P2.79 locked-layer 重分析完成（2026-12-17）
+- **预注册与输入门**：`p2/20261217/prereg/T_P2_79_locked_layer.md` 冻结；P2.33/provenance、原始逐层 ledger、P1、scale verdict 的 sha256 与全部锚点断言通过，6/6 P2.18 一致性 match。无新训练/新推理。
+- **跨种子锁层**：300M LOSO 运输损失 0.0173/0.0117/0.0094（均值 0.0097）；650M 0.0114/0.0243/0.0180（均值 0.0105）。650M 全种子均值 profile 锁 L24，mean F1 0.3537 vs own-best 0.3642。
+- **650M 回浅判定**：recovered 固定 L24−L7 逐种子 +0.0025/+0.0468/−0.0180（2/3 深向）；原 split s17 L8−L27=+0.0189。结论为 seed/split-sensitive，主文是否降级由用户结果后拍板。
+- **P1 判定**：650M full best L8 0.3632，de-rRNA best L27 0.4585；de-rRNA L8=0.3960，固定 L27−L8=+0.0625，full→de-rRNA 运输损失 +0.0625。P1 深移保留。
+- **10M 判定**：0.5B peak own-best 0.2549→1.9B 0.1731（−0.0818）；锁 L11 后 −0.1398（L1 −0.0586，L16 −0.1063）。磨蚀保留，时间轴仅 s17。
+- **不可执行臂**：sample split-half 缺逐样本预测，状态 `NOT_EXECUTABLE_FROM_EXISTING_AGGREGATES`；未伪造结果。
+- **产物与核验**：NFS `results/P2_79_locked_layer/` → 本地 `p2/20261217/results_p279_locked_layer/`，4 文件 sha256 逐一一致；summary `c69d0e53…a2e38`。图 `figs_v6/fig_q4_locked_layer.png/pdf`，PDF 文本 bbox 无越界。
+- **代码**：`p2/20261217/p2_79_locked_layer.py`、`p2_79_locked_layer_figure.py`；结果、预注册、图与交接文档一并提交 GitHub。
