@@ -1113,3 +1113,8 @@
 - **去重**：30M 2B 三种子共享，合计 15 个唯一训练 run。NFS 剩余 443GB。
 - **队列**：`run_p2_81_82_after_p80.sh`，pid 3702396；待 T-P2.80 后且 free≥12GB/util<40 启动，先 1M smoke，再训练→T-P2.82 probe→T-P2.81 六臂 layer-lock+配对 summary。
 - **脚本**：`p2_82_probe.py`；复用 `q6_layer_lock.py` 与 `q6_layer_lock_pair.py`。截至登记时尚未开始训练。
+
+## 3.133 PPT 补 Q5 地板与 solver gap 归因页（2026-12-17）
+- 第 24 页：Q5 per-token raw/de-floor/AUC 三口径表，明确随机旋转不分离、naive-probe ceiling 非硬上限。
+- 第 25 页：solver gap 归因图与 94.7% scoring/basic decode 决策。
+- 备份 `_before_q5gap_20261217_233146.pptx`；PDF 重渲染 25 页，p24/p25 文本 bbox 无越界；脚本 `p2/20261217/p2_80_83_update_ppt.py`。
