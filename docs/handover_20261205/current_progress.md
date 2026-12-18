@@ -1137,3 +1137,9 @@
 ## 3.137 收口脚本 schema 冒烟与守护存活核验（2026-12-17）
 - `p2_78_analysis.py` 与 `p2_83_gap_eight.py` 已用合成 schema 端到端跑通：pass 裁决、bootstrap CI、差分图、8 集汇总均正常。
 - 29874 四个守护 pid 3698005/3699266/3702396/3705892 均存活；GPU 仍被其他课题占用，尚未进入正式实验。
+
+## 3.138 GPU 释放、T-P2.78 导入修复与队列重排（2026-12-18）
+- 29874 GPU 于 14:36 释放（free≈32GB）；T-P2.78 首启因 `llr_env` 缺 `multimolecule` 失败，根因为 PYTHONPATH 漏 `/root/rna-ft-eval/pypath`。
+- T-P2.80 COV 已启动并推进，首个 s29/measurement17 COV−CTRL=0.058294（其余种子待完成，暂不裁决）。
+- 已暂停仍在等待的 T-P2.81/82 守护，新协调守护 pid 4037448：T-P2.80 结束→修复路径后的 T-P2.78→T-P2.81/82，避免并发占卡。
+- 重排脚本 `p2/20261217/run_p2_78_retry_then_p8182.sh`。
