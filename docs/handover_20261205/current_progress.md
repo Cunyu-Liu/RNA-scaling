@@ -1173,3 +1173,4 @@
 ## 3.142 T-P2.81/82 正式训练启动（2026-12-18）
 - 1M smoke 已完成；recovered 1M s17 正式训练中，当前约 89M/1.9B nt，GPU 正常。
 - 后续按 1M/10M/100M 三种子→30M 2B 三种子→30M 5.9B 三种子执行，共 15 个唯一 run；完成后自动运行 T-P2.82 probe 与 T-P2.81 locked-layer 配对分析。
+- 训练数据读取已从 NFS 切换到服务器本地副本 `/home/cunyuliu/rna-sc-p2/data_local/release22_split_8080_recovered.parquet`；本地/NFS sha256 均为 `bc6dc877…f658`。1M s17 已从 100M checkpoint 无损续跑，吞吐提升约 2×；commit `f1ccc56`。
