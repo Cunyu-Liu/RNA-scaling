@@ -1,0 +1,97 @@
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+BLUE = "#0F4D92"; TEAL = "#42949E"; RED = "#B64342"; GREY = "#767676"
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--q6", type=Path, required=True)
+    ap.add_argument("--q1", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    args = ap.parse_args()
+    q6 = json.loads(args.q6.read_text())
+    q1 = json.loads(args.q1.read_text())
+    seeds = ["17", "29", "43"]
+    q6_rows = []
+    for seed in seeds:
+        arm = q6["arms"][f"30M_s{seed}"]
+        locked = arm["locked_layer_effect"]
+        q6_rows.append({"seed": seed, "locked_mean": locked["mean"], "locked_sd": locked["sd"],
+                        "n_positive": locked["n_positive"], "n_pairs": locked["n_pairs"],
+                        "best_full_mean": arm["best_full_effect"]["mean"]})
+    deltas = [r["locked_mean"] for r in q6_rows]
+    q6_summary = {"per_seed": q6_rows, "mean": float(np.mean(deltas)), "sd": float(np.std(deltas, ddof=1)),
+                  "n_negative": sum(d < 0 for d in deltas), "n_positive": sum(d > 0 for d in deltas),
+                  "pass_3_of_3_negative": all(d < 0 for d in deltas)}
+    scales = ["1M", "10M", "30M", "100M"]
+    q1_rows = []
+    for scale in scales:
+        r = q1[scale]
+        q1_rows.append({"scale": scale, "mean": r["mean"], "sd": r["sd"],
+                        "per_seed": {s: r["per_seed"][f"s{s}"]["f1"] for s in seeds}})
+    high = q1["high_scale_recovered_reference"]
+    q1_summary = {"scales": q1_rows, "high_scale_reference": high, "endpoints": q1["endpoints"],
+                  "unified_curve_pass": bool(q1["endpoints"]["slopes"]["30M->100M"]["above_epsilon"])}
+    result = {"q6_training_seed_budget": q6_summary, "q1_recovered_split": q1_summary}
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "analysis.json").write_text(json.dumps(result, indent=1) + "\n")
+    with (args.out / "numbers.csv").open("w", newline="") as handle:
+        writer = csv.writer(handle); writer.writerow(["task", "item", "value"])
+        for r in q6_rows:
+            writer.writerow(["Q6", f"s{r['seed']}_locked_effect", r["locked_mean"]])
+        writer.writerow(["Q6", "mean_effect", q6_summary["mean"]])
+        writer.writerow(["Q6", "pass_3_of_3_negative", q6_summary["pass_3_of_3_negative"]])
+        for r in q1_rows:
+            writer.writerow(["Q1", f"{r['scale']}_mean", r["mean"]])
+            writer.writerow(["Q1", f"{r['scale']}_sd", r["sd"]])
+        writer.writerow(["Q1", "unified_curve_pass", q1_summary["unified_curve_pass"]])
+    lines = ["# T-P2.81/82 joint analysis", "", "## Q6 30M training-seed budget arm", "",
+             "| Seed | Locked 5.9B−2B | SD across 10 pairs | Positive pairs | Best-full effect |", "|---|---:|---:|---:|---:|"]
+    for r in q6_rows:
+        lines.append(f"| s{r['seed']} | {r['locked_mean']:+.4f} | {r['locked_sd']:.4f} | {r['n_positive']}/{r['n_pairs']} | {r['best_full_mean']:+.4f} |")
+    lines += ["", f"Mean locked effect {q6_summary['mean']:+.4f} ± {q6_summary['sd']:.4f}; 3/3 negative={q6_summary['pass_3_of_3_negative']}.", "",
+              "## Q1 recovered-split 1M–100M", "", "| Scale | Mean F1 | SD |", "|---|---:|---:|"]
+    for r in q1_rows:
+        lines.append(f"| {r['scale']} | {r['mean']:.4f} | {r['sd']:.4f} |")
+    slope = q1["endpoints"]["slopes"]["30M->100M"]
+    lines += ["", f"30M→100M slope {slope['delta']:.4f}, t(2) 95% CI [{slope['ci95_t2'][0]:.4f},{slope['ci95_t2'][1]:.4f}], above ε=0.03={slope['above_epsilon']}.",
+              f"Unified recovered-split curve pass={q1_summary['unified_curve_pass']}."]
+    (args.out / "report.md").write_text("\n".join(lines) + "\n")
+
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,
+                         "axes.spines.top": False, "axes.spines.right": False})
+    fig, ax = plt.subplots(figsize=(6.4, 4.0))
+    x = np.arange(3); vals = [r["locked_mean"] for r in q6_rows]; sds = [r["locked_sd"] for r in q6_rows]
+    ax.bar(x, vals, color=[TEAL, TEAL, TEAL], edgecolor="white", linewidth=0.7)
+    ax.errorbar(x, vals, yerr=sds, fmt="none", ecolor="#272727", capsize=4)
+    ax.axhline(0, color=GREY, linewidth=0.8)
+    ax.set_xticks(x, [f"s{s}" for s in seeds]); ax.set_ylabel("locked 5.9B−2B family macro-F1")
+    ax.set_title("Q6 30M training-seed budget effects", loc="left", fontweight="bold")
+    fig.tight_layout(); fig.savefig(args.out / "fig_q6_training_seed_budget.png", dpi=300, bbox_inches="tight"); fig.savefig(args.out / "fig_q6_training_seed_budget.pdf", bbox_inches="tight"); plt.close(fig)
+
+    fig, ax = plt.subplots(figsize=(7.2, 4.0))
+    labels = scales + ["300M", "650M"]
+    means = [r["mean"] for r in q1_rows] + [high["300M"]["mean"], high["650M"]["mean"]]
+    sds = [r["sd"] for r in q1_rows] + [high["300M"]["sd"], high["650M"]["sd"]]
+    x = np.arange(len(labels))
+    ax.errorbar(x, means, yerr=sds, fmt="o", color=BLUE, capsize=4, linewidth=1.4)
+    ax.plot(x[:4], means[:4], color=BLUE, linewidth=1.4)
+    ax.plot(x[3:], means[3:], color=TEAL, linewidth=1.4, linestyle="--")
+    ax.set_xticks(x, labels); ax.set_ylabel("family macro-F1")
+    ax.set_title("Q1 recovered-split scaling cohort", loc="left", fontweight="bold")
+    fig.tight_layout(); fig.savefig(args.out / "fig_q1_recovered_split.png", dpi=300, bbox_inches="tight"); fig.savefig(args.out / "fig_q1_recovered_split.pdf", bbox_inches="tight"); plt.close(fig)
+    print(json.dumps(result, indent=1))
+
+
+if __name__ == "__main__":
+    main()
