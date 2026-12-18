@@ -339,6 +339,12 @@ def load_json_arm(path: Path, arm: str, per_seq_key: str = "per_sequence_f1") ->
         per_seq = obj[per_seq_key][arm]
         vals = [per_seed[str(s)]["f1"] for s in SEEDS]
         return {"per_seed": per_seed, "per_sequence_f1": per_seq, "mean": float(np.mean(vals)), "sd": float(np.std(vals, ddof=1))}
+    if "aggregate_test150" in obj:
+        per_seed = {str(s): {"f1": obj["per_seed"][str(s)][arm]} for s in SEEDS}
+        per_seq = obj[per_seq_key][arm]
+        return {"per_seed": per_seed, "per_sequence_f1": per_seq,
+                "mean": float(obj["aggregate_test150"][arm]),
+                "sd": float(np.std([per_seed[str(s)]["f1"] for s in SEEDS], ddof=1))}
     raise RuntimeError(f"unsupported solver summary schema: {path}")
 
 

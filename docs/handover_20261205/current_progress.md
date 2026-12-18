@@ -1158,3 +1158,14 @@
 - 主臂 MEA：vs S2 5/8、macro +0.019546 CI[−0.007885,+0.050503]；vs naive 2/8、macro −0.011070 CI[−0.037820,+0.019700] → fail。
 - 次级 K20+GC：vs S2 8/8、+0.062137 CI[+0.047163,+0.076593]；vs naive 8/8、+0.031522 CI[+0.019701,+0.042376] → pass。
 - RNA-Sc 8 集已完成；4 模型 test150 进行中。两台服务器 SSH 短暂中断，远端进程/NFS 结果保留。
+
+## 3.141 T-P2.78 全量完成与 T-P2.83 8 集扩展（2026-12-18）
+- **Giga corrected macro**：baseline 0.607088；S2 0.592836；naive 0.623451；K10+GC 0.643591；K20+GC 0.654972；K20+GC+MEA 0.612381；no-stack 0.643464。
+- **Primary MEA fail**：vs S2 5/8、macro +0.019546 CI[−0.007885,+0.050503]；vs naive 2/8、−0.011070 CI[−0.037730,+0.020355]。
+- **Secondary K20+GC pass**：vs S2 8/8、+0.062137 CI[+0.047163,+0.076593]；vs naive 8/8、+0.031522 CI[+0.019717,+0.042337]。K10+GC 亦 8/8。
+- **Cross-model v10_frozen**：vs S2 4/4 CI>0；vs naive 3/4（NucleicBERT Δ+0.009987 CI[−0.003250,+0.022723]）。
+- **T-P2.83 8 集**：recall loss 0.008772（2.3%）、scoring/basic decode 0.347765（89.7%）、global decode +0.031083（8.0% 损失）。
+- NFS→本地哈希一致：analysis `9a2696b3…7628d`，giga summary `73baa339…665f`，RNA-Sc summary `845eaf06…43ba5`，crossmodel summary `00890314…240f`，8 集 gap `268fedaa…1659`。
+- T-P2.81/82 已自动接续，1M smoke 完成并进入正式训练队列。
+- PPT 第 22 页已替换为 corrected giga 热力图（备份 `_before_giga_corrected_20261218_181639.pptx`），历史数字标 superseded；35 项断言通过。
+- NMI 主文已回填 corrected 8 集 baseline/S2/naive/K20+GC=0.6071/0.5928/0.6235/0.6550，明确 MEA 0.6124 为负结果；备份 `_before_giga_corrected_20261218_182202.md`。

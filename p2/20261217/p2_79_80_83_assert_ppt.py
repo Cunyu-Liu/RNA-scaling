@@ -27,6 +27,7 @@ def main() -> None:
     checks = []
     checks.append(("slide_count", len(prs.slides) == 26, len(prs.slides)))
     required = {
+        22: ["一致层修正", "0.6071", "0.5928", "0.6235", "0.6550", "0.6124", "superseded"],
         23: ["Q4 locked-layer", "0.0114", "0.0625", "−0.1398", "seed/split"],
         24: ["Q5 口径审计", "0.5562", "0.5417", "0.0316", "0.9524", "+0.0304"],
         25: ["94.7%", "0.9904", "0.9611", "0.0293", "0.3089", "0.6641"],
@@ -36,7 +37,7 @@ def main() -> None:
         text = slide_text(prs.slides[page - 1])
         for token in tokens:
             checks.append((f"slide{page}:{token}", token in text, token))
-    for page in [23, 24, 25, 26]:
+    for page in [22, 23, 24, 25, 26]:
         fonts = []
         for shape in prs.slides[page - 1].shapes:
             if not hasattr(shape, "text_frame"):

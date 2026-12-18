@@ -1,5 +1,12 @@
 check,pass,observed
 slide_count,True,26
+slide22:一致层修正,True,一致层修正
+slide22:0.6071,True,0.6071
+slide22:0.5928,True,0.5928
+slide22:0.6235,True,0.6235
+slide22:0.6550,True,0.6550
+slide22:0.6124,True,0.6124
+slide22:superseded,True,superseded
 slide23:Q4 locked-layer,True,Q4 locked-layer
 slide23:0.0114,True,0.0114
 slide23:0.0625,True,0.0625
@@ -22,6 +29,7 @@ slide26:0.061122,True,0.061122
 slide26:0.059440,True,0.059440
 slide26:training-seed robust=false,True,training-seed robust=false
 slide26:0.0000796,True,0.0000796
+slide22:font,True,['微软雅黑']
 slide23:font,True,['微软雅黑']
 slide24:font,True,['微软雅黑']
 slide25:font,True,['微软雅黑']
