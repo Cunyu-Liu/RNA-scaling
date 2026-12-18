@@ -1151,3 +1151,10 @@
 - NFS `results/P2_80_cov_training_seeds/` → 本地 `p2/20261217/results_p280_cov/`，summary/analysis 哈希一致；summary sha256 `dca60614…8523`。
 - 主文备份 `NMI_MainText_20261211_before_cov3seed_20261218_153148.md`。
 - PPT 第 26 页已补 COV 训练种子图与裁决（备份 `_before_cov3seed_20261218_154044.pptx`），PDF 26 页、bbox 无越界，27 项断言通过；图 `fig_cov_training_seeds.png/pdf`。
+
+## 3.140 T-P2.65 giga 层错配 erratum 与 corrected 8 集宏平均（2026-12-18）
+- 历史目标层 `[11,16,22,32]` vs 训练/校准 `[29,30,31,32]`；历史 0.3713→0.5895 对 confirmatory 比较 superseded。
+- corrected macro：baseline 0.607088；S2 0.592836；naive pair-MLP 0.623451；K10+GC 0.643591；K20+GC 0.654972；K20+GC+MEA 0.612381；no-stack 0.643464。
+- 主臂 MEA：vs S2 5/8、macro +0.019546 CI[−0.007885,+0.050503]；vs naive 2/8、macro −0.011070 CI[−0.037820,+0.019700] → fail。
+- 次级 K20+GC：vs S2 8/8、+0.062137 CI[+0.047163,+0.076593]；vs naive 8/8、+0.031522 CI[+0.019701,+0.042376] → pass。
+- RNA-Sc 8 集已完成；4 模型 test150 进行中。两台服务器 SSH 短暂中断，远端进程/NFS 结果保留。
