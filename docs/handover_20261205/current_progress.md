@@ -1150,3 +1150,4 @@
 - 裁决：COV 方向跨训练种子为正，但幅度不稳健；主文已改为明确报告 s17 与 s29/s43 数值，不写 training-seed robust。
 - NFS `results/P2_80_cov_training_seeds/` → 本地 `p2/20261217/results_p280_cov/`，summary/analysis 哈希一致；summary sha256 `dca60614…8523`。
 - 主文备份 `NMI_MainText_20261211_before_cov3seed_20261218_153148.md`。
+- PPT 第 26 页已补 COV 训练种子图与裁决（备份 `_before_cov3seed_20261218_154044.pptx`），PDF 26 页、bbox 无越界，27 项断言通过；图 `fig_cov_training_seeds.png/pdf`。

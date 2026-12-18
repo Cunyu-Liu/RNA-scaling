@@ -25,17 +25,18 @@ def slide_text(slide) -> str:
 def main() -> None:
     prs = Presentation(PPT)
     checks = []
-    checks.append(("slide_count", len(prs.slides) == 25, len(prs.slides)))
+    checks.append(("slide_count", len(prs.slides) == 26, len(prs.slides)))
     required = {
         23: ["Q4 locked-layer", "0.0114", "0.0625", "−0.1398", "seed/split"],
         24: ["Q5 口径审计", "0.5562", "0.5417", "0.0316", "0.9524", "+0.0304"],
         25: ["94.7%", "0.9904", "0.9611", "0.0293", "0.3089", "0.6641"],
+        26: ["COV 训练种子重复", "0.061122", "0.059440", "training-seed robust=false", "0.0000796"],
     }
     for page, tokens in required.items():
         text = slide_text(prs.slides[page - 1])
         for token in tokens:
             checks.append((f"slide{page}:{token}", token in text, token))
-    for page in [23, 24, 25]:
+    for page in [23, 24, 25, 26]:
         fonts = []
         for shape in prs.slides[page - 1].shapes:
             if not hasattr(shape, "text_frame"):
