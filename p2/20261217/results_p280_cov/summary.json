@@ -1,0 +1,185 @@
+{
+  "task": "T-P2.80 COV training-seed replication",
+  "measurement_seeds": [
+    17,
+    29,
+    43,
+    61,
+    79
+  ],
+  "reference_s17": {
+    "trained_mean": 0.09370188813012423,
+    "trained_sd": 0.009691399746734313,
+    "sign_positive_frac": 1.0,
+    "randinit_mean": 3.96855590933124e-05,
+    "randinit_max": 7.959883151645323e-05,
+    "per_seed_trained": {
+      "17": 0.09573159918658555,
+      "29": 0.10657768494115373,
+      "43": 0.0893512462027285,
+      "61": 0.0965224908177305,
+      "79": 0.08032641950242286
+    },
+    "anchor_seed17": 0.09572,
+    "seed17_value": 0.09573159918658555,
+    "anchor_abs_diff": 1.159918658555359e-05,
+    "anchor_pass": true
+  },
+  "training_seeds": {
+    "29": {
+      "values": [
+        0.05829430773929944,
+        0.07020741812197305,
+        0.05553031159521684,
+        0.06462134415154343,
+        0.056954706151262566
+      ],
+      "mean": 0.06112161755185906,
+      "sd": 0.006152629356011578,
+      "ci95_t4": [
+        0.053482119186752115,
+        0.06876111591696601
+      ],
+      "positive_count": 5,
+      "within_s17_mean_pm_2sd": false,
+      "ci_lower_gt_0": true,
+      "pass": false
+    },
+    "43": {
+      "values": [
+        0.05590384221965011,
+        0.07538714512196765,
+        0.05048958947113474,
+        0.06337770057500342,
+        0.05203999263093597
+      ],
+      "mean": 0.05943965400373837,
+      "sd": 0.010212630565944614,
+      "ci95_t4": [
+        0.046758998303952984,
+        0.07212030970352376
+      ],
+      "positive_count": 5,
+      "within_s17_mean_pm_2sd": false,
+      "ci_lower_gt_0": true,
+      "pass": false
+    }
+  },
+  "randinit": {
+    "values": [
+      3.9495298320927274e-05,
+      1.6210897435007854e-05,
+      4.478893302020834e-05,
+      1.833383517396532e-05,
+      7.959883151645323e-05
+    ],
+    "mean": 3.96855590933124e-05,
+    "max": 7.959883151645323e-05
+  },
+  "training_seed_robust": false,
+  "records": [
+    {
+      "train_seed": 29,
+      "measurement_seed": 17,
+      "cov_minus_ctrl": 0.05829430773929944,
+      "n": 4920
+    },
+    {
+      "train_seed": 43,
+      "measurement_seed": 17,
+      "cov_minus_ctrl": 0.05590384221965011,
+      "n": 4920
+    },
+    {
+      "train_seed": 29,
+      "measurement_seed": 29,
+      "cov_minus_ctrl": 0.07020741812197305,
+      "n": 5016
+    },
+    {
+      "train_seed": 43,
+      "measurement_seed": 29,
+      "cov_minus_ctrl": 0.07538714512196765,
+      "n": 5016
+    },
+    {
+      "train_seed": 29,
+      "measurement_seed": 43,
+      "cov_minus_ctrl": 0.05553031159521684,
+      "n": 5109
+    },
+    {
+      "train_seed": 43,
+      "measurement_seed": 43,
+      "cov_minus_ctrl": 0.05048958947113474,
+      "n": 5109
+    },
+    {
+      "train_seed": 29,
+      "measurement_seed": 61,
+      "cov_minus_ctrl": 0.06462134415154343,
+      "n": 5124
+    },
+    {
+      "train_seed": 43,
+      "measurement_seed": 61,
+      "cov_minus_ctrl": 0.06337770057500342,
+      "n": 5124
+    },
+    {
+      "train_seed": 29,
+      "measurement_seed": 79,
+      "cov_minus_ctrl": 0.056954706151262566,
+      "n": 5019
+    },
+    {
+      "train_seed": 43,
+      "measurement_seed": 79,
+      "cov_minus_ctrl": 0.05203999263093597,
+      "n": 5019
+    }
+  ],
+  "randinit_records": [
+    {
+      "measurement_seed": 17,
+      "cov_minus_ctrl": 3.9495298320927274e-05,
+      "n": 4920
+    },
+    {
+      "measurement_seed": 29,
+      "cov_minus_ctrl": 1.6210897435007854e-05,
+      "n": 5016
+    },
+    {
+      "measurement_seed": 43,
+      "cov_minus_ctrl": 4.478893302020834e-05,
+      "n": 5109
+    },
+    {
+      "measurement_seed": 61,
+      "cov_minus_ctrl": 1.833383517396532e-05,
+      "n": 5124
+    },
+    {
+      "measurement_seed": 79,
+      "cov_minus_ctrl": 7.959883151645323e-05,
+      "n": 5019
+    }
+  ],
+  "checkpoints": {
+    "29": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-650M_s29/ckpt_nt1900094664_step202086.pt",
+      "sha256": "a60605e27653ecb525b62d1f82b9e9b63722fc5ba3d959f5c3cc578b8618ffe3"
+    },
+    "43": {
+      "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recover/RNA-Sc-650M_s43/ckpt_nt1900094664_step202086.pt",
+      "sha256": "40629ca5c17bfe79b2c16f50e02c26cc7178c31101c0d832ddd6e9bd9e4c130d"
+    }
+  },
+  "provenance": {
+    "p33_sha256": "b2013c2f8966101c196b52e14ca2f0e6941ec26a76b813f7cca8434786f0e220",
+    "p13_sha256": "45226c74c7615742a394b250b20942ef82f5537c44a211318e33aad028277ee9",
+    "script_sha256": "5d0c2c3cafa4b7acbcdb05d04a5fe47c19b400e91c406b78f40c67bd9bbb1db0",
+    "created_unix": 1797579009.9485831
+  }
+}

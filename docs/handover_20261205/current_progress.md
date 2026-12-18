@@ -1143,3 +1143,10 @@
 - T-P2.80 COV 已启动并推进，首个 s29/measurement17 COV−CTRL=0.058294（其余种子待完成，暂不裁决）。
 - 已暂停仍在等待的 T-P2.81/82 守护，新协调守护 pid 4037448：T-P2.80 结束→修复路径后的 T-P2.78→T-P2.81/82，避免并发占卡。
 - 重排脚本 `p2/20261217/run_p2_78_retry_then_p8182.sh`。
+
+## 3.139 T-P2.80 COV 训练种子重复完成（2026-12-18）
+- s29：mean 0.061122±0.006153，t(4) 95% CI [0.053482,0.068761]，5/5 正；s43：0.059440±0.010213，CI [0.046759,0.072120]，5/5 正。
+- 两者均值均低于 s17 参考 0.093702±0.009691 的 ±2SD 区间 → `training_seed_robust=false`；randinit mean/max=0.0000397/0.0000796。
+- 裁决：COV 方向跨训练种子为正，但幅度不稳健；主文已改为明确报告 s17 与 s29/s43 数值，不写 training-seed robust。
+- NFS `results/P2_80_cov_training_seeds/` → 本地 `p2/20261217/results_p280_cov/`，summary/analysis 哈希一致；summary sha256 `dca60614…8523`。
+- 主文备份 `NMI_MainText_20261211_before_cov3seed_20261218_153148.md`。
