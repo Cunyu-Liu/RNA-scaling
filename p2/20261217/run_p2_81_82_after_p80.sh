@@ -2,7 +2,7 @@
 set -euo pipefail
 BASE=/teams/HoulabData_1788502323/liucunyu/rna-sc-p2
 ROOT=/home/cunyuliu/rna-sc-p2
-REC=$BASE/data/release22_split_8080_recovered.parquet
+REC=$ROOT/data_local/release22_split_8080_recovered.parquet
 PY=$ROOT/venv/bin/python
 LOW=$BASE/runs_recovered_lowscale
 Q6=$BASE/runs_q6fact
