@@ -1169,3 +1169,7 @@
 - T-P2.81/82 已自动接续，1M smoke 完成并进入正式训练队列。
 - PPT 第 22 页已替换为 corrected giga 热力图（备份 `_before_giga_corrected_20261218_181639.pptx`），历史数字标 superseded；35 项断言通过。
 - NMI 主文已回填 corrected 8 集 baseline/S2/naive/K20+GC=0.6071/0.5928/0.6235/0.6550，明确 MEA 0.6124 为负结果；备份 `_before_giga_corrected_20261218_182202.md`。
+
+## 3.142 T-P2.81/82 正式训练启动（2026-12-18）
+- 1M smoke 已完成；recovered 1M s17 正式训练中，当前约 89M/1.9B nt，GPU 正常。
+- 后续按 1M/10M/100M 三种子→30M 2B 三种子→30M 5.9B 三种子执行，共 15 个唯一 run；完成后自动运行 T-P2.82 probe 与 T-P2.81 locked-layer 配对分析。
