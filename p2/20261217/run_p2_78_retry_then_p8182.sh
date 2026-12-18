@@ -14,7 +14,7 @@ while true; do
 done
 export PYTHONPATH=/root/rna-ft-eval/pypath:/home/cunyuliu/rna-ft-eval:$ROOT:$ROOT/code_git
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
-PY=$ROOT/llr_env/bin/python
+PY=/home/cunyuliu/llr_env/bin/python
 cd "$ROOT/p2_78_20261217"
 $PY p2_78_probe_solver.py --scope giga --device cuda:0 >> "$LOG" 2>&1
 $PY p2_78_probe_solver.py --scope rnasc --device cuda:0 >> "$LOG" 2>&1
