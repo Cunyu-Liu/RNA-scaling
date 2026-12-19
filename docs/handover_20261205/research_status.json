@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 9c1feb8 (2026-12-20; protocol audit status correction)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD e3ba1e4 (2026-12-20; restored structure-probe dependency)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -956,7 +956,8 @@
     "giga_paired_ci": "PASS: macro CI vs S2 [+0.0470,+0.0757]; vs naive [+0.0200,+0.0420]",
     "bpfold_citation": "Zhu et al., Nat. Commun. 16, 5856 (2025), DOI 10.1038/s41467-025-60048-1",
     "calibration_sensitivity": "PASS: K20+GC val25 0.8022 ± 0.0152 vs full-val 0.8114 ± 0.0090; paired delta +0.0092 ± 0.0075; 2/3 seed CIs positive",
-    "github_commit": "9c1feb8"
+    "training_code_hash_audit": "PASS: all 80 rna_sc Python files on 29874 match GitHub active repository",
+    "github_commit": "e3ba1e4"
   },
   "main_figures_20261220": {
     "paths": [
