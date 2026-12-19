@@ -5,7 +5,7 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 ## Ready
 
 - [x] Main question and contribution are fixed: protocol visibility, knowledge supply and readout access.
-- [x] Main text drafted in Nature-style English: 3,929 words; abstract 178 words.
+- [x] Main text drafted in Nature-style English: 3,957 words; abstract 178 words.
 - [x] Five main figures and standalone legends are defined.
 - [x] Methods describe model family, splits, probes, controls, structural diagnostics, solver protocol and statistics.
 - [x] Main manuscript compiles to an 11-page PDF; the 16-page review PDF appends all five main figures.
@@ -18,7 +18,7 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - [x] v16 is described as numerical maximum with unresolved difference from v15.
 - [x] COV training-seed magnitude sensitivity is reported.
 - [x] Main PPT rebuilt as 22 pages and rendered to PDF with 0 text-bbox overflows.
-- [x] Reproduction code and report pushed to GitHub at commit d4016d8.
+- [x] Reproduction code and report pushed to GitHub at commit e2599b6.
 
 ## In progress
 
