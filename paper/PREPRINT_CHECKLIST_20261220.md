@@ -5,16 +5,17 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 ## Ready
 
 - [x] Main question and contribution are fixed: protocol visibility, knowledge supply and readout access.
-- [x] Main text drafted in Nature-style English: 3,813 words; abstract 178 words.
+- [x] Main text drafted in Nature-style English: 3,929 words; abstract 178 words.
 - [x] Five main figures and standalone legends are defined.
 - [x] Methods describe model family, splits, probes, controls, structural diagnostics, solver protocol and statistics.
+- [x] Main manuscript compiles to an 11-page PDF; the 16-page review PDF appends all five main figures.
 - [x] All 22 references are cited in the text; no citation-number gaps.
 - [x] Anti-AI phrase scan: 0 hits; em-dash count: 0.
 - [x] Frozen-artifact reproduction gate: 1,393/1,393 checks pass.
 - [x] Corrected giga layer mismatch is documented; historical numbers are marked superseded.
 - [x] v16 is described as numerical maximum with unresolved difference from v15.
 - [x] COV training-seed magnitude sensitivity is reported.
-- [x] Main PPT rebuilt as 21 pages and rendered to PDF with 0 text-bbox overflows.
+- [x] Main PPT rebuilt as 22 pages and rendered to PDF with 0 text-bbox overflows.
 - [x] Reproduction code and report pushed to GitHub at commit d4016d8.
 
 ## In progress
@@ -43,11 +44,13 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - [ ] PPT, PDF, manuscript, supplement and figure files share the same numbers.
 - [ ] GitHub local HEAD equals origin/main.
 - [ ] Final package is visible on the 29375 shared path.
-- [ ] PDF compiles and all figures render at submission resolution.
+- [x] PDF compiles and all figures render at submission resolution.
 
 ## Current package files
 
 - `论文/NMI_MainText_主线重构_20261220.md`
+- `论文/NMI_MainText_主线重构_20261220.pdf`
+- `论文/NMI_Preprint_Review_20261220.pdf`
 - `论文/SUPPLEMENT_主线重构_20261220.md`
 - `交接文档/规模的两道门_组会汇报_20261127.pptx`
 - `交接文档/规模的两道门_组会汇报_20261127.pdf`

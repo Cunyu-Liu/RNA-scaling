@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling (calibration audit and 22-page PPT pending commit)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling (preprint PDF build pending commit)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -984,5 +984,14 @@
     "seed_total": 3,
     "interpretation": "small positive exploratory calibration-size effect; mixed seed-level interval support",
     "report": "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_summary.json"
+  },
+  "preprint_pdf_20261220": {
+    "main_pdf": "paper/NMI_MainText_主线重构_20261220.pdf",
+    "main_pdf_pages": 11,
+    "review_pdf": "paper/NMI_Preprint_Review_20261220.pdf",
+    "review_pdf_pages": 16,
+    "builder": "p2/20261220/build_preprint_pdf.py",
+    "missing_characters": 0,
+    "overfull_warnings": 0
   }
 }

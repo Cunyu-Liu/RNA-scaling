@@ -170,6 +170,8 @@ Current manuscript claims use only completed, frozen artifacts.
 - Giga paired-CI report: `p2/20261220/results_protocol_audit/giga_paired_ci.json`
 - Figure asset manifest: `p2/20261220/results_protocol_audit/figure_manifest.json`
 - Composed main figures: `paper/main_figures_20261220/NMI_Figure_1.pdf` through `NMI_Figure_5.pdf`
+- Compiled manuscript: `paper/NMI_MainText_主线重构_20261220.pdf`
+- Review PDF with figures: `paper/NMI_Preprint_Review_20261220.pdf`
 - PPT builder: `p2/20261220/build_mainline_deck.py`
 - Shared result root: `/teams/HoulabData_1788502323/liucuniu/rna-sc-p2/results/`
 - Local result mirror: `补证_P2_20261125/results/` and `p2/2026121x/`

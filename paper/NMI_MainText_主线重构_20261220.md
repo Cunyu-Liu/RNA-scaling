@@ -122,13 +122,13 @@ COV training-seed replication used 650M seeds s17, s29 and s43. Each seed was me
 
 ### Statistical analysis and reproduction gate
 
-Multi-seed summaries are reported as mean ± sample standard deviation with ddof=1. Training seeds, probe seeds, measurement repeats and sequence bootstraps are treated as different replication units. Paired sequence bootstraps used 2,000 draws. The test150 slope decision used a pre-registered 30M-to-100M log-parameter slope with ε=0.03.
+Multi-seed summaries are reported as mean ± sample standard deviation with ddof=1. Training seeds, probe seeds, measurement repeats and sequence bootstraps are treated as different replication units. Paired sequence bootstraps used 2,000 draws. The test150 slope decision used a pre-registered 30M-to-100M log-parameter slope with epsilon = 0.03.
 
 A frozen-artifact reproduction gate re-computed v15/v16 macro-F1, precision and recall from 900 prediction rows and re-computed corrected-giga per-dataset and macro means from eight datasets, five arms and three seeds. All 1,393 checks passed. The gate did not retrain, re-encode or select parameters on test data. Sequence-ID zero overlap between test150 and bpRNA-TS0 and val[:25] versus full-validation calibration sensitivity remain to be checked from the original parsed records and split manifest.
 
 ### Data and code availability
 
-The code, preregistrations, frozen predictions, provenance manifests, figure scripts and reproduction reports are available at https://github.com/Cunyu-Liu/RNA-scaling. The active manuscript source is `paper/NMI_MainText_主线重构_20261220.md`. Final experimental artifacts are stored on the shared server path `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/` and mirrored locally with SHA256 verification. Public dataset accessions are those of RNAcentral release 22, Rfam and bpRNA.
+The code, preregistrations, frozen predictions, provenance manifests, figure scripts and reproduction reports are available at <https://github.com/Cunyu-Liu/RNA-scaling.> The active manuscript source is distributed with this package. Final experimental artifacts are stored on the shared server path `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/` and mirrored locally with SHA256 verification. Public dataset accessions are those of RNAcentral release 22, Rfam and bpRNA.
 
 ## Figure legends
 
@@ -146,11 +146,11 @@ The code, preregistrations, frozen predictions, provenance manifests, figure scr
 
 1. Rives, A. et al. Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences. *Proc. Natl Acad. Sci. USA* 118, e2015679118 (2021).
 2. Li, H. et al. Feature reuse and scaling: understanding transfer learning with protein language models. *Proc. Mach. Learn. Res.* 235, 27351–27375 (2024).
-3. Hou, C., Liu, D., Zafar, A. & Shen, Y. Understanding language model scaling for protein fitness prediction. *Nat. Comput. Sci.* https://doi.org/10.1038/s43588-026-01010-z (2026).
+3. Hou, C., Liu, D., Zafar, A. & Shen, Y. Understanding language model scaling for protein fitness prediction. *Nat. Comput. Sci.* <https://doi.org/10.1038/s43588-026-01010-z> (2026).
 4. Prabakaran, R. & Bromberg, Y. Quantifying uncertainty in protein representations across models and tasks. *Nat. Methods* 23, 796–804 (2026).
 5. Simon, E. & Zou, J. InterPLM: discovering interpretable features in protein language models via sparse autoencoders. *Nat. Methods* 22, 2107–2117 (2025).
 6. Vishniakov, D. et al. Tokenization to transfer: do genomic foundation models learn good representations? *ICLR* (2026).
-7. DenAdel, A. et al. Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance. *Nat. Methods* https://doi.org/10.1038/s41592-026-03120-y (2026).
+7. DenAdel, A. et al. Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance. *Nat. Methods* <https://doi.org/10.1038/s41592-026-03120-y> (2026).
 8. Lin, Z. et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science* 379, 1123–1130 (2023).
 9. Penić, R. J., Vlašić, T., Huber, R. G., Wan, Y. & Šikić, M. RiNALMo: general-purpose RNA language models can generalize well on structure prediction tasks. *Nat. Commun.* 16, 5671 (2025).
 10. Chen, J. et al. Interpretable RNA foundation model from unannotated data for highly accurate RNA structure and function predictions. arXiv:2204.00300 (2022).
@@ -158,11 +158,11 @@ The code, preregistrations, frozen predictions, provenance manifests, figure scr
 12. Wang, N. et al. Multi-purpose RNA language modelling with motif-aware pretraining and type-guided fine-tuning. *Nat. Mach. Intell.* 6, 548–557 (2024).
 13. Papazoglou, I. et al. Predicting RNA structure utilizing attention from pretrained language models. *J. Chem. Inf. Model.* 65, 6483–6498 (2025).
 14. BEACON: a comprehensive benchmark for RNA language models. *NeurIPS Datasets and Benchmarks* arXiv:2406.10391 (2024).
-15. Multi-model fine-tuning benchmark: unified evaluation of genomic language models. *Nat. Commun.* https://doi.org/10.1038/s41467-025-66899-y (2025).
-16. Zero-shot 21-model RNA benchmark. *Brief. Bioinform.* https://doi.org/10.1093/bib/bbag098 (2026).
+15. Multi-model fine-tuning benchmark: unified evaluation of genomic language models. *Nat. Commun.* <https://doi.org/10.1038/s41467-025-66899-y> (2025).
+16. Zero-shot 21-model RNA benchmark. *Brief. Bioinform.* <https://doi.org/10.1093/bib/bbag098> (2026).
 17. Zablocki, D. et al. Comparative evaluation of RNA LLMs on secondary-structure prediction. *Brief. Bioinform.* 26, bbaf137 (2025).
 18. Muennighoff, N. et al. Scaling data-constrained language models. *NeurIPS* (2023).
 19. Hoffmann, J. et al. Training compute-optimal large language models. arXiv:2203.15556 (2022).
 20. Kaplan, J. et al. Scaling laws for neural language models. arXiv:2001.08361 (2020).
 21. Lorenz, R. et al. ViennaRNA Package 2.0. *Algorithms Mol. Biol.* 6, 26 (2011).
-22. Zhu, H., Tang, F., Quan, Q., Chen, K., Xiong, P. & Zhou, S. K. Deep generalizable prediction of RNA secondary structure via base pair motif energy. *Nat. Commun.* 16, 5856 (2025). https://doi.org/10.1038/s41467-025-60048-1.
+22. Zhu, H., Tang, F., Quan, Q., Chen, K., Xiong, P. & Zhou, S. K. Deep generalizable prediction of RNA secondary structure via base pair motif energy. *Nat. Commun.* 16, 5856 (2025). <https://doi.org/10.1038/s41467-025-60048-1.>

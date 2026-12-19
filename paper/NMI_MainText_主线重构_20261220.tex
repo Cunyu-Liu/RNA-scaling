@@ -44,6 +44,7 @@
 \providecommand{\tightlist}{%
   \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{xurl}
 \ifLuaTeX
   \usepackage{selnolig}  % disable illegal ligatures
 \fi
@@ -55,11 +56,6 @@ transfer in RNA language models}
 
 \begin{document}
 \maketitle
-
-\hypertarget{knowledge-supply-evaluation-protocol-and-readout-access-shape-transfer-in-rna-language-models}{%
-\section{Knowledge supply, evaluation protocol and readout access shape
-transfer in RNA language
-models}\label{knowledge-supply-evaluation-protocol-and-readout-access-shape-transfer-in-rna-language-models}}
 
 \hypertarget{abstract}{%
 \subsection{Abstract}\label{abstract}}
@@ -502,7 +498,7 @@ Multi-seed summaries are reported as mean ± sample standard deviation
 with ddof=1. Training seeds, probe seeds, measurement repeats and
 sequence bootstraps are treated as different replication units. Paired
 sequence bootstraps used 2,000 draws. The test150 slope decision used a
-pre-registered 30M-to-100M log-parameter slope with ε=0.03.
+pre-registered 30M-to-100M log-parameter slope with epsilon = 0.03.
 
 A frozen-artifact reproduction gate re-computed v15/v16 macro-F1,
 precision and recall from 900 prediction rows and re-computed
@@ -519,9 +515,9 @@ availability}\label{data-and-code-availability}}
 
 The code, preregistrations, frozen predictions, provenance manifests,
 figure scripts and reproduction reports are available at
-https://github.com/Cunyu-Liu/RNA-scaling. The active manuscript source
-is \texttt{paper/NMI\_MainText\_主线重构\_20261220.md}. Final
-experimental artifacts are stored on the shared server path
+\url{https://github.com/Cunyu-Liu/RNA-scaling.} The active manuscript
+source is distributed with this package. Final experimental artifacts
+are stored on the shared server path
 \texttt{/teams/HoulabData\_1788502323/liucunyu/rna-sc-p2/results/} and
 mirrored locally with SHA256 verification. Public dataset accessions are
 those of RNAcentral release 22, Rfam and bpRNA.
@@ -581,7 +577,7 @@ use paired sequence or dataset bootstrap as stated in the panel.
 \item
   Hou, C., Liu, D., Zafar, A. \& Shen, Y. Understanding language model
   scaling for protein fitness prediction. \emph{Nat. Comput. Sci.}
-  https://doi.org/10.1038/s43588-026-01010-z (2026).
+  \url{https://doi.org/10.1038/s43588-026-01010-z} (2026).
 \item
   Prabakaran, R. \& Bromberg, Y. Quantifying uncertainty in protein
   representations across models and tasks. \emph{Nat. Methods} 23,
@@ -596,7 +592,7 @@ use paired sequence or dataset bootstrap as stated in the panel.
 \item
   DenAdel, A. et al.~Evaluating the role of pretraining dataset size and
   diversity on single-cell foundation model performance. \emph{Nat.
-  Methods} https://doi.org/10.1038/s41592-026-03120-y (2026).
+  Methods} \url{https://doi.org/10.1038/s41592-026-03120-y} (2026).
 \item
   Lin, Z. et al.~Evolutionary-scale prediction of atomic-level protein
   structure with a language model. \emph{Science} 379, 1123--1130
@@ -627,10 +623,10 @@ use paired sequence or dataset bootstrap as stated in the panel.
 \item
   Multi-model fine-tuning benchmark: unified evaluation of genomic
   language models. \emph{Nat. Commun.}
-  https://doi.org/10.1038/s41467-025-66899-y (2025).
+  \url{https://doi.org/10.1038/s41467-025-66899-y} (2025).
 \item
   Zero-shot 21-model RNA benchmark. \emph{Brief. Bioinform.}
-  https://doi.org/10.1093/bib/bbag098 (2026).
+  \url{https://doi.org/10.1093/bib/bbag098} (2026).
 \item
   Zablocki, D. et al.~Comparative evaluation of RNA LLMs on
   secondary-structure prediction. \emph{Brief. Bioinform.} 26, bbaf137
@@ -651,7 +647,7 @@ use paired sequence or dataset bootstrap as stated in the panel.
   Zhu, H., Tang, F., Quan, Q., Chen, K., Xiong, P. \& Zhou, S. K. Deep
   generalizable prediction of RNA secondary structure via base pair
   motif energy. \emph{Nat. Commun.} 16, 5856 (2025).
-  https://doi.org/10.1038/s41467-025-60048-1.
+  \url{https://doi.org/10.1038/s41467-025-60048-1.}
 \end{enumerate}
 
 \end{document}
