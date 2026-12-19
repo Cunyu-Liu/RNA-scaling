@@ -9,6 +9,7 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - [x] Five main figures and standalone legends are defined.
 - [x] Methods describe model family, splits, probes, controls, structural diagnostics, solver protocol and statistics.
 - [x] Main manuscript compiles to an 11-page PDF; the 16-page review PDF appends all five main figures.
+- [x] The complete 20-page package combines the manuscript, five main figures and four-page supplement.
 - [x] Supplementary material compiles to a 4-page PDF with no missing-character or overfull warnings.
 - [x] All 22 references are cited in the text; no citation-number gaps.
 - [x] Anti-AI phrase scan: 0 hits; em-dash count: 0.
@@ -52,6 +53,7 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - `论文/NMI_MainText_主线重构_20261220.md`
 - `论文/NMI_MainText_主线重构_20261220.pdf`
 - `论文/NMI_Preprint_Review_20261220.pdf`
+- `论文/NMI_Preprint_FullPackage_20261220.pdf`
 - `论文/SUPPLEMENT_主线重构_20261220.md`
 - `论文/SUPPLEMENT_主线重构_20261220.pdf`
 - `交接文档/规模的两道门_组会汇报_20261127.pptx`

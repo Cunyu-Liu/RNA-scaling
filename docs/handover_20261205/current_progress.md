@@ -1225,3 +1225,8 @@
 - **补充 PDF PASS**：`paper/SUPPLEMENT_主线重构_20261220.pdf` 共 4 页，模型配置、split cohort、逐集 CI、校准敏感性与 provenance 表完整；缺字与 overfull 警告均为 0。
 - **构建脚本**：`p2/20261220/build_supplement_pdf.py` 自动处理路径换行、表格字号与页边距。
 - **检查表**：补充 PDF 编译门已完成并加入发布文件清单。
+
+## 3.151 完整预印本 PDF 包收口（2026-12-20）
+- **完整包 PASS**：`paper/NMI_Preprint_FullPackage_20261220.pdf` 共 20 页（正文 11 页、主图 5 页、补充材料 4 页），PDF 合并警告为 0。
+- **可复现构建**：`p2/20261220/build_preprint_pdf.py` 现同时输出正文 PDF、图文审阅版与完整包；主图先栅格化再合并，避免递归对象警告。
+- **检查表**：完整 20 页包已加入发布文件清单。
