@@ -37,14 +37,14 @@
       "sha256": "cf9b065b5cdb9c915c642a713495fba45e5746ca39aebe8c48d500505d41aa39"
     },
     {
-      "bytes": 2558,
+      "bytes": 3222,
       "path": "p2/20261220/compose_main_figures.py",
-      "sha256": "73bdd3b82ef2a3832f96c827d4b87f0db1ee7dd1ad66c517ce4129dd8712feaa"
+      "sha256": "cf6b278cd59536849aae8473e8615c21c116e986dad2e94862874831e2044d0e"
     },
     {
-      "bytes": 2478,
+      "bytes": 2874,
       "path": "p2/20261220/figure_manifest.py",
-      "sha256": "d87376e40a1bfa1490b788dfbac6f15f3518367728f7ea9ee4ab5e995e931a12"
+      "sha256": "ac2c684dab6bc8f75dc2c5edc5ad5b3f344caf368ca2194ac5847c9e5cfc26e1"
     },
     {
       "bytes": 3192,
@@ -89,7 +89,7 @@
     {
       "bytes": 8405,
       "path": "p2/20261220/results_protocol_audit/figure_manifest.json",
-      "sha256": "9731c577f724488e8132be9198c8b970f63532833c708e72e032f4d519ca7cd9"
+      "sha256": "3e43771b8eac03937f12894606492f7cbb5e93e88e98228ae360773473db206a"
     },
     {
       "bytes": 6460,
@@ -179,7 +179,7 @@
     {
       "bytes": 144590,
       "path": "paper/main_figures_20261220/NMI_Figure_1.pdf",
-      "sha256": "11bc3ca3d05ccb45bf9068b0b5cb819acfe900c60d4dea6de21d7cc50893d487"
+      "sha256": "d40dad165f64c934c22115a94b7a1b7bae529efc607922d3593791bd0beca75f"
     },
     {
       "bytes": 384628,
@@ -189,7 +189,7 @@
     {
       "bytes": 163600,
       "path": "paper/main_figures_20261220/NMI_Figure_2.pdf",
-      "sha256": "9eb5e21e9013fed97bbfc9232da894ecbaf70c5a635d03489c9aa55c5a3c05c8"
+      "sha256": "1b8663a042bb72ac95c1e1957b0a6b43062eff2ad9082fbeb7e52d6ccd99df64"
     },
     {
       "bytes": 411588,
@@ -199,7 +199,7 @@
     {
       "bytes": 165603,
       "path": "paper/main_figures_20261220/NMI_Figure_3.pdf",
-      "sha256": "cd63f3210a529ab2507692cd0b41a5afa4552783e73eebed1dcfc45fa32db13e"
+      "sha256": "f93e1bd73a01a7ea4815ffe9f1ba5cf4cabad490f578c9386188aa7a380c32eb"
     },
     {
       "bytes": 465089,
@@ -209,7 +209,7 @@
     {
       "bytes": 197618,
       "path": "paper/main_figures_20261220/NMI_Figure_4.pdf",
-      "sha256": "8cc85e183a495ef753e98d5864f38dd14cc6fb588cda37c300bb48b300c0ce1d"
+      "sha256": "d0b0b38cd0f7139c66956b897fe376ea476a6c50c4c83ab54949bda2896496b6"
     },
     {
       "bytes": 563916,
@@ -219,7 +219,7 @@
     {
       "bytes": 146175,
       "path": "paper/main_figures_20261220/NMI_Figure_5.pdf",
-      "sha256": "06ce2d15bbcd665e7ec048d04a4ba19c4b76a21fe0b1a249bc6aad4144f65d52"
+      "sha256": "af43bf776fc49054fcab90ba3e52eb5f6d89d1c0bd7b164fbc79b12a0ce519ae"
     },
     {
       "bytes": 426702,

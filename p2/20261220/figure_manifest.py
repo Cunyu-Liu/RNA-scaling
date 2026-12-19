@@ -9,6 +9,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 FIG = ROOT / "paper/figs_v6"
+RESULT_FIG = ROOT / "p2/20261217/results_p8182_joint"
 OUT = ROOT / "p2/20261220/results_protocol_audit/figure_manifest.json"
 GROUPS = {
     "Figure 1": ["fig1_q1q2_transfer_controls", "fig1d_3seed"],
@@ -17,6 +18,10 @@ GROUPS = {
     "Figure 4": ["fig4_q5_readout_chain", "fig4d_solver_ladder", "fig_solver_gap_decomposition"],
     "Figure 5": ["fig5_q6_supply_p237", "fig_giga_solver_heads_corrected", "fig_cov_training_seeds"],
 }
+if (RESULT_FIG / "fig_q1_recovered_split.png").exists():
+    GROUPS["Figure 1"][1] = "fig_q1_recovered_split"
+if (RESULT_FIG / "fig_q6_training_seed_budget.png").exists():
+    GROUPS["Figure 5"].append("fig_q6_training_seed_budget")
 
 
 def sha256(path: Path) -> str:
@@ -34,7 +39,11 @@ def main():
         for stem in stems:
             entry = {}
             for ext in ("png", "pdf"):
-                candidates = [FIG / f"{stem}.{ext}", ROOT / "figures" / f"{stem}.{ext}"]
+                candidates = [
+                    FIG / f"{stem}.{ext}",
+                    ROOT / "figures" / f"{stem}.{ext}",
+                    RESULT_FIG / f"{stem}.{ext}",
+                ]
                 path = next((p for p in candidates if p.exists()), None)
                 if path is None:
                     raise SystemExit(f"missing figure asset: {stem}.{ext}")

@@ -9,8 +9,18 @@ import matplotlib.pyplot as plt
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
-ASSET_ROOTS = (ROOT / "paper/figs_v6", ROOT / "figures")
+ASSET_ROOTS = (
+    ROOT / "paper/figs_v6",
+    ROOT / "figures",
+    ROOT / "p2/20261217/results_p8182_joint",
+)
 OUT = ROOT / "paper/main_figures_20261220"
+Q1_STEM = "fig_q1_recovered_split"
+Q6_STEM = "fig_q6_training_seed_budget"
+
+
+def has_asset(stem: str) -> bool:
+    return any((root / f"{stem}.png").exists() for root in ASSET_ROOTS)
 
 
 def asset(stem: str) -> Path:
@@ -40,7 +50,7 @@ def save(fig, name):
 def figure1():
     fig = plt.figure(figsize=(12, 9))
     panel(fig, [0.03, 0.52, 0.94, 0.42], "fig1_q1q2_transfer_controls", "A")
-    panel(fig, [0.03, 0.06, 0.94, 0.40], "fig1d_3seed", "B")
+    panel(fig, [0.03, 0.06, 0.94, 0.40], Q1_STEM if has_asset(Q1_STEM) else "fig1d_3seed", "B")
     save(fig, "NMI_Figure_1")
 
 
@@ -67,10 +77,17 @@ def figure4():
 
 
 def figure5():
-    fig = plt.figure(figsize=(12, 12))
-    panel(fig, [0.03, 0.69, 0.94, 0.24], "fig5_q6_supply_p237", "A")
-    panel(fig, [0.03, 0.40, 0.94, 0.22], "fig_giga_solver_heads_corrected", "B")
-    panel(fig, [0.03, 0.08, 0.94, 0.25], "fig_cov_training_seeds", "C")
+    if has_asset(Q6_STEM):
+        fig = plt.figure(figsize=(12, 14))
+        panel(fig, [0.03, 0.77, 0.94, 0.17], "fig5_q6_supply_p237", "A")
+        panel(fig, [0.03, 0.55, 0.94, 0.17], "fig_giga_solver_heads_corrected", "B")
+        panel(fig, [0.03, 0.33, 0.94, 0.17], "fig_cov_training_seeds", "C")
+        panel(fig, [0.03, 0.05, 0.94, 0.23], Q6_STEM, "D")
+    else:
+        fig = plt.figure(figsize=(12, 12))
+        panel(fig, [0.03, 0.69, 0.94, 0.24], "fig5_q6_supply_p237", "A")
+        panel(fig, [0.03, 0.40, 0.94, 0.22], "fig_giga_solver_heads_corrected", "B")
+        panel(fig, [0.03, 0.08, 0.94, 0.25], "fig_cov_training_seeds", "C")
     save(fig, "NMI_Figure_5")
 
 
