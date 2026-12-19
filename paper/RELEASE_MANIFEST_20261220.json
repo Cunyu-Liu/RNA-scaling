@@ -144,7 +144,7 @@
     {
       "bytes": 68671,
       "path": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.pdf",
-      "sha256": "33823ab5673bbce2fb221cbb279a85aeb9b671d9272b8c8188352505b53c0980"
+      "sha256": "a1d8290e882fb0024e122b4443b7cb045b0aa6049805826365a3cbbce5552a3e"
     },
     {
       "bytes": 33503,
@@ -154,12 +154,12 @@
     {
       "bytes": 1415791,
       "path": "paper/NMI_Preprint_FullPackage_20261220.pdf",
-      "sha256": "df4dd39da47e989cc10148d96a0be5a0c75cb7c051c621c97cc89e094ec70353"
+      "sha256": "eba2422220d512be44433fbccc29e295f42d7adb8f67dca083ed729f748788e0"
     },
     {
-      "bytes": 907304,
+      "bytes": 907302,
       "path": "paper/NMI_Preprint_Review_20261220.pdf",
-      "sha256": "7ed4cae563a8f8c8b12e34a83ae49adbe4f18d12080ba5d8d90d8ca1a0c87d55"
+      "sha256": "3af2f53024e0c5dabe1bb687c887ef5c7bf84d7516e4ecf1dd8455eed4cf73a0"
     },
     {
       "bytes": 3621,
