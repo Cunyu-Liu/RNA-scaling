@@ -24,7 +24,8 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - [x] Sequence-ID, exact-sequence and reverse-complement overlap between test150 and bpRNA-TS0 are all zero.
 - [x] Corrected-giga per-sequence paired confidence intervals are computed; macro intervals exclude zero.
 - [ ] val[:25] versus full-validation calibration sensitivity.
-- [ ] Final figure export and panel-label audit against manuscript legends.
+- [x] Five composed main figures are exported as PNG/PDF under `paper/main_figures_20261220/`.
+- [x] Final panel-label audit passes: all five composed PDFs are single-page with expected A/B/C labels.
 
 ## Requires external input or verification
 
