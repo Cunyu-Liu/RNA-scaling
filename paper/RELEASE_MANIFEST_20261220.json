@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-20",
+  "files": [
+    {
+      "bytes": 3455,
+      "path": "p2/20261220/assert_mainline_numbers.py",
+      "sha256": "d0259de21e3fd69277d5dc92e2b38a3d0fb2fa59946f09339ac58ce35192e37f"
+    },
+    {
+      "bytes": 35922,
+      "path": "p2/20261220/build_mainline_deck.py",
+      "sha256": "9e2818c6338620d3813cf5764cd77a00f1da39f1e94b42182f63293a96d28dd4"
+    },
+    {
+      "bytes": 2355,
+      "path": "p2/20261220/build_preprint_pdf.py",
+      "sha256": "52458de7722a3a5c44180ff8ae634f3dd53a742456af52ffde8dbca85b2d5e53"
+    },
+    {
+      "bytes": 2044,
+      "path": "p2/20261220/build_release_manifest.py",
+      "sha256": "dfe74a6da97437e45bd8e341a49ddf1e18143a335cfcd7d15e790f715b2a421e"
+    },
+    {
+      "bytes": 1645,
+      "path": "p2/20261220/build_supplement_pdf.py",
+      "sha256": "4b42408ec6930cc9565e46a8a9541d081793d587949da3a0b3b41cc1399a2eb4"
+    },
+    {
+      "bytes": 5330,
+      "path": "p2/20261220/calibration_sensitivity.py",
+      "sha256": "7fddf3500b96b8c1e80f6f833ac975f842b2a3e80f14d87dcc5e15ac6034008f"
+    },
+    {
+      "bytes": 1618,
+      "path": "p2/20261220/calibration_sensitivity_aggregate.py",
+      "sha256": "cf9b065b5cdb9c915c642a713495fba45e5746ca39aebe8c48d500505d41aa39"
+    },
+    {
+      "bytes": 2558,
+      "path": "p2/20261220/compose_main_figures.py",
+      "sha256": "73bdd3b82ef2a3832f96c827d4b87f0db1ee7dd1ad66c517ce4129dd8712feaa"
+    },
+    {
+      "bytes": 2478,
+      "path": "p2/20261220/figure_manifest.py",
+      "sha256": "d87376e40a1bfa1490b788dfbac6f15f3518367728f7ea9ee4ab5e995e931a12"
+    },
+    {
+      "bytes": 3192,
+      "path": "p2/20261220/giga_paired_ci.py",
+      "sha256": "9298509704c69d9744abda871e0fa2c6f4788d72cc1fc9e7032ccb84c1415d44"
+    },
+    {
+      "bytes": 11122,
+      "path": "p2/20261220/reproduction_gate.py",
+      "sha256": "3457e7ada7c9f8d9860e632f99f9ae10b8e2bfbbbd84c0049870f0f550605626"
+    },
+    {
+      "bytes": 93204,
+      "path": "p2/20261220/results_protocol_audit/bprna_test150_records.json",
+      "sha256": "f3f030da63b98b1ef545da8660eadc06c59909eaa68c0115235f57ddbbff6c73"
+    },
+    {
+      "bytes": 750663,
+      "path": "p2/20261220/results_protocol_audit/bprna_ts0_records.json",
+      "sha256": "2a316699b38723424081aaf728dc444f7591d35fc264624fe99eaf745ac07df3"
+    },
+    {
+      "bytes": 2212,
+      "path": "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_seed2701.json",
+      "sha256": "1c6735281e24900b5077a7be2ab47c9a148b4b1d3f7d0eaaea436bc3024b2a02"
+    },
+    {
+      "bytes": 2211,
+      "path": "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_seed2702.json",
+      "sha256": "90bc6fee3a097fc2b75349cf0a367e6d790c7a6c5d4542610b1f882888a4f985"
+    },
+    {
+      "bytes": 2213,
+      "path": "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_seed2703.json",
+      "sha256": "461757cd1327fad01bbcd0cc227acde1e68d02db7b7a26f7a5f0c83df41b1606"
+    },
+    {
+      "bytes": 9885,
+      "path": "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_summary.json",
+      "sha256": "adc47e2a85893439147e19e26af78aefb2598ca4999395890883257366ac8c98"
+    },
+    {
+      "bytes": 8405,
+      "path": "p2/20261220/results_protocol_audit/figure_manifest.json",
+      "sha256": "9731c577f724488e8132be9198c8b970f63532833c708e72e032f4d519ca7cd9"
+    },
+    {
+      "bytes": 6460,
+      "path": "p2/20261220/results_protocol_audit/giga_paired_ci.json",
+      "sha256": "0d57794c888233ec33f28cc27f0fe60a1a9d24e062f9d4d4c866616310b5271d"
+    },
+    {
+      "bytes": 8696,
+      "path": "p2/20261220/results_protocol_audit/reference_verification.json",
+      "sha256": "345c3ed1678f2d8d61a068eec54995c97647a41e5dccd22538d345929cc022ba"
+    },
+    {
+      "bytes": 933,
+      "path": "p2/20261220/results_protocol_audit/sequence_overlap_audit.json",
+      "sha256": "184d46a81fc48d802439d9369f30c6f3bdbc4b403a89e868f468ba10e1535539"
+    },
+    {
+      "bytes": 110010,
+      "path": "p2/20261220/results_reproduction_gate/reproduction_gate.json",
+      "sha256": "17277a3da3c1e638f548fea7a2b464ca59b3be3a0ead2c35803e2551130a0e27"
+    },
+    {
+      "bytes": 875,
+      "path": "p2/20261220/results_reproduction_gate/reproduction_gate.md",
+      "sha256": "c41cabd6ca3dd03e782e8688e891457593feb59da60734d246aca300a4c6e947"
+    },
+    {
+      "bytes": 844,
+      "path": "p2/20261220/run_calibration_sensitivity.sh",
+      "sha256": "f4ae7c51f2f39ecf4de7566946f87ea5c7e7ea4e71d05f4b3863d204f5437a95"
+    },
+    {
+      "bytes": 2660,
+      "path": "p2/20261220/sequence_overlap_audit.py",
+      "sha256": "c72586b286c3cd66607634f1ab6d43a448d13395eddec8f803bda10224b3fd81"
+    },
+    {
+      "bytes": 2786,
+      "path": "p2/20261220/verify_references.py",
+      "sha256": "6f5eaf33138d04303c44b7cc4a76ecb075d2a051343428f5e750f2373b2461cd"
+    },
+    {
+      "bytes": 3114,
+      "path": "paper/ARXIV_SUBMISSION_METADATA_20261220.md",
+      "sha256": "43e17191d6f7fb946975bc8f3e7802019a88401698c3ed5b0ca5c5cb0704c85e"
+    },
+    {
+      "bytes": 28719,
+      "path": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.md",
+      "sha256": "84c5e7ad9a40a797f2fc607e6fab9639c6ebfddeed79304d70f45490c338d851"
+    },
+    {
+      "bytes": 68406,
+      "path": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.pdf",
+      "sha256": "5e42d8ca09af7d9b860ed4bc25108962cbad3f5d9ed6d97011f2d34eed004383"
+    },
+    {
+      "bytes": 33263,
+      "path": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.tex",
+      "sha256": "0fd7cfd1679473c98569e06fe634ae6bc7e5620f06557a9a7fe75f41ad65a0c6"
+    },
+    {
+      "bytes": 1415533,
+      "path": "paper/NMI_Preprint_FullPackage_20261220.pdf",
+      "sha256": "72146c4a0d5828a4851580b99ac3cba82ba7e811da7438581680c29c3745e566"
+    },
+    {
+      "bytes": 907044,
+      "path": "paper/NMI_Preprint_Review_20261220.pdf",
+      "sha256": "403839c931e38babdc8008571fd732e15264cfbcaf586eeafe46f274d6173259"
+    },
+    {
+      "bytes": 3531,
+      "path": "paper/PREPRINT_CHECKLIST_20261220.md",
+      "sha256": "27960df919c048466fbf04d49a036d4b0e1aea28c52463de293e54d089d3f61a"
+    },
+    {
+      "bytes": 11004,
+      "path": "paper/SUPPLEMENT_\u4e3b\u7ebf\u91cd\u6784_20261220.md",
+      "sha256": "ea61b4cf2b167cc32f94519b4edc9cf804711fc3d67533a25eb6e0651d5cba15"
+    },
+    {
+      "bytes": 44638,
+      "path": "paper/SUPPLEMENT_\u4e3b\u7ebf\u91cd\u6784_20261220.pdf",
+      "sha256": "f32ad4453f6abf95da7ddfe684b104655183998e9b544ea10838dee37d90554e"
+    },
+    {
+      "bytes": 144590,
+      "path": "paper/main_figures_20261220/NMI_Figure_1.pdf",
+      "sha256": "11bc3ca3d05ccb45bf9068b0b5cb819acfe900c60d4dea6de21d7cc50893d487"
+    },
+    {
+      "bytes": 384628,
+      "path": "paper/main_figures_20261220/NMI_Figure_1.png",
+      "sha256": "ea5bd5d7578488c0f8df090ae027602cb7ac5ed601f642a750204607e8e1130e"
+    },
+    {
+      "bytes": 163600,
+      "path": "paper/main_figures_20261220/NMI_Figure_2.pdf",
+      "sha256": "9eb5e21e9013fed97bbfc9232da894ecbaf70c5a635d03489c9aa55c5a3c05c8"
+    },
+    {
+      "bytes": 411588,
+      "path": "paper/main_figures_20261220/NMI_Figure_2.png",
+      "sha256": "455978a38532b0a12bf87622c274b671d14a7175ff8ceffd808705df6830713e"
+    },
+    {
+      "bytes": 165603,
+      "path": "paper/main_figures_20261220/NMI_Figure_3.pdf",
+      "sha256": "cd63f3210a529ab2507692cd0b41a5afa4552783e73eebed1dcfc45fa32db13e"
+    },
+    {
+      "bytes": 465089,
+      "path": "paper/main_figures_20261220/NMI_Figure_3.png",
+      "sha256": "5b6df7bc7d30871e1c6cb9f80b2f6196018bb6dd77af73d5b5a0f42040231c4b"
+    },
+    {
+      "bytes": 197618,
+      "path": "paper/main_figures_20261220/NMI_Figure_4.pdf",
+      "sha256": "8cc85e183a495ef753e98d5864f38dd14cc6fb588cda37c300bb48b300c0ce1d"
+    },
+    {
+      "bytes": 563916,
+      "path": "paper/main_figures_20261220/NMI_Figure_4.png",
+      "sha256": "fa9ee6a23650bdc294c9e6e9619a2a8ec7d225e76f3bf165231c07889326695d"
+    },
+    {
+      "bytes": 146175,
+      "path": "paper/main_figures_20261220/NMI_Figure_5.pdf",
+      "sha256": "06ce2d15bbcd665e7ec048d04a4ba19c4b76a21fe0b1a249bc6aad4144f65d52"
+    },
+    {
+      "bytes": 426702,
+      "path": "paper/main_figures_20261220/NMI_Figure_5.png",
+      "sha256": "71a8a011f179f25393b1b3f5321f4a8dd817fd83cc7c404f3984f48d71a21d08"
+    },
+    {
+      "bytes": 3958796,
+      "path": "paper/\u89c4\u6a21\u7684\u4e24\u9053\u95e8_\u7ec4\u4f1a\u6c47\u62a5_\u4e3b\u7ebf\u91cd\u6784_20261220.pdf",
+      "sha256": "255dad69f43a89158ef031b45382c024621aa4041323ecc6e3a58b4ee869a688"
+    },
+    {
+      "bytes": 3677235,
+      "path": "paper/\u89c4\u6a21\u7684\u4e24\u9053\u95e8_\u7ec4\u4f1a\u6c47\u62a5_\u4e3b\u7ebf\u91cd\u6784_20261220.pptx",
+      "sha256": "663efb4b3d20142d6dc7ac7eabd60b432f297816920800cebe1c042a71590388"
+    }
+  ],
+  "n_files": 47,
+  "release": "RNA-LM transfer mechanism preprint package"
+}

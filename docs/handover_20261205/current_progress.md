@@ -1235,3 +1235,8 @@
 - **引用核验 PASS**：`p2/20261220/verify_references.py` 对主文 22 条参考文献逐条检查，所有已列 DOI 均返回 Crossref 记录，arXiv 标识保留项目已验证书目，0 失败。
 - **报告**：`p2/20261220/results_protocol_audit/reference_verification.json`。
 - **检查表**：最终引用 DOI 检查门已完成；剩余外部输入仅作者/单位/ORCID、arXiv 账号与数据发布政策。
+
+## 3.153 arXiv 投稿元数据与 release manifest（2026-12-20）
+- **元数据模板**：`论文/ARXIV_SUBMISSION_METADATA_20261220.md` 已整理标题、摘要、作者/单位/ORCID、arXiv 分类、数据/代码可用性、竞争利益与贡献声明；作者信息保留待填写。
+- **发布清单**：`paper/RELEASE_MANIFEST_20261220.json` 收录 47 个正式文件的路径、字节数与 SHA256；构建脚本 `p2/20261220/build_release_manifest.py`。
+- **检查表**：元数据模板与 release manifest 已加入发布文件清单。

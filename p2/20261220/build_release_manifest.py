@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "paper/RELEASE_MANIFEST_20261220.json"
+PATTERNS = (
+    "paper/NMI_MainText_主线重构_20261220.md",
+    "paper/NMI_MainText_主线重构_20261220.tex",
+    "paper/NMI_MainText_主线重构_20261220.pdf",
+    "paper/NMI_Preprint_Review_20261220.pdf",
+    "paper/NMI_Preprint_FullPackage_20261220.pdf",
+    "paper/SUPPLEMENT_主线重构_20261220.md",
+    "paper/SUPPLEMENT_主线重构_20261220.pdf",
+    "paper/ARXIV_SUBMISSION_METADATA_20261220.md",
+    "paper/PREPRINT_CHECKLIST_20261220.md",
+    "paper/规模的两道门_组会汇报_主线重构_20261220.pptx",
+    "paper/规模的两道门_组会汇报_主线重构_20261220.pdf",
+    "paper/main_figures_20261220/*.png",
+    "paper/main_figures_20261220/*.pdf",
+    "p2/20261220/*.py",
+    "p2/20261220/*.sh",
+    "p2/20261220/results_reproduction_gate/reproduction_gate.json",
+    "p2/20261220/results_reproduction_gate/reproduction_gate.md",
+    "p2/20261220/results_protocol_audit/*.json",
+    "p2/20261220/results_protocol_audit/calibration_sensitivity/*.json",
+)
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def main():
+    files = set()
+    for pattern in PATTERNS:
+        files.update(ROOT.glob(pattern))
+    entries = []
+    for path in sorted(files):
+        if path.is_file():
+            entries.append({"path": str(path.relative_to(ROOT)), "bytes": path.stat().st_size, "sha256": sha256(path)})
+    report = {"release": "RNA-LM transfer mechanism preprint package", "date": "2026-12-20", "n_files": len(entries), "files": entries}
+    OUT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
+    print(json.dumps({"n_files": len(entries), "manifest": str(OUT.relative_to(ROOT))}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

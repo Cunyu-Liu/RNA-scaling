@@ -56,6 +56,8 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - `论文/NMI_Preprint_FullPackage_20261220.pdf`
 - `论文/SUPPLEMENT_主线重构_20261220.md`
 - `论文/SUPPLEMENT_主线重构_20261220.pdf`
+- `论文/ARXIV_SUBMISSION_METADATA_20261220.md`
+- `paper/RELEASE_MANIFEST_20261220.json`
 - `交接文档/规模的两道门_组会汇报_20261127.pptx`
 - `交接文档/规模的两道门_组会汇报_20261127.pdf`
 - `p2/20261220/build_mainline_deck.py`
