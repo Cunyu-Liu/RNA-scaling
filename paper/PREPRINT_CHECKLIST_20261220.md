@@ -1,0 +1,56 @@
+# Preprint submission checklist: RNA-LM transfer mechanism
+
+Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
+
+## Ready
+
+- [x] Main question and contribution are fixed: protocol visibility, knowledge supply and readout access.
+- [x] Main text drafted in Nature-style English: 3,813 words; abstract 178 words.
+- [x] Five main figures and standalone legends are defined.
+- [x] Methods describe model family, splits, probes, controls, structural diagnostics, solver protocol and statistics.
+- [x] All 22 references are cited in the text; no citation-number gaps.
+- [x] Anti-AI phrase scan: 0 hits; em-dash count: 0.
+- [x] Frozen-artifact reproduction gate: 1,393/1,393 checks pass.
+- [x] Corrected giga layer mismatch is documented; historical numbers are marked superseded.
+- [x] v16 is described as numerical maximum with unresolved difference from v15.
+- [x] COV training-seed magnitude sensitivity is reported.
+- [x] Main PPT rebuilt as 21 pages and rendered to PDF with 0 text-bbox overflows.
+- [x] Reproduction code and report pushed to GitHub at commit d4016d8.
+
+## In progress
+
+- [ ] T-P2.82 recovered-split 1M–100M three-training-seed retest.
+- [ ] T-P2.81 30M three-training-seed budget arm.
+- [ ] Sequence-ID zero-overlap audit for test150 versus bpRNA-TS0.
+- [ ] val[:25] versus full-validation calibration sensitivity.
+- [ ] Corrected-giga per-sequence paired confidence intervals for all eight datasets.
+- [ ] Final figure export and panel-label audit against manuscript legends.
+
+## Requires external input or verification
+
+- [ ] Verify BPfold bibliographic details and replace reference 22 placeholder.
+- [ ] Confirm author list, affiliations, corresponding author and ORCIDs.
+- [ ] Confirm arXiv account and submission category.
+- [ ] Confirm data-release policy for derived split manifests and frozen predictions.
+- [ ] Final reference DOI check and license statement.
+
+## Release gates
+
+- [ ] All manuscript numbers trace to a frozen result file or preregistration.
+- [ ] No original/recovered split values are combined in one causal curve.
+- [ ] No solver result is described as general structure-prediction SOTA.
+- [ ] No non-significant budget direction is described as a universal law.
+- [ ] PPT, PDF, manuscript, supplement and figure files share the same numbers.
+- [ ] GitHub local HEAD equals origin/main.
+- [ ] Final package is visible on the 29375 shared path.
+- [ ] PDF compiles and all figures render at submission resolution.
+
+## Current package files
+
+- `论文/NMI_MainText_主线重构_20261220.md`
+- `论文/SUPPLEMENT_主线重构_20261220.md`
+- `交接文档/规模的两道门_组会汇报_20261127.pptx`
+- `交接文档/规模的两道门_组会汇报_20261127.pdf`
+- `p2/20261220/build_mainline_deck.py`
+- `p2/20261220/reproduction_gate.py`
+- `p2/20261220/results_reproduction_gate/reproduction_gate.md`

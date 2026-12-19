@@ -1183,3 +1183,11 @@
 ## 3.144 T-P2.81/82 训练进度（2026-12-20）
 - 1M s17/s29/s43 全部完成；10M s17 训练中，约 1.643B/1.9B nt。
 - 当前完成 3/15 个唯一 run；队列继续执行 10M→100M→30M 2B→30M 5.9B。
+
+## 3.145 主线重构版 PPT、预印本主文与复现闸收口（2026-12-20）
+- **复现闸 PASS**：`p2/20261220/reproduction_gate.py` 从 900 条 v15/v16 预测与 corrected giga 8 集×5 臂×3 种子缓存重算，1393/1393 项通过；v16−v15 复算 CI 跨零，K20+GC−baseline 宏平均 CI 排除 0。报告：`p2/20261220/results_reproduction_gate/reproduction_gate.md`。GitHub `d4016d8` 已推送并核验 local=origin/main。
+- **裁决修正**：v16=0.6641 仅为数值最高，v16−v15=+0.0053 CI[−0.0062,+0.0178]，不写显著突破；corrected giga K20+GC vs S2 8/8、宏平均 +0.0621 CI[+0.0472,+0.0766]，vs naive 8/8、+0.0315 CI[+0.0197,+0.0423]；MEA 主臂 fail。
+- **PPT 主线重构**：目标 `交接文档/规模的两道门_组会汇报_20261127.pptx` 已备份并重建为 21 页（18 主页+3 附录），标题改为“RNA 语言模型迁移的三道门”；PDF 21 页、文字 bbox 越界 0。PPTX sha256 `01a173bc…e7adcb`，PDF sha256 `704d6e5e…89ce1`；构建脚本 `p2/20261220/build_mainline_deck.py`。
+- **预印本文稿**：新增 `论文/NMI_MainText_主线重构_20261220.md`（3813 词，摘要 178 词）、`SUPPLEMENT_主线重构_20261220.md`、`PREPRINT_CHECKLIST_20261220.md`。22 条引用全部闭合，反 AI 套话 0、em-dash 0；Methods 补齐模型、split、探针、结构诊断、solver、统计与复现闸。
+- **仍未闭合**：test150 与 bpRNA-TS0 序列 ID 零重叠、val[:25] vs 全验证集校准敏感性、BPfold 正式引文、作者/arXiv 信息；Q1/Q6 新训练结果尚未回填，当前主文只使用已完成冻结产物。
+- **远端训练**：截至 2026-12-20 02:00，T-P2.81/82 共 15 个唯一 run，1M s17/s29/s43 与 10M s17 完成，10M s29 运行中；结果继续写共享 NFS，29375 可见。
