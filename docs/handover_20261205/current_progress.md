@@ -1192,3 +1192,11 @@
 - **仍未闭合**：test150 与 bpRNA-TS0 序列 ID 零重叠、val[:25] vs 全验证集校准敏感性、BPfold 正式引文、作者/arXiv 信息；Q1/Q6 新训练结果尚未回填，当前主文只使用已完成冻结产物。
 - **远端训练**：截至 2026-12-20 02:00，T-P2.81/82 共 15 个唯一 run，1M s17/s29/s43 与 10M s17 完成，10M s29 运行中；结果继续写共享 NFS，29375 可见。
 - **最终发布包**：GitHub `2b01552` 已推送并核验 local=origin/main；正式包已同步到 29375 共享路径 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/publication_20261220/`，29874 跨机 `sha256sum -c` 全通过。包内含 PPTX/PDF、主文、补充材料、检查表、复现闸脚本与报告。
+
+## 3.146 序列零重叠、giga 逐序列 CI 与 BPfold 引文收口（2026-12-20）
+- **序列零重叠 PASS**：P2.65 parsed records 中，bpRNA test150（150 条，中位 79 nt）与 bpRNA-TS0（1171 条，中位 102 nt）的 ID、精确序列、双向反向互补重叠均为 0。脚本 `p2/20261220/sequence_overlap_audit.py`，报告 `results_protocol_audit/sequence_overlap_audit.json`。
+- **giga 逐序列配对 CI**：K20+GC−S2 宏平均 +0.0621，dataset-bootstrap 95% CI [+0.0470,+0.0757]；K20+GC−naive +0.0315，CI [+0.0200,+0.0420]；两者均 8/8 方向为正。PDB-TS1/PDB-TS-hard 相对 naive 的逐集 CI 跨零，作为小样本边界保留。脚本 `p2/20261220/giga_paired_ci.py`。
+- **BPfold 引文核实**：Zhu, H. et al. Deep generalizable prediction of RNA secondary structure via base pair motif energy. *Nature Communications* 16, 5856 (2025). DOI 10.1038/s41467-025-60048-1。主文 reference 22 占位已替换。
+- **文稿同步**：主文、补充材料与检查表已加入零重叠、逐序列 CI 与正式 BPfold 引文；主文 3861 词、摘要 178 词、em-dash 0。
+- **GitHub**：协议审计与引文修订已推送 `f07c378`，local=origin/main。
+- **校准敏感性**：val[:25] 与全 val 的 test150 复算已在 29874 后台运行，结果待回收后回填。

@@ -115,6 +115,19 @@ All values are three-seed macro pair-F1. Training, calibration and target encodi
 
 K20+GC exceeds S2 in 8/8 datasets, macro Δ = +0.0621, 95% CI [+0.0472, +0.0766]. It exceeds the naive pair-MLP in 8/8 datasets, macro Δ = +0.0315, 95% CI [+0.0197, +0.0423]. MEA exceeds S2 in 5/8 datasets and its macro confidence interval crosses zero.
 
+Per-sequence paired bootstrap gave the following intervals after averaging the three seeds within each dataset:
+
+| Dataset | K20+GC−S2 mean [95% CI] | K20+GC−naive mean [95% CI] |
+|---|---|---|
+| ArchiveII | +0.0297 [+0.0275,+0.0319] | +0.0154 [+0.0134,+0.0172] |
+| testsetB | +0.0798 [+0.0718,+0.0880] | +0.0435 [+0.0367,+0.0501] |
+| Rfam-temporal | +0.0597 [+0.0522,+0.0668] | +0.0355 [+0.0293,+0.0416] |
+| bpRNA-TS0 | +0.0677 [+0.0615,+0.0740] | +0.0441 [+0.0383,+0.0499] |
+| PDB-TS1 | +0.0361 [+0.0143,+0.0581] | +0.0025 [−0.0226,+0.0268] |
+| PDB-TS2 | +0.0965 [+0.0473,+0.1487] | +0.0553 [+0.0138,+0.0992] |
+| PDB-TS3 | +0.0494 [+0.0093,+0.0844] | +0.0347 [+0.0119,+0.0603] |
+| PDB-TS-hard | +0.0782 [+0.0450,+0.1110] | +0.0212 [−0.0181,+0.0618] |
+
 BPfold and RNAfold remain stronger overall in the dedicated-model comparison. Small n values for PDB-TS1/2/3/hard limit the precision of per-dataset inference.
 
 ## S9. Selection-gap decomposition
