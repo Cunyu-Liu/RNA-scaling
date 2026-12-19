@@ -1,0 +1,29 @@
+{
+  "bprna_ts0": {
+    "length_max": 256,
+    "length_median": 102,
+    "length_min": 22,
+    "n": 1171,
+    "unique_ids": 1171,
+    "unique_sequences": 1171
+  },
+  "exact_overlap_sha256": [],
+  "exact_sequence_overlap": 0,
+  "id_overlap": 0,
+  "inputs": {
+    "code_git_p228_sync/p2/20261220/results_protocol_audit/bprna_test150_records.json": "f3f030da63b98b1ef545da8660eadc06c59909eaa68c0115235f57ddbbff6c73",
+    "code_git_p228_sync/p2/20261220/results_protocol_audit/bprna_ts0_records.json": "2a316699b38723424081aaf728dc444f7591d35fc264624fe99eaf745ac07df3"
+  },
+  "pass": true,
+  "reverse_complement_overlap_test_to_ts0": 0,
+  "reverse_complement_overlap_ts0_to_test": 0,
+  "scope": "Parsed P2.65 records after ACGU encoding, non-ACGU removal and 256-nt truncation.",
+  "test150": {
+    "length_max": 256,
+    "length_median": 79.0,
+    "length_min": 36,
+    "n": 150,
+    "unique_ids": 150,
+    "unique_sequences": 150
+  }
+}

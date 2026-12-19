@@ -1,0 +1,221 @@
+{
+  "all_per_dataset_ci_positive": false,
+  "inputs": {
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/archiveii.json": "56497783dc9d4aa1120d701522e581c9485d1d02fc4744b22480591a551e444f",
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/bprna_ts0.json": "6052fe554118c9db467654b5737c942b3c6bbf39777c30d9d8fe326e8e2b088c",
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/pdb_ts1.json": "b82dfddea581c9dd4f61a0ec1b32baa21e4fb61c1a195fb7489ade92c6cf44b6",
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/pdb_ts2.json": "e6b7bb3b064383090609cd48a2f3a7ce4ee319d83406b73b09fd028813bce037",
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/pdb_ts3.json": "ac02e054faf92eff0fa9b8b580031d60f963c5a13a066592c71fa671b56591bd",
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/pdb_ts_hard.json": "5d9d4174af289b20f5822444b3593cad2a972d6cb49f461214e33c2c0efbdddb",
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/rfam_temporal.json": "59c5512504c0712d4dfe2db3f1d2b6ec584b4c5ecd5b9a08f526405b54b67549",
+    "code_git_p228_sync/p2/20261220/results_reproduction_gate/giga_summary/testsetb.json": "01b0da3c67fb3ca76948fcef9fb26fc34647c9d5921c4221bbe6281b0cbac3d2"
+  },
+  "macro": {
+    "K20+GC_minus_S2": {
+      "ci95_dataset_bootstrap": [
+        0.04695183179595129,
+        0.075728816145518
+      ],
+      "mean": 0.06213695451666211,
+      "n_datasets": 8,
+      "wins": 8
+    },
+    "K20+GC_minus_naive": {
+      "ci95_dataset_bootstrap": [
+        0.019999492241371722,
+        0.04200596503467914
+      ],
+      "mean": 0.03152186533125007,
+      "n_datasets": 8,
+      "wins": 8
+    }
+  },
+  "pass": true,
+  "per_dataset": {
+    "archiveii": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.027525081361499174,
+          0.03187523746295408
+        ],
+        "mean": 0.029699312256843,
+        "n_sequences": 2466
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.013389246573742826,
+          0.017235944801903956
+        ],
+        "mean": 0.015383221503167361,
+        "n_sequences": 2466
+      },
+      "n": 2466
+    },
+    "bprna_ts0": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.06150230511858043,
+          0.07404731921524162
+        ],
+        "mean": 0.0677112391893994,
+        "n_sequences": 1171
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.03833770166664895,
+          0.049939917206347634
+        ],
+        "mean": 0.04411046246182594,
+        "n_sequences": 1171
+      },
+      "n": 1171
+    },
+    "pdb_ts1": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.014345081746446397,
+          0.05806115008188408
+        ],
+        "mean": 0.036073338312920894,
+        "n_sequences": 63
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          -0.022565881284105558,
+          0.026769330313113918
+        ],
+        "mean": 0.002540628194914795,
+        "n_sequences": 63
+      },
+      "n": 63
+    },
+    "pdb_ts2": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.04733937250420742,
+          0.14873356658264822
+        ],
+        "mean": 0.0964623441075887,
+        "n_sequences": 39
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.013806723887817582,
+          0.09917647611702081
+        ],
+        "mean": 0.05526181252035862,
+        "n_sequences": 39
+      },
+      "n": 39
+    },
+    "pdb_ts3": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.009250301897233177,
+          0.08444389148431157
+        ],
+        "mean": 0.049401787171145815,
+        "n_sequences": 19
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.011899447387398848,
+          0.060264089970174343
+        ],
+        "mean": 0.03473549633059427,
+        "n_sequences": 19
+      },
+      "n": 19
+    },
+    "pdb_ts_hard": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.045015028476741166,
+          0.11096621919096908
+        ],
+        "mean": 0.07816310959774138,
+        "n_sequences": 28
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          -0.018124825214736736,
+          0.06184438378306524
+        ],
+        "mean": 0.021161957967397876,
+        "n_sequences": 28
+      },
+      "n": 28
+    },
+    "rfam_temporal": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.05224163865197646,
+          0.06683013154092116
+        ],
+        "mean": 0.059735747474768695,
+        "n_sequences": 436
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.029320567915758083,
+          0.04163536527966401
+        ],
+        "mean": 0.03546866225461352,
+        "n_sequences": 436
+      },
+      "n": 436
+    },
+    "testsetb": {
+      "K20+GC_minus_S2": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.07179976553775443,
+          0.08800408433033516
+        ],
+        "mean": 0.07984875802288903,
+        "n_sequences": 428
+      },
+      "K20+GC_minus_naive": {
+        "bootstrap_draws": 2000,
+        "bootstrap_seed": 20261220,
+        "ci95": [
+          0.03667781507933562,
+          0.05014315344410722
+        ],
+        "mean": 0.0435126814171282,
+        "n_sequences": 428
+      },
+      "n": 428
+    }
+  },
+  "scope": "Per-sequence F1 averaged across three seeds, then paired sequence bootstrap within each dataset; macro CI uses dataset bootstrap."
+}

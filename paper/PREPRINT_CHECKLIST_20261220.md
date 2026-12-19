@@ -21,14 +21,13 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 
 - [ ] T-P2.82 recovered-split 1M–100M three-training-seed retest.
 - [ ] T-P2.81 30M three-training-seed budget arm.
-- [ ] Sequence-ID zero-overlap audit for test150 versus bpRNA-TS0.
+- [x] Sequence-ID, exact-sequence and reverse-complement overlap between test150 and bpRNA-TS0 are all zero.
+- [x] Corrected-giga per-sequence paired confidence intervals are computed; macro intervals exclude zero.
 - [ ] val[:25] versus full-validation calibration sensitivity.
-- [ ] Corrected-giga per-sequence paired confidence intervals for all eight datasets.
 - [ ] Final figure export and panel-label audit against manuscript legends.
 
 ## Requires external input or verification
 
-- [ ] Verify BPfold bibliographic details and replace reference 22 placeholder.
 - [ ] Confirm author list, affiliations, corresponding author and ORCIDs.
 - [ ] Confirm arXiv account and submission category.
 - [ ] Confirm data-release policy for derived split manifests and frozen predictions.

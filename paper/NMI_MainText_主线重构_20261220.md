@@ -64,7 +64,7 @@ The mechanism was next tested beyond the RNA-Sc 650M representation. On four ext
 
 A corrected RiNALMo-giga comparison was then evaluated on eight structure datasets. Training, calibration and target encoding used the same layers, [29, 30, 31, 32]. K20+GC exceeds S2 and the naive pair-MLP in eight of eight datasets. The macro gains are +0.0621 with a 95% confidence interval of [+0.0472, +0.0766] against S2, and +0.0315 with [+0.0197, +0.0423] against the naive pair-MLP. The MEA primary arm does not pass: it exceeds S2 in five of eight datasets and its macro confidence interval crosses zero.
 
-The absolute performance boundary remains important. Dedicated structure models are stronger overall in the reported eight-dataset comparison, with BPfold leading22 and RNAfold21 also exceeding the proposed readout. The solver therefore serves as a representation-and-readout diagnostic rather than a general structure-prediction method. Small datasets, domain shift and validation-only calibration limit the precision of the cross-dataset estimates.
+The absolute performance boundary remains important. Dedicated structure models are stronger overall in the reported eight-dataset comparison, with BPfold leading22 and RNAfold21 also exceeding the proposed readout. The solver therefore serves as a representation-and-readout diagnostic rather than a general structure-prediction method. Small datasets, domain shift and validation-only calibration limit the precision of the cross-dataset estimates. A sequence-level audit found zero ID, exact-sequence or reverse-complement overlap between test150 and bpRNA-TS0. Per-sequence paired bootstrap gave macro confidence intervals of [+0.0470, +0.0757] against S2 and [+0.0200, +0.0420] against the naive pair-MLP.
 
 A random-normalized representation score improves with scale but does not track family transfer across models. Its association with the structural covariation response is weak. The pre-registered confidence-bell test is negative within the sampled RNA language-model likelihood range. These boundary results limit the use of representation-quality proxies and prevent protein-domain patterns from being transferred to RNA without additional evidence.
 
@@ -126,7 +126,7 @@ A frozen-artifact reproduction gate re-computed v15/v16 macro-F1, precision and 
 
 ### Data and code availability
 
-The code, preregistrations, frozen predictions, provenance manifests, figure scripts and reproduction reports are available at https://github.com/Cunyu-Liu/RNA-scaling. The active manuscript source is `paper/NMI_MainText_主线重构_20261220.md`. Final experimental artifacts are stored on the shared server path `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/` and mirrored locally with SHA256 verification. Public dataset accessions are those of RNAcentral release 22, Rfam and bpRNA. BPfold bibliographic details will be verified before submission.
+The code, preregistrations, frozen predictions, provenance manifests, figure scripts and reproduction reports are available at https://github.com/Cunyu-Liu/RNA-scaling. The active manuscript source is `paper/NMI_MainText_主线重构_20261220.md`. Final experimental artifacts are stored on the shared server path `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/` and mirrored locally with SHA256 verification. Public dataset accessions are those of RNAcentral release 22, Rfam and bpRNA.
 
 ## Figure legends
 
@@ -163,4 +163,4 @@ The code, preregistrations, frozen predictions, provenance manifests, figure scr
 19. Hoffmann, J. et al. Training compute-optimal large language models. arXiv:2203.15556 (2022).
 20. Kaplan, J. et al. Scaling laws for neural language models. arXiv:2001.08361 (2020).
 21. Lorenz, R. et al. ViennaRNA Package 2.0. *Algorithms Mol. Biol.* 6, 26 (2011).
-22. BPfold. [Bibliographic details to be verified before submission.]
+22. Zhu, H., Tang, F., Quan, Q., Chen, K., Xiong, P. & Zhou, S. K. Deep generalizable prediction of RNA secondary structure via base pair motif energy. *Nat. Commun.* 16, 5856 (2025). https://doi.org/10.1038/s41467-025-60048-1.

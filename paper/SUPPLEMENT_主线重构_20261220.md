@@ -127,16 +127,15 @@ BPfold and RNAfold remain stronger overall in the dedicated-model comparison. Sm
 
 The decomposition supports decision discrimination and calibration as the main targets. It does not support continued candidate-pool expansion as the primary strategy.
 
-## S10. Reproduction gate
+## S10. Reproduction and protocol gates
 
 The frozen-artifact gate re-computed v15/v16 macro-F1, precision and recall from 900 prediction rows and corrected-giga per-dataset and macro means from eight datasets, five arms and three seeds. All 1,393 checks passed.
 
-Two checks remain open because the frozen aggregates do not contain the required records:
+The sequence-overlap gate compared parsed P2.65 records for bpRNA test150 and bpRNA-TS0 after ACGU encoding, non-ACGU removal and 256-nt truncation. ID overlap, exact-sequence overlap and both reverse-complement overlap directions were all zero. Test150 and TS0 contained 150 and 1,171 unique sequences, with median lengths 79 and 102 nt, respectively.
 
-1. Sequence-ID zero overlap between bpRNA test150 and bpRNA-TS0.
-2. val[:25] versus full-validation calibration sensitivity.
+Per-sequence paired bootstrap was applied to corrected-giga K20+GC minus S2 and minus the naive pair-MLP. The macro confidence intervals were [+0.0470, +0.0757] and [+0.0200, +0.0420], respectively. The naive comparison crossed zero on PDB-TS1 and PDB-TS-hard, consistent with their small sample sizes.
 
-Neither item is used to strengthen a current claim.
+One calibration gate remains open: val[:25] versus full-validation sensitivity requires the full validation cache and is being evaluated separately.
 
 ## S11. Ongoing experiments excluded from current claims
 
@@ -152,6 +151,10 @@ Current manuscript claims use only completed, frozen artifacts.
 - GitHub: https://github.com/Cunyu-Liu/RNA-scaling
 - Reproduction gate: `p2/20261220/reproduction_gate.py`
 - Reproduction report: `p2/20261220/results_reproduction_gate/reproduction_gate.md`
+- Sequence-overlap audit: `p2/20261220/sequence_overlap_audit.py`
+- Sequence-overlap report: `p2/20261220/results_protocol_audit/sequence_overlap_audit.json`
+- Giga paired-CI audit: `p2/20261220/giga_paired_ci.py`
+- Giga paired-CI report: `p2/20261220/results_protocol_audit/giga_paired_ci.json`
 - PPT builder: `p2/20261220/build_mainline_deck.py`
 - Shared result root: `/teams/HoulabData_1788502323/liucuniu/rna-sc-p2/results/`
 - Local result mirror: `补证_P2_20261125/results/` and `p2/2026121x/`
