@@ -2,6 +2,56 @@
   "date": "2026-12-20",
   "files": [
     {
+      "bytes": 1066,
+      "path": "LICENSE",
+      "sha256": "e46fe61406e33798fcd806ef4b71b20038536b24fda14f4b1f96091084749450"
+    },
+    {
+      "bytes": 1267,
+      "path": "README.md",
+      "sha256": "af7ed97813bc3001e802eecec8373df2998f47e314f7760eacefcef32aecc171"
+    },
+    {
+      "bytes": 8310,
+      "path": "REPRODUCE.md",
+      "sha256": "eee44bf8891cfef27c13f4f1e1bffd15f1f770e9c9028d1d91bfa68177dacfea"
+    },
+    {
+      "bytes": 5678,
+      "path": "p2/20261217/p2_81_82_analysis.py",
+      "sha256": "b1edf46d0b57bdf71e6dfd1a5671de3dc2082095493fa1b083602d11d327d673"
+    },
+    {
+      "bytes": 5764,
+      "path": "p2/20261217/p2_82_probe.py",
+      "sha256": "47757223fcdf10dcff7ec27d71d570b33b04545a1f2b15f3b227e6a542d80bb8"
+    },
+    {
+      "bytes": 2212,
+      "path": "p2/20261217/prereg/T_P2_81_q6_trainseed_locked.md",
+      "sha256": "31a46f5018f10e30a6380619a900922c840b342bbb1a0f5108af6dfb3904b353"
+    },
+    {
+      "bytes": 2560,
+      "path": "p2/20261217/prereg/T_P2_82_recovered_lowscale.md",
+      "sha256": "06aa12644bf295534d327eefb3db6226401af25c2c84679e17eae7dcac4bf064"
+    },
+    {
+      "bytes": 11153,
+      "path": "p2/20261217/q6_layer_lock.py",
+      "sha256": "d1f654be9c34bc319d20b01fade5635d01fc10a016b24c800dff02c9acb66744"
+    },
+    {
+      "bytes": 7172,
+      "path": "p2/20261217/q6_layer_lock_pair.py",
+      "sha256": "1d58598ee8bec5cb92956d549e7e207c330f73e5cfbc39632bef9bebc014432a"
+    },
+    {
+      "bytes": 4279,
+      "path": "p2/20261217/run_p2_81_82_after_p80.sh",
+      "sha256": "2f4b81dfdf3c24555179b31c9a1d62d6d0079b6baf8dece72a505bd672b84277"
+    },
+    {
       "bytes": 3455,
       "path": "p2/20261220/assert_mainline_numbers.py",
       "sha256": "d0259de21e3fd69277d5dc92e2b38a3d0fb2fa59946f09339ac58ce35192e37f"
@@ -17,9 +67,9 @@
       "sha256": "52458de7722a3a5c44180ff8ae634f3dd53a742456af52ffde8dbca85b2d5e53"
     },
     {
-      "bytes": 2044,
+      "bytes": 2762,
       "path": "p2/20261220/build_release_manifest.py",
-      "sha256": "dfe74a6da97437e45bd8e341a49ddf1e18143a335cfcd7d15e790f715b2a421e"
+      "sha256": "16452966b49234e6e25918662d94db571747f7031ddcce437af0f109fc388e60"
     },
     {
       "bytes": 1645,
@@ -235,8 +285,408 @@
       "bytes": 3677235,
       "path": "paper/\u89c4\u6a21\u7684\u4e24\u9053\u95e8_\u7ec4\u4f1a\u6c47\u62a5_\u4e3b\u7ebf\u91cd\u6784_20261220.pptx",
       "sha256": "663efb4b3d20142d6dc7ac7eabd60b432f297816920800cebe1c042a71590388"
+    },
+    {
+      "bytes": 562,
+      "path": "rna_sc/__init__.py",
+      "sha256": "93c3e4e083caf2cb1cedb2765a7bb96526d26f1f27613cf056f563aa9e65e49a"
+    },
+    {
+      "bytes": 12516,
+      "path": "rna_sc/baselines_extra.py",
+      "sha256": "9cde867aad89f8725a18732c8dcc8626155c084e136fa5e469bd3e8169b6eb96"
+    },
+    {
+      "bytes": 5745,
+      "path": "rna_sc/baselines_kmer.py",
+      "sha256": "87a7f63c6bd6904c7da38b1d30bc044808253a5599ed74075d619688d7b2beeb"
+    },
+    {
+      "bytes": 6475,
+      "path": "rna_sc/bprna_parse.py",
+      "sha256": "32a414a2d836ba446b6ae3581bdd8d17bdc0ee57bcd470a504698ff32daa6dc3"
+    },
+    {
+      "bytes": 3406,
+      "path": "rna_sc/c7_audit.py",
+      "sha256": "c2f6ce201cd19ce93692e74e8a1e95ccb508ce2697a5cd74120f7c435c1cedba"
+    },
+    {
+      "bytes": 1694,
+      "path": "rna_sc/census.py",
+      "sha256": "13b275ab347fc4b3b5a8201875f14932831d7e380e54b695807bdeb29af3f124"
+    },
+    {
+      "bytes": 4571,
+      "path": "rna_sc/closeout_650m.py",
+      "sha256": "5defa59580b213e0e0bcb6182b483b0d6d25559bb66903532e5ea278d8022df0"
+    },
+    {
+      "bytes": 7553,
+      "path": "rna_sc/closeout_b59.py",
+      "sha256": "05ca39664ea254cdb4445f0f3636d59403261faf1010c461866885427c901d98"
+    },
+    {
+      "bytes": 4094,
+      "path": "rna_sc/config.py",
+      "sha256": "e1fef7c37cd1ec2d79f95c872a773859bd517a6a3914e981f7d0557bc10295e6"
+    },
+    {
+      "bytes": 5434,
+      "path": "rna_sc/corpus_diversity.py",
+      "sha256": "5fa9bf190e077e533a6d6453b14982fdfe1b54258d8e22eec934a734c4f07609"
+    },
+    {
+      "bytes": 4960,
+      "path": "rna_sc/corpus_saturation.py",
+      "sha256": "dac62d2f68af79de7d041a502bd2755d5281c66a655b29f6f29e12a4575a7616"
+    },
+    {
+      "bytes": 4610,
+      "path": "rna_sc/corpus_vendi.py",
+      "sha256": "73646e3a22d86233d7b3797d1abfa1f2d233d5e790efbde385bd6cbda53be747"
+    },
+    {
+      "bytes": 4508,
+      "path": "rna_sc/data.py",
+      "sha256": "e6355986132944437de73e65b07a55d2360b6674e14ad055c704a62f16e4eafa"
+    },
+    {
+      "bytes": 5690,
+      "path": "rna_sc/der_rna.py",
+      "sha256": "6405c5b86f42d2f0bc6146d7f7e2a957bcabfb71887b357f2e71baab1c2cca76"
+    },
+    {
+      "bytes": 3852,
+      "path": "rna_sc/der_rna_ext.py",
+      "sha256": "0834b657e6abeabb8dad3d84db16ab99b418401431409fd001271febd09beb44"
+    },
+    {
+      "bytes": 13891,
+      "path": "rna_sc/eval_matrix.py",
+      "sha256": "01b4fc177e714ef5d42a63ba5249177674d2d8233513ed274940915e9e282b3a"
+    },
+    {
+      "bytes": 3026,
+      "path": "rna_sc/ext_full_layers.py",
+      "sha256": "625607a35eed10da22316d4878a2a7cf93b72d22695537c5b54adc519ad4ab68"
+    },
+    {
+      "bytes": 3310,
+      "path": "rna_sc/factorial_verdict.py",
+      "sha256": "b0cfd96c30314543f2d5efacaad7f482a428246c8a169699d28a814a977d7d1a"
+    },
+    {
+      "bytes": 2595,
+      "path": "rna_sc/family_table.py",
+      "sha256": "0d4169862d5308ef1f0ffe9c211ac0b289956a3dadb69f7f0e8535b7f89ab5eb"
+    },
+    {
+      "bytes": 3495,
+      "path": "rna_sc/fig1_layer_migration.py",
+      "sha256": "6c9d023cdd3e8d44909041319626448aa05ab98d2508a857aa202689d202b277"
+    },
+    {
+      "bytes": 6602,
+      "path": "rna_sc/fig2_layerwise_tasks.py",
+      "sha256": "0a927ec474ebe3ec484f53a0b904cb0d6792a03afa3d7f0dfc817da6298af2ea"
+    },
+    {
+      "bytes": 4171,
+      "path": "rna_sc/fig5_controls_timeaxis.py",
+      "sha256": "95fc026bbdb97b01f01c71b706c5213125958c7a63185dbdd43603bf7e60b9fc"
+    },
+    {
+      "bytes": 4310,
+      "path": "rna_sc/fig_corpus3.py",
+      "sha256": "2684e7498a2d7e421f4ae122f00d03407409b78782cbeb244554bca2b0d83076"
+    },
+    {
+      "bytes": 3066,
+      "path": "rna_sc/fig_eval_delta.py",
+      "sha256": "75de19fce1c3f00233574c57bcee44965ed50c0648719831d658895375738e28"
+    },
+    {
+      "bytes": 3938,
+      "path": "rna_sc/fig_ext_corpus_vs_params.py",
+      "sha256": "cbb9b350a6d7fca3b8c110fbc2e821ba876edf3ea5a9e619354f04c7f20caf1a"
+    },
+    {
+      "bytes": 3647,
+      "path": "rna_sc/fig_s14_rns.py",
+      "sha256": "9daf0b49ee2c7bd957299b5d5c672529d7dea59f3911d8f2215490fe88d7e11b"
+    },
+    {
+      "bytes": 3669,
+      "path": "rna_sc/fill_draft_650m.py",
+      "sha256": "cf8bb8061ef40770bfc51625ccfc24de68929494c66cf662fdb267f67dc84e61"
+    },
+    {
+      "bytes": 7053,
+      "path": "rna_sc/fullft_lowdata.py",
+      "sha256": "052feaea7e8f08d7545406edeaf643d707dfb20ab4bbcea12727892c7680cbb1"
+    },
+    {
+      "bytes": 2748,
+      "path": "rna_sc/gpu_liveness.py",
+      "sha256": "6022e30164d704f6fba6bfc7a2d447486c0ae7509898e1981138825ccdb5e857"
+    },
+    {
+      "bytes": 1147,
+      "path": "rna_sc/gpu_pick.py",
+      "sha256": "b51d8e070e94d99de89b4e0c1dd374e3883cb792063dfea4024010bf73c9d149"
+    },
+    {
+      "bytes": 5765,
+      "path": "rna_sc/ledger.py",
+      "sha256": "e0de4911b4473af36b7e39ea7a1edcfa7f1d44f0a1b0c39430507e357b3387b7"
+    },
+    {
+      "bytes": 3829,
+      "path": "rna_sc/mega_giga_aligned.py",
+      "sha256": "03e20bec5b3bd0f01faa6a89abaab2324b49f5d468e1e3a64509e2c4c47c5f9b"
+    },
+    {
+      "bytes": 7560,
+      "path": "rna_sc/model.py",
+      "sha256": "a89bb0242213f173650fab33790c84c7bd4d1a1566c9ad5774ae6f79b221f06d"
+    },
+    {
+      "bytes": 6885,
+      "path": "rna_sc/p5rns_b59.py",
+      "sha256": "ab64690f3db468673aac094f3a12b5ab49902f6a2b5202cfed039e62966e8b8f"
+    },
+    {
+      "bytes": 3383,
+      "path": "rna_sc/parse_s12_tbl.py",
+      "sha256": "e0a1083264b115542a65d58ef3b4b31209702f21cd8b330158c8a4f4096bddce"
+    },
+    {
+      "bytes": 14553,
+      "path": "rna_sc/probe.py",
+      "sha256": "b64dc55c4bff7bd1105635dd2a3a097d7d00aeed689d4f379a2f9273ccde1857"
+    },
+    {
+      "bytes": 8360,
+      "path": "rna_sc/probe_len_lowdata.py",
+      "sha256": "8cdfe9c1e7290ed3a2cd44f384fd1294b8e5069b1f5011d586a26db7cc972fcc"
+    },
+    {
+      "bytes": 11257,
+      "path": "rna_sc/probe_nucleicbert.py",
+      "sha256": "ba0aafd219a56f991645bf78abd148ca27fa281c700bccd4a02435cd18a512a2"
+    },
+    {
+      "bytes": 9546,
+      "path": "rna_sc/probe_rinalmo.py",
+      "sha256": "a00604a319f2b7189096d2087973c8a041c92e4f6a7a887cf00cf7586ee70b0f"
+    },
+    {
+      "bytes": 13642,
+      "path": "rna_sc/probe_rnafm.py",
+      "sha256": "b455b2d328bc0258f777bc68bf5f4d7bc260f1d19820e538cc5a66545700c3bc"
+    },
+    {
+      "bytes": 7939,
+      "path": "rna_sc/probe_structure.py",
+      "sha256": "be3feef768d766811ac700645ab18a4fd06a8dd9ecf3e820ba936128fcaf9679"
+    },
+    {
+      "bytes": 16902,
+      "path": "rna_sc/probe_structure_p2_1.py",
+      "sha256": "94d03eb822544a41b6d08d5dfb20f12487a45e3b2d4d8e7fd0876609ccabf3b0"
+    },
+    {
+      "bytes": 5918,
+      "path": "rna_sc/s12_cmscan.py",
+      "sha256": "1c38a783b8e9379a4e154fc30149e8093c6b12f2664cb11295f5022199b26951"
+    },
+    {
+      "bytes": 4700,
+      "path": "rna_sc/s12_decoupling.py",
+      "sha256": "f9144a88af806407b0e65c78dd5b29db601d70a56136c43f70a6743ff4902aa2"
+    },
+    {
+      "bytes": 5213,
+      "path": "rna_sc/s12_linkage.py",
+      "sha256": "913c78b1869f7ca5d1cc317d6c2bcc4ec0f703e484db0ca2b3a28202654aa14b"
+    },
+    {
+      "bytes": 11749,
+      "path": "rna_sc/s13b_bell.py",
+      "sha256": "70c0d71992600373187a8438fc6c0a05749a7dabba38725e10a9f6101f9b1042"
+    },
+    {
+      "bytes": 3341,
+      "path": "rna_sc/s14_bin_diag.py",
+      "sha256": "87a1f92aaab85a8f308226adf9f4bcb934204e49d3d87fa2939ad417b287fa83"
+    },
+    {
+      "bytes": 12604,
+      "path": "rna_sc/s14_bin_eval.py",
+      "sha256": "e2d511509a414dba15cf7c5ad31394eea19863f34eeb32e8d2434107e645a035"
+    },
+    {
+      "bytes": 7420,
+      "path": "rna_sc/s14_family.py",
+      "sha256": "76090821d0afe8a6c6bbf0784160b133d760f76e3544ed89ff593c8c00bf2132"
+    },
+    {
+      "bytes": 9748,
+      "path": "rna_sc/s14_rns.py",
+      "sha256": "4d5dac6c92d28c1afdfa9a09b78acdd25c84fab99ea5b96fd1315c01e8363063"
+    },
+    {
+      "bytes": 4044,
+      "path": "rna_sc/s14_rns_650m.py",
+      "sha256": "dfc80e83e6c482d49ef519aec28bf67937d01e4eb28e9ae2facf2bf36ae5ac8a"
+    },
+    {
+      "bytes": 1983,
+      "path": "rna_sc/s14_rns_bootstrap.py",
+      "sha256": "3b4590b58aca295b025af81df12ae5d65b4d66d11e5f981e504d829e14b8e27e"
+    },
+    {
+      "bytes": 5119,
+      "path": "rna_sc/s14_rns_cov.py",
+      "sha256": "f115f30af72e5c75abcd8e52cea0814b025511209d75b2dc86f5e8bff5fc7457"
+    },
+    {
+      "bytes": 12209,
+      "path": "rna_sc/s14_rns_ext.py",
+      "sha256": "eb7d05facdfe0c39c6d8cbda228be65727aa11d7a9727a87018d0d496bb9fa5d"
+    },
+    {
+      "bytes": 8507,
+      "path": "rna_sc/s14_rns_ext_f1.py",
+      "sha256": "d459d15514d1d51c47f5aaa865ee4ce1a0833ee82e2e112377c3bcfa7e779d7e"
+    },
+    {
+      "bytes": 3045,
+      "path": "rna_sc/s14_timeaxis.py",
+      "sha256": "eb0570443189a2a1612fa936153dad6dd925bf32394af2f359eaf15b7819e8ab"
+    },
+    {
+      "bytes": 3456,
+      "path": "rna_sc/s14_timeaxis_v2.py",
+      "sha256": "3ba2cf93acb1c70cce178e6fcd2602113126af1e72d2958f39fa938cbea4877e"
+    },
+    {
+      "bytes": 4986,
+      "path": "rna_sc/s1_final_verdict.py",
+      "sha256": "7ced9525eddecf32e2baa71d7141d30d3413adc0cb3217d5ca28c73262ed61ca"
+    },
+    {
+      "bytes": 6085,
+      "path": "rna_sc/s1_seed_table.py",
+      "sha256": "56e49ff16c42d3272ee5a72c7bc3b5a4348ba5faed330dff9e7a489ace8a94a4"
+    },
+    {
+      "bytes": 3203,
+      "path": "rna_sc/s1_slope_decision.py",
+      "sha256": "8f9494a9ee3f08da9782fc2ef940bffd36dfe77f541a257e01000275fe180b55"
+    },
+    {
+      "bytes": 5364,
+      "path": "rna_sc/s1_summary.py",
+      "sha256": "1d27de7df2c1880b24e81b99d8a49c2ab10454db4f1d65b8c074666a52efd6b5"
+    },
+    {
+      "bytes": 4107,
+      "path": "rna_sc/s3_reweight_corpus.py",
+      "sha256": "eee5034fe7fc28503cc8e0b68b06df75f8a439e72567296cfd6cc8907c9adfb6"
+    },
+    {
+      "bytes": 4482,
+      "path": "rna_sc/s3_rfamcap_corpus.py",
+      "sha256": "633516b22819e169a2516715cf019787029056483427b9ac1775f06d0a482c27"
+    },
+    {
+      "bytes": 3910,
+      "path": "rna_sc/s4_randinit_table.py",
+      "sha256": "e277db10685387a79fe8b1cfbdad868d05c45445139299066b68a4d16de5ee24"
+    },
+    {
+      "bytes": 2834,
+      "path": "rna_sc/s4x9_attribution.py",
+      "sha256": "d5686330ed74f38b033cc77fdfc4067a81b7678b65be2bbd153bf73e75b29983"
+    },
+    {
+      "bytes": 3715,
+      "path": "rna_sc/s5_mommatch_table.py",
+      "sha256": "9052b9a102975cb8b9f4766367ef181878d050d548e6c58f93edebdcecff6990"
+    },
+    {
+      "bytes": 2922,
+      "path": "rna_sc/s6_cross_scale.py",
+      "sha256": "58359bc1bce9c99e7e233f24742665bd9e94cdb7dbd64d0c667f6d969955c71c"
+    },
+    {
+      "bytes": 4767,
+      "path": "rna_sc/s6_timeline.py",
+      "sha256": "eb1968b5f1ec0b8d8e715bda90d4df56afeb5f82708b1b349f8af4d4b21db685"
+    },
+    {
+      "bytes": 6642,
+      "path": "rna_sc/s9_recheck.py",
+      "sha256": "be300a1672edc95c02ab28149719ab373fe9af52b363bb621baa51c3e1398d3d"
+    },
+    {
+      "bytes": 4763,
+      "path": "rna_sc/smoke.py",
+      "sha256": "962d71840a8f3db8963e946cb554f693303b94d2a5ab9e42fc7b91e3ade84264"
+    },
+    {
+      "bytes": 2848,
+      "path": "rna_sc/specs.py",
+      "sha256": "6773c6adb54bae6d04ae7fad5b62472ecc2e5299d39e662a7a8376beea309833"
+    },
+    {
+      "bytes": 4350,
+      "path": "rna_sc/status.py",
+      "sha256": "f9147602417cb7f9575e44a982cf7e939fb419d59014684b1514a775ca543da0"
+    },
+    {
+      "bytes": 2977,
+      "path": "rna_sc/subsample.py",
+      "sha256": "60947749aa94471bbf38d62117ff6237669413bfd0bfeb65fe02e3aabf20e8f5"
+    },
+    {
+      "bytes": 10605,
+      "path": "rna_sc/supervisor.py",
+      "sha256": "eb5b3ab0b5531de9629e2b27726c5caec24ea1e87b82cf358898274dfb3bb6ce"
+    },
+    {
+      "bytes": 5313,
+      "path": "rna_sc/table1_baselines.py",
+      "sha256": "0bb1678fb86661986fab2a1c49a264aa5cf9ed76ab8d8423a9d9f1e7f520440e"
+    },
+    {
+      "bytes": 13596,
+      "path": "rna_sc/train.py",
+      "sha256": "4ef53be57ed2c4b996d9a01d7c7d21d06018a2ad32771e8004e8798515fbc6ef"
+    },
+    {
+      "bytes": 1581,
+      "path": "rna_sc/train_s3_rfamcap.py",
+      "sha256": "fca16c1db6a667223b9efce44b9d45285972ca3ca2d2a96fe045d8721e7954e9"
+    },
+    {
+      "bytes": 2333,
+      "path": "rna_sc/train_s3_rw.py",
+      "sha256": "00f474400121a4c055f91e6aecb779e75644094fc6419f359b27301b27201bbd"
+    },
+    {
+      "bytes": 2536,
+      "path": "rna_sc/watch_1m.py",
+      "sha256": "0ec5f76cbf846b9b356e1f4d8edbde2c5b7d38df72d2bb72ae0f1dce780684a4"
+    },
+    {
+      "bytes": 10199,
+      "path": "rna_sc/watch_all.py",
+      "sha256": "2f85586eee5d85d02ac952ab7577dd591d04ca0e19cf920910b5802fdff426d1"
     }
   ],
-  "n_files": 47,
+  "n_files": 137,
   "release": "RNA-LM transfer mechanism preprint package"
 }
