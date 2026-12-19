@@ -124,7 +124,7 @@ COV training-seed replication used 650M seeds s17, s29 and s43. Each seed was me
 
 Multi-seed summaries are reported as mean ± sample standard deviation with ddof=1. Training seeds, probe seeds, measurement repeats and sequence bootstraps are treated as different replication units. Paired sequence bootstraps used 2,000 draws. The test150 slope decision used a pre-registered 30M-to-100M log-parameter slope with epsilon = 0.03.
 
-A frozen-artifact reproduction gate re-computed v15/v16 macro-F1, precision and recall from 900 prediction rows and re-computed corrected-giga per-dataset and macro means from eight datasets, five arms and three seeds. All 1,393 checks passed. The gate did not retrain, re-encode or select parameters on test data. Sequence-ID zero overlap between test150 and bpRNA-TS0 and val[:25] versus full-validation calibration sensitivity remain to be checked from the original parsed records and split manifest.
+A frozen-artifact reproduction gate re-computed v15/v16 macro-F1, precision and recall from 900 prediction rows and re-computed corrected-giga per-dataset and macro means from eight datasets, five arms and three seeds. All 1,393 checks passed. The gate did not retrain, re-encode or select parameters on test data. A separate parsed-record audit found zero ID, exact-sequence and bidirectional reverse-complement overlap between test150 and bpRNA-TS0. For K20+GC calibration sensitivity, full-validation calibration gave 0.8114 ± 0.0090 versus 0.8022 ± 0.0152 for val[:25] on test150. The paired full-validation-minus-val[:25] increase was 0.0092 ± 0.0075, with sequence-bootstrap confidence intervals above zero for two of three seeds.
 
 ### Data and code availability
 
