@@ -1200,3 +1200,10 @@
 - **文稿同步**：主文、补充材料与检查表已加入零重叠、逐序列 CI 与正式 BPfold 引文；主文 3861 词、摘要 178 词、em-dash 0。
 - **GitHub**：协议审计与引文修订已推送 `f07c378`，local=origin/main。
 - **校准敏感性**：val[:25] 与全 val 的 test150 复算已在 29874 后台运行，结果待回收后回填。
+
+## 3.147 五幅预印本主图与 LaTeX 源文件收口（2026-12-20）
+- **合成主图**：`paper/main_figures_20261220/NMI_Figure_1.pdf` 至 `NMI_Figure_5.pdf` 及对应 PNG 已生成；五份 PDF 均单页，面板标签 A/B/C 完整。构建脚本 `p2/20261220/compose_main_figures.py`，资产清单 `results_protocol_audit/figure_manifest.json`。
+- **LaTeX**：主文已导出 `paper/NMI_MainText_主线重构_20261220.tex`；当前环境无 LaTeX 编译引擎，源文件已保留，PDF 编译列为提交前检查。
+- **发布包**：合成主图、LaTeX、图清单与更新文稿已同步到 29375 共享路径 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/publication_20261220/`，29874 跨机 SHA256 全通过。
+- **GitHub**：合成主图与 LaTeX 提交 `41fc7ae` 已推送，local=origin/main。
+- **校准敏感性**：GPU 打分已完成，三个种子正在并行做 full-val K20+GC 校准搜索；结果未回收前不更新主文数值。
