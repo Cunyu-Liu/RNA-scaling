@@ -20,6 +20,7 @@ OUTDIR = WORKSPACE / "交接文档"
 TARGET = OUTDIR / "规模的两道门_组会汇报_20261127.pptx"
 REPO_OUT = ROOT / "paper/规模的两道门_组会汇报_主线重构_20261220.pptx"
 GIGA_SUMMARY = ROOT / "p2/20261220/results_reproduction_gate/giga_summary/summary.json"
+CALIB_SUMMARY = ROOT / "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_summary.json"
 DATASETS = (
     "archiveii",
     "testsetb",
@@ -367,8 +368,7 @@ def status_slide(prs, idx):
     add_bullets(s, 7.04, 2.38, 5.45, 3.90, [
         "recovered split 1M–100M 三训练种子重测（T-P2.82）：当前 4/15 run 完成。",
         "30M 2B/5.9B 三训练种子预算臂（T-P2.81）：与 Q1 共享 2B 权重。",
-        "test150 与 bpRNA-TS0 的序列 ID 零重叠复核。",
-        "val[:25] 与全验证集校准敏感性；giga 逐序列配对 CI。",
+        "LaTeX PDF 编译、作者与 arXiv 投稿信息。",
         "跨域上限分解与 BPfold/RNAfold 边界表逐集呈现。",
     ], size=14.2, bullet_color=ORANGE, gap=8)
     add_footer(s, idx)
@@ -398,7 +398,7 @@ def next_slide(prs, idx):
     add_header(s, "下一步实验", "只补能改变论文裁决的实验", "停止无决策价值的 solver 细节堆叠；把算力用于闭合主结论与复现门。")
     add_card(s, 0.55, 1.65, 3.90, 4.65, "1. Q1 统一 split", "recovered 1M/10M/30M/100M × 3 seeds\n\n输出：统一 cohort 的规模曲线、30→100M 斜率 CI、100M 以上平台检验。\n\n改变裁决：能否把高尺度扩展写为同一 split 的连续证据。", BLUE, LIGHT_BLUE, title_size=19, body_size=14)
     add_card(s, 4.72, 1.65, 3.90, 4.65, "2. Q6 训练种子", "30M budget {2B,5.9B} × 3 seeds\n\n输出：selection/locked 半集配对效应、best-full 敏感性。\n\n改变裁决：预算效应是训练种子稳健，还是仅 fixed-weight 测量重复。", TEAL, LIGHT_TEAL, title_size=19, body_size=14)
-    add_card(s, 8.88, 1.65, 3.90, 4.65, "3. 复现与边界", "序列 ID 零重叠、val[:25] 敏感性、giga 逐序列 CI、跨域上限分解。\n\n输出：可审计的评测清单与边界表。\n\n改变裁决：主文哪些数字可进入 headline，哪些只能作 exploratory。", PURPLE, LIGHT_PURPLE, title_size=19, body_size=14)
+    add_card(s, 8.88, 1.65, 3.90, 4.65, "3. 复现与边界", "LaTeX PDF 编译、跨域上限分解、作者与 arXiv 投稿信息。\n\n输出：可提交的预印本包与最终边界表。\n\n改变裁决：哪些数字可进入 headline，哪些只能作 exploratory。", PURPLE, LIGHT_PURPLE, title_size=19, body_size=14)
     add_text(s, 0.58, 6.52, 12.05, 0.30, "所有新实验：先冻结预注册 → 共享 NFS 落盘 → sha256 拉回 → 更新账本/图/PPT → GitHub。", size=12.5, bold=True, color=GRAY, align=PP_ALIGN.CENTER)
     add_footer(s, idx)
 
@@ -429,8 +429,8 @@ def reproduction_appendix(prs, idx):
     add_metric(s, 0.55, 1.70, 3.90, 1.45, "1393/1393", "检查通过", "v15/v16 + corrected giga", GREEN, LIGHT_GREEN)
     add_metric(s, 4.72, 1.70, 3.90, 1.45, "900", "v15/v16 预测行", "2 臂 × 3 seeds × 150 seq", BLUE)
     add_metric(s, 8.88, 1.70, 3.90, 1.45, "8×5×3", "giga 缓存矩阵", "8 datasets × 5 arms × 3 seeds", PURPLE, LIGHT_PURPLE)
-    add_card(s, 0.55, 3.45, 6.00, 2.70, "已精确复算", "v15/v16 逐序列 macro-F1 / precision / recall\ncorrected giga 每集每臂均值、SD、宏平均\nv16−v15 与 K20+GC−baseline 配对 bootstrap", GREEN, LIGHT_GREEN, title_size=17, body_size=14)
-    add_card(s, 6.78, 3.45, 6.00, 2.70, "仍需原始记录", "test150 与 bpRNA-TS0 序列 ID 零重叠\nval[:25] 与全验证集校准敏感性\n这两项不能由汇总 JSON 伪造，需原始 parsed records 与 split manifest", ORANGE, LIGHT_ORANGE, title_size=17, body_size=14)
+    add_card(s, 0.55, 3.45, 6.00, 2.70, "已精确复算", "v15/v16 逐序列 macro-F1 / precision / recall\ncorrected giga 每集每臂均值、SD、宏平均\nv16−v15 与 K20+GC−baseline 配对 bootstrap\ntest150/TS0 零重叠与 giga 逐序列 CI\nval[:25] vs full-val 校准敏感性", GREEN, LIGHT_GREEN, title_size=17, body_size=13)
+    add_card(s, 6.78, 3.45, 6.00, 2.70, "提交前外部检查", "LaTeX PDF 编译\n作者、单位、ORCID 与 arXiv 信息\n最终投稿许可与数据发布政策", ORANGE, LIGHT_ORANGE, title_size=17, body_size=13.5)
     add_text(s, 0.58, 6.45, 12.0, 0.30, "代码：p2/20261220/reproduction_gate.py · 报告：results_reproduction_gate/reproduction_gate.md · GitHub d4016d8", size=11.5, color=GRAY, align=PP_ALIGN.CENTER)
     add_footer(s, idx, appendix=True)
 
@@ -479,6 +479,43 @@ def giga_table_appendix(prs, idx):
     add_footer(s, idx, appendix=True)
 
 
+def calibration_appendix(prs, idx):
+    s = new_slide(prs)
+    add_header(s, "附录 A3 · 校准敏感性", "val[:25] 与全验证集校准：K20+GC test150", "同一 RiNALMo-giga 冻结头、同一 test150；仅改变校准使用的验证集大小。")
+    if not CALIB_SUMMARY.exists():
+        add_card(s, 0.55, 1.75, 12.20, 1.20, "状态：pending", "校准搜索正在 29874 并行运行；结果文件完成后自动回填本页。", ORANGE, LIGHT_ORANGE, title_size=18, body_size=14)
+        add_footer(s, idx, appendix=True)
+        return
+    d = json.loads(CALIB_SUMMARY.read_text())
+    agg = d["aggregate"]
+    paired = d["paired_full_val_minus_val25_K20"]
+    add_metric(s, 0.55, 1.70, 3.90, 1.45, f"{agg['K20+GC_val25']['mean']:.4f}", "K20+GC · val[:25]", "三种子 mean±SD", BLUE)
+    add_metric(s, 4.72, 1.70, 3.90, 1.45, f"{agg['K20+GC_full_val']['mean']:.4f}", "K20+GC · full val", "三种子 mean±SD", PURPLE, LIGHT_PURPLE)
+    add_metric(s, 8.88, 1.70, 3.90, 1.45, f"{paired['mean_of_seed_means']:+.4f}", "full val − val[:25]", "三种子种子均值差", TEAL, LIGHT_TEAL)
+    rows = []
+    for seed in ("2701", "2702", "2703"):
+        x = d["seeds"][seed]
+        p = x["paired_full_val_minus_val25_K20"]
+        rows.append((seed, f"{x['test150']['K20+GC_val25']['f1']:.4f}", f"{x['test150']['K20+GC_full_val']['f1']:.4f}", f"{p['mean']:+.4f}", f"[{p['ci95'][0]:+.4f},{p['ci95'][1]:+.4f}]"))
+    table = s.shapes.add_table(4, 5, Inches(0.75), Inches(3.55), Inches(11.80), Inches(2.10)).table
+    headers = ["Seed", "val[:25] F1", "full-val F1", "Δ", "paired 95% CI"]
+    for j, h in enumerate(headers):
+        cell = table.cell(0, j); cell.text = h; cell.fill.solid(); cell.fill.fore_color.rgb = rgb(NAVY)
+        for p in cell.text_frame.paragraphs:
+            p.alignment = PP_ALIGN.CENTER
+            for r in p.runs:
+                r.font.name = FONT; r.font.size = Pt(12); r.font.bold = True; r.font.color.rgb = rgb(WHITE)
+    for i, row in enumerate(rows, 1):
+        for j, value in enumerate(row):
+            cell = table.cell(i, j); cell.text = value; cell.fill.solid(); cell.fill.fore_color.rgb = rgb(WHITE if i % 2 else LIGHT)
+            for p in cell.text_frame.paragraphs:
+                p.alignment = PP_ALIGN.CENTER
+                for r in p.runs:
+                    r.font.name = FONT; r.font.size = Pt(12); r.font.color.rgb = rgb(INK)
+    add_text(s, 0.75, 5.95, 11.80, 0.50, "解读以数值与区间为准；若 Δ 的区间跨零，则 val[:25] 与全 val 未确立独立差异。", size=13, color=GRAY, align=PP_ALIGN.CENTER)
+    add_footer(s, idx, appendix=True)
+
+
 def provenance_appendix(prs, idx):
     s = new_slide(prs)
     add_header(s, "附录 A3 · 产物与纪律", "结果、代码与呈现文件都已固化", "每个任务结束后：共享 NFS → sha256 → 本地账本 → 三处镜像 → GitHub。")
@@ -513,7 +550,8 @@ def build():
     summary_slide(prs, 18)
     reproduction_appendix(prs, 19)
     giga_table_appendix(prs, 20)
-    provenance_appendix(prs, 21)
+    calibration_appendix(prs, 21)
+    provenance_appendix(prs, 22)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)
     if TARGET.exists():

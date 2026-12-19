@@ -19,6 +19,7 @@ def main():
     supplement = (PAPER / "SUPPLEMENT_主线重构_20261220.md").read_text()
     overlap = json.loads((AUDIT / "sequence_overlap_audit.json").read_text())
     ci = json.loads((AUDIT / "giga_paired_ci.json").read_text())
+    calib = json.loads((AUDIT / "calibration_sensitivity/calibration_sensitivity_summary.json").read_text())
     abstract = text.split("## Abstract\n\n", 1)[1].split("\n\n## Introduction", 1)[0]
 
     require(len(abstract.split()) <= 200, "abstract exceeds 200 words")
@@ -28,6 +29,8 @@ def main():
     require("zero ID, exact-sequence or reverse-complement overlap" in text, "zero-overlap statement missing")
     require("[+0.0470, +0.0757]" in text and "[+0.0200, +0.0420]" in text, "paired CI statements missing")
     require("[+0.0470, +0.0757]" in supplement and "[+0.0200, +0.0420]" in supplement, "supplement CI statements missing")
+    require("0.8022 ± 0.0152" in text and "0.8114 ± 0.0090" in text, "calibration values missing")
+    require("+0.0092 ± 0.0075" in text, "calibration paired effect missing")
 
     require(overlap["pass"] is True, "sequence-overlap audit failed")
     require(overlap["id_overlap"] == 0, "ID overlap is nonzero")
@@ -41,12 +44,17 @@ def main():
     require(ci["macro"]["K20+GC_minus_S2"]["ci95_dataset_bootstrap"][0] > 0, "S2 macro CI crosses zero")
     require(ci["macro"]["K20+GC_minus_naive"]["ci95_dataset_bootstrap"][0] > 0, "naive macro CI crosses zero")
     require(ci["all_per_dataset_ci_positive"] is False, "expected small-sample naive CIs to cross zero")
+    require(calib["pass"] is True, "calibration sensitivity audit failed")
+    require(abs(calib["aggregate"]["K20+GC_val25"]["mean"] - 0.8022294974006461) < 1e-12, "calibration val25 mean mismatch")
+    require(abs(calib["aggregate"]["K20+GC_full_val"]["mean"] - 0.811423882540808) < 1e-12, "calibration full-val mean mismatch")
+    require(abs(calib["paired_full_val_minus_val25_K20"]["mean_of_seed_means"] - 0.009194385140161925) < 1e-12, "calibration delta mismatch")
 
     print(json.dumps({
         "abstract_words": len(abstract.split()),
         "manuscript_words": len(text.split()),
         "sequence_overlap": "PASS",
         "giga_paired_ci": "PASS",
+        "calibration_sensitivity": "PASS",
         "bpfold_citation": "PASS",
         "em_dash": 0,
     }, indent=2))

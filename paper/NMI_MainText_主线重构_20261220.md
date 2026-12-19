@@ -66,6 +66,8 @@ A corrected RiNALMo-giga comparison was then evaluated on eight structure datase
 
 The absolute performance boundary remains important. Dedicated structure models are stronger overall in the reported eight-dataset comparison, with BPfold leading22 and RNAfold21 also exceeding the proposed readout. The solver therefore serves as a representation-and-readout diagnostic rather than a general structure-prediction method. Small datasets, domain shift and validation-only calibration limit the precision of the cross-dataset estimates. A sequence-level audit found zero ID, exact-sequence or reverse-complement overlap between test150 and bpRNA-TS0. Per-sequence paired bootstrap gave macro confidence intervals of [+0.0470, +0.0757] against S2 and [+0.0200, +0.0420] against the naive pair-MLP.
 
+Calibration-set size had a small positive effect in the test150 sensitivity analysis. Replacing val[:25] with the full 100-sequence validation set increased K20+GC from 0.8022 ± 0.0152 to 0.8114 ± 0.0090. The mean paired difference was +0.0092 ± 0.0075 across three seeds. Two seed-specific confidence intervals excluded zero and one crossed zero. This supports an exploratory calibration-size effect, not a uniformly significant improvement.
+
 A random-normalized representation score improves with scale but does not track family transfer across models. Its association with the structural covariation response is weak. The pre-registered confidence-bell test is negative within the sampled RNA language-model likelihood range. These boundary results limit the use of representation-quality proxies and prevent protein-domain patterns from being transferred to RNA without additional evidence.
 
 ## Discussion

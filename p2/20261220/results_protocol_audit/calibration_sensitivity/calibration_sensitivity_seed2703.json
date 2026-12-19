@@ -1,0 +1,109 @@
+{
+  "device": "cuda:0",
+  "encoder_sha256": "0b3f73b5c80d267f0b7e92655b28f16088e3d5a595c6dae631b52142aa38bcda",
+  "full_val_calibration_K20": {
+    "params20": {
+      "distance_offsets": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "length_thresholds": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "temperature": 1.5
+    },
+    "w20": 0.0
+  },
+  "heads_sha256": "4a2651d5d871c677c20ca9b88a2e1c84f83a7482f21536e8162da6af4398572f",
+  "layers": [
+    29,
+    30,
+    31,
+    32
+  ],
+  "model": "RiNALMo-giga",
+  "n_test": 150,
+  "n_val": 100,
+  "paired_full_val_minus_val25_K20": {
+    "bootstrap_draws": 2000,
+    "bootstrap_seed": 20261220,
+    "ci95": [
+      0.004645788977839055,
+      0.031686748269533396
+    ],
+    "mean": 0.017820080631266586,
+    "n_sequences": 150
+  },
+  "seed": 2703,
+  "stored_calibration": {
+    "params10": {
+      "distance_offsets": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "length_thresholds": [
+        -0.5,
+        -0.5,
+        -0.5
+      ],
+      "temperature": 4.0
+    },
+    "params20": {
+      "distance_offsets": [
+        1.5,
+        -1.0,
+        -1.0
+      ],
+      "length_thresholds": [
+        -1.0,
+        -1.0,
+        -1.0
+      ],
+      "temperature": 1.5
+    },
+    "pb": {
+      "distance_offsets": [
+        0.0,
+        -0.5,
+        0.0
+      ],
+      "length_thresholds": [
+        1.5,
+        1.5,
+        1.5
+      ],
+      "temperature": 1.5
+    },
+    "val_sub": 25,
+    "w10": 0.0,
+    "w20": 0.25
+  },
+  "stored_calibration_sha256": "87664e9b87eb6fac720fb0d2b5c2a91c1b69e38f3ba5ee49433dd157539a5148",
+  "stored_calibration_val_sub": 25,
+  "test150": {
+    "K10+GC_val25": {
+      "f1": 0.7887034457677475,
+      "precision": 0.7677158620069048,
+      "recall": 0.8364661582542663
+    },
+    "K20+GC_full_val": {
+      "f1": 0.8036760235815433,
+      "precision": 0.8086355242415686,
+      "recall": 0.8132508760393683
+    },
+    "K20+GC_val25": {
+      "f1": 0.7858559429502766,
+      "precision": 0.7609924465187938,
+      "recall": 0.8433664865350149
+    },
+    "baseline_frozen_val25": {
+      "f1": 0.7631616590491753,
+      "precision": 0.7681885367076513,
+      "recall": 0.7750819682020249
+    }
+  }
+}

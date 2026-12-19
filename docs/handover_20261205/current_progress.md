@@ -1207,3 +1207,10 @@
 - **发布包**：合成主图、LaTeX、图清单与更新文稿已同步到 29375 共享路径 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/publication_20261220/`，29874 跨机 SHA256 全通过。
 - **GitHub**：合成主图与 LaTeX 提交 `41fc7ae` 已推送，local=origin/main。
 - **校准敏感性**：GPU 打分已完成，三个种子正在并行做 full-val K20+GC 校准搜索；结果未回收前不更新主文数值。
+
+## 3.148 校准敏感性与 22 页 PPT 收口（2026-12-20）
+- **校准敏感性完成**：RiNALMo-giga K20+GC test150 在 val[:25] 下为 0.8022±0.0152，full-val（100 条）下为 0.8114±0.0090；三种子平均配对 Δ=+0.0092±0.0075。逐种子 CI：2701 [−0.0064,+0.0161]、2702 [+0.0008,+0.0083]、2703 [+0.0046,+0.0317]。裁决为小幅正向探索效应，2/3 种子 CI>0，不写稳定显著提升。
+- **产物**：`p2/20261220/calibration_sensitivity.py`、`run_calibration_sensitivity.sh`、`calibration_sensitivity_aggregate.py`；三种子 JSON 与汇总位于 `results_protocol_audit/calibration_sensitivity/`。GPU 打分 + CPU 校准，三并行完成。
+- **PPT**：目标 PPT 已重渲染为 22 页，新增附录 A3 校准敏感性；PDF 22 页、bbox 越界 0。校准页显示 0.8022→0.8114、Δ+0.0092 与三种子 CI。
+- **主文**：主文 3924 词、摘要 178 词；零重叠、逐序列 CI、校准敏感性与 BPfold 正式引文全部回填，主文断言脚本全过。
+- **发布包**：待同步更新后的 PPT/PDF、文稿、校准脚本与结果到 29375。

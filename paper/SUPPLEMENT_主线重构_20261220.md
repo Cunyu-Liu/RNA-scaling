@@ -148,7 +148,7 @@ The sequence-overlap gate compared parsed P2.65 records for bpRNA test150 and bp
 
 Per-sequence paired bootstrap was applied to corrected-giga K20+GC minus S2 and minus the naive pair-MLP. The macro confidence intervals were [+0.0470, +0.0757] and [+0.0200, +0.0420], respectively. The naive comparison crossed zero on PDB-TS1 and PDB-TS-hard, consistent with their small sample sizes.
 
-One calibration gate remains open: val[:25] versus full-validation sensitivity requires the full validation cache and is being evaluated separately.
+Calibration-set size was evaluated on RiNALMo-giga test150. The stored val[:25] calibration gave K20+GC F1 0.8022 ± 0.0152, whereas full 100-sequence validation calibration gave 0.8114 ± 0.0090. The mean paired difference was +0.0092 ± 0.0075 across three seeds. Seed-specific paired 95% confidence intervals were [−0.0064,+0.0161], [+0.0008,+0.0083] and [+0.0046,+0.0317]. The effect is therefore a small positive exploratory shift with mixed seed-level interval support.
 
 ## S11. Ongoing experiments excluded from current claims
 
