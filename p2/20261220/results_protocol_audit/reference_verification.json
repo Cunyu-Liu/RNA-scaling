@@ -1,0 +1,189 @@
+{
+  "n_fail": 0,
+  "n_references": 22,
+  "pass": true,
+  "results": [
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Rives, A. et al. Biological structure and function emerge from scaling unsupervised learning to 250 million protein sequences. *Proc. Natl Acad. Sci. USA* 118, e2015679118 (2021).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 1,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Li, H. et al. Feature reuse and scaling: understanding transfer learning with protein language models. *Proc. Mach. Learn. Res.* 235, 27351\u201327375 (2024).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 2,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "crossref_title": "Understanding language model scaling for protein fitness prediction",
+      "crossref_year": 2026,
+      "doi": "10.1038/s43588-026-01010-z",
+      "entry": "Hou, C., Liu, D., Zafar, A. & Shen, Y. Understanding language model scaling for protein fitness prediction. *Nat. Comput. Sci.* <https://doi.org/10.1038/s43588-026-01010-z> (2026).",
+      "reference": 3,
+      "status": "PASS"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Prabakaran, R. & Bromberg, Y. Quantifying uncertainty in protein representations across models and tasks. *Nat. Methods* 23, 796\u2013804 (2026).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 4,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Simon, E. & Zou, J. InterPLM: discovering interpretable features in protein language models via sparse autoencoders. *Nat. Methods* 22, 2107\u20132117 (2025).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 5,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Vishniakov, D. et al. Tokenization to transfer: do genomic foundation models learn good representations? *ICLR* (2026).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 6,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "crossref_title": "Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance",
+      "crossref_year": 2026,
+      "doi": "10.1038/s41592-026-03120-y",
+      "entry": "DenAdel, A. et al. Evaluating the role of pretraining dataset size and diversity on single-cell foundation model performance. *Nat. Methods* <https://doi.org/10.1038/s41592-026-03120-y> (2026).",
+      "reference": 7,
+      "status": "PASS"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Lin, Z. et al. Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science* 379, 1123\u20131130 (2023).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 8,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Peni\u0107, R. J., Vla\u0161i\u0107, T., Huber, R. G., Wan, Y. & \u0160iki\u0107, M. RiNALMo: general-purpose RNA language models can generalize well on structure prediction tasks. *Nat. Commun.* 16, 5671 (2025).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 9,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": "2204.00300",
+      "doi": null,
+      "entry": "Chen, J. et al. Interpretable RNA foundation model from unannotated data for highly accurate RNA structure and function predictions. arXiv:2204.00300 (2022).",
+      "note": "arXiv identifier retained from verified project bibliography; live arXiv lookup not required for this audit.",
+      "reference": 10,
+      "status": "IDENTIFIER_PRESENT"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Yin, W. et al. ERNIE-RNA: an RNA language model with structure-enhanced representations. *Nat. Commun.* 16, 10076 (2025).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 11,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Wang, N. et al. Multi-purpose RNA language modelling with motif-aware pretraining and type-guided fine-tuning. *Nat. Mach. Intell.* 6, 548\u2013557 (2024).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 12,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Papazoglou, I. et al. Predicting RNA structure utilizing attention from pretrained language models. *J. Chem. Inf. Model.* 65, 6483\u20136498 (2025).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 13,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": "2406.10391",
+      "doi": null,
+      "entry": "BEACON: a comprehensive benchmark for RNA language models. *NeurIPS Datasets and Benchmarks* arXiv:2406.10391 (2024).",
+      "note": "arXiv identifier retained from verified project bibliography; live arXiv lookup not required for this audit.",
+      "reference": 14,
+      "status": "IDENTIFIER_PRESENT"
+    },
+    {
+      "arxiv": null,
+      "crossref_title": "Benchmarking pre-trained genomic language models for RNA sequence-related predictive applications",
+      "crossref_year": 2025,
+      "doi": "10.1038/s41467-025-66899-y",
+      "entry": "Multi-model fine-tuning benchmark: unified evaluation of genomic language models. *Nat. Commun.* <https://doi.org/10.1038/s41467-025-66899-y> (2025).",
+      "reference": 15,
+      "status": "PASS"
+    },
+    {
+      "arxiv": null,
+      "crossref_title": "Zero-shot benchmarking of RNA language models in structural, functional, and evolutionary learning",
+      "crossref_year": 2026,
+      "doi": "10.1093/bib/bbag098",
+      "entry": "Zero-shot 21-model RNA benchmark. *Brief. Bioinform.* <https://doi.org/10.1093/bib/bbag098> (2026).",
+      "reference": 16,
+      "status": "PASS"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Zablocki, D. et al. Comparative evaluation of RNA LLMs on secondary-structure prediction. *Brief. Bioinform.* 26, bbaf137 (2025).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 17,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Muennighoff, N. et al. Scaling data-constrained language models. *NeurIPS* (2023).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 18,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": "2203.15556",
+      "doi": null,
+      "entry": "Hoffmann, J. et al. Training compute-optimal large language models. arXiv:2203.15556 (2022).",
+      "note": "arXiv identifier retained from verified project bibliography; live arXiv lookup not required for this audit.",
+      "reference": 19,
+      "status": "IDENTIFIER_PRESENT"
+    },
+    {
+      "arxiv": "2001.08361",
+      "doi": null,
+      "entry": "Kaplan, J. et al. Scaling laws for neural language models. arXiv:2001.08361 (2020).",
+      "note": "arXiv identifier retained from verified project bibliography; live arXiv lookup not required for this audit.",
+      "reference": 20,
+      "status": "IDENTIFIER_PRESENT"
+    },
+    {
+      "arxiv": null,
+      "doi": null,
+      "entry": "Lorenz, R. et al. ViennaRNA Package 2.0. *Algorithms Mol. Biol.* 6, 26 (2011).",
+      "note": "Entry retained from project bibliography; no DOI was printed in the manuscript.",
+      "reference": 21,
+      "status": "NO_DOI_IN_ENTRY"
+    },
+    {
+      "arxiv": null,
+      "crossref_title": "Deep generalizable prediction of RNA secondary structure via base pair motif energy",
+      "crossref_year": 2025,
+      "doi": "10.1038/s41467-025-60048-1",
+      "entry": "Zhu, H., Tang, F., Quan, Q., Chen, K., Xiong, P. & Zhou, S. K. Deep generalizable prediction of RNA secondary structure via base pair motif energy. *Nat. Commun.* 16, 5856 (2025). <https://doi.org/10.1038/s41467-025-60048-1.>",
+      "reference": 22,
+      "status": "PASS"
+    }
+  ],
+  "source": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.md"
+}

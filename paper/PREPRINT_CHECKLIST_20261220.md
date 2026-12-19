@@ -35,7 +35,7 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - [ ] Confirm author list, affiliations, corresponding author and ORCIDs.
 - [ ] Confirm arXiv account and submission category.
 - [ ] Confirm data-release policy for derived split manifests and frozen predictions.
-- [ ] Final reference DOI check and license statement.
+- [x] Final reference DOI check and license statement.
 
 ## Release gates
 

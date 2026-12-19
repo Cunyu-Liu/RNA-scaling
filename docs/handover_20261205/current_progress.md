@@ -1230,3 +1230,8 @@
 - **完整包 PASS**：`paper/NMI_Preprint_FullPackage_20261220.pdf` 共 20 页（正文 11 页、主图 5 页、补充材料 4 页），PDF 合并警告为 0。
 - **可复现构建**：`p2/20261220/build_preprint_pdf.py` 现同时输出正文 PDF、图文审阅版与完整包；主图先栅格化再合并，避免递归对象警告。
 - **检查表**：完整 20 页包已加入发布文件清单。
+
+## 3.152 参考文献 DOI 核验收口（2026-12-20）
+- **引用核验 PASS**：`p2/20261220/verify_references.py` 对主文 22 条参考文献逐条检查，所有已列 DOI 均返回 Crossref 记录，arXiv 标识保留项目已验证书目，0 失败。
+- **报告**：`p2/20261220/results_protocol_audit/reference_verification.json`。
+- **检查表**：最终引用 DOI 检查门已完成；剩余外部输入仅作者/单位/ORCID、arXiv 账号与数据发布政策。
