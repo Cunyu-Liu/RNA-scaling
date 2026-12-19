@@ -18,7 +18,7 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - [x] v16 is described as numerical maximum with unresolved difference from v15.
 - [x] COV training-seed magnitude sensitivity is reported.
 - [x] Main PPT rebuilt as 22 pages and rendered to PDF with 0 text-bbox overflows.
-- [x] Reproduction code and report pushed to GitHub at commit e2599b6.
+- [x] Reproduction code and report are available on GitHub; the exact release commit is recorded in `GIT_HEAD.txt`.
 
 ## In progress
 
