@@ -1191,3 +1191,4 @@
 - **预印本文稿**：新增 `论文/NMI_MainText_主线重构_20261220.md`（3813 词，摘要 178 词）、`SUPPLEMENT_主线重构_20261220.md`、`PREPRINT_CHECKLIST_20261220.md`。22 条引用全部闭合，反 AI 套话 0、em-dash 0；Methods 补齐模型、split、探针、结构诊断、solver、统计与复现闸。
 - **仍未闭合**：test150 与 bpRNA-TS0 序列 ID 零重叠、val[:25] vs 全验证集校准敏感性、BPfold 正式引文、作者/arXiv 信息；Q1/Q6 新训练结果尚未回填，当前主文只使用已完成冻结产物。
 - **远端训练**：截至 2026-12-20 02:00，T-P2.81/82 共 15 个唯一 run，1M s17/s29/s43 与 10M s17 完成，10M s29 运行中；结果继续写共享 NFS，29375 可见。
+- **最终发布包**：GitHub `2b01552` 已推送并核验 local=origin/main；正式包已同步到 29375 共享路径 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/publication_20261220/`，29874 跨机 `sha256sum -c` 全通过。包内含 PPTX/PDF、主文、补充材料、检查表、复现闸脚本与报告。
