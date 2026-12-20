@@ -1480,5 +1480,15 @@
     "ppt_sha256": "36ff5e8a30b2112fc732aae11b0e91ad1b96c5a93cc26cd6cac8d5fbaadda42c",
     "pdf_sha256": "017ee970591e4a4e08136db712f1b73fe18bb0f9bb5742acab0abc42645b1bcb",
     "code_head_before_presentation_commit": "316b9ec1b37e65ccaf764cc4c23c00bd75823533"
+  },
+  "training_queue_20261221_0512": {
+    "current_run": "RNA-Sc-100M_s17",
+    "last_validation_nt": 1200056613,
+    "last_validation_loss": 0.836,
+    "checkpoint": "ckpt_nt1200056613_step127480.pt",
+    "checkpoint_bytes": 1099790925,
+    "completed_unique_runs": 6,
+    "total_unique_runs": 15,
+    "status": "running"
   }
 }
