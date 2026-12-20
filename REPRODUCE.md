@@ -100,6 +100,8 @@ python p2/20261217/q6_layer_lock_pair.py --arm-2b <arms>/30M_s17_2B.json --arm-5
 # Q1/Q6 joint figures and tables
 python p2/20261217/p2_81_82_analysis.py --q6 <summary.json> --q1 <P2_82_summary.json> --out <joint_dir>
 
+# The Q1 summary includes the pre-registered primary curve and a fixed lower-middle-layer sensitivity; the sensitivity does not replace the primary endpoint.
+
 # Fail-closed manuscript and supplement update from the joint analysis
 python p2/20261217/p2_81_82_update_maintext.py --analysis <joint_dir>/analysis.json
 
