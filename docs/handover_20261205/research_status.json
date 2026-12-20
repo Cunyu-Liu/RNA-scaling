@@ -1500,5 +1500,12 @@
     "completed_unique_runs": 6,
     "total_unique_runs": 15,
     "status": "running"
+  },
+  "publication_sync_20261221_0637": {
+    "commit": "d928e10d8f64d1f11346725f11feb6ef90f3c9d4",
+    "path": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/publication_20261220",
+    "sha256_verified_29375": true,
+    "sha256_verified_29874": true,
+    "tar_warnings": 0
   }
 }
