@@ -34,6 +34,7 @@ PATTERNS = (
     "p2/20261217/q6_layer_lock.py",
     "p2/20261217/q6_layer_lock_pair.py",
     "p2/20261217/p2_81_82_analysis.py",
+    "p2/20261217/p2_81_82_update_maintext.py",
     "p2/20261217/results_p8182_joint/*.json",
     "p2/20261217/results_p8182_joint/*.csv",
     "p2/20261217/results_p8182_joint/*.md",

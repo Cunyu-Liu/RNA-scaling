@@ -83,7 +83,7 @@ orico 的已有测评资产构成最小复核包：`runs_final2_ckpt`（32 终�
 
 ## 6. 2026-12-20 主线预印本包复现
 
-本轮 recovered-split 扩展使用固定数据 `release22_split_8080_recovered.parquet`，SHA256 为 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`。该文件与原始 split 分开报告，不合并为一条因果曲线。
+本轮 recovered-split 扩展使用固定数据 `release22_split_8080_recovered.parquet`，SHA256 为 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`。原始 split 与 recovered split 分开报告；recovered split 内的 1M–650M 可按预注册口径做同 cohort 分析。
 
 ```bash
 # 训练队列：1M/10M/100M × 3 seeds，30M 2B/5.9B × 3 seeds
@@ -99,6 +99,9 @@ python p2/20261217/q6_layer_lock_pair.py --arm-2b <arms>/30M_s17_2B.json --arm-5
 
 # Q1/Q6 joint figures and tables
 python p2/20261217/p2_81_82_analysis.py --q6 <summary.json> --q1 <P2_82_summary.json> --out <joint_dir>
+
+# Fail-closed manuscript and supplement update from the joint analysis
+python p2/20261217/p2_81_82_update_maintext.py --analysis <joint_dir>/analysis.json
 
 # Main figures, PPT, preprint PDFs and release manifest
 python p2/20261220/compose_main_figures.py

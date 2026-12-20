@@ -12,14 +12,19 @@
       "sha256": "af7ed97813bc3001e802eecec8373df2998f47e314f7760eacefcef32aecc171"
     },
     {
-      "bytes": 9948,
+      "bytes": 10156,
       "path": "REPRODUCE.md",
-      "sha256": "b6900746e68c6b25b845de2676b52f91aaf4591474391395dac3f6c5063d8aa4"
+      "sha256": "d13e1c39ac2fe054b0e07b9d8ad2ea45a42d2aa09fc86f9bf4ad0d258e263178"
     },
     {
       "bytes": 5678,
       "path": "p2/20261217/p2_81_82_analysis.py",
       "sha256": "b1edf46d0b57bdf71e6dfd1a5671de3dc2082095493fa1b083602d11d327d673"
+    },
+    {
+      "bytes": 22401,
+      "path": "p2/20261217/p2_81_82_update_maintext.py",
+      "sha256": "d7fa3128ee2be742e711bdac2d0bde8cd5fa1cb64e8194227f554e43283880ac"
     },
     {
       "bytes": 5764,
@@ -57,9 +62,9 @@
       "sha256": "d0259de21e3fd69277d5dc92e2b38a3d0fb2fa59946f09339ac58ce35192e37f"
     },
     {
-      "bytes": 35922,
+      "bytes": 39227,
       "path": "p2/20261220/build_mainline_deck.py",
-      "sha256": "9e2818c6338620d3813cf5764cd77a00f1da39f1e94b42182f63293a96d28dd4"
+      "sha256": "85de8704361de1b47260949ad146896ba756d11255b70789a48dc0b240dc6072"
     },
     {
       "bytes": 2355,
@@ -67,9 +72,9 @@
       "sha256": "52458de7722a3a5c44180ff8ae634f3dd53a742456af52ffde8dbca85b2d5e53"
     },
     {
-      "bytes": 2762,
+      "bytes": 2809,
       "path": "p2/20261220/build_release_manifest.py",
-      "sha256": "16452966b49234e6e25918662d94db571747f7031ddcce437af0f109fc388e60"
+      "sha256": "d79e79ed0b3de9f312ea89adf3cc30e0b204166c1e8e2930ab39ccca6d1c2d89"
     },
     {
       "bytes": 1645,
@@ -687,6 +692,6 @@
       "sha256": "2f85586eee5d85d02ac952ab7577dd591d04ca0e19cf920910b5802fdff426d1"
     }
   ],
-  "n_files": 137,
+  "n_files": 138,
   "release": "RNA-LM transfer mechanism preprint package"
 }
