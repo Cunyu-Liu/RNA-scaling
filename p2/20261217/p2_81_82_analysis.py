@@ -53,7 +53,8 @@ def main() -> None:
     unified_pass = bool(endpoints.get("unified_curve_pass", endpoints["slopes"]["30M->100M"]["above_epsilon"] and plateau_pass))
     q1_summary = {"scales": q1_rows, "high_scale_reference": high,
                   "high_scale_recovered_reference": high, "endpoints": endpoints,
-                  "plateau_direction_pass": plateau_pass, "unified_curve_pass": unified_pass}
+                  "plateau_direction_pass": plateau_pass, "unified_curve_pass": unified_pass,
+                  "fixed_layer_sensitivity": q1.get("fixed_layer_sensitivity")}
     result = {"q6_training_seed_budget": q6_summary, "q1_recovered_split": q1_summary}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "analysis.json").write_text(json.dumps(result, indent=1) + "\n")
@@ -70,6 +71,11 @@ def main() -> None:
         writer.writerow(["Q1", "300M_to_650M_delta", q1["endpoints"]["slopes"]["300M->650M"]["delta"]])
         writer.writerow(["Q1", "plateau_direction_pass", q1_summary["plateau_direction_pass"]])
         writer.writerow(["Q1", "unified_curve_pass", q1_summary["unified_curve_pass"]])
+        fixed = q1_summary["fixed_layer_sensitivity"]
+        if fixed:
+            writer.writerow(["Q1", "fixed_layer_30M_to_100M_slope", fixed["paired_30M_to_100M"]["delta"]])
+            writer.writerow(["Q1", "fixed_layer_30M_to_100M_ci_lower", fixed["paired_30M_to_100M"]["ci95_t2"][0]])
+            writer.writerow(["Q1", "fixed_layer_30M_to_100M_above_epsilon", fixed["paired_30M_to_100M"]["above_epsilon"]])
     lines = ["# T-P2.81/82 joint analysis", "", "## Q6 30M training-seed budget arm", "",
              "| Seed | Locked 5.9B−2B | SD across 10 pairs | Positive pairs | Best-full effect |", "|---|---:|---:|---:|---:|"]
     for r in q6_rows:
@@ -82,6 +88,10 @@ def main() -> None:
     lines += ["", f"30M→100M slope {slope['delta']:.4f}, t(2) 95% CI [{slope['ci95_t2'][0]:.4f},{slope['ci95_t2'][1]:.4f}], above ε=0.03={slope['above_epsilon']}.",
               f"100M→300M delta {q1['endpoints']['slopes']['100M->300M']['delta']:+.4f}; 300M→650M delta {q1['endpoints']['slopes']['300M->650M']['delta']:+.4f}; plateau direction pass={q1_summary['plateau_direction_pass']}.",
               f"Unified recovered-split curve pass={q1_summary['unified_curve_pass']}."]
+    fixed = q1_summary["fixed_layer_sensitivity"]
+    if fixed:
+        fixed_slope = fixed["paired_30M_to_100M"]
+        lines.append(f"Fixed lower-middle-layer 30M→100M slope {fixed_slope['delta']:.4f}, t(2) 95% CI [{fixed_slope['ci95_t2'][0]:.4f},{fixed_slope['ci95_t2'][1]:.4f}], above ε=0.03={fixed_slope['above_epsilon']}.")
     (args.out / "report.md").write_text("\n".join(lines) + "\n")
 
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9,

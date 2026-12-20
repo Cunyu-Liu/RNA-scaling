@@ -66,6 +66,15 @@ def build_updates(data: dict) -> tuple[str, str, str, str]:
         raise ValueError("Q1 plateau flag disagrees with mean increments")
     if bool(q1["unified_curve_pass"]) != bool(slope["above_epsilon"] and plateau_pass):
         raise ValueError("Q1 unified-curve flag disagrees with slope and plateau gates")
+    fixed = q1.get("fixed_layer_sensitivity")
+    fixed_slope = fixed["paired_30M_to_100M"] if fixed else None
+    if fixed_slope is not None:
+        finite(fixed_slope["delta"], "Q1 fixed-layer slope")
+        fixed_ci = [finite(v, "Q1 fixed-layer slope CI") for v in fixed_slope["ci95_t2"]]
+        if fixed_ci[0] > fixed_ci[1]:
+            raise ValueError("Q1 fixed-layer slope CI is not ordered")
+        if bool(fixed_slope["above_epsilon"]) != bool(fixed_ci[0] > 0.03):
+            raise ValueError("Q1 fixed-layer slope flag disagrees with CI lower bound")
 
     rows = q6["per_seed"]
     if {str(r["seed"]) for r in rows} != {"17", "29", "43"}:
@@ -95,7 +104,11 @@ def build_updates(data: dict) -> tuple[str, str, str, str]:
         f"and {finite(high['650M']['mean'], 'q1 650M'):.4f} ± {finite(high['650M']['sd'], 'q1 650M sd'):.4f}. "
         f"The 100M-to-300M and 300M-to-650M mean increments were {plateau_delta_100_300:+.4f} and {plateau_delta_300_650:+.4f}; the plateau-direction gate was {str(plateau_pass).lower()}. "
         f"The unified recovered-split curve pass was {str(bool(q1['unified_curve_pass'])).lower()}. "
-        "The original split remains a separate cohort because its cluster topology differs."
+        + (
+            f"The fixed lower-middle-layer 30M-to-100M sensitivity slope was {fixed_slope['delta']:.4f}, with a t(2) 95% confidence interval of [{fixed_ci[0]:.4f}, {fixed_ci[1]:.4f}]; its lower bound above epsilon = 0.03 was {str(bool(fixed_slope['above_epsilon'])).lower()}. "
+            if fixed_slope is not None else ""
+        )
+        + "The original split remains a separate cohort because its cluster topology differs."
     )
     main_q6 = (
         "Corpus-recipe replacement changes family F1 by +7.93, +2.33 and +0.63 percentage points at 30M, 100M and 300M. "
@@ -152,7 +165,11 @@ def build_updates(data: dict) -> tuple[str, str, str, str]:
     supplement_table = "\n".join(table_lines)
     supplement_q1 = (
         f"The recovered-split 30M-to-100M slope is {slope_delta:.4f}, t(2) 95% CI [{slope_ci[0]:.4f}, {slope_ci[1]:.4f}], above epsilon = 0.03: {str(bool(slope['above_epsilon'])).lower()}; 100M-to-300M and 300M-to-650M increments are {plateau_delta_100_300:+.4f} and {plateau_delta_300_650:+.4f}, plateau-direction pass: {str(plateau_pass).lower()}; unified recovered-curve pass: {str(bool(q1['unified_curve_pass'])).lower()}. "
-        "The original-split 30M-to-100M slope remains 0.142, 95% CI [0.104, 0.180]. Trained-minus-randinit differences range from +0.059 to +0.169, and trained-minus-moment-matched differences range from +0.029 to +0.147."
+        + (
+            f"The fixed lower-middle-layer 30M-to-100M sensitivity slope is {fixed_slope['delta']:.4f}, t(2) 95% CI [{fixed_ci[0]:.4f}, {fixed_ci[1]:.4f}], above epsilon = 0.03: {str(bool(fixed_slope['above_epsilon'])).lower()}. "
+            if fixed_slope is not None else ""
+        )
+        + "The original-split 30M-to-100M slope remains 0.142, 95% CI [0.104, 0.180]. Trained-minus-randinit differences range from +0.059 to +0.169, and trained-minus-moment-matched differences range from +0.029 to +0.147."
     )
     supplement_q6 = (
         f"The 30M three-training-seed locked-layer 5.9B-minus-2B effects were {q6_values} macro-F1; mean {q6_mean:+.4f}, t(2) 95% CI [{q6_lower:+.4f}, {q6_upper:+.4f}], three-of-three negative gate {str(bool(q6['pass_3_of_3_negative'])).lower()}. "
@@ -195,6 +212,9 @@ def main() -> None:
     slope = q1["endpoints"]["slopes"]["30M->100M"]
     slope_delta = finite(slope["delta"], "q1 slope")
     slope_ci = [finite(v, "q1 slope CI") for v in slope["ci95_t2"]]
+    fixed = q1.get("fixed_layer_sensitivity")
+    fixed_slope = fixed["paired_30M_to_100M"] if fixed else None
+    fixed_ci = [finite(v, "q1 fixed-layer CI") for v in fixed_slope["ci95_t2"]] if fixed_slope else None
     high = q1["high_scale_recovered_reference"]
     scales = {r["scale"]: r for r in q1["scales"]}
     supplement_status = "completed; used for the pre-registered within-recovered slope decision"
@@ -202,7 +222,14 @@ def main() -> None:
     plateau_delta_100_300 = finite(q1["endpoints"]["slopes"]["100M->300M"]["delta"], "Q1 100M-to-300M")
     plateau_delta_300_650 = finite(q1["endpoints"]["slopes"]["300M->650M"]["delta"], "Q1 300M-to-650M")
     plateau_pass = plateau_delta_100_300 >= 0 and plateau_delta_300_650 >= 0
-    supplement_q1 = f"The recovered-split 30M-to-100M slope is {slope_delta:.4f}, t(2) 95% CI [{slope_ci[0]:.4f}, {slope_ci[1]:.4f}], above epsilon = 0.03: {str(bool(slope['above_epsilon'])).lower()}; 100M-to-300M and 300M-to-650M increments are {plateau_delta_100_300:+.4f} and {plateau_delta_300_650:+.4f}, plateau-direction pass: {str(plateau_pass).lower()}; unified recovered-curve pass: {str(bool(q1['unified_curve_pass'])).lower()}. The original-split 30M-to-100M slope remains 0.142, 95% CI [0.104, 0.180]. Trained-minus-randinit differences range from +0.059 to +0.169, and trained-minus-moment-matched differences range from +0.029 to +0.147."
+    supplement_q1 = (
+        f"The recovered-split 30M-to-100M slope is {slope_delta:.4f}, t(2) 95% CI [{slope_ci[0]:.4f}, {slope_ci[1]:.4f}], above epsilon = 0.03: {str(bool(slope['above_epsilon'])).lower()}; 100M-to-300M and 300M-to-650M increments are {plateau_delta_100_300:+.4f} and {plateau_delta_300_650:+.4f}, plateau-direction pass: {str(plateau_pass).lower()}; unified recovered-curve pass: {str(bool(q1['unified_curve_pass'])).lower()}. "
+        + (
+            f"The fixed lower-middle-layer 30M-to-100M sensitivity slope is {fixed_slope['delta']:.4f}, t(2) 95% CI [{fixed_ci[0]:.4f}, {fixed_ci[1]:.4f}], above epsilon = 0.03: {str(bool(fixed_slope['above_epsilon'])).lower()}. "
+            if fixed_slope else ""
+        )
+        + "The original-split 30M-to-100M slope remains 0.142, 95% CI [0.104, 0.180]. Trained-minus-randinit differences range from +0.059 to +0.169, and trained-minus-moment-matched differences range from +0.029 to +0.147."
+    )
     supplement_q6 = f"The 30M three-training-seed locked-layer 5.9B-minus-2B effects were {q6_values} macro-F1; mean {q6_mean:+.4f}, t(2) 95% CI [{q6_lower:+.4f}, {q6_upper:+.4f}], three-of-three negative gate {str(bool(q6['pass_3_of_3_negative'])).lower()}. {q6_verdict}"
     main_limitations = "Four limitations define the scope of the study. The unified scale curve uses the recovered split, while the original split remains a separate cohort with different cluster topology. Some layer and high-scale budget conclusions remain sensitive to locked-layer analysis and the number of training seeds. The structural solver is evaluated on a finite zero-shot task suite and is weaker than dedicated structure models overall. External-model covariation results are observational anchors rather than controlled causal comparisons."
     main_future = "The contribution is a measurement and mechanism framework for RNA language-model transfer. It separates protocol visibility, pre-training supply and readout access, and provides a constructive intervention that recovers part of a readout loss without changing the representation. Future work should focus on cross-domain upper-bound decomposition, broader training-seed replication of supply interventions and sequence-level audit of calibration sensitivity."

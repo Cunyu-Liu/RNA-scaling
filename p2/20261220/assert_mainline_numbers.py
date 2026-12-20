@@ -74,6 +74,13 @@ def main():
         plateau_pass = all(v >= 0 for v in plateau_deltas)
         require(bool(q1["plateau_direction_pass"]) == plateau_pass, "Q1 plateau flag disagrees with increments")
         require(bool(q1["unified_curve_pass"]) == bool(slope["above_epsilon"] and plateau_pass), "Q1 unified-curve flag disagrees with slope and plateau gates")
+        fixed = q1.get("fixed_layer_sensitivity")
+        if fixed:
+            fixed_slope = fixed["paired_30M_to_100M"]
+            require(math.isfinite(float(fixed_slope["delta"])), "Q1 fixed-layer slope is non-finite")
+            require(float(fixed_slope["ci95_t2"][0]) <= float(fixed_slope["ci95_t2"][1]), "Q1 fixed-layer CI is not ordered")
+            require(bool(fixed_slope["above_epsilon"]) == bool(float(fixed_slope["ci95_t2"][0]) > 0.03), "Q1 fixed-layer flag disagrees with CI")
+            require(f"{fixed_slope['delta']:.4f}" in text and f"{fixed_slope['delta']:.4f}" in supplement, "Q1 fixed-layer slope missing from manuscript")
         require(all(math.isfinite(float(r["locked_mean"])) and math.isfinite(float(r["locked_sd"])) for r in q6["per_seed"]), "Q6 effect is non-finite")
         q6_values = [float(r["locked_mean"]) for r in q6["per_seed"]]
         q6_recomputed = all(v < 0 for v in q6_values) or (float(q6["mean"]) > 0 and float(q6["mean_ci95_t2"][0]) > 0)

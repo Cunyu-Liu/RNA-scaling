@@ -35,6 +35,10 @@ No scale or seed is dropped. Negative or non-monotonic results are retained. Tes
 
 For endpoint rule 3, “same plateau direction within seed noise” is operationalized as non-negative mean increments for both 100M→300M and 300M→650M. The paired per-seed increments and t(2) 95% CIs are reported for both contrasts. The unified-curve pass requires both this plateau-direction gate and the 30M→100M slope CI lower bound above epsilon = 0.03. This clarification uses no recovered-low-scale result.
 
+## Fixed-layer sensitivity frozen before results (2026-12-21)
+
+The pre-registered primary protocol remains unchanged. As a sensitivity to historical test-based layer selection, report the recovered 1M–100M curve at the lower middle layer `floor((n_layers - 1) / 2)` for every run, together with the paired 30M→100M t(2) slope and the mean max-minus-median layer-selection optimism. This sensitivity uses no recovered-low-scale result and does not replace the primary endpoint.
+
 ## Terminal validation clarification frozen before results (2026-12-21)
 
 Training validates every 100,000,000 nt, so the final validation may be up to one validation interval below the declared budget. A run is budget-complete only when `status=DONE` and `final_nt >= budget_nt`; its terminal validation is the latest validation and must satisfy `budget_nt - val_interval_nt <= terminal_validation_nt <= final_nt`. CPU fallback must remain zero.

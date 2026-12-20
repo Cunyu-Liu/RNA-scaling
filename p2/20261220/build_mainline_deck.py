@@ -261,6 +261,10 @@ def q1_slide(prs, idx):
         subtitle = "1M–100M 与 300M/650M 现在共享 recovered split；高尺度仍按 split-qualified extension 解读。"
         figure = JOINT_DIR / "fig_q1_recovered_split.png"
         note = f"30M→100M 斜率 {slope['delta']:+.4f}，t(2) 95% CI [{slope['ci95_t2'][0]:+.4f},{slope['ci95_t2'][1]:+.4f}]；100→300M {plateau_100_300:+.4f}，300→650M {plateau_300_650:+.4f}；统一曲线 pass={q1['unified_curve_pass']}。"
+        fixed = q1.get("fixed_layer_sensitivity")
+        if fixed:
+            fixed_slope = fixed["paired_30M_to_100M"]
+            note += f" 固定中层敏感性 {fixed_slope['delta']:+.4f}，CI [{fixed_slope['ci95_t2'][0]:+.4f},{fixed_slope['ci95_t2'][1]:+.4f}]。"
     else:
         low_text = "0.165→0.339"
         title = "规模收益是真实的，但必须分 split 报告"

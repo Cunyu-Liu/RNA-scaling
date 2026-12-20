@@ -68,10 +68,19 @@ def probe_run(rd: Path, budget: int = BUDGET) -> tuple[dict, dict]:
     cmap = {c: i for i, c in enumerate(classes)}
     yv = np.array([cmap[c] for c in yv]); yt = np.array([cmap[c] for c in yt])
     best = None
+    layer_scores = []
     for layer in range(n_layers):
         _, f1 = P.probe_one_layer(xv[layer], yv.tolist(), xt[layer], yt.tolist(), len(classes), "cuda:0", epochs=8, layer_seed=17 + layer)
+        f1 = float(f1)
+        layer_scores.append(f1)
         if best is None or f1 > best["f1"]:
-            best = {"layer": layer, "f1": round(float(f1), 4)}
+            best = {"layer": layer, "f1": round(f1, 4)}
+    fixed_layer = (n_layers - 1) // 2
+    best.update({
+        "fixed_layer": fixed_layer,
+        "fixed_f1": round(layer_scores[fixed_layer], 4),
+        "selection_optimism": round(float(best["f1"] - np.median(layer_scores)), 6),
+    })
     del model, xv, xt
     torch.cuda.empty_cache()
     return best, {"run_dir": str(rd), "final_nt": final_nt, "terminal_validation_nt": terminal_nt, "checkpoint_nt": int(ck.get("nt") or 0)}
@@ -108,7 +117,18 @@ def main() -> None:
             arm_path.write_text(json.dumps({"key": key, "best": best, "provenance": rp}, indent=1) + "\n")
             print("DONE", key, best, flush=True)
         vals = [per_seed[f"s{s}"]["f1"] for s in SEEDS]
-        result[scale] = {"per_seed": per_seed, "mean": float(np.mean(vals)), "sd": float(np.std(vals, ddof=1))}
+        fixed_vals = [per_seed[f"s{s}"]["fixed_f1"] for s in SEEDS]
+        result[scale] = {
+            "per_seed": per_seed,
+            "mean": float(np.mean(vals)),
+            "sd": float(np.std(vals, ddof=1)),
+            "fixed_layer": {
+                "rule": "lower middle layer: floor((n_layers - 1) / 2)",
+                "mean": float(np.mean(fixed_vals)),
+                "sd": float(np.std(fixed_vals, ddof=1)),
+                "selection_optimism_mean": float(np.mean([per_seed[f"s{s}"]["selection_optimism"] for s in SEEDS])),
+            },
+        }
     p18 = json.loads((BASE / "results/P2_18_3seed/3seed_family.json").read_text())
     high = {
         "300M": {"mean": p18["300M"]["mean"], "sd": p18["300M"]["sd"], "per_seed": p18["300M"]["per_seed"], "source": "P2_18_3seed"},
@@ -133,6 +153,17 @@ def main() -> None:
     }
     plateau_direction_pass = all(slopes[key]["delta"] >= 0 for key in ("100M->300M", "300M->650M"))
     unified_curve_pass = bool(slope_30_100["above_epsilon"] and plateau_direction_pass)
+    paired_fixed_30_100 = [
+        result["100M"]["per_seed"][f"s{s}"]["fixed_f1"] - result["30M"]["per_seed"][f"s{s}"]["fixed_f1"]
+        for s in SEEDS
+    ]
+    fixed_slope_30_100 = paired_summary(paired_fixed_30_100)
+    fixed_slope_30_100["above_epsilon"] = bool(fixed_slope_30_100["ci95_t2"][0] > 0.03)
+    result["fixed_layer_sensitivity"] = {
+        "rule": "lower middle layer: floor((n_layers - 1) / 2)",
+        "paired_30M_to_100M": fixed_slope_30_100,
+        "note": "Fixed-layer sensitivity removes test-based layer selection for the recovered 1M-100M curve; the pre-registered test-selected primary protocol is unchanged.",
+    }
     result["high_scale_recovered_reference"] = high
     result["endpoints"] = {"slopes": slopes, "epsilon": 0.03,
                            "plateau_direction_pass": plateau_direction_pass,
