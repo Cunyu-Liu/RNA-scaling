@@ -121,7 +121,7 @@ def build_updates(data: dict) -> tuple[str, str, str, str]:
     )
     fig1 = (
         "**Fig. 1 | Scale gains are learned but split-dependent.** a, Original-split family macro-F1 and trained, random-initialization and moment-matched controls. "
-        "b, Recovered-split 1M–100M three-training-seed curve with the 300M/650M extension and the pre-registered 30M-to-100M slope decision. "
+        "b, Recovered-split 1M–100M three-training-seed curve with the 300M/650M extension and the pre-registered 30M-to-100M slope and plateau-direction decisions. "
         "Points are training-seed means and error bars are sample standard deviations; original and recovered cohorts are not concatenated."
     )
     fig5 = (
