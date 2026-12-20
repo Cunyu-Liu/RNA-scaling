@@ -21,6 +21,8 @@ TARGET = OUTDIR / "规模的两道门_组会汇报_20261127.pptx"
 REPO_OUT = ROOT / "paper/规模的两道门_组会汇报_主线重构_20261220.pptx"
 GIGA_SUMMARY = ROOT / "p2/20261220/results_reproduction_gate/giga_summary/summary.json"
 CALIB_SUMMARY = ROOT / "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_summary.json"
+JOINT_DIR = ROOT / "p2/20261217/results_p8182_joint"
+JOINT_ANALYSIS = JOINT_DIR / "analysis.json"
 DATASETS = (
     "archiveii",
     "testsetb",
@@ -53,6 +55,15 @@ WHITE = "FFFFFF"
 
 SW = 13.333
 SH = 7.5
+
+
+def joint_data():
+    if not JOINT_ANALYSIS.exists():
+        return None
+    data = json.loads(JOINT_ANALYSIS.read_text())
+    if "q1_recovered_split" not in data or "q6_training_seed_budget" not in data:
+        raise ValueError("incomplete Q1/Q6 joint analysis")
+    return data
 
 
 def rgb(value: str) -> RGBColor:
@@ -238,12 +249,28 @@ def design_slide(prs, idx):
 
 def q1_slide(prs, idx):
     s = new_slide(prs)
-    add_header(s, "结果 1 · 供给门", "规模收益是真实的，但必须分 split 报告", "原始 split 的 1M–100M 与 recovered split 的 300M/650M 是两个 cohort，不能拼成一条统一因果曲线。")
-    add_picture_fit(s, FIG / "fig1d_3seed.png", 0.45, 1.55, 8.25, 4.55)
-    add_metric(s, 8.95, 1.62, 3.85, 1.38, "0.165→0.339", "原始 split：1M→100M", "三训练种子 mean±SD", BLUE)
+    data = joint_data()
+    if data:
+        q1 = data["q1_recovered_split"]
+        means = {r["scale"]: r["mean"] for r in q1["scales"]}
+        low_text = f"{means['1M']:.3f}→{means['100M']:.3f}"
+        slope = q1["endpoints"]["slopes"]["30M->100M"]
+        title = "recovered split 已形成统一三训练种子尺度曲线" if q1["unified_curve_pass"] else "规模收益是真实的，但必须分 split 报告"
+        subtitle = "1M–100M 与 300M/650M 现在共享 recovered split；高尺度仍按 split-qualified extension 解读。"
+        figure = JOINT_DIR / "fig_q1_recovered_split.png"
+        note = f"30M→100M 斜率 {slope['delta']:+.4f}，t(2) 95% CI [{slope['ci95_t2'][0]:+.4f},{slope['ci95_t2'][1]:+.4f}]；统一曲线 pass={q1['unified_curve_pass']}。"
+    else:
+        low_text = "0.165→0.339"
+        title = "规模收益是真实的，但必须分 split 报告"
+        subtitle = "原始 split 的 1M–100M 与 recovered split 的 300M/650M 是两个 cohort，不能拼成一条统一因果曲线。"
+        figure = FIG / "fig1d_3seed.png"
+        note = "10M 下降是均值级现象（2/3 配对种子为负）；高尺度平台限于已测范围。"
+    add_header(s, "结果 1 · 供给门", title, subtitle)
+    add_picture_fit(s, figure, 0.45, 1.55, 8.25, 4.55)
+    add_metric(s, 8.95, 1.62, 3.85, 1.38, low_text, "recovered：1M→100M" if data else "原始 split：1M→100M", "三训练种子 mean±SD", BLUE)
     add_metric(s, 8.95, 3.18, 3.85, 1.38, "0.353→0.364", "recovered：300M→650M", "split-qualified extension", TEAL, LIGHT_TEAL)
     add_card(s, 8.95, 4.74, 3.85, 1.42, "初始化对照", "trained−randinit：+0.059～+0.169\ntrained−moment-matched：+0.029～+0.147", PURPLE, LIGHT_PURPLE, title_size=15, body_size=12.5)
-    add_text(s, 0.55, 6.32, 8.10, 0.42, "10M 下降是均值级现象（2/3 配对种子为负）；高尺度平台限于已测范围。", size=12.5, color=GRAY)
+    add_text(s, 0.55, 6.32, 8.10, 0.42, note, size=12.5, color=GRAY)
     add_footer(s, idx)
 
 
@@ -331,11 +358,27 @@ def boundary_slide(prs, idx):
 
 def q6_slide(prs, idx):
     s = new_slide(prs)
-    add_header(s, "结果 6 · 供给门", "语料、预算与规模共同决定供给效应的方向与幅度", "现有 locked-layer 结果以 fixed-weight measurement repeats 为主；30M 训练种子臂正在运行。")
-    add_picture_fit(s, FIG / "fig5_q6_supply_p237.png", 0.45, 1.52, 8.10, 4.85)
+    data = joint_data()
+    if data:
+        q6 = data["q6_training_seed_budget"]
+        seed_lines = [f"s{r['seed']} {r['locked_mean']:+.4f}±{r['locked_sd']:.4f}（{r['n_positive']}/{r['n_pairs']} 正）" for r in q6["per_seed"]]
+        seed_lines += ["", f"三 seed 均值 {q6['mean']:+.4f}±{q6['sd']:.4f}", f"3/3 负向：{q6['pass_3_of_3_negative']}"]
+        subtitle = "30M 预算臂已完成三训练种子 locked-layer 重测；与 fixed-weight measurement repeats 分开报告。"
+        figure = JOINT_DIR / "fig_q6_training_seed_budget.png"
+        budget_title = "训练种子预算效应"
+        budget_body = "\n".join(seed_lines)
+        verdict = "三训练种子方向一致，可保留预算门控措辞；仍不写最优预算定律。" if q6["pass_3_of_3_negative"] else "训练种子方向不一致，预算因果措辞降级；只报告逐 seed 精确符号。"
+    else:
+        subtitle = "现有 locked-layer 结果以 fixed-weight measurement repeats 为主；30M 训练种子臂正在运行。"
+        figure = FIG / "fig5_q6_supply_p237.png"
+        budget_title = "locked-layer 预算效应"
+        budget_body = "30M −3.31±2.15：0/10 正\n100M −2.46±3.90：探索\n300M +4.79±3.07：层选择敏感\n650M +3.60±3.58：CI 跨零"
+        verdict = "可以写“尺度与通道依赖”。\n不能写最优预算定律、Chinchilla 定律或语料无条件优于参数。"
+    add_header(s, "结果 6 · 供给门", "语料、预算与规模共同决定供给效应的方向与幅度", subtitle)
+    add_picture_fit(s, figure, 0.45, 1.52, 8.10, 4.85)
     add_metric(s, 8.82, 1.60, 3.96, 1.32, "+7.93/+2.33/+0.63", "语料复刻：30M/100M/300M", "percentage points；随尺度衰减", TEAL, LIGHT_TEAL)
-    add_card(s, 8.82, 3.10, 3.96, 1.55, "locked-layer 预算效应", "30M −3.31±2.15：0/10 正\n100M −2.46±3.90：探索\n300M +4.79±3.07：层选择敏感\n650M +3.60±3.58：CI 跨零", PURPLE, LIGHT_PURPLE, title_size=14.5, body_size=11.5)
-    add_card(s, 8.82, 4.83, 3.96, 1.55, "当前裁决", "可以写“尺度与通道依赖”。\n不能写最优预算定律、Chinchilla 定律或语料无条件优于参数。", RED, "F8E9E8", title_size=14.5, body_size=12)
+    add_card(s, 8.82, 3.10, 3.96, 1.55, budget_title, budget_body, PURPLE, LIGHT_PURPLE, title_size=14.5, body_size=11.5)
+    add_card(s, 8.82, 4.83, 3.96, 1.55, "当前裁决", verdict, RED, "F8E9E8", title_size=14.5, body_size=12)
     add_footer(s, idx)
 
 
@@ -353,24 +396,35 @@ def cov_seed_slide(prs, idx):
 
 def status_slide(prs, idx):
     s = new_slide(prs)
-    add_header(s, "证据状态", "哪些结论已经成立，哪些仍需新训练", "主文只保留能支持机制、排除替代解释或定义边界的结果。")
+    complete = joint_data() is not None
+    add_header(s, "证据状态", "哪些结论已经成立，哪些仍需新训练" if not complete else "主线实验已闭合，剩余是投稿元数据与边界呈现", "主文只保留能支持机制、排除替代解释或定义边界的结果。")
     add_rect(s, 0.55, 1.62, 6.00, 4.95, fill=LIGHT_GREEN)
     add_text(s, 0.78, 1.82, 5.55, 0.38, "已成立 · 可写入主文", size=20, bold=True, color=GREEN)
-    add_bullets(s, 0.80, 2.38, 5.48, 3.90, [
+    established = [
         "预训练形成真实但有限的家族级信号（trained / randinit / moment-matched）。",
         "random-split 红利主要由组成与家族可见性解释（k-mer +0.355）。",
         "同域结构相关信号可检测（COV、pair-AUC、Partner-Oracle）。",
         "pool-aware 训练分布在冻结表征下产生稳定因果增益（Δ+0.0541）。",
         "同域跨模型 4/4、跨集相对普通 probe 8/8，支持读出杠杆的可复现性。",
-    ], size=14.2, bullet_color=GREEN, gap=8)
+    ]
+    if complete:
+        established.append("recovered 1M–100M 三训练种子曲线与 30M 预算臂已按预注册裁决回填。")
+    add_bullets(s, 0.80, 2.38, 5.48, 3.90, established, size=13.6 if complete else 14.2, bullet_color=GREEN, gap=7)
     add_rect(s, 6.78, 1.62, 6.00, 4.95, fill=LIGHT_ORANGE)
     add_text(s, 7.02, 1.82, 5.52, 0.38, "待闭合 · 决定预印本强度", size=20, bold=True, color=ORANGE)
-    add_bullets(s, 7.04, 2.38, 5.45, 3.90, [
-        "recovered split 1M–100M 三训练种子重测（T-P2.82）：当前 4/15 run 完成。",
-        "30M 2B/5.9B 三训练种子预算臂（T-P2.81）：与 Q1 共享 2B 权重。",
-        "LaTeX PDF 编译、作者与 arXiv 投稿信息。",
+    pending = [
+        "作者、单位、ORCID、arXiv 账号与分类。",
+        "数据发布政策、竞争利益、贡献声明与致谢。",
         "跨域上限分解与 BPfold/RNAfold 边界表逐集呈现。",
-    ], size=14.2, bullet_color=ORANGE, gap=8)
+    ]
+    if not complete:
+        pending = [
+            "recovered split 1M–100M 三训练种子重测（T-P2.82）：队列运行中。",
+            "30M 2B/5.9B 三训练种子预算臂（T-P2.81）：与 Q1 共享 2B 权重。",
+            "作者、单位、ORCID、arXiv 账号与分类。",
+            "跨域上限分解与 BPfold/RNAfold 边界表逐集呈现。",
+        ]
+    add_bullets(s, 7.04, 2.38, 5.45, 3.90, pending, size=14.2, bullet_color=ORANGE, gap=8)
     add_footer(s, idx)
 
 
@@ -389,7 +443,13 @@ def timeline_slide(prs, idx):
         add_text(s, x + 0.16, 2.38, 2.52, 0.28, date, size=11.5, bold=True, color=GRAY)
         add_text(s, x + 0.16, 2.80, 2.52, 0.62, title, size=18, bold=True, color=accent)
         add_text(s, x + 0.16, 3.58, 2.52, 1.35, body, size=13.2, color=INK)
-    add_card(s, 0.55, 5.62, 12.20, 1.00, "当前训练队列（截至 2026-12-20 02:00）", "1M s17/s29/s43 完成；10M s17 完成；10M s29 运行中。共 15 个唯一 run，完成后自动运行 T-P2.82 probe 与 T-P2.81 配对分析。", BLUE, LIGHT_BLUE, title_size=15, body_size=13)
+    if joint_data() is not None:
+        queue_title = "训练与自动分析：15/15 唯一 run 已完成"
+        queue_body = "T-P2.82 recovered-split probe、T-P2.81 三训练种子 budget arm 与联合分析均已落盘；结果已进入主图、主文和本 PPT。"
+    else:
+        queue_title = "当前训练队列"
+        queue_body = "15 个唯一 run 正在自动排队；完成后运行 T-P2.82 probe、T-P2.81 配对分析与联合分析，再回填主图、主文和本 PPT。"
+    add_card(s, 0.55, 5.62, 12.20, 1.00, queue_title, queue_body, BLUE, LIGHT_BLUE, title_size=15, body_size=13)
     add_footer(s, idx)
 
 
