@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import shutil
+import subprocess
+import tarfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+WORKSPACE = ROOT.parents[1]
+MANIFEST = ROOT / "paper/RELEASE_MANIFEST_20261220.json"
+EXTRA_WORKSPACE_FILES = (
+    "论文/NMI_MainText_主线重构_20261220.md",
+    "论文/NMI_MainText_主线重构_20261220.tex",
+    "论文/NMI_MainText_主线重构_20261220.pdf",
+    "论文/NMI_Preprint_Review_20261220.pdf",
+    "论文/NMI_Preprint_FullPackage_20261220.pdf",
+    "论文/SUPPLEMENT_主线重构_20261220.md",
+    "论文/SUPPLEMENT_主线重构_20261220.pdf",
+    "论文/PREPRINT_CHECKLIST_20261220.md",
+    "论文/ARXIV_SUBMISSION_METADATA_20261220.md",
+    "交接文档/current_progress.md",
+    "交接文档/research_status.json",
+    "交接文档/规模的两道门_组会汇报_20261127.pptx",
+    "交接文档/规模的两道门_组会汇报_20261127.pdf",
+)
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as fh:
+        for block in iter(lambda: fh.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def git_output(*args: str) -> str:
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", type=Path, required=True)
+    args = ap.parse_args()
+    out_dir = args.out_dir.resolve()
+    if out_dir.exists():
+        raise SystemExit(f"output exists; refusing overwrite: {out_dir}")
+    if git_output("diff", "--quiet"):
+        raise SystemExit("tracked working-tree changes present")
+    if git_output("diff", "--cached", "--quiet"):
+        raise SystemExit("staged changes present")
+    head = git_output("rev-parse", "HEAD")
+    if len(head) != 40 or any(c not in "0123456789abcdef" for c in head):
+        raise SystemExit(f"invalid Git HEAD: {head}")
+
+    manifest = json.loads(MANIFEST.read_text())
+    sources: dict[str, Path] = {}
+    expected: dict[str, str] = {}
+    for entry in manifest["files"]:
+        rel = entry["path"]
+        path = ROOT / rel
+        if not path.is_file():
+            raise SystemExit(f"missing manifest file: {path}")
+        if sha256(path) != entry["sha256"]:
+            raise SystemExit(f"manifest hash mismatch: {rel}")
+        sources[rel] = path
+        expected[rel] = entry["sha256"]
+    manifest_rel = str(MANIFEST.relative_to(ROOT))
+    sources[manifest_rel] = MANIFEST
+    expected[manifest_rel] = sha256(MANIFEST)
+    for rel in EXTRA_WORKSPACE_FILES:
+        path = WORKSPACE / rel
+        if not path.is_file():
+            raise SystemExit(f"missing workspace file: {path}")
+        sources[rel] = path
+        expected[rel] = sha256(path)
+
+    out_dir.mkdir(parents=True)
+    for rel, src in sorted(sources.items()):
+        dst = out_dir / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(src, dst)
+        if sha256(dst) != expected[rel]:
+            raise SystemExit(f"copy hash mismatch: {rel}")
+    (out_dir / "GIT_HEAD.txt").write_text(head + "\n")
+    sum_lines = []
+    for rel in sorted(sources):
+        sum_lines.append(f"{expected[rel]}  {rel}")
+    sum_lines.append(f"{sha256(out_dir / 'GIT_HEAD.txt')}  GIT_HEAD.txt")
+    (out_dir / "SHA256SUMS").write_text("\n".join(sum_lines) + "\n")
+
+    tar_path = out_dir.with_name(out_dir.name + ".tar.gz")
+    with tarfile.open(tar_path, "w:gz") as tf:
+        for path in sorted(out_dir.rglob("*")):
+            if path.is_file():
+                tf.add(path, arcname=str(path.relative_to(out_dir)), recursive=False)
+    print(json.dumps({
+        "git_head": head,
+        "files": len(sources) + 1,
+        "sha256_records": len(sum_lines),
+        "package_dir": str(out_dir),
+        "tar": str(tar_path),
+        "tar_bytes": tar_path.stat().st_size,
+        "tar_sha256": sha256(tar_path),
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()

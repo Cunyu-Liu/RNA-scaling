@@ -110,6 +110,9 @@ python p2/20261220/build_preprint_pdf.py
 python p2/20261220/build_supplement_pdf.py
 python p2/20261220/assert_mainline_numbers.py
 python p2/20261220/build_release_manifest.py
+
+# Commit regenerated manuscript, figures and manifest first, then build the verified tar package
+python p2/20261220/package_publication.py --out-dir /tmp/publication_20261220
 ```
 
 训练脚本、Q1/Q6 预注册与结果分析脚本均随发布包收录。正式结果以各 run 的 `manifest.json`、`results/P2_82_recovered_lowscale/summary.json` 和 `results/P2_81_Q6_trainseed_locked/summary.json` 为准；发布目录的 `GIT_HEAD.txt` 记录与结果对应的代码提交。
