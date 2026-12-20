@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import time
@@ -18,6 +19,7 @@ import rna_sc.config as C
 
 BASE = Path("/teams/HoulabData_1788502323/liucunyu/rna-sc-p2")
 REC = BASE / "data" / "release22_split_8080_recovered.parquet"
+RECOVERED_SHA256 = "bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658"
 P.SPLIT_8080 = str(REC)
 C.SPLIT_8080 = str(REC)
 OUT = BASE / "results" / "P2_82_recovered_lowscale"
@@ -26,6 +28,14 @@ Q6 = BASE / "runs_q6fact"
 BUDGET = 1_900_122_218
 SEEDS = [17, 29, 43]
 SCALES = ["1M", "10M", "30M", "100M"]
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
 
 
 def run_dir(scale: str, seed: int) -> Path:
@@ -71,6 +81,8 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     if (OUT / "summary.json").exists():
         raise RuntimeError("summary exists; refusing test rerun")
+    if sha256_file(REC) != RECOVERED_SHA256:
+        raise RuntimeError("recovered split SHA256 mismatch")
     GPUGuard("cuda:0").check()
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA required")
