@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -49,12 +50,38 @@ def main():
     require(abs(calib["aggregate"]["K20+GC_full_val"]["mean"] - 0.811423882540808) < 1e-12, "calibration full-val mean mismatch")
     require(abs(calib["paired_full_val_minus_val25_K20"]["mean_of_seed_means"] - 0.009194385140161925) < 1e-12, "calibration delta mismatch")
 
+    joint_path = ROOT / "p2/20261217/results_p8182_joint/analysis.json"
+    q1q6_status = "not_yet_present"
+    if joint_path.exists():
+        joint = json.loads(joint_path.read_text())
+        q1 = joint["q1_recovered_split"]
+        q6 = joint["q6_training_seed_budget"]
+        scales = {r["scale"] for r in q1["scales"]}
+        seeds = {str(r["seed"]) for r in q6["per_seed"]}
+        require(scales == {"1M", "10M", "30M", "100M"}, "Q1 scale set mismatch")
+        require(seeds == {"17", "29", "43"}, "Q6 training-seed set mismatch")
+        slope = q1["endpoints"]["slopes"]["30M->100M"]
+        require(math.isfinite(float(slope["delta"])), "Q1 slope is non-finite")
+        require(float(slope["ci95_t2"][0]) <= float(slope["ci95_t2"][1]), "Q1 slope CI is not ordered")
+        require(bool(slope["above_epsilon"]) == bool(float(slope["ci95_t2"][0]) > 0.03), "Q1 slope flag disagrees with CI")
+        require(bool(q1["unified_curve_pass"]) == bool(slope["above_epsilon"]), "Q1 unified-curve flag disagrees with slope")
+        require(all(math.isfinite(float(r["locked_mean"])) and math.isfinite(float(r["locked_sd"])) for r in q6["per_seed"]), "Q6 effect is non-finite")
+        require(f"{q6['mean']:+.4f}" in text and f"{q6['mean']:+.4f}" in supplement, "Q6 mean missing from manuscript")
+        require(f"{slope['delta']:.4f}" in text and f"{slope['delta']:.4f}" in supplement, "Q1 slope missing from manuscript")
+        require("Ongoing unified-split and 30M training-seed experiments" not in text, "stale Q1/Q6 pending statement remains")
+        require("in progress; not used in current claims" not in supplement, "stale supplement pending status remains")
+        for stem in ("fig_q1_recovered_split", "fig_q6_training_seed_budget"):
+            for ext in ("png", "pdf"):
+                require((joint_path.parent / f"{stem}.{ext}").exists(), f"missing joint figure: {stem}.{ext}")
+        q1q6_status = "PASS"
+
     print(json.dumps({
         "abstract_words": len(abstract.split()),
         "manuscript_words": len(text.split()),
         "sequence_overlap": "PASS",
         "giga_paired_ci": "PASS",
         "calibration_sensitivity": "PASS",
+        "q1_q6_joint": q1q6_status,
         "bpfold_citation": "PASS",
         "em_dash": 0,
     }, indent=2))
