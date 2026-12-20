@@ -5,6 +5,7 @@ import hashlib
 import json
 import subprocess
 import sys
+from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -80,7 +81,7 @@ def main():
     for path in sorted(files):
         if path.is_file():
             entries.append({"path": str(path.relative_to(ROOT)), "bytes": path.stat().st_size, "sha256": sha256(path)})
-    report = {"release": "RNA-LM transfer mechanism preprint package", "date": "2026-12-20", "n_files": len(entries), "files": entries}
+    report = {"release": "RNA-LM transfer mechanism preprint package", "date": datetime.now().strftime("%Y-%m-%d"), "n_files": len(entries), "files": entries}
     OUT.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n")
     print(json.dumps({"n_files": len(entries), "manifest": str(OUT.relative_to(ROOT))}, indent=2))
 
