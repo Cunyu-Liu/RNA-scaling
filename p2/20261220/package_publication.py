@@ -34,8 +34,8 @@ EXTRA_WORKSPACE_FILES = (
     "论文/ARXIV_SUBMISSION_METADATA_20261220.md",
     "交接文档/current_progress.md",
     "交接文档/research_status.json",
-    "交接文档/规模的两道门_组会汇报_20261127.pptx",
-    "交接文档/规模的两道门_组会汇报_20261127.pdf",
+    "交接文档/规模的两道门_组会汇报_主线重构_20261220.pptx",
+    "交接文档/规模的两道门_组会汇报_主线重构_20261220.pdf",
 )
 
 
@@ -106,7 +106,7 @@ def main() -> None:
         if repo_path.is_file() and workspace_path.is_file() and sha256(repo_path) != sha256(workspace_path):
             raise SystemExit(f"root/repository paper mismatch: {name}")
     repo_ppt = ROOT / "paper/规模的两道门_组会汇报_主线重构_20261220.pptx"
-    workspace_ppt = WORKSPACE / "交接文档/规模的两道门_组会汇报_20261127.pptx"
+    workspace_ppt = WORKSPACE / "交接文档/规模的两道门_组会汇报_主线重构_20261220.pptx"
     if repo_ppt.is_file() and workspace_ppt.is_file() and sha256(repo_ppt) != sha256(workspace_ppt):
         raise SystemExit("root/repository PPT mismatch")
     for rel in EXTRA_WORKSPACE_FILES:
