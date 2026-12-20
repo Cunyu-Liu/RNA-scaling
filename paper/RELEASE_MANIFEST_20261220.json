@@ -17,14 +17,14 @@
       "sha256": "d13e1c39ac2fe054b0e07b9d8ad2ea45a42d2aa09fc86f9bf4ad0d258e263178"
     },
     {
-      "bytes": 5678,
+      "bytes": 6114,
       "path": "p2/20261217/p2_81_82_analysis.py",
-      "sha256": "b1edf46d0b57bdf71e6dfd1a5671de3dc2082095493fa1b083602d11d327d673"
+      "sha256": "5912060c04410dfadc4868ee8331f3445cf6b76ab3ccb084eab416bade5f0861"
     },
     {
-      "bytes": 22401,
+      "bytes": 23241,
       "path": "p2/20261217/p2_81_82_update_maintext.py",
-      "sha256": "d7fa3128ee2be742e711bdac2d0bde8cd5fa1cb64e8194227f554e43283880ac"
+      "sha256": "20eccfb694b310962a9d258fa662fff8c39bfd640f9b6e2116f107e42bb709ba"
     },
     {
       "bytes": 5764,
@@ -57,14 +57,14 @@
       "sha256": "2f4b81dfdf3c24555179b31c9a1d62d6d0079b6baf8dece72a505bd672b84277"
     },
     {
-      "bytes": 5441,
+      "bytes": 5750,
       "path": "p2/20261220/assert_mainline_numbers.py",
-      "sha256": "0e9f95291b006704b7233849a6598904082e0e226137a83472a69cdc594bae1b"
+      "sha256": "57681663b196a80a0055a88d1e9ff37272f99d01647ff50faeb6a8637e4de09b"
     },
     {
-      "bytes": 39227,
+      "bytes": 39287,
       "path": "p2/20261220/build_mainline_deck.py",
-      "sha256": "85de8704361de1b47260949ad146896ba756d11255b70789a48dc0b240dc6072"
+      "sha256": "d1e39ba9d4023ce4aca0ad5241fd475620b8c461dba42df6bf6060598d97b4a5"
     },
     {
       "bytes": 2355,

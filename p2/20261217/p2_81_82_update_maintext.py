@@ -64,15 +64,19 @@ def build_updates(data: dict) -> tuple[str, str, str, str]:
     if {str(r["seed"]) for r in rows} != {"17", "29", "43"}:
         raise ValueError("Q6 training seeds must be exactly 17/29/43")
     causal, q6_mean, q6_lower, q6_upper = q6_decision(rows)
+    if "causal_gate_pass" in q6 and bool(q6["causal_gate_pass"]) != causal:
+        raise ValueError("Q6 causal-gate flag disagrees with recomputed decision")
+    all_negative = all(finite(r["locked_mean"], "q6 effect") < 0 for r in rows)
     q6_values = "; ".join(
         f"s{r['seed']} {finite(r['locked_mean'], 'q6 effect'):+.4f} ± {finite(r['locked_sd'], 'q6 sd'):.4f}"
         for r in rows
     )
-    q6_verdict = (
-        "The direction is consistent across all three training seeds, supporting a training-seed-level budget-gating interpretation at 30M."
-        if causal
-        else "The direction is not consistent across training seeds, so the budget effect is restricted to measurement-repeat evidence and reported with exact per-seed signs."
-    )
+    if all_negative:
+        q6_verdict = "All three training-seed effects are negative, supporting a training-seed-level budget-gating interpretation at 30M."
+    elif causal:
+        q6_verdict = "The mean positive effect has a t(2) confidence-interval lower bound above zero, satisfying the pre-registered causal gate despite mixed signs."
+    else:
+        q6_verdict = "The pre-registered causal gate is not met, so the budget effect is restricted to measurement-repeat evidence and reported with exact per-seed signs."
 
     main_scale = (
         "To place the low- and high-scale models on one declared cohort, we retrained 1M, 10M, 30M and 100M models on the recovered split with three training seeds. "
@@ -169,8 +173,16 @@ def main() -> None:
     q6 = data["q6_training_seed_budget"]
     rows = q6["per_seed"]
     causal, q6_mean, q6_lower, q6_upper = q6_decision(rows)
+    if "causal_gate_pass" in q6 and bool(q6["causal_gate_pass"]) != causal:
+        raise ValueError("Q6 causal-gate flag disagrees with recomputed decision")
+    all_negative = all(finite(r["locked_mean"], "q6 effect") < 0 for r in rows)
     q6_values = "; ".join(f"s{r['seed']} {finite(r['locked_mean'], 'q6 effect'):+.4f} ± {finite(r['locked_sd'], 'q6 sd'):.4f}" for r in rows)
-    q6_verdict = "The direction is consistent across all three training seeds, supporting a training-seed-level budget-gating interpretation at 30M." if causal else "The direction is not consistent across training seeds, so the budget effect is restricted to measurement-repeat evidence and reported with exact per-seed signs."
+    if all_negative:
+        q6_verdict = "All three training-seed effects are negative, supporting a training-seed-level budget-gating interpretation at 30M."
+    elif causal:
+        q6_verdict = "The mean positive effect has a t(2) confidence-interval lower bound above zero, satisfying the pre-registered causal gate despite mixed signs."
+    else:
+        q6_verdict = "The pre-registered causal gate is not met, so the budget effect is restricted to measurement-repeat evidence and reported with exact per-seed signs."
     slope = q1["endpoints"]["slopes"]["30M->100M"]
     slope_delta = finite(slope["delta"], "q1 slope")
     slope_ci = [finite(v, "q1 slope CI") for v in slope["ci95_t2"]]

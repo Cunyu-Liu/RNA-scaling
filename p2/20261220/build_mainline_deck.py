@@ -362,12 +362,12 @@ def q6_slide(prs, idx):
     if data:
         q6 = data["q6_training_seed_budget"]
         seed_lines = [f"s{r['seed']} {r['locked_mean']:+.4f}±{r['locked_sd']:.4f}（{r['n_positive']}/{r['n_pairs']} 正）" for r in q6["per_seed"]]
-        seed_lines += ["", f"三 seed 均值 {q6['mean']:+.4f}±{q6['sd']:.4f}", f"3/3 负向：{q6['pass_3_of_3_negative']}"]
+        seed_lines += ["", f"三 seed 均值 {q6['mean']:+.4f}±{q6['sd']:.4f}", f"t(2) CI [{q6['mean_ci95_t2'][0]:+.4f},{q6['mean_ci95_t2'][1]:+.4f}]", f"因果门：{q6['causal_gate_pass']}"]
         subtitle = "30M 预算臂已完成三训练种子 locked-layer 重测；与 fixed-weight measurement repeats 分开报告。"
         figure = JOINT_DIR / "fig_q6_training_seed_budget.png"
         budget_title = "训练种子预算效应"
         budget_body = "\n".join(seed_lines)
-        verdict = "三训练种子方向一致，可保留预算门控措辞；仍不写最优预算定律。" if q6["pass_3_of_3_negative"] else "训练种子方向不一致，预算因果措辞降级；只报告逐 seed 精确符号。"
+        verdict = "预注册因果门通过，可保留预算门控措辞；仍不写最优预算定律。" if q6["causal_gate_pass"] else "预注册因果门未通过，预算因果措辞降级；只报告逐 seed 精确符号。"
     else:
         subtitle = "现有 locked-layer 结果以 fixed-weight measurement repeats 为主；30M 训练种子臂正在运行。"
         figure = FIG / "fig5_q6_supply_p237.png"

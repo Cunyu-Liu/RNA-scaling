@@ -66,6 +66,9 @@ def main():
         require(bool(slope["above_epsilon"]) == bool(float(slope["ci95_t2"][0]) > 0.03), "Q1 slope flag disagrees with CI")
         require(bool(q1["unified_curve_pass"]) == bool(slope["above_epsilon"]), "Q1 unified-curve flag disagrees with slope")
         require(all(math.isfinite(float(r["locked_mean"])) and math.isfinite(float(r["locked_sd"])) for r in q6["per_seed"]), "Q6 effect is non-finite")
+        q6_values = [float(r["locked_mean"]) for r in q6["per_seed"]]
+        q6_recomputed = all(v < 0 for v in q6_values) or (float(q6["mean"]) > 0 and float(q6["mean_ci95_t2"][0]) > 0)
+        require(bool(q6["causal_gate_pass"]) == q6_recomputed, "Q6 causal-gate flag disagrees with recomputed decision")
         require(f"{q6['mean']:+.4f}" in text and f"{q6['mean']:+.4f}" in supplement, "Q6 mean missing from manuscript")
         require(f"{slope['delta']:.4f}" in text and f"{slope['delta']:.4f}" in supplement, "Q1 slope missing from manuscript")
         require("Ongoing unified-split and 30M training-seed experiments" not in text, "stale Q1/Q6 pending statement remains")

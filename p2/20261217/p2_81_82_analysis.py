@@ -30,9 +30,15 @@ def main() -> None:
                         "n_positive": locked["n_positive"], "n_pairs": locked["n_pairs"],
                         "best_full_mean": arm["best_full_effect"]["mean"]})
     deltas = [r["locked_mean"] for r in q6_rows]
-    q6_summary = {"per_seed": q6_rows, "mean": float(np.mean(deltas)), "sd": float(np.std(deltas, ddof=1)),
+    q6_mean = float(np.mean(deltas))
+    q6_sd = float(np.std(deltas, ddof=1))
+    q6_half = 4.302652729696275 * q6_sd / np.sqrt(len(deltas))
+    q6_ci = [q6_mean - q6_half, q6_mean + q6_half]
+    q6_summary = {"per_seed": q6_rows, "mean": q6_mean, "sd": q6_sd,
+                  "mean_ci95_t2": q6_ci,
                   "n_negative": sum(d < 0 for d in deltas), "n_positive": sum(d > 0 for d in deltas),
-                  "pass_3_of_3_negative": all(d < 0 for d in deltas)}
+                  "pass_3_of_3_negative": all(d < 0 for d in deltas),
+                  "causal_gate_pass": bool(all(d < 0 for d in deltas) or (q6_mean > 0 and q6_ci[0] > 0))}
     scales = ["1M", "10M", "30M", "100M"]
     q1_rows = []
     for scale in scales:
@@ -59,7 +65,7 @@ def main() -> None:
              "| Seed | Locked 5.9B−2B | SD across 10 pairs | Positive pairs | Best-full effect |", "|---|---:|---:|---:|---:|"]
     for r in q6_rows:
         lines.append(f"| s{r['seed']} | {r['locked_mean']:+.4f} | {r['locked_sd']:.4f} | {r['n_positive']}/{r['n_pairs']} | {r['best_full_mean']:+.4f} |")
-    lines += ["", f"Mean locked effect {q6_summary['mean']:+.4f} ± {q6_summary['sd']:.4f}; 3/3 negative={q6_summary['pass_3_of_3_negative']}.", "",
+    lines += ["", f"Mean locked effect {q6_summary['mean']:+.4f} ± {q6_summary['sd']:.4f}; t(2) 95% CI [{q6_summary['mean_ci95_t2'][0]:+.4f},{q6_summary['mean_ci95_t2'][1]:+.4f}]; 3/3 negative={q6_summary['pass_3_of_3_negative']}; causal gate={q6_summary['causal_gate_pass']}.", "",
               "## Q1 recovered-split 1M–100M", "", "| Scale | Mean F1 | SD |", "|---|---:|---:|"]
     for r in q1_rows:
         lines.append(f"| {r['scale']} | {r['mean']:.4f} | {r['sd']:.4f} |")
