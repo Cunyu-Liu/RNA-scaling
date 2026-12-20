@@ -493,7 +493,7 @@ def reproduction_appendix(prs, idx):
     add_metric(s, 8.88, 1.70, 3.90, 1.45, "8×5×3", "giga 缓存矩阵", "8 datasets × 5 arms × 3 seeds", PURPLE, LIGHT_PURPLE)
     add_card(s, 0.55, 3.45, 6.00, 2.70, "已精确复算", "v15/v16 逐序列 macro-F1 / precision / recall\ncorrected giga 每集每臂均值、SD、宏平均\nv16−v15 与 K20+GC−baseline 配对 bootstrap\ntest150/TS0 零重叠与 giga 逐序列 CI\nval[:25] vs full-val 校准敏感性", GREEN, LIGHT_GREEN, title_size=17, body_size=13)
     add_card(s, 6.78, 3.45, 6.00, 2.70, "提交前外部检查", "LaTeX PDF 编译\n作者、单位、ORCID 与 arXiv 信息\n最终投稿许可与数据发布政策", ORANGE, LIGHT_ORANGE, title_size=17, body_size=13.5)
-    add_text(s, 0.58, 6.45, 12.0, 0.30, "代码：p2/20261220/reproduction_gate.py · 报告：results_reproduction_gate/reproduction_gate.md · GitHub d4016d8", size=11.5, color=GRAY, align=PP_ALIGN.CENTER)
+    add_text(s, 0.58, 6.45, 12.0, 0.30, "代码：p2/20261220/reproduction_gate.py · 报告：results_reproduction_gate/reproduction_gate.md · 精确提交见发布包 GIT_HEAD.txt", size=11.5, color=GRAY, align=PP_ALIGN.CENTER)
     add_footer(s, idx, appendix=True)
 
 
