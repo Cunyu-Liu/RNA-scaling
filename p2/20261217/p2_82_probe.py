@@ -37,9 +37,16 @@ def probe_run(rd: Path, budget: int = BUDGET) -> tuple[dict, dict]:
     final_nt = int(manifest.get("final_nt") or 0)
     if manifest.get("status") != "DONE" or final_nt < budget:
         raise RuntimeError(f"run not budget-complete: {rd} final_nt={final_nt}")
-    vals = [v for v in manifest.get("validations", []) if int(v.get("nt") or 0) >= 1_900_000_000]
+    vals = sorted(manifest.get("validations", []), key=lambda v: int(v.get("nt") or 0))
     if not vals:
-        raise RuntimeError(f"missing terminal validation: {rd}")
+        raise RuntimeError(f"missing validation: {rd}")
+    interval = int(manifest.get("config", {}).get("val_interval_nt") or 100_000_000)
+    terminal_nt = int(vals[-1]["nt"])
+    if not (budget - interval <= terminal_nt <= final_nt):
+        raise RuntimeError(
+            f"terminal validation outside final interval: {rd} "
+            f"terminal_nt={terminal_nt} budget={budget} final_nt={final_nt} interval={interval}"
+        )
     if int(manifest.get("cpu_fallback_count") or 0) != 0:
         raise RuntimeError(f"CPU fallback recorded: {rd}")
     model, ck = load_encoder(str(rd))
@@ -57,7 +64,7 @@ def probe_run(rd: Path, budget: int = BUDGET) -> tuple[dict, dict]:
             best = {"layer": layer, "f1": round(float(f1), 4)}
     del model, xv, xt
     torch.cuda.empty_cache()
-    return best, {"run_dir": str(rd), "final_nt": final_nt, "terminal_validation_nt": int(vals[-1]["nt"]), "checkpoint_nt": int(ck.get("nt") or 0)}
+    return best, {"run_dir": str(rd), "final_nt": final_nt, "terminal_validation_nt": terminal_nt, "checkpoint_nt": int(ck.get("nt") or 0)}
 
 
 def main() -> None:

@@ -10,7 +10,7 @@ This addendum supersedes the endpoint paragraph of `docs/prereg/P2_35_Q6_trainse
 
 ## Training
 
-Fixed recovered corpus `release22_split_8080_recovered.parquet` (SHA-256 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`), same `rna_sc.train` recipe, budgets 1,900,122,218 and 5,900,000,000 nt, seeds 17/29/43. Resume is allowed only from the latest checkpoint in the same run directory. Manifests must be DONE/budget-complete with zero CPU fallback.
+Fixed recovered corpus `release22_split_8080_recovered.parquet` (SHA-256 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`), same `rna_sc.train` recipe, budgets 1,900,122,218 and 5,900,000,000 nt, seeds 17/29/43. Resume is allowed only from the latest checkpoint in the same run directory. Manifests must be DONE/budget-complete with zero CPU fallback. Because validation runs every 100,000,000 nt, the terminal validation may be up to one interval below budget; it is accepted only when `budget_nt - val_interval_nt <= terminal_validation_nt <= final_nt`.
 
 ## Primary locked-layer endpoint
 

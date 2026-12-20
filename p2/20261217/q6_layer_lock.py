@@ -40,12 +40,19 @@ def validate_run(run_dir: Path) -> tuple[dict, int, int]:
     final_nt = int(manifest.get("final_nt") or 0)
     if manifest.get("status") != "DONE" or final_nt < budget:
         raise RuntimeError(f"run not budget-complete: {run_dir} final_nt={final_nt}")
-    terminal = [v for v in manifest.get("validations", []) if int(v.get("nt") or 0) >= budget]
-    if not terminal:
-        raise RuntimeError(f"missing terminal validation: {run_dir}")
+    validations = sorted(manifest.get("validations", []), key=lambda v: int(v.get("nt") or 0))
+    if not validations:
+        raise RuntimeError(f"missing validation: {run_dir}")
+    interval = int(manifest.get("config", {}).get("val_interval_nt") or 100_000_000)
+    terminal_nt = int(validations[-1]["nt"])
+    if not (budget - interval <= terminal_nt <= final_nt):
+        raise RuntimeError(
+            f"terminal validation outside final interval: {run_dir} "
+            f"terminal_nt={terminal_nt} budget={budget} final_nt={final_nt} interval={interval}"
+        )
     if int(manifest.get("cpu_fallback_count") or 0) != 0:
         raise RuntimeError(f"CPU fallback recorded: {run_dir}")
-    return manifest, budget, int(terminal[-1]["nt"])
+    return manifest, budget, terminal_nt
 
 
 def macro_f1(pred: torch.Tensor, truth: torch.Tensor, n_classes: int) -> float:
