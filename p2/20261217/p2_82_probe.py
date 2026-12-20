@@ -92,23 +92,34 @@ def main() -> None:
         result[scale] = {"per_seed": per_seed, "mean": float(np.mean(vals)), "sd": float(np.std(vals, ddof=1))}
     p18 = json.loads((BASE / "results/P2_18_3seed/3seed_family.json").read_text())
     high = {
-        "300M": {"mean": p18["300M"]["mean"], "sd": p18["300M"]["sd"], "source": "P2_18_3seed"},
-        "650M": {"mean": p18["650M"]["mean"], "sd": p18["650M"]["sd"], "source": "P2_18_3seed"},
+        "300M": {"mean": p18["300M"]["mean"], "sd": p18["300M"]["sd"], "per_seed": p18["300M"]["per_seed"], "source": "P2_18_3seed"},
+        "650M": {"mean": p18["650M"]["mean"], "sd": p18["650M"]["sd"], "per_seed": p18["650M"]["per_seed"], "source": "P2_18_3seed"},
     }
     paired_30_100 = [result["100M"]["per_seed"][f"s{s}"]["f1"] - result["30M"]["per_seed"][f"s{s}"]["f1"] for s in SEEDS]
-    slope_mean = float(np.mean(paired_30_100)); slope_sd = float(np.std(paired_30_100, ddof=1))
+    paired_100_300 = [high["300M"]["per_seed"][f"s{s}"]["f1"] - result["100M"]["per_seed"][f"s{s}"]["f1"] for s in SEEDS]
+    paired_300_650 = [high["650M"]["per_seed"][f"s{s}"]["f1"] - high["300M"]["per_seed"][f"s{s}"]["f1"] for s in SEEDS]
     t2_975 = 4.302652729
-    slope_ci = [slope_mean - t2_975 * slope_sd / np.sqrt(3), slope_mean + t2_975 * slope_sd / np.sqrt(3)]
+
+    def paired_summary(values: list[float]) -> dict:
+        mean = float(np.mean(values)); sd = float(np.std(values, ddof=1))
+        ci = [mean - t2_975 * sd / np.sqrt(3), mean + t2_975 * sd / np.sqrt(3)]
+        return {"delta": mean, "sd": sd, "ci95_t2": ci, "per_seed_delta": values}
+
+    slope_30_100 = paired_summary(paired_30_100)
+    slope_30_100["above_epsilon"] = bool(slope_30_100["ci95_t2"][0] > 0.03)
     slopes = {
-        "30M->100M": {"delta": slope_mean, "sd": slope_sd, "ci95_t2": slope_ci,
-                       "per_seed_delta": paired_30_100, "above_epsilon": bool(slope_ci[0] > 0.03)},
-        "100M->300M": {"delta": high["300M"]["mean"] - result["100M"]["mean"]},
-        "300M->650M": {"delta": high["650M"]["mean"] - high["300M"]["mean"]},
+        "30M->100M": slope_30_100,
+        "100M->300M": paired_summary(paired_100_300),
+        "300M->650M": paired_summary(paired_300_650),
     }
+    plateau_direction_pass = all(slopes[key]["delta"] >= 0 for key in ("100M->300M", "300M->650M"))
+    unified_curve_pass = bool(slope_30_100["above_epsilon"] and plateau_direction_pass)
     result["high_scale_recovered_reference"] = high
     result["endpoints"] = {"slopes": slopes, "epsilon": 0.03,
+                           "plateau_direction_pass": plateau_direction_pass,
+                           "unified_curve_pass": unified_curve_pass,
                            "leakage_sensitivity_upper_bound": 0.06,
-                           "note": "300M/650M recovered endpoints are linked from P2.18/P2.33; no cross-split merging with original 1M-100M."}
+                           "note": "300M/650M recovered endpoints are linked from P2.18/P2.33; unified pass requires the 30M-to-100M slope gate and non-negative 100M-to-300M and 300M-to-650M mean increments. Original 1M-100M remains separate."}
     (OUT / "summary.json").write_text(json.dumps(result, indent=1) + "\n")
     provenance["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     (OUT / "provenance.json").write_text(json.dumps(provenance, indent=1) + "\n")

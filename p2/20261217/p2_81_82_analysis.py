@@ -46,8 +46,14 @@ def main() -> None:
         q1_rows.append({"scale": scale, "mean": r["mean"], "sd": r["sd"],
                         "per_seed": {s: r["per_seed"][f"s{s}"]["f1"] for s in seeds}})
     high = q1["high_scale_recovered_reference"]
-    q1_summary = {"scales": q1_rows, "high_scale_reference": high, "endpoints": q1["endpoints"],
-                  "unified_curve_pass": bool(q1["endpoints"]["slopes"]["30M->100M"]["above_epsilon"])}
+    endpoints = q1["endpoints"]
+    plateau_pass = bool(endpoints.get("plateau_direction_pass", all(
+        endpoints["slopes"][key]["delta"] >= 0 for key in ("100M->300M", "300M->650M")
+    )))
+    unified_pass = bool(endpoints.get("unified_curve_pass", endpoints["slopes"]["30M->100M"]["above_epsilon"] and plateau_pass))
+    q1_summary = {"scales": q1_rows, "high_scale_reference": high,
+                  "high_scale_recovered_reference": high, "endpoints": endpoints,
+                  "plateau_direction_pass": plateau_pass, "unified_curve_pass": unified_pass}
     result = {"q6_training_seed_budget": q6_summary, "q1_recovered_split": q1_summary}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "analysis.json").write_text(json.dumps(result, indent=1) + "\n")
@@ -60,6 +66,9 @@ def main() -> None:
         for r in q1_rows:
             writer.writerow(["Q1", f"{r['scale']}_mean", r["mean"]])
             writer.writerow(["Q1", f"{r['scale']}_sd", r["sd"]])
+        writer.writerow(["Q1", "100M_to_300M_delta", q1["endpoints"]["slopes"]["100M->300M"]["delta"]])
+        writer.writerow(["Q1", "300M_to_650M_delta", q1["endpoints"]["slopes"]["300M->650M"]["delta"]])
+        writer.writerow(["Q1", "plateau_direction_pass", q1_summary["plateau_direction_pass"]])
         writer.writerow(["Q1", "unified_curve_pass", q1_summary["unified_curve_pass"]])
     lines = ["# T-P2.81/82 joint analysis", "", "## Q6 30M training-seed budget arm", "",
              "| Seed | Locked 5.9B−2B | SD across 10 pairs | Positive pairs | Best-full effect |", "|---|---:|---:|---:|---:|"]
@@ -71,6 +80,7 @@ def main() -> None:
         lines.append(f"| {r['scale']} | {r['mean']:.4f} | {r['sd']:.4f} |")
     slope = q1["endpoints"]["slopes"]["30M->100M"]
     lines += ["", f"30M→100M slope {slope['delta']:.4f}, t(2) 95% CI [{slope['ci95_t2'][0]:.4f},{slope['ci95_t2'][1]:.4f}], above ε=0.03={slope['above_epsilon']}.",
+              f"100M→300M delta {q1['endpoints']['slopes']['100M->300M']['delta']:+.4f}; 300M→650M delta {q1['endpoints']['slopes']['300M->650M']['delta']:+.4f}; plateau direction pass={q1_summary['plateau_direction_pass']}.",
               f"Unified recovered-split curve pass={q1_summary['unified_curve_pass']}."]
     (args.out / "report.md").write_text("\n".join(lines) + "\n")
 

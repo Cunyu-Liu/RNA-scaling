@@ -31,6 +31,10 @@ Use the P2.33/P2.35 recovered-split probe protocol: 20,000 family-validation and
 
 No scale or seed is dropped. Negative or non-monotonic results are retained. Test/probe outputs are written once and blocked from silent reruns.
 
+## Execution clarification frozen before results (2026-12-20)
+
+For endpoint rule 3, “same plateau direction within seed noise” is operationalized as non-negative mean increments for both 100M→300M and 300M→650M. The paired per-seed increments and t(2) 95% CIs are reported for both contrasts. The unified-curve pass requires both this plateau-direction gate and the 30M→100M slope CI lower bound above epsilon = 0.03. This clarification uses no recovered-low-scale result.
+
 ## Outputs
 
 Checkpoints under `runs_recovered_lowscale/` (1M/10M/100M) and shared `runs_q6fact/` (30M). Probe results under `results/P2_82_recovered_lowscale/`: per-run JSON, scale summary, slope/plateau analysis, provenance and SHA-256 manifest.
