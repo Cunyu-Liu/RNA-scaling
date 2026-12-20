@@ -276,7 +276,7 @@ def q1_slide(prs, idx):
     add_metric(s, 8.95, 1.62, 3.85, 1.38, low_text, "recovered：1M→100M" if data else "原始 split：1M→100M", "三训练种子 mean±SD", BLUE)
     add_metric(s, 8.95, 3.18, 3.85, 1.38, "0.353→0.364", "recovered：300M→650M", "split-qualified extension", TEAL, LIGHT_TEAL)
     add_card(s, 8.95, 4.74, 3.85, 1.42, "初始化对照", "trained−randinit：+0.059～+0.169\ntrained−moment-matched：+0.029～+0.147", PURPLE, LIGHT_PURPLE, title_size=15, body_size=12.5)
-    add_text(s, 0.55, 6.32, 8.10, 0.42, note, size=12.5, color=GRAY)
+    add_text(s, 0.55, 6.28, 8.10, 0.58, note, size=11.5, color=GRAY)
     add_footer(s, idx)
 
 

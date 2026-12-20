@@ -1471,5 +1471,14 @@
     "completed_unique_runs": 6,
     "total_unique_runs": 15,
     "status": "running"
+  },
+  "presentation_update_20261221_0432": {
+    "slides": 22,
+    "pdf_pages": 22,
+    "q1_fixed_layer_sensitivity": true,
+    "release_gate_requires_q1q6": true,
+    "ppt_sha256": "36ff5e8a30b2112fc732aae11b0e91ad1b96c5a93cc26cd6cac8d5fbaadda42c",
+    "pdf_sha256": "017ee970591e4a4e08136db712f1b73fe18bb0f9bb5742acab0abc42645b1bcb",
+    "code_head_before_presentation_commit": "316b9ec1b37e65ccaf764cc4c23c00bd75823533"
   }
 }
