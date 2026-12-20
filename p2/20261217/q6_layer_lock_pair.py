@@ -115,11 +115,14 @@ def main() -> None:
                 raise ValueError(f"invalid provenance: {path}")
             if provenance.get("split_sha256") != "bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658":
                 raise ValueError(f"split provenance mismatch: {path}")
+        if len(d2.get("records", [])) != 10 or len(d59.get("records", [])) != 10:
+            raise ValueError(f"expected 10 records per arm, found {len(d2.get('records', []))} and {len(d59.get('records', []))}")
         r2 = {(r["data_seed"], r["probe_seed"]): r for r in d2["records"]}
         r59 = {(r["data_seed"], r["probe_seed"]): r for r in d59["records"]}
-        keys = sorted(set(r2) & set(r59))
-        if len(keys) != 10:
-            raise ValueError(f"expected 10 paired records, found {len(keys)}")
+        expected = {(data_seed, probe_seed) for data_seed in d2["data_seeds"] for probe_seed in d2["probe_seeds"]}
+        if len(r2) != 10 or len(r59) != 10 or set(r2) != expected or set(r59) != expected:
+            raise ValueError(f"record keys must be exactly the 10 declared data/probe-seed combinations: {p2} {p59}")
+        keys = sorted(expected)
         tag = d2["tag"].replace("_2B", "")
         locked = []
         best_full = []
