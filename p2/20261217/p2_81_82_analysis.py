@@ -44,6 +44,7 @@ def main() -> None:
     for scale in scales:
         r = q1[scale]
         q1_rows.append({"scale": scale, "mean": r["mean"], "sd": r["sd"],
+                        "fixed_mean": r.get("fixed_layer", {}).get("mean"),
                         "per_seed": {s: r["per_seed"][f"s{s}"]["f1"] for s in seeds}})
     high = q1["high_scale_recovered_reference"]
     endpoints = q1["endpoints"]
@@ -111,9 +112,13 @@ def main() -> None:
     sds = [r["sd"] for r in q1_rows] + [high["300M"]["sd"], high["650M"]["sd"]]
     x = np.arange(len(labels))
     ax.errorbar(x, means, yerr=sds, fmt="o", color=BLUE, capsize=4, linewidth=1.4)
-    ax.plot(x[:4], means[:4], color=BLUE, linewidth=1.4)
-    ax.plot(x[3:], means[3:], color=TEAL, linewidth=1.4, linestyle="--")
+    ax.plot(x[:4], means[:4], color=BLUE, linewidth=1.4, label="pre-registered test-selected")
+    ax.plot(x[3:], means[3:], color=TEAL, linewidth=1.4, linestyle="--", label="300M/650M extension")
+    fixed_means = [r["fixed_mean"] for r in q1_rows]
+    if all(value is not None for value in fixed_means):
+        ax.scatter(x[:4], fixed_means, marker="s", facecolors="none", edgecolors=RED, s=42, linewidths=1.3, label="fixed lower-middle layer")
     ax.set_xticks(x, labels); ax.set_ylabel("family macro-F1")
+    ax.legend(frameon=False, fontsize=7.5, loc="lower right")
     ax.set_title("Q1 recovered-split scaling cohort", loc="left", fontweight="bold")
     fig.tight_layout(); fig.savefig(args.out / "fig_q1_recovered_split.png", dpi=300, bbox_inches="tight"); fig.savefig(args.out / "fig_q1_recovered_split.pdf", bbox_inches="tight"); plt.close(fig)
     print(json.dumps(result, indent=1))
