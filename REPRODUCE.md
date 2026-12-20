@@ -80,3 +80,33 @@ python -m rna_sc.eval_matrix --device <GPU_ID> [--model <MODEL>]          # 全�
 
 orico 的已有测评资产构成最小复核包：`runs_final2_ckpt`（32 终态 ckpt+manifest）+ `eval/*.jsonl` + `code_git` + 测评数据集（`data_corpus/` 等）；环境按 §0 重建，历史 `09_env_exports` 仍需另行定位。
 只需：重建 conda 环境 → clone 代码（或用快照）→ 恢复测评数据集 → 跑 §2 三条 probe 命令 → 与备份 jsonl diff。**对已有普通 probe 复核无需 split8080 或训练语料 parquet；RNA-FM 仅外部基线需要。** 需要原 `family_validation/family_test` 流的 P2.5/P2.7 不在此快速通道内，且已因原 split 缺失按终裁不做。
+
+## 6. 2026-12-20 主线预印本包复现
+
+本轮 recovered-split 扩展使用固定数据 `release22_split_8080_recovered.parquet`，SHA256 为 `bc6dc8772040866b874a8e1367ff868aac525466b5255bf3d010dbf17ca2f658`。该文件与原始 split 分开报告，不合并为一条因果曲线。
+
+```bash
+# 训练队列：1M/10M/100M × 3 seeds，30M 2B/5.9B × 3 seeds
+bash p2/20261217/run_p2_81_82_after_p80.sh
+
+# Q1 recovered-split family probe
+python p2/20261217/p2_82_probe.py
+
+# Q6 30M training-seed locked-layer arms
+python p2/20261217/q6_layer_lock.py --run-dir <30M_2B_run> --tag 30M_s17_2B --device 0 --out <arms>/30M_s17_2B.json
+python p2/20261217/q6_layer_lock.py --run-dir <30M_59B_run> --tag 30M_s17_59 --device 0 --out <arms>/30M_s17_59.json
+python p2/20261217/q6_layer_lock_pair.py --arm-2b <arms>/30M_s17_2B.json --arm-59b <arms>/30M_s17_59.json --out <summary.json>
+
+# Q1/Q6 joint figures and tables
+python p2/20261217/p2_81_82_analysis.py --q6 <summary.json> --q1 <P2_82_summary.json> --out <joint_dir>
+
+# Main figures, PPT, preprint PDFs and release manifest
+python p2/20261220/compose_main_figures.py
+python p2/20261220/build_mainline_deck.py
+python p2/20261220/build_preprint_pdf.py
+python p2/20261220/build_supplement_pdf.py
+python p2/20261220/assert_mainline_numbers.py
+python p2/20261220/build_release_manifest.py
+```
+
+训练脚本、Q1/Q6 预注册与结果分析脚本均随发布包收录。正式结果以各 run 的 `manifest.json`、`results/P2_82_recovered_lowscale/summary.json` 和 `results/P2_81_Q6_trainseed_locked/summary.json` 为准；发布目录的 `GIT_HEAD.txt` 记录与结果对应的代码提交。
