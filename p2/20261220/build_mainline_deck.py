@@ -19,6 +19,7 @@ FIG = ROOT / "paper/figs_v6"
 OUTDIR = WORKSPACE / "交接文档"
 TARGET = OUTDIR / "规模的两道门_组会汇报_20261127.pptx"
 REPO_OUT = ROOT / "paper/规模的两道门_组会汇报_主线重构_20261220.pptx"
+NAMED_OUT = OUTDIR / "规模的两道门_组会汇报_主线重构_20261220.pptx"
 GIGA_SUMMARY = ROOT / "p2/20261220/results_reproduction_gate/giga_summary/summary.json"
 CALIB_SUMMARY = ROOT / "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_summary.json"
 JOINT_DIR = ROOT / "p2/20261217/results_p8182_joint"
@@ -627,8 +628,10 @@ def build():
         print(f"BACKUP {backup}")
     prs.save(TARGET)
     prs.save(REPO_OUT)
+    shutil.copy2(REPO_OUT, NAMED_OUT)
     print(f"SAVED {TARGET}")
     print(f"SAVED {REPO_OUT}")
+    print(f"SAVED {NAMED_OUT}")
     print(f"SLIDES {len(prs.slides)}")
 
 
