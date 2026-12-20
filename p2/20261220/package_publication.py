@@ -48,9 +48,9 @@ def main() -> None:
     out_dir = args.out_dir.resolve()
     if out_dir.exists():
         raise SystemExit(f"output exists; refusing overwrite: {out_dir}")
-    if git_output("diff", "--quiet"):
+    if subprocess.run(["git", "diff", "--quiet"], cwd=ROOT).returncode != 0:
         raise SystemExit("tracked working-tree changes present")
-    if git_output("diff", "--cached", "--quiet"):
+    if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode != 0:
         raise SystemExit("staged changes present")
     head = git_output("rev-parse", "HEAD")
     if len(head) != 40 or any(c not in "0123456789abcdef" for c in head):
@@ -71,6 +71,26 @@ def main() -> None:
     manifest_rel = str(MANIFEST.relative_to(ROOT))
     sources[manifest_rel] = MANIFEST
     expected[manifest_rel] = sha256(MANIFEST)
+    mirrored_paper_files = (
+        "NMI_MainText_主线重构_20261220.md",
+        "NMI_MainText_主线重构_20261220.tex",
+        "NMI_MainText_主线重构_20261220.pdf",
+        "NMI_Preprint_Review_20261220.pdf",
+        "NMI_Preprint_FullPackage_20261220.pdf",
+        "SUPPLEMENT_主线重构_20261220.md",
+        "SUPPLEMENT_主线重构_20261220.pdf",
+        "PREPRINT_CHECKLIST_20261220.md",
+        "ARXIV_SUBMISSION_METADATA_20261220.md",
+    )
+    for name in mirrored_paper_files:
+        repo_path = ROOT / "paper" / name
+        workspace_path = WORKSPACE / "论文" / name
+        if repo_path.is_file() and workspace_path.is_file() and sha256(repo_path) != sha256(workspace_path):
+            raise SystemExit(f"root/repository paper mismatch: {name}")
+    repo_ppt = ROOT / "paper/规模的两道门_组会汇报_主线重构_20261220.pptx"
+    workspace_ppt = WORKSPACE / "交接文档/规模的两道门_组会汇报_20261127.pptx"
+    if repo_ppt.is_file() and workspace_ppt.is_file() and sha256(repo_ppt) != sha256(workspace_ppt):
+        raise SystemExit("root/repository PPT mismatch")
     for rel in EXTRA_WORKSPACE_FILES:
         path = WORKSPACE / rel
         if not path.is_file():
