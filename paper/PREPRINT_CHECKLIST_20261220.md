@@ -58,8 +58,8 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - `论文/SUPPLEMENT_主线重构_20261220.pdf`
 - `论文/ARXIV_SUBMISSION_METADATA_20261220.md`
 - `paper/RELEASE_MANIFEST_20261220.json`
-- `交接文档/规模的两道门_组会汇报_20261127.pptx`
-- `交接文档/规模的两道门_组会汇报_20261127.pdf`
+- `交接文档/规模的两道门_组会汇报_主线重构_20261220.pptx`
+- `交接文档/规模的两道门_组会汇报_主线重构_20261220.pdf`
 - `p2/20261220/build_mainline_deck.py`
 - `p2/20261220/reproduction_gate.py`
 - `p2/20261220/results_reproduction_gate/reproduction_gate.md`
