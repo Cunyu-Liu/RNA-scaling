@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ANALYSIS = ROOT / "p2/20261217/results_p8182_joint/analysis.json"
 DEFAULT_MAIN = ROOT / "paper/NMI_MainText_主线重构_20261220.md"
 DEFAULT_SUPPLEMENT = ROOT / "paper/SUPPLEMENT_主线重构_20261220.md"
+DEFAULT_CHECKLIST = ROOT / "paper/PREPRINT_CHECKLIST_20261220.md"
 T_CRITICAL_DF2 = 4.302652729696275
 
 
@@ -165,6 +166,7 @@ def main() -> None:
     ap.add_argument("--analysis", type=Path, default=DEFAULT_ANALYSIS)
     ap.add_argument("--main", type=Path, default=DEFAULT_MAIN)
     ap.add_argument("--supplement", type=Path, default=DEFAULT_SUPPLEMENT)
+    ap.add_argument("--checklist", type=Path, default=DEFAULT_CHECKLIST)
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
     data = json.loads(args.analysis.read_text())
@@ -217,11 +219,15 @@ def main() -> None:
     old_s11 = "## S11. Ongoing experiments excluded from current claims\n\n| Task | Status at 2026-12-20 02:00 | Output not yet used |\n|---|---|---|\n| T-P2.82 recovered 1M–100M | 4/15 unique runs complete; 10M s29 running | unified recovered low-scale curve |\n| T-P2.81 30M budget arm | shares 2B weights with T-P2.82; 5.9B arm queued | training-seed budget effect |\n\nCurrent manuscript claims use only completed, frozen artifacts."
     supplement = replace_once(supplement, old_s11, supplement_completed, "supplement S11")
 
+    checklist = args.checklist.read_text()
+    checklist = replace_once(checklist, "- [ ] T-P2.82 recovered-split 1M–100M three-training-seed retest.\n- [ ] T-P2.81 30M three-training-seed budget arm.", "- [x] T-P2.82 recovered-split 1M–100M three-training-seed retest: completed and adjudicated.\n- [x] T-P2.81 30M three-training-seed budget arm: completed and adjudicated.", "checklist Q1/Q6")
+    checklist = replace_once(checklist, "Main text drafted in Nature-style English: 3,957 words; abstract 178 words.", f"Main text drafted in Nature-style English: {len(main_text.split()):,} words; abstract 178 words.", "checklist word count")
+
     if args.dry_run:
-        print("DRY_RUN_OK", len(main_text), len(supplement))
+        print("DRY_RUN_OK", len(main_text), len(supplement), len(checklist))
         return
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    for path, text in ((args.main, main_text), (args.supplement, supplement)):
+    for path, text in ((args.main, main_text), (args.supplement, supplement), (args.checklist, checklist)):
         backup = path.with_name(f"{path.stem}_before_q1q6_{stamp}{path.suffix}")
         shutil.copy2(path, backup)
         path.write_text(text)
