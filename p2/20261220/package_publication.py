@@ -6,12 +6,22 @@ import hashlib
 import json
 import shutil
 import subprocess
+import sys
 import tarfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 WORKSPACE = ROOT.parents[1]
 MANIFEST = ROOT / "paper/RELEASE_MANIFEST_20261220.json"
+REQUIRED_Q1Q6_FILES = (
+    "p2/20261217/results_p8182_joint/analysis.json",
+    "p2/20261217/results_p8182_joint/numbers.csv",
+    "p2/20261217/results_p8182_joint/report.md",
+    "p2/20261217/results_p8182_joint/fig_q1_recovered_split.png",
+    "p2/20261217/results_p8182_joint/fig_q1_recovered_split.pdf",
+    "p2/20261217/results_p8182_joint/fig_q6_training_seed_budget.png",
+    "p2/20261217/results_p8182_joint/fig_q6_training_seed_budget.pdf",
+)
 EXTRA_WORKSPACE_FILES = (
     "论文/NMI_MainText_主线重构_20261220.md",
     "论文/NMI_MainText_主线重构_20261220.tex",
@@ -55,8 +65,16 @@ def main() -> None:
     head = git_output("rev-parse", "HEAD")
     if len(head) != 40 or any(c not in "0123456789abcdef" for c in head):
         raise SystemExit(f"invalid Git HEAD: {head}")
+    for rel in REQUIRED_Q1Q6_FILES:
+        if not (ROOT / rel).is_file():
+            raise SystemExit(f"missing required Q1/Q6 release artifact: {rel}")
+    subprocess.run([sys.executable, str(ROOT / "p2/20261220/assert_mainline_numbers.py")], check=True)
 
     manifest = json.loads(MANIFEST.read_text())
+    manifest_paths = {entry["path"] for entry in manifest["files"]}
+    missing_manifest = sorted(set(REQUIRED_Q1Q6_FILES) - manifest_paths)
+    if missing_manifest:
+        raise SystemExit(f"Q1/Q6 artifacts missing from release manifest: {missing_manifest}")
     sources: dict[str, Path] = {}
     expected: dict[str, str] = {}
     for entry in manifest["files"]:

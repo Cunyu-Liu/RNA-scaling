@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -16,6 +17,9 @@ def require(condition, message):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--allow-pending", action="store_true")
+    args = ap.parse_args()
     text = (PAPER / "NMI_MainText_主线重构_20261220.md").read_text()
     supplement = (PAPER / "SUPPLEMENT_主线重构_20261220.md").read_text()
     overlap = json.loads((AUDIT / "sequence_overlap_audit.json").read_text())
@@ -51,6 +55,8 @@ def main():
     require(abs(calib["paired_full_val_minus_val25_K20"]["mean_of_seed_means"] - 0.009194385140161925) < 1e-12, "calibration delta mismatch")
 
     joint_path = ROOT / "p2/20261217/results_p8182_joint/analysis.json"
+    if not joint_path.exists() and not args.allow_pending:
+        raise SystemExit("Q1/Q6 joint analysis missing; final release gate requires completed results")
     q1q6_status = "not_yet_present"
     if joint_path.exists():
         joint = json.loads(joint_path.read_text())

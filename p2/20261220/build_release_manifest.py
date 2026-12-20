@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +49,15 @@ PATTERNS = (
     "README.md",
     "REPRODUCE.md",
 )
+REQUIRED_Q1Q6_FILES = (
+    "p2/20261217/results_p8182_joint/analysis.json",
+    "p2/20261217/results_p8182_joint/numbers.csv",
+    "p2/20261217/results_p8182_joint/report.md",
+    "p2/20261217/results_p8182_joint/fig_q1_recovered_split.png",
+    "p2/20261217/results_p8182_joint/fig_q1_recovered_split.pdf",
+    "p2/20261217/results_p8182_joint/fig_q6_training_seed_budget.png",
+    "p2/20261217/results_p8182_joint/fig_q6_training_seed_budget.pdf",
+)
 
 
 def sha256(path: Path) -> str:
@@ -58,6 +69,10 @@ def sha256(path: Path) -> str:
 
 
 def main():
+    for rel in REQUIRED_Q1Q6_FILES:
+        if not (ROOT / rel).is_file():
+            raise SystemExit(f"missing required Q1/Q6 release artifact: {rel}")
+    subprocess.run([sys.executable, str(ROOT / "p2/20261220/assert_mainline_numbers.py")], check=True)
     files = set()
     for pattern in PATTERNS:
         files.update(ROOT.glob(pattern))

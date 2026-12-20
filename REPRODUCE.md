@@ -108,6 +108,7 @@ python p2/20261220/compose_main_figures.py
 python p2/20261220/build_mainline_deck.py
 python p2/20261220/build_preprint_pdf.py
 python p2/20261220/build_supplement_pdf.py
+# Final release gates reject missing Q1/Q6 joint artifacts; use --allow-pending only for interim builds.
 python p2/20261220/assert_mainline_numbers.py
 python p2/20261220/build_release_manifest.py
 
