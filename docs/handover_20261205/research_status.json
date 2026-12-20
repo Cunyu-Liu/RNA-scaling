@@ -11,7 +11,7 @@
   },
   "main_line": "六问因果链 Q1规模→Q2真实性→Q3真泛化价值→Q4位置与磨蚀→Q5知识vs读出→Q6供给门控",
   "evidence_root": "本地权威镜像 backup_mirror/（eval_evidence_logs+code_git+ledger+manifests）；服务器全量 /teams/HoulabData_1788502323/liucunyu/sysdisk_moved/rnaft_restore/03_RNA迁移学习_rna-sc/；外置盘本地副本已删（2026-12-03，等价核验后）",
-  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD 9c0a3b3 (2026-12-20; 1.6B validation milestone)",
+  "code_authority": "github.com/Cunyu-Liu/RNA-scaling HEAD c3aee68 (2026-12-20; 1.7B validation milestone)",
   "verified_core_numbers": {
     "q1_family_f1_six_scale": [
       0.165,
@@ -1136,6 +1136,14 @@
     "last_validation_nt": 1700086133,
     "last_validation_loss": 0.8899,
     "checkpoint": "ckpt_nt1700086133_step180794.pt",
+    "status": "running"
+  },
+  "training_queue_20261220_0932": {
+    "current_run": "RNA-Sc-10M_s29",
+    "current_nt_approx_M": 1801,
+    "last_validation_nt": 1800093478,
+    "last_validation_loss": 0.8861,
+    "checkpoint": "ckpt_nt1800093478_step191441.pt",
     "status": "running"
   }
 }
