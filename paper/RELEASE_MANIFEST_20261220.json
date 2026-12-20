@@ -62,9 +62,9 @@
       "sha256": "5020bc88335408b8d63e0a64d7893d61a99b3ea5a95fd2fc7240d274bd0caa69"
     },
     {
-      "bytes": 39532,
+      "bytes": 39520,
       "path": "p2/20261220/build_mainline_deck.py",
-      "sha256": "edae7f69622e327ee94ead9258e0af26b26d56beb31fb7f83bb86fc9d3d038f4"
+      "sha256": "32ebc75d47c8280ab722d3ce28760409b1fcb592031a2962aab06be3308d5f72"
     },
     {
       "bytes": 2355,

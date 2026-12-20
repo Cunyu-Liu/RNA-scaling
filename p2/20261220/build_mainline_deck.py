@@ -257,7 +257,7 @@ def q1_slide(prs, idx):
         slope = q1["endpoints"]["slopes"]["30M->100M"]
         plateau_100_300 = q1["endpoints"]["slopes"]["100M->300M"]["delta"]
         plateau_300_650 = q1["endpoints"]["slopes"]["300M->650M"]["delta"]
-        title = "recovered split 已形成统一三训练种子尺度曲线" if q1["unified_curve_pass"] else "规模收益是真实的，但必须分 split 报告"
+        title = "recovered split 已形成统一三训练种子尺度曲线" if q1["unified_curve_pass"] else "recovered split 未通过统一尺度门"
         subtitle = "1M–100M 与 300M/650M 现在共享 recovered split；高尺度仍按 split-qualified extension 解读。"
         figure = JOINT_DIR / "fig_q1_recovered_split.png"
         note = f"30M→100M 斜率 {slope['delta']:+.4f}，t(2) 95% CI [{slope['ci95_t2'][0]:+.4f},{slope['ci95_t2'][1]:+.4f}]；100→300M {plateau_100_300:+.4f}，300→650M {plateau_300_650:+.4f}；统一曲线 pass={q1['unified_curve_pass']}。"
