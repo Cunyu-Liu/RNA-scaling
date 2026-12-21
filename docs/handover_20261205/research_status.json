@@ -1597,6 +1597,11 @@
         "log": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/logs/P2_81_30M_s43_29375.log"
       }
     ],
-    "downstream_q1q6_dry_run": "passed_with_synthetic_data"
+    "downstream_q1q6_dry_run": "passed_with_synthetic_data",
+    "supervisor_29375": {
+      "pid": 3687592,
+      "script": "/home/cunyuliu/rna-sc-p2/p2_81_82_20261217/supervise_30m_29375.sh",
+      "auto_resume": true
+    }
   }
 }
