@@ -1,0 +1,20 @@
+{
+ "dev_overlap_removed": 0,
+ "length_mean": 124.41666666666667,
+ "n_candidates": 1305,
+ "n_selected": 300,
+ "no_true_count": 0,
+ "parquet_sha256": "20d4ed56fa4f1d6e485cb48fe7b0b4d11bfe0fda2049904622dcc35874d15c51",
+ "pool_recall": 0.7875696994424045,
+ "seed": 20261222,
+ "source_counts": {
+  "CRW": 23,
+  "RFAM": 268,
+  "RNP": 2,
+  "SPR": 4,
+  "SRP": 2,
+  "tmRNA": 1
+ },
+ "source_split": "test",
+ "teacher_sha256": "1ebae8f9e8e4fdbefd7a0bc77859af1978a1fac1ca7f3249d6cfefe46188bf51"
+}
