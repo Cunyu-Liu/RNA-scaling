@@ -130,13 +130,15 @@ def sequence_loss(net, hidden, rec, manifest, arm, device, p25):
     return loss
 
 
-def train_head(hidden, records, pools, seed, arm, device, out, args, p25, p24):
-    path = out / f"head_{arm}_seed{seed}.pt"
-    info_path = out / f"head_{arm}_seed{seed}.json"
+def train_head(budget, hidden, records, pools, seed, arm, device, out, args, p25, p24):
+    path = out / f"head_{budget}_{arm}_seed{seed}.pt"
+    info_path = out / f"head_{budget}_{arm}_seed{seed}.json"
     if path.exists() and info_path.exists():
         net = p25.JointMLP(hidden["train"][0].shape[1]).to(device)
         net.load_state_dict(torch.load(path, map_location=device, weights_only=True))
         info = json.loads(info_path.read_text())
+        if info.get("budget") != budget:
+            raise RuntimeError("readout checkpoint budget mismatch")
         if info["checkpoint_sha256"] != sha(path):
             raise RuntimeError("readout checkpoint hash mismatch")
         return net.eval(), info
@@ -189,7 +191,7 @@ def train_head(hidden, records, pools, seed, arm, device, out, args, p25, p24):
     net.load_state_dict(best_state)
     net.eval()
     torch.save(net.state_dict(), path)
-    info = {"arm": arm, "seed": seed, "best_epoch": best_epoch, "best_val_loss": best_loss,
+    info = {"budget": budget, "arm": arm, "seed": seed, "best_epoch": best_epoch, "best_val_loss": best_loss,
             "epochs": len(curve), "optimizer_steps": sum(r["train_sequences"] for r in curve),
             "curve": curve, "checkpoint_sha256": sha(path),
             "manifest_sha256": manifest_signature(manifests)}
@@ -247,7 +249,7 @@ def paired_contrast(rows, value, p25):
         means = {}
         complete = True
         for key in ((b, a) for b in BUDGETS for a in ARMS):
-            vals = [v for (b, a, s), v in cell.items() if (b, a) == key and np.isfinite(v)]
+            vals = [v for (b, a, s), v in cell.items() if (b, a) == key and v is not None and np.isfinite(v)]
             if len(vals) != 3:
                 complete = False
                 break
@@ -302,6 +304,10 @@ def run(args):
             if teacher_info["checkpoint_sha256"] != sha(teacher_path) or teacher_info["seed"] != args.teacher_seed:
                 raise RuntimeError("teacher checkpoint identity mismatch")
             teacher.eval()
+            teacher_hidden, _ = v9.load_p28_hidden(base / "results/P2_28_solver_benchmark/hidden_cache", legacy_records,
+                                                    [9, 14, 18, 27],
+                                                    "0631ccb128900f84eb02fb0c4396ae1de5b2330d1ea003465f4134098e63512d",
+                                                    "RNA-Sc-650M_s17")
         else:
             if teacher_path.exists() or teacher_info_path.exists():
                 raise RuntimeError("incomplete teacher checkpoint; use a fresh attempt")
@@ -334,8 +340,16 @@ def run(args):
             torch.save(teacher.state_dict(), teacher_path)
             dump(teacher_info_path, {"seed": args.teacher_seed, "epochs": args.teacher_epochs,
                                      "checkpoint_sha256": sha(teacher_path), "dim": teacher_dim})
-        pools = {split: v9.make_pools(teacher, teacher_hidden[split], records[split], args.device) if not args.smoke else pools[split]
-                 for split in records}
+        pool_path = out / "candidate_pools.json"
+        if pool_path.exists():
+            doc = json.loads(pool_path.read_text())
+            pools = {split: [{tuple(p) for p in pool} for pool in doc[split]] for split in records}
+            if [len(pools[k]) for k in records] != [len(records[k]) for k in records]:
+                raise RuntimeError("frozen candidate pool count mismatch")
+        else:
+            pools = {split: v9.make_pools(teacher, teacher_hidden[split], records[split], args.device) if not args.smoke else pools[split]
+                     for split in records}
+            dump(pool_path, {k: [sorted(p) for p in v] for k, v in pools.items()})
         del teacher
         torch.cuda.empty_cache()
         from rna_sc.probe import load_encoder
@@ -362,7 +376,7 @@ def run(args):
     for budget in BUDGETS:
         for arm in ARMS:
             for seed in SEEDS:
-                net, info = train_head(hidden[budget], records, pools, seed, arm, args.device, out, args, p25, v9.p24)
+                net, info = train_head(budget, hidden[budget], records, pools, seed, arm, args.device, out, args, p25, v9.p24)
                 key = (arm, seed)
                 if key in manifest_by_arm_seed and manifest_by_arm_seed[key] != info["manifest_sha256"]:
                     raise RuntimeError("training pair manifests differ across pre-training budgets")
@@ -377,11 +391,22 @@ def run(args):
             writer.writerow({"budget": budget, "arm": arm, "seed": seed, **{k: info[k] for k in fields[3:-1]},
                              "implementation_sha256": sha(Path(__file__))})
     calibrations = {}
+    prior_freeze = json.loads((out / "freeze_manifest.json").read_text()) if (out / "freeze_manifest.json").exists() else None
+    if prior_freeze is not None:
+        for split, rows in pools.items():
+            if v9.pool_signature(rows) != prior_freeze["pool_signatures"][split]:
+                raise RuntimeError("resumed candidate pools differ from freeze manifest")
     for (budget, arm, seed), (net, _) in models.items():
+        cal_path = out / f"calibration_{budget}_{arm}_{seed}.json"
+        if cal_path.exists():
+            calibrations[(budget, arm, seed)] = json.loads(cal_path.read_text())
+            if prior_freeze is not None and calibrations[(budget, arm, seed)]["params"] != prior_freeze["calibration"][f"{budget}_{arm}_{seed}"]:
+                raise RuntimeError("resumed calibration differs from freeze manifest")
+            continue
         raw, bonus = v9.arm_scores(net, hidden[budget]["val"], records["val"], args.device)
         params, val_metrics, curve, boundary = p31.calibrate_grid(raw, bonus, records["val"], pools["val"], v9.TEMPERATURES_V2)
         calibrations[(budget, arm, seed)] = {"params": params, "val_metrics": val_metrics, "boundary": boundary}
-        dump(out / f"calibration_{budget}_{arm}_{seed}.json", calibrations[(budget, arm, seed)])
+        dump(cal_path, calibrations[(budget, arm, seed)])
     freeze = {"models": {f"{b}_{a}_{s}": info["checkpoint_sha256"] for (b, a, s), (_, info) in models.items()},
               "pool_signatures": {k: v9.pool_signature(v) for k, v in pools.items()},
               "calibration": {f"{b}_{a}_{s}": c["params"] for (b, a, s), c in calibrations.items()},
@@ -403,7 +428,9 @@ def run(args):
     for budget in BUDGETS:
         for arm in ARMS:
             subset = [r for r in all_rows if r["budget"] == budget and r["arm"] == arm]
-            absolute[f"{budget}_{arm}"] = {metric: float(np.nanmean([r[metric] for r in subset])) for metric in ("AP", "f1", "precision", "recall")}
+            absolute[f"{budget}_{arm}"] = {metric: float(np.nanmean([r[metric] for r in subset
+                                                                        if r[metric] is not None and np.isfinite(r[metric])]))
+                                            for metric in ("AP", "f1", "precision", "recall")}
     if any(r["AP"] is not None and not 0 <= r["AP"] <= 1 for r in all_rows):
         raise RuntimeError("AP outside [0,1]")
     summary = {"protocol": "P2.84 development, repaired coordinates and decoder; historical VL0 development panel",

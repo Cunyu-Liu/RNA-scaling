@@ -59,22 +59,24 @@ def main():
     freeze = json.loads((root / "freeze_manifest.json").read_text())
     if len(freeze.get("calibration", {})) != 12:
         raise ValueError("all 12 calibrations must be frozen before evaluation")
-    recomputed = {metric: effect(frame, metric, summary[metric + "_interaction"]["n_sequences"], args.draws)
+    recomputed = {metric: effect(frame, metric, summary[{"AP": "AP_interaction", "f1": "F1_interaction"}[metric]]["n_sequences"], args.draws)
                   for metric in ("AP", "f1")}
     for metric in recomputed:
-        np.testing.assert_allclose(recomputed[metric]["interaction"]["mean"], summary[metric + "_interaction"]["mean"], rtol=0, atol=1e-12)
-        np.testing.assert_allclose(recomputed[metric]["interaction"]["ci95"], summary[metric + "_interaction"]["ci95"], rtol=0, atol=1e-12)
+        summary_key = {"AP": "AP_interaction", "f1": "F1_interaction"}[metric]
+        np.testing.assert_allclose(recomputed[metric]["interaction"]["mean"], summary[summary_key]["mean"], rtol=0, atol=1e-12)
+        np.testing.assert_allclose(recomputed[metric]["interaction"]["ci95"], summary[summary_key]["ci95"], rtol=0, atol=1e-12)
         for key, value in recomputed[metric]["absolute"].items():
             np.testing.assert_allclose(value, summary["absolute"][key][metric], rtol=0, atol=1e-12)
     report = {"protocol": "P2.84 independent recomputation", "source_summary_sha256": sha(root / "summary.json"),
               "per_sequence_sha256": sha(root / "per_sequence.csv"), "freeze_sha256": sha(root / "freeze_manifest.json"),
-              "draws": args.draws, "metrics": recomputed,
+              "draws": args.draws,
+              "metrics": {"AP": recomputed["AP"], "F1": recomputed["f1"]},
               "limitations": summary["limitations"], "development_panel_only": True}
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=1, sort_keys=True) + "\n")
     rows = []
     for metric, result in recomputed.items():
-        rows.append({"metric": metric, **result["absolute"], "interaction": result["interaction"]["mean"],
+        rows.append({"metric": "F1" if metric == "f1" else metric, **result["absolute"], "interaction": result["interaction"]["mean"],
                      "ci_low": result["interaction"]["ci95"][0], "ci_high": result["interaction"]["ci95"][1],
                      "budget_pool": result["budget_pool"], "budget_mined": result["budget_mined"]})
     with args.output.with_suffix(".csv").open("w", newline="") as f:
