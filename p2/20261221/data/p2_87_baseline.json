@@ -1,0 +1,411 @@
+{
+ "development_panel_only": true,
+ "draws": 2000,
+ "protocol": "P2.87 independent bilinear baseline verification and baseline interactions",
+ "scales": {
+  "100M": {
+   "hashes": {
+    "freeze": "ebf4dd529fcc74f109c29ba052b72acdf986dc5608f697e60429308be56b6df6",
+    "log": "0a8b9b8b036a30a80b28187ddda9971819e3aac61b36007e391c54d32396da3b",
+    "per_sequence": "11085732f88a32d5632d9eab1ea7733f31c3a7372a33ba914868173794898da1",
+    "summary": "7881e4ae8c01df644c1cc4be9c4fa1b405466538d8a856191863bf925ca1f64c"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "bilinear": 0.14500852686415447,
+      "fullpool": 0.1507135646863424,
+      "mined": 0.17307446287084058,
+      "pool": 0.1724843969705712
+     },
+     "cells": {
+      "2B_bilinear": 0.2218051825117404,
+      "2B_fullpool": 0.4183206081389141,
+      "2B_mined": 0.25657577331334036,
+      "2B_pool": 0.3129652067507818,
+      "5.9B_bilinear": 0.36681370937589486,
+      "5.9B_fullpool": 0.5690341728252565,
+      "5.9B_mined": 0.429650236184181,
+      "5.9B_pool": 0.485449603721353
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        -0.014298099727343666,
+        0.024521017279992906
+       ],
+       "mean": 0.005705037822187908,
+       "n_sequences": 149
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        0.010808417082592428,
+        0.04378406690127827
+       ],
+       "mean": 0.02806593600668609,
+       "n_sequences": 149
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        0.009710860160150485,
+        0.04452422924196116
+       ],
+       "mean": 0.02747587010641673,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "bilinear": 0.04725769430787558,
+      "fullpool": 0.06930800255498643,
+      "mined": 0.08702399353485973,
+      "pool": 0.1045168387706673
+     },
+     "cells": {
+      "2B_bilinear": 0.5132405411696729,
+      "2B_fullpool": 0.5610811336897313,
+      "2B_mined": 0.5140135178719922,
+      "2B_pool": 0.5174445715733101,
+      "5.9B_bilinear": 0.5604982354775484,
+      "5.9B_fullpool": 0.6303891362447177,
+      "5.9B_mined": 0.601037511406852,
+      "5.9B_pool": 0.6219614103439774
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        8.697125826531161e-05,
+        0.04412134555898383
+       ],
+       "mean": 0.022050308247110847,
+       "n_sequences": 150
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        0.022154099981131575,
+        0.057543702374832945
+       ],
+       "mean": 0.03976629922698416,
+       "n_sequences": 150
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        0.037014053729944,
+        0.07751397477435348
+       ],
+       "mean": 0.057259144462791706,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "bilinear": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_87_bilinear/100M"
+   }
+  },
+  "300M": {
+   "hashes": {
+    "freeze": "9789e41b51613d22e65956d3cf24b5cb38005889127ba3f10da8d282b4afa290",
+    "log": "379212a7a88e6bc60c535b1b92880b2437968d6c1e67e89459de54f51d3f9410",
+    "per_sequence": "78eaecbb6720ff149354ea7045ec68834a4c3ce06f614015c07b5efc1bcb5da5",
+    "summary": "75482b6d1e76448497b3de3d065f92bb82ecdf96a650fcdc0027e843170761d9"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "bilinear": 0.12526681531739178,
+      "fullpool": 0.13801997767330274,
+      "mined": 0.14335378470012447,
+      "pool": 0.13981346611942844
+     },
+     "cells": {
+      "2B_bilinear": 0.28864539619404966,
+      "2B_fullpool": 0.49073745935794344,
+      "2B_mined": 0.33192483443850074,
+      "2B_pool": 0.39018557134817544,
+      "5.9B_bilinear": 0.4139122115114414,
+      "5.9B_fullpool": 0.6287574370312463,
+      "5.9B_mined": 0.47527861913862524,
+      "5.9B_pool": 0.5299990374676039
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        -0.009812537366807995,
+        0.03719518594492842
+       ],
+       "mean": 0.012753162355910947,
+       "n_sequences": 149
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        0.002528539267350492,
+        0.03551562267564518
+       ],
+       "mean": 0.018086969382732677,
+       "n_sequences": 149
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        -0.002949530748903244,
+        0.03367497380815229
+       ],
+       "mean": 0.014546650802036664,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "bilinear": 0.12608108191953712,
+      "fullpool": 0.050842766008773854,
+      "mined": 0.07595860877571634,
+      "pool": 0.0639046553008227
+     },
+     "cells": {
+      "2B_bilinear": 0.48753259047814995,
+      "2B_fullpool": 0.6128215933726379,
+      "2B_mined": 0.5435189877290929,
+      "2B_pool": 0.5777461168825236,
+      "5.9B_bilinear": 0.6136136723976872,
+      "5.9B_fullpool": 0.6636643593814118,
+      "5.9B_mined": 0.6194775965048092,
+      "5.9B_pool": 0.6416507721833464
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        -0.09362020571762174,
+        -0.05596269581146132
+       ],
+       "mean": -0.07523831591076328,
+       "n_sequences": 150
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        -0.0706202324438243,
+        -0.02969217346196783
+       ],
+       "mean": -0.050122473143820796,
+       "n_sequences": 150
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        -0.0822321023806259,
+        -0.041230768502689474
+       ],
+       "mean": -0.06217642661871442,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "bilinear": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_87_bilinear/300M"
+   }
+  },
+  "30M": {
+   "hashes": {
+    "freeze": "e27339506bd2151149b35468a7022dd5c3cf86f97ddbabc03d215056bdcafea0",
+    "log": "f480779563b078c93188f0f8324685c49f892f92e4ced495a7c112bdf650ce7c",
+    "per_sequence": "81f6413f5a2efb0e9fe328acab98fb55ca0b90b4cc77f2c01006a58c538a89c1",
+    "summary": "06a2bfd4baed73efc05d987da5a1e026f422922a20462f429a3e3854bbb00d35"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "bilinear": 0.07547667930919207,
+      "fullpool": 0.07597839134631765,
+      "mined": 0.09055246939844698,
+      "pool": 0.08344237666559517
+     },
+     "cells": {
+      "2B_bilinear": 0.2298613729682585,
+      "2B_fullpool": 0.4107209800030346,
+      "2B_mined": 0.24896774957203355,
+      "2B_pool": 0.32572174803375037,
+      "5.9B_bilinear": 0.30533805227745064,
+      "5.9B_fullpool": 0.4866993713493522,
+      "5.9B_mined": 0.3395202189704805,
+      "5.9B_pool": 0.40916412469934554
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        -0.015531233568634764,
+        0.016088661353939826
+       ],
+       "mean": 0.0005017120371255731,
+       "n_sequences": 149
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        0.00013060496445565595,
+        0.02966855886052466
+       ],
+       "mean": 0.015075790089254906,
+       "n_sequences": 149
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        -0.006861857193352819,
+        0.02223478184601115
+       ],
+       "mean": 0.007965697356403095,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "bilinear": 0.04363392638543663,
+      "fullpool": -0.0033653364378557695,
+      "mined": 0.02721269739289604,
+      "pool": 0.009073302458715338
+     },
+     "cells": {
+      "2B_bilinear": 0.5073584824209755,
+      "2B_fullpool": 0.5941087898596124,
+      "2B_mined": 0.5281374594066427,
+      "2B_pool": 0.5690154893680848,
+      "5.9B_bilinear": 0.5509924088064121,
+      "5.9B_fullpool": 0.5907434534217566,
+      "5.9B_mined": 0.5553501567995386,
+      "5.9B_pool": 0.5780887918268002
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        -0.0655757664053707,
+        -0.028313054030373833
+       ],
+       "mean": -0.04699926282329239,
+       "n_sequences": 150
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        -0.03492894218480777,
+        0.002878369874975317
+       ],
+       "mean": -0.01642122899254059,
+       "n_sequences": 150
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        -0.05255559587171625,
+        -0.016470811182048736
+       ],
+       "mean": -0.03456062392672129,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "bilinear": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_87_bilinear/30M"
+   }
+  },
+  "650M": {
+   "hashes": {
+    "freeze": "93410f87de6caea3a04374f25fa4be4bd08f8d8ebc8792119849e8d9b65f1328",
+    "log": "a17ff10bee1b4eb80cd0b9326599dd76d9f9acb3f6791103bf08db2ec4d9f318",
+    "per_sequence": "9f7ea5c1c0299917181561cfd7978cc2c1daf631cf47dd9776da95a970bb94c2",
+    "summary": "a301087b283e4e84876df93d832ad685864d7a0a3a08442a233102eb3310886e"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "bilinear": 0.1058699614150158,
+      "fullpool": 0.13907293621221803,
+      "mined": 0.14956983249421477,
+      "pool": 0.14753453260284477
+     },
+     "cells": {
+      "2B_bilinear": 0.30218276780263187,
+      "2B_fullpool": 0.5220177495989727,
+      "2B_mined": 0.3534304984295445,
+      "2B_pool": 0.4294166734992094,
+      "5.9B_bilinear": 0.4080527292176477,
+      "5.9B_fullpool": 0.6610906858111907,
+      "5.9B_mined": 0.5030003309237593,
+      "5.9B_pool": 0.5769512061020542
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        0.011516121780219518,
+        0.0533384990000849
+       ],
+       "mean": 0.033202974797202224,
+       "n_sequences": 149
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        0.0281832249799046,
+        0.059771947170533316
+       ],
+       "mean": 0.043699871079198975,
+       "n_sequences": 149
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        0.01936794820501405,
+        0.06371372811470934
+       ],
+       "mean": 0.041664571187828944,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "bilinear": 0.06656554073821731,
+      "fullpool": 0.07115894552545857,
+      "mined": 0.08053565498605564,
+      "pool": 0.057183476204091456
+     },
+     "cells": {
+      "2B_bilinear": 0.4942662121812098,
+      "2B_fullpool": 0.5937000470943239,
+      "2B_mined": 0.544438834464128,
+      "2B_pool": 0.5766518062872941,
+      "5.9B_bilinear": 0.560831752919427,
+      "5.9B_fullpool": 0.6648589926197824,
+      "5.9B_mined": 0.6249744894501835,
+      "5.9B_pool": 0.6338352824913855
+     },
+     "comparisons": {
+      "fullpool_minus_bilinear": {
+       "ci95": [
+        -0.015586108599884008,
+        0.025439552804460003
+       ],
+       "mean": 0.004593404787241278,
+       "n_sequences": 150
+      },
+      "mined_minus_bilinear": {
+       "ci95": [
+        -0.006022223216905221,
+        0.03417181034541813
+       ],
+       "mean": 0.013970114247838342,
+       "n_sequences": 150
+      },
+      "pool_minus_bilinear": {
+       "ci95": [
+        -0.03077997073022585,
+        0.012171632944659602
+       ],
+       "mean": -0.009382064534125848,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "bilinear": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_87_bilinear/650M"
+   }
+  }
+ }
+}
