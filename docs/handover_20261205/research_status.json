@@ -1517,5 +1517,15 @@
     "completed_unique_runs": 6,
     "total_unique_runs": 15,
     "status": "running"
+  },
+  "training_queue_20261221_0808": {
+    "current_run": "RNA-Sc-100M_s17",
+    "last_validation_nt": 1500083209,
+    "last_validation_loss": 0.8193,
+    "checkpoint": "ckpt_nt1500083209_step159435.pt",
+    "checkpoint_bytes": 1099790925,
+    "completed_unique_runs": 6,
+    "total_unique_runs": 15,
+    "status": "running"
   }
 }
