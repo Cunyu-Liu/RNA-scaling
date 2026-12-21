@@ -1665,9 +1665,9 @@
       "gpu_utilization_percent": 100,
       "gpu_memory_used_mib": 26869,
       "training_slots": 3,
-      "supervisor_59_pid": 3724066,
+      "supervisor_59_pid": 3739812,
       "supervisor_59_script": "/home/cunyuliu/rna-sc-p2/p2_81_82_20261217/supervise_30m_59_29375.sh",
-      "oom_guard": "launch 5.9B only after corresponding 2B manifest is DONE"
+      "oom_guard": "launch 5.9B only with at least 6000 MiB free; after one active 5.9B, require corresponding 2B manifest DONE"
     }
   },
   "q1_precompute_20261221_1500": {

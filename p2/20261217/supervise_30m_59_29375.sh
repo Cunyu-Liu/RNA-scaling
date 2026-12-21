@@ -55,17 +55,25 @@ while true; do
       PIDS[$seed]=""
     fi
   done
+  running_59=0
+  for seed in 17 29 43; do [ -z "${PIDS[$seed]:-}" ] || running_59=$((running_59 + 1)); done
+  free_mib=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1 | tr -d ' ')
   for seed in 17 29 43; do
+    [ "${free_mib:-0}" -ge 6000 ] || break
     [ -z "${PIDS[$seed]:-}" ] || continue
     is_done "$seed" && continue
-    two_b=$BASE/runs_q6fact/RNA-Sc-30M_s${seed}_b2B/manifest.json
-    [ -f "$two_b" ] || continue
-    "$PY" - "$two_b" <<'PY' || continue
+    if [ "$running_59" -gt 0 ]; then
+      two_b=$BASE/runs_q6fact/RNA-Sc-30M_s${seed}_b2B/manifest.json
+      [ -f "$two_b" ] || continue
+      "$PY" - "$two_b" <<'PY' || continue
 import json, sys
 m = json.load(open(sys.argv[1]))
 raise SystemExit(0 if m.get('status') == 'DONE' and int(m.get('final_nt') or 0) >= 1900122218 else 1)
 PY
+    fi
     start_run "$seed"
+    running_59=$((running_59 + 1))
+    free_mib=$((free_mib - 5000))
   done
   [ "$active" -eq 0 ] && { echo "$(date -Is) ALL_DONE" >>"$LOG"; exit 0; }
   sleep 60 7>&-
