@@ -1,0 +1,25 @@
+#!/bin/bash
+set -euo pipefail
+BASE=/teams/HoulabData_1788502323/liucunyu/rna-sc-p2
+HOME_DIR=/home/cunyuliu/rna-sc-p2/p2_84_budget_readout
+PY=/home/cunyuliu/llr_env/bin/python
+export PYTHONDONTWRITEBYTECODE=1
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
+export PYTHONPATH="$HOME_DIR/src:$HOME_DIR/code_git${PYTHONPATH:+:$PYTHONPATH}"
+mkdir -p "$BASE/results" "$BASE/logs"
+exec 9>"$BASE/.p2_84.lock"
+flock -n 9 || { echo P284_ALREADY_RUNNING; exit 0; }
+cd "$HOME_DIR"
+while true; do
+    if "$PY" -c 'import torch; x=torch.ones(8,device="cuda:0"); assert torch.isfinite(x).all()' >/dev/null 2>&1; then
+        break
+    fi
+    echo "P284_WAIT_CUDA $(date -u +%FT%TZ)"
+    sleep 120
+done
+echo "P284_START $(date -u +%FT%TZ)"
+"$PY" p2_84_budget_readout.py \
+    --src "$HOME_DIR/src" --base "$BASE" --out "$BASE/results/P2_84_budget_readout" \
+    --device cuda:0 --teacher-seed 8401 --teacher-epochs 6
+echo "P284_EXIT $? $(date -u +%FT%TZ)"

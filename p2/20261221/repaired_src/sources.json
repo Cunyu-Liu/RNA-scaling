@@ -1,0 +1,102 @@
+{
+  "p2_15_solver_comparison": {
+    "sha256_after": "5413986286adffb6a0be1dabc7293fe7c07c825819a080e5343c7d40c5b61b2d",
+    "sha256_before": "47d3f1bb2301c9e442637d900f7cc90814f2cf27f348f34c25cf55d573d92ffc",
+    "source": "补证_P2_20261125/staging/p2_15_solver_comparison.py"
+  },
+  "p2_19_solver_v2_fast": {
+    "sha256_after": "a8b0ef0d4714b75b47a44f904862921a95fd4396bc8041eb0e29955b19d0531e",
+    "sha256_before": "2e01516f13115943558c5e8b934565cd03a54ee7c5ec539302effa3b40ca2c86",
+    "source": "补证_P2_20261125/staging/p2_19_solver_v2_fast.py"
+  },
+  "p2_20_solver_v3": {
+    "sha256_after": "08ef73e3fca3523469776c494987819884dafdb92266478febf29ca6c15395cd",
+    "sha256_before": "9a90243216c5f509c5c441f8c4080ed639fdde53e30d93e752e22bc209897c01",
+    "source": "补证_P2_20261125/staging/p2_20_solver_v3.py"
+  },
+  "p2_24_solver_v7_joint_converged": {
+    "sha256_after": "489e35e5647d58bc4fe2198e45132a6ab53cbbd76821f203eb365a96c552e7c7",
+    "sha256_before": "cbda9dd9a00ceecd8fbb1a360d42e9d5a2be0cdcc7187c1095ed46dc922fca90",
+    "source": "backup_mirror/code_git_p228_sync/p2/20261130/p2_24_solver_v7_joint_converged.py"
+  },
+  "p2_25_solver_candidate_recall": {
+    "sha256_after": "181ae78dbdfdd8f473130bc8e0588672671c44340c146109ceb2b7d788ed12da",
+    "sha256_before": "c93b082e0a6b7b8a0b17c179ef973195213dfe77633d30d42bf61e74ee0a8f9d",
+    "source": "补证_P2_20261125/staging/p2_25_solver_candidate_recall.py"
+  },
+  "p2_26_solver_v8_calibration": {
+    "sha256_after": "6e0ecc96c24fbb85fa293e70f15ad0de7330a74b0cca80a5783e533cacd5add3",
+    "sha256_before": "6e0ecc96c24fbb85fa293e70f15ad0de7330a74b0cca80a5783e533cacd5add3",
+    "source": "补证_P2_20261125/staging/p2_26_solver_v8_calibration.py"
+  },
+  "p2_27_solver_v9_listwise_v2": {
+    "sha256_after": "a246f5c1fc0b0508350ffefae4df0c80c37ecaa668b3d0a3e7f8a713b1f8dbe0",
+    "sha256_before": "1b91a5aed91156b0804c774c3f9836bd1ea9c6630968166a66db1b250ff7b842",
+    "source": "补证_P2_20261125/staging/p2_27_solver_v9_listwise_v2.py"
+  },
+  "p2_28_solver_benchmark": {
+    "sha256_after": "f071ae7fc2e063adc9d4ecd910a92a7258494a3b9385ca1c55307d6a95e893e7",
+    "sha256_before": "b1a7ebc6d7f457550ae02c46190eb6ba543610ae6be2b7fb9989b1e8cd27c1b7",
+    "source": "补证_P2_20261125/staging/p2_28_solver_benchmark.py"
+  },
+  "p2_31_crossfit_attribution": {
+    "sha256_after": "cfb6cd0450a278be3c9144d6e7024e01c57cad5d6d25b08d7ca75b03163aa7ee",
+    "sha256_before": "cfb6cd0450a278be3c9144d6e7024e01c57cad5d6d25b08d7ca75b03163aa7ee",
+    "source": "补证_P2_20261125/staging/p2_31_crossfit_attribution.py"
+  },
+  "p2_32_objective_attribution": {
+    "sha256_after": "78071ccc2497d2670c40f95a56ffb62c0d89ed00ec999060681c5d3a4d0b1773",
+    "sha256_before": "78071ccc2497d2670c40f95a56ffb62c0d89ed00ec999060681c5d3a4d0b1773",
+    "source": "补证_P2_20261125/staging/p2_32_objective_attribution.py"
+  },
+  "p2_36_solver_v11": {
+    "sha256_after": "95e364e19e36830dbada7b79fc10228902a42ae3f04dae829a64af1ed0c598bc",
+    "sha256_before": "95e364e19e36830dbada7b79fc10228902a42ae3f04dae829a64af1ed0c598bc",
+    "source": "补证_P2_20261125/staging/p2_36_solver_v11.py"
+  },
+  "p2_42_external_adapter": {
+    "sha256_after": "8a1e54923f9b41fa0f814c6b74380ed2803c96a63af1a5fb4b4c3f0fe71d697d",
+    "sha256_before": "8a1e54923f9b41fa0f814c6b74380ed2803c96a63af1a5fb4b4c3f0fe71d697d",
+    "source": "补证_P2_20261125/staging/p2_42_external_adapter.py"
+  },
+  "p2_42_extract_external": {
+    "sha256_after": "3078317b6ddb0c9a310bba58deceb39572852ae35b85a3ce172e438ee810f603",
+    "sha256_before": "3078317b6ddb0c9a310bba58deceb39572852ae35b85a3ce172e438ee810f603",
+    "source": "补证_P2_20261125/staging/p2_42_extract_external.py"
+  },
+  "p2_42_run_solver": {
+    "sha256_after": "a8486487faff27bcbb67c033cf2405e78783a00b35bed97cce6a5cac9eacebcb",
+    "sha256_before": "a8486487faff27bcbb67c033cf2405e78783a00b35bed97cce6a5cac9eacebcb",
+    "source": "补证_P2_20261125/staging/p2_42_run_solver.py"
+  },
+  "p2_43_top_finetune": {
+    "sha256_after": "198b6dd012a5e4aea472d49bf8de2041687aa77475b5fef309026267c0bb1064",
+    "sha256_before": "198b6dd012a5e4aea472d49bf8de2041687aa77475b5fef309026267c0bb1064",
+    "source": "补证_P2_20261125/staging/p2_43_top_finetune.py"
+  },
+  "p2_58_focal_stack": {
+    "sha256_after": "9962bbb653f10590c157c2de9d4b94ff417b64cd1f0191e1d46068192b6f1d1e",
+    "sha256_before": "c5d0ce1189604c1adddf057bb5e0f9f725b441b753928310af517c01aee69e2e",
+    "source": "补证_P2_20261125/staging/p2_58_focal_stack.py"
+  },
+  "p2_65_frozen_stack": {
+    "sha256_after": "a8116de23e12cc259f577a1647f14d87a7d2163c3315c69c8159a1514d9445b7",
+    "sha256_before": "52cac324b51a52cff8fcd87c28ac6b12d52d12c05083b8fa248f0248194fc51f",
+    "source": "补证_P2_20261125/staging/p2_65_frozen_stack.py"
+  },
+  "p2_65_mea_generalize": {
+    "sha256_after": "cec14def98fce033eee37cd95c92c1d082bfb4d14a5dd11c712741337b7ca574",
+    "sha256_before": "237101b0405f63458a29e48b870d87f1539f82565b330b63207bca56c0a5ae3a",
+    "source": "补证_P2_20261125/staging/p2_65_mea_generalize.py"
+  },
+  "p2_65_parse_datasets": {
+    "sha256_after": "98ed72bedab5971e5b4b2fc1ef6d6f583d99b2bd63b97dd88beb5706f7037074",
+    "sha256_before": "98ed72bedab5971e5b4b2fc1ef6d6f583d99b2bd63b97dd88beb5706f7037074",
+    "source": "补证_P2_20261125/staging/p2_65_parse_datasets.py"
+  },
+  "p2_78_probe_solver": {
+    "sha256_after": "63c19e10395167a134e01bd583b535fbb5411dca998eb537fbc237a852e06573",
+    "sha256_before": "97db13aa042ad9719d6bc7aeba16ec3945778a61adbd20de8ad06d964efa5ace",
+    "source": "backup_mirror/code_git_p228_sync/p2/20261217/p2_78_probe_solver.py"
+  }
+}
