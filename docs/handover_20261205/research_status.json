@@ -1657,7 +1657,9 @@
       "cuda_available": false,
       "gpu_memory_used_mib": 2,
       "recovery_watchdog_pid": 1397806,
-      "recovery_script": "/home/cunyuliu/rna-sc-p2/p2_81_82_20261217/recover_29874_queue.sh"
+      "recovery_script": "/home/cunyuliu/rna-sc-p2/p2_81_82_20261217/recover_29874_queue.sh",
+      "persistence_daemon": "failed_to_initialize",
+      "requires": "host_or_container_restart"
     },
     "server_29375": {
       "gpu_utilization_percent": 100,
