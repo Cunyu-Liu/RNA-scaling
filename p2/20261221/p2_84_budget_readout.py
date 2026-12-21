@@ -296,9 +296,9 @@ def run(args):
         teacher_path = out / "teacher.pt"
         teacher_info_path = out / "teacher.json"
         if teacher_path.exists() and teacher_info_path.exists():
-            teacher = p25.JointMLP(1280).to(args.device)
-            teacher.load_state_dict(torch.load(teacher_path, map_location=args.device, weights_only=True))
             teacher_info = json.loads(teacher_info_path.read_text())
+            teacher = p25.JointMLP(int(teacher_info["dim"])).to(args.device)
+            teacher.load_state_dict(torch.load(teacher_path, map_location=args.device, weights_only=True))
             if teacher_info["checkpoint_sha256"] != sha(teacher_path) or teacher_info["seed"] != args.teacher_seed:
                 raise RuntimeError("teacher checkpoint identity mismatch")
             teacher.eval()
@@ -308,8 +308,9 @@ def run(args):
             teacher_cache = base / "results/P2_28_solver_benchmark/hidden_cache"
             teacher_hidden, _ = v9.load_p28_hidden(teacher_cache, legacy_records, [9, 14, 18, 27],
                                                    "0631ccb128900f84eb02fb0c4396ae1de5b2330d1ea003465f4134098e63512d", "RNA-Sc-650M_s17")
+            teacher_dim = int(teacher_hidden["train"][0].shape[1])
             torch.manual_seed(args.teacher_seed)
-            teacher = p25.JointMLP(1280).to(args.device)
+            teacher = p25.JointMLP(teacher_dim).to(args.device)
             opt = torch.optim.AdamW(teacher.parameters(), lr=args.lr, weight_decay=args.weight_decay)
             rng = random.Random(args.teacher_seed)
             for epoch in range(args.teacher_epochs):
@@ -332,7 +333,7 @@ def run(args):
             teacher.eval()
             torch.save(teacher.state_dict(), teacher_path)
             dump(teacher_info_path, {"seed": args.teacher_seed, "epochs": args.teacher_epochs,
-                                     "checkpoint_sha256": sha(teacher_path), "dim": 1280})
+                                     "checkpoint_sha256": sha(teacher_path), "dim": teacher_dim})
         pools = {split: v9.make_pools(teacher, teacher_hidden[split], records[split], args.device) if not args.smoke else pools[split]
                  for split in records}
         del teacher
