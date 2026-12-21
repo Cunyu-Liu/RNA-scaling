@@ -1,0 +1,96 @@
+{
+ "calibration": {
+  "fullpool_composition_2701": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -0.5,
+    -0.5,
+    -0.5
+   ],
+   "temperature": 8.0
+  },
+  "fullpool_composition_2702": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -0.5,
+    -0.5,
+    -1.0
+   ],
+   "temperature": 8.0
+  },
+  "fullpool_composition_2703": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 4.0
+  },
+  "mined_composition_2701": {
+   "distance_offsets": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "length_thresholds": [
+    -0.5,
+    -0.5,
+    -1.0
+   ],
+   "temperature": 4.0
+  },
+  "mined_composition_2702": {
+   "distance_offsets": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 2.0
+  },
+  "mined_composition_2703": {
+   "distance_offsets": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 2.0
+  }
+ },
+ "models": {
+  "fullpool_composition_2701": "ec9ae31ba4aa66e58a4ea9c22bacbee2394424bbcfb2be4e7ae93284b46f6b90",
+  "fullpool_composition_2702": "4f26150d33116e6b856fd202d1d83f0035dc6b14cb083b505cc97256b454ba3b",
+  "fullpool_composition_2703": "b2ddf1d2a6316b71650beef8a1a05bddbda06cc606986e6a45031b915cf0a346",
+  "mined_composition_2701": "ecf7400733ab744089dec4af7821df2e6f1a7fe9554948cb71a505febdb1a1d0",
+  "mined_composition_2702": "8b00514517009e3f0a9fb3ea1f68588b41d0ae66dcba184018caea3dd96cc248",
+  "mined_composition_2703": "f9e5fd0daa5fd57e0e12cccac5a215b016cb47b4abcafa02d6aa47e109dd6529"
+ },
+ "pool_signatures": {
+  "test": "8ca81ba4921f93f8c4cf036728127ce4c1720c1a2ec6841d3d3e3adf2cec5987",
+  "train": "2ae9b4c260a5d5dec7f3866ff2e8f1f85a8f0a2a9b37927c55dd254e05aa01d4",
+  "val": "f2755a292af56f96ea1beccf8d2c97d2dca98b9aae804c6bfabeb9284093fef1"
+ },
+ "protocol": "P2.88-composition-distance-control"
+}

@@ -1,0 +1,23 @@
+{
+ "hashes": {
+  "freeze_manifest.json": "b80f52860cff4758c48adfa8cf19153263c757be16c01b00eaf4e804632ae4f9",
+  "per_sequence.csv": "e5ca35586702ffe66a379d3c7495a397ef0732a4ec264798d0e1a1701d685a05",
+  "summary.json": "748a5bffef7379f08822d3ad55225f8b78f996bb6a6dcd658a994a2c307442a2",
+  "training_log.csv": "eece984c8a267121433732f3f06b46f7abd8201705225e56d6dd6a8a421a135a"
+ },
+ "metrics": {
+  "fullpool": {
+   "AP": 0.1158699308578499,
+   "f1": 0.37924867551553226,
+   "precision": 0.3275227293172336,
+   "recall": 0.5008876304202868
+  },
+  "mined": {
+   "AP": 0.10737202838135193,
+   "f1": 0.3437932697889976,
+   "precision": 0.29759598365260514,
+   "recall": 0.45667137276627273
+  }
+ },
+ "protocol": "P2.88 independent composition-distance control verification"
+}

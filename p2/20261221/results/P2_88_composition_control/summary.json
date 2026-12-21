@@ -1,0 +1,28 @@
+{
+ "absolute": {
+  "fullpool_composition": {
+   "AP": 0.11586993085784994,
+   "f1": 0.3792486755155323,
+   "precision": 0.3275227293172336,
+   "recall": 0.5008876304202868
+  },
+  "mined_composition": {
+   "AP": 0.10737202838135197,
+   "f1": 0.3437932697889976,
+   "precision": 0.2975959836526052,
+   "recall": 0.45667137276627273
+  }
+ },
+ "arms": [
+  "mined",
+  "fullpool"
+ ],
+ "limitations": [
+  "single control model per seed",
+  "historical development panel",
+  "no family cluster manifest",
+  "mined arm uses the same per-seed frozen manifests as arm A; fullpool uses all pool negatives"
+ ],
+ "note": "inputs carry no model or budget information; values are identical across all scales and budgets by construction",
+ "protocol": "P2.88 composition and distance only control (zero hidden features); frozen P2.84 pools, splits and manifests; historical VL0 development panel"
+}
