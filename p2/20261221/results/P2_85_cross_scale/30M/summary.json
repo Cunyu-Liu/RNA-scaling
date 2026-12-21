@@ -1,0 +1,1868 @@
+{
+ "AP_interaction": {
+  "ci95": [
+   -0.022061621889008384,
+   0.00790530006465727
+  ],
+  "mean": -0.007110092732851814,
+  "n_sequences": 149,
+  "per_sequence": [
+   {
+    "budget_mined": -0.07118539134225615,
+    "budget_pool": 0.03170192539320567,
+    "index": 0,
+    "interaction": 0.10288731673546182
+   },
+   {
+    "budget_mined": -0.031062072836543525,
+    "budget_pool": -0.0712133870185064,
+    "index": 1,
+    "interaction": -0.04015131418196287
+   },
+   {
+    "budget_mined": -0.031470977431440686,
+    "budget_pool": 0.006442304639516214,
+    "index": 2,
+    "interaction": 0.0379132820709569
+   },
+   {
+    "budget_mined": -0.03579000075638047,
+    "budget_pool": -0.06194382058192835,
+    "index": 3,
+    "interaction": -0.026153819825547882
+   },
+   {
+    "budget_mined": 0.09889471769121413,
+    "budget_pool": 0.12485710341377732,
+    "index": 4,
+    "interaction": 0.02596238572256318
+   },
+   {
+    "budget_mined": 0.011071759422629529,
+    "budget_pool": -0.05896728738562462,
+    "index": 5,
+    "interaction": -0.07003904680825415
+   },
+   {
+    "budget_mined": 0.00520976902033618,
+    "budget_pool": -0.03246774012734509,
+    "index": 6,
+    "interaction": -0.03767750914768127
+   },
+   {
+    "budget_mined": -0.020587817391099605,
+    "budget_pool": -0.052367194343938134,
+    "index": 7,
+    "interaction": -0.03177937695283853
+   },
+   {
+    "budget_mined": -0.003284275512494564,
+    "budget_pool": -0.009663714383411907,
+    "index": 8,
+    "interaction": -0.006379438870917343
+   },
+   {
+    "budget_mined": -0.008998769664830764,
+    "budget_pool": -4.957402429432711e-05,
+    "index": 9,
+    "interaction": 0.008949195640536436
+   },
+   {
+    "budget_mined": 0.014169872403652514,
+    "budget_pool": -0.012568661828803937,
+    "index": 11,
+    "interaction": -0.02673853423245645
+   },
+   {
+    "budget_mined": -0.011555250673567871,
+    "budget_pool": -0.050275281045998835,
+    "index": 12,
+    "interaction": -0.038720030372430964
+   },
+   {
+    "budget_mined": 0.11776304117045239,
+    "budget_pool": 0.14217139457657207,
+    "index": 13,
+    "interaction": 0.024408353406119687
+   },
+   {
+    "budget_mined": 0.011086229010730864,
+    "budget_pool": 0.018900772255153853,
+    "index": 14,
+    "interaction": 0.007814543244422989
+   },
+   {
+    "budget_mined": 0.06795914580697576,
+    "budget_pool": -0.07058687211358583,
+    "index": 15,
+    "interaction": -0.1385460179205616
+   },
+   {
+    "budget_mined": 0.1899432391697255,
+    "budget_pool": 0.29146550139635546,
+    "index": 16,
+    "interaction": 0.10152226222662997
+   },
+   {
+    "budget_mined": 0.21177732037913471,
+    "budget_pool": 0.15899916699946737,
+    "index": 17,
+    "interaction": -0.05277815337966735
+   },
+   {
+    "budget_mined": 0.11529814170018371,
+    "budget_pool": 0.01627570894826391,
+    "index": 18,
+    "interaction": -0.0990224327519198
+   },
+   {
+    "budget_mined": 0.20731276344710353,
+    "budget_pool": 0.19789990052675532,
+    "index": 19,
+    "interaction": -0.009412862920348208
+   },
+   {
+    "budget_mined": 0.1948986562982012,
+    "budget_pool": 0.1910168430098964,
+    "index": 20,
+    "interaction": -0.0038818132883047807
+   },
+   {
+    "budget_mined": 0.24530321740700617,
+    "budget_pool": 0.13089151703798307,
+    "index": 21,
+    "interaction": -0.1144117003690231
+   },
+   {
+    "budget_mined": 0.1953692822362302,
+    "budget_pool": 0.21074047102658625,
+    "index": 22,
+    "interaction": 0.015371188790356038
+   },
+   {
+    "budget_mined": 0.14555926314772483,
+    "budget_pool": 0.28769730299611224,
+    "index": 23,
+    "interaction": 0.1421380398483874
+   },
+   {
+    "budget_mined": 0.047351298231190664,
+    "budget_pool": 0.0941563009728516,
+    "index": 24,
+    "interaction": 0.04680500274166094
+   },
+   {
+    "budget_mined": 0.09957352133366104,
+    "budget_pool": 0.06820405517773959,
+    "index": 25,
+    "interaction": -0.031369466155921455
+   },
+   {
+    "budget_mined": 0.13585525802896253,
+    "budget_pool": 0.1464245697637468,
+    "index": 26,
+    "interaction": 0.010569311734784259
+   },
+   {
+    "budget_mined": 0.13564278595914087,
+    "budget_pool": 0.13682204067671766,
+    "index": 27,
+    "interaction": 0.0011792547175767942
+   },
+   {
+    "budget_mined": 0.038245511220569905,
+    "budget_pool": 0.05019801931851847,
+    "index": 28,
+    "interaction": 0.011952508097948567
+   },
+   {
+    "budget_mined": 0.16541228930162996,
+    "budget_pool": 0.13846459119246363,
+    "index": 29,
+    "interaction": -0.026947698109166335
+   },
+   {
+    "budget_mined": 0.13581499422285753,
+    "budget_pool": 0.15048122371072442,
+    "index": 30,
+    "interaction": 0.014666229487866889
+   },
+   {
+    "budget_mined": 0.1821060653952778,
+    "budget_pool": 0.1842757210692837,
+    "index": 31,
+    "interaction": 0.002169655674005899
+   },
+   {
+    "budget_mined": 0.17661405866360336,
+    "budget_pool": 0.17260505575605856,
+    "index": 32,
+    "interaction": -0.004009002907544801
+   },
+   {
+    "budget_mined": 0.17424035738426635,
+    "budget_pool": 0.24023001431892016,
+    "index": 33,
+    "interaction": 0.0659896569346538
+   },
+   {
+    "budget_mined": 0.10998099555611379,
+    "budget_pool": 0.10889887178295232,
+    "index": 34,
+    "interaction": -0.0010821237731614697
+   },
+   {
+    "budget_mined": 0.21280223370410706,
+    "budget_pool": 0.09603057420015498,
+    "index": 35,
+    "interaction": -0.11677165950395207
+   },
+   {
+    "budget_mined": 0.1691514659733282,
+    "budget_pool": 0.13627537046829885,
+    "index": 36,
+    "interaction": -0.032876095505029346
+   },
+   {
+    "budget_mined": 0.18550358502135827,
+    "budget_pool": 0.19025438758783514,
+    "index": 37,
+    "interaction": 0.004750802566476864
+   },
+   {
+    "budget_mined": 0.10916382264428376,
+    "budget_pool": 0.03790695119463078,
+    "index": 38,
+    "interaction": -0.07125687144965298
+   },
+   {
+    "budget_mined": 0.23891504099173919,
+    "budget_pool": 0.30827811083354656,
+    "index": 39,
+    "interaction": 0.06936306984180737
+   },
+   {
+    "budget_mined": 0.18929203904097247,
+    "budget_pool": 0.11805607609147106,
+    "index": 40,
+    "interaction": -0.07123596294950141
+   },
+   {
+    "budget_mined": 0.2314927738629166,
+    "budget_pool": 0.2478903541425881,
+    "index": 41,
+    "interaction": 0.016397580279671475
+   },
+   {
+    "budget_mined": 0.15276076286445922,
+    "budget_pool": 0.2805420879485792,
+    "index": 42,
+    "interaction": 0.12778132508412
+   },
+   {
+    "budget_mined": 0.06833121876382658,
+    "budget_pool": 0.07575775891558817,
+    "index": 43,
+    "interaction": 0.007426540151761585
+   },
+   {
+    "budget_mined": 0.1982837863808516,
+    "budget_pool": 0.11776354038708703,
+    "index": 44,
+    "interaction": -0.08052024599376456
+   },
+   {
+    "budget_mined": 0.11438663570217689,
+    "budget_pool": 0.03229826289730309,
+    "index": 45,
+    "interaction": -0.0820883728048738
+   },
+   {
+    "budget_mined": 0.28918194573248646,
+    "budget_pool": 0.29101430769858266,
+    "index": 46,
+    "interaction": 0.0018323619660962076
+   },
+   {
+    "budget_mined": 0.14334432124018287,
+    "budget_pool": 0.19747144818629786,
+    "index": 47,
+    "interaction": 0.05412712694611499
+   },
+   {
+    "budget_mined": 0.04418738733940414,
+    "budget_pool": -0.02763932898971877,
+    "index": 48,
+    "interaction": -0.07182671632912291
+   },
+   {
+    "budget_mined": 0.1459995190657502,
+    "budget_pool": 0.05611203340923476,
+    "index": 49,
+    "interaction": -0.08988748565651544
+   },
+   {
+    "budget_mined": 0.12594974695577327,
+    "budget_pool": 0.2157367807941289,
+    "index": 50,
+    "interaction": 0.08978703383835562
+   },
+   {
+    "budget_mined": 0.16452174931860836,
+    "budget_pool": 0.13175116714267532,
+    "index": 51,
+    "interaction": -0.03277058217593304
+   },
+   {
+    "budget_mined": 0.07929501263821387,
+    "budget_pool": 0.14322343793102627,
+    "index": 52,
+    "interaction": 0.0639284252928124
+   },
+   {
+    "budget_mined": 0.009234763817005054,
+    "budget_pool": 0.060119228591847096,
+    "index": 53,
+    "interaction": 0.05088446477484204
+   },
+   {
+    "budget_mined": 0.15322737835798234,
+    "budget_pool": 0.06396834064420864,
+    "index": 54,
+    "interaction": -0.08925903771377369
+   },
+   {
+    "budget_mined": 0.06228124510851327,
+    "budget_pool": 0.13906945342307797,
+    "index": 55,
+    "interaction": 0.0767882083145647
+   },
+   {
+    "budget_mined": 0.22616560689662196,
+    "budget_pool": 0.33495556046180935,
+    "index": 56,
+    "interaction": 0.10878995356518739
+   },
+   {
+    "budget_mined": 0.23092680115115982,
+    "budget_pool": 0.24314498602004986,
+    "index": 57,
+    "interaction": 0.012218184868890036
+   },
+   {
+    "budget_mined": 0.06452263900801053,
+    "budget_pool": -0.04481785689692441,
+    "index": 58,
+    "interaction": -0.10934049590493494
+   },
+   {
+    "budget_mined": 0.06714406670855488,
+    "budget_pool": 0.11074192953771284,
+    "index": 59,
+    "interaction": 0.04359786282915795
+   },
+   {
+    "budget_mined": 0.1212707232946304,
+    "budget_pool": 0.1760849185379763,
+    "index": 60,
+    "interaction": 0.05481419524334591
+   },
+   {
+    "budget_mined": 0.14955285473219682,
+    "budget_pool": 0.10383223764324295,
+    "index": 61,
+    "interaction": -0.04572061708895386
+   },
+   {
+    "budget_mined": 0.11804588694461704,
+    "budget_pool": -0.025022532509363482,
+    "index": 62,
+    "interaction": -0.14306841945398052
+   },
+   {
+    "budget_mined": 0.13391633863019853,
+    "budget_pool": 0.20912367532325848,
+    "index": 63,
+    "interaction": 0.07520733669305996
+   },
+   {
+    "budget_mined": 0.17216842691050627,
+    "budget_pool": 0.056492442949667376,
+    "index": 64,
+    "interaction": -0.11567598396083889
+   },
+   {
+    "budget_mined": 0.1688048290771501,
+    "budget_pool": 0.07649122012730303,
+    "index": 65,
+    "interaction": -0.09231360894984708
+   },
+   {
+    "budget_mined": 0.2362203499292112,
+    "budget_pool": 0.20644959507145777,
+    "index": 66,
+    "interaction": -0.029770754857753434
+   },
+   {
+    "budget_mined": 0.23722185154184955,
+    "budget_pool": 0.1897560732553527,
+    "index": 67,
+    "interaction": -0.04746577828649684
+   },
+   {
+    "budget_mined": 0.06701604284893098,
+    "budget_pool": -0.04118161287751687,
+    "index": 68,
+    "interaction": -0.10819765572644785
+   },
+   {
+    "budget_mined": 0.07300453691147013,
+    "budget_pool": 0.24398534785777876,
+    "index": 69,
+    "interaction": 0.17098081094630863
+   },
+   {
+    "budget_mined": 0.23485411956569835,
+    "budget_pool": 0.152938497516803,
+    "index": 70,
+    "interaction": -0.08191562204889535
+   },
+   {
+    "budget_mined": 0.12960213370295026,
+    "budget_pool": 0.2555613464355703,
+    "index": 71,
+    "interaction": 0.12595921273262006
+   },
+   {
+    "budget_mined": 0.041061325880138666,
+    "budget_pool": 0.09102533172650779,
+    "index": 72,
+    "interaction": 0.04996400584636912
+   },
+   {
+    "budget_mined": 0.00462229839119499,
+    "budget_pool": 0.25868144249352437,
+    "index": 73,
+    "interaction": 0.2540591441023294
+   },
+   {
+    "budget_mined": 0.11996109231334467,
+    "budget_pool": 0.18213791203284047,
+    "index": 74,
+    "interaction": 0.06217681971949579
+   },
+   {
+    "budget_mined": 0.09442978413373615,
+    "budget_pool": -0.16625471437348055,
+    "index": 75,
+    "interaction": -0.2606844985072167
+   },
+   {
+    "budget_mined": 0.2558388331431804,
+    "budget_pool": 0.16966630064008037,
+    "index": 76,
+    "interaction": -0.08617253250310003
+   },
+   {
+    "budget_mined": 0.12000913246274347,
+    "budget_pool": 0.1439377621687949,
+    "index": 77,
+    "interaction": 0.02392862970605142
+   },
+   {
+    "budget_mined": 0.16248923475748805,
+    "budget_pool": 0.19987631941028755,
+    "index": 78,
+    "interaction": 0.037387084652799496
+   },
+   {
+    "budget_mined": 0.052335473083538975,
+    "budget_pool": 0.10311742341627128,
+    "index": 79,
+    "interaction": 0.050781950332732306
+   },
+   {
+    "budget_mined": 0.002490050473558325,
+    "budget_pool": 0.013882317991647297,
+    "index": 80,
+    "interaction": 0.011392267518088972
+   },
+   {
+    "budget_mined": 0.14321150425441637,
+    "budget_pool": 0.11030597723312024,
+    "index": 81,
+    "interaction": -0.03290552702129612
+   },
+   {
+    "budget_mined": 0.2999736067392424,
+    "budget_pool": 0.2753597478832082,
+    "index": 82,
+    "interaction": -0.024613858856034176
+   },
+   {
+    "budget_mined": 0.20440063174533965,
+    "budget_pool": 0.17285216688025284,
+    "index": 83,
+    "interaction": -0.031548464865086806
+   },
+   {
+    "budget_mined": 0.15878188054838088,
+    "budget_pool": 0.11140188472776003,
+    "index": 84,
+    "interaction": -0.04737999582062086
+   },
+   {
+    "budget_mined": 0.17202006491569327,
+    "budget_pool": 0.12968132562089224,
+    "index": 85,
+    "interaction": -0.04233873929480103
+   },
+   {
+    "budget_mined": 0.1837563704860791,
+    "budget_pool": 0.1714718149780004,
+    "index": 86,
+    "interaction": -0.012284555508078693
+   },
+   {
+    "budget_mined": 0.1755882797469891,
+    "budget_pool": -0.0313749014580727,
+    "index": 87,
+    "interaction": -0.2069631812050618
+   },
+   {
+    "budget_mined": 0.25498801601508997,
+    "budget_pool": 0.08134665768837279,
+    "index": 88,
+    "interaction": -0.17364135832671718
+   },
+   {
+    "budget_mined": 0.3331028866855138,
+    "budget_pool": 0.1669820501888894,
+    "index": 89,
+    "interaction": -0.16612083649662443
+   },
+   {
+    "budget_mined": 0.12137090390539518,
+    "budget_pool": 0.08062552797044081,
+    "index": 90,
+    "interaction": -0.040745375934954364
+   },
+   {
+    "budget_mined": 0.08036476560513556,
+    "budget_pool": 0.033798408271657254,
+    "index": 91,
+    "interaction": -0.0465663573334783
+   },
+   {
+    "budget_mined": -0.00716611894241808,
+    "budget_pool": -0.020202165328053814,
+    "index": 92,
+    "interaction": -0.013036046385635734
+   },
+   {
+    "budget_mined": 0.018730652547574604,
+    "budget_pool": 0.05956318177394454,
+    "index": 93,
+    "interaction": 0.04083252922636993
+   },
+   {
+    "budget_mined": 0.022912812182493324,
+    "budget_pool": 0.014948843449958532,
+    "index": 94,
+    "interaction": -0.007963968732534792
+   },
+   {
+    "budget_mined": 0.032555746879347654,
+    "budget_pool": 0.16807298800577003,
+    "index": 95,
+    "interaction": 0.13551724112642236
+   },
+   {
+    "budget_mined": 0.0035090038036016714,
+    "budget_pool": 0.019693630098921,
+    "index": 96,
+    "interaction": 0.016184626295319332
+   },
+   {
+    "budget_mined": -0.00031929490546226715,
+    "budget_pool": -0.0013994442008624305,
+    "index": 97,
+    "interaction": -0.0010801492954001634
+   },
+   {
+    "budget_mined": 0.020340224514487422,
+    "budget_pool": 0.15396825591317947,
+    "index": 98,
+    "interaction": 0.1336280313986921
+   },
+   {
+    "budget_mined": 0.01128099498440599,
+    "budget_pool": -0.004057917331013683,
+    "index": 99,
+    "interaction": -0.015338912315419673
+   },
+   {
+    "budget_mined": -0.028281124073948945,
+    "budget_pool": -0.02902644041944634,
+    "index": 100,
+    "interaction": -0.0007453163454973939
+   },
+   {
+    "budget_mined": -0.012151590762094981,
+    "budget_pool": 0.014094019438807996,
+    "index": 101,
+    "interaction": 0.026245610200902977
+   },
+   {
+    "budget_mined": 0.01049934208051562,
+    "budget_pool": 0.02992322325230734,
+    "index": 102,
+    "interaction": 0.019423881171791717
+   },
+   {
+    "budget_mined": -0.0009105870130286641,
+    "budget_pool": 0.0023282781637778745,
+    "index": 103,
+    "interaction": 0.0032388651768065387
+   },
+   {
+    "budget_mined": -0.11639659691641446,
+    "budget_pool": 0.20001845477125452,
+    "index": 104,
+    "interaction": 0.316415051687669
+   },
+   {
+    "budget_mined": -0.031006867477892136,
+    "budget_pool": -0.04949739452836416,
+    "index": 105,
+    "interaction": -0.018490527050471994
+   },
+   {
+    "budget_mined": 0.06898444955858285,
+    "budget_pool": 0.1234546141109425,
+    "index": 106,
+    "interaction": 0.054470164552359646
+   },
+   {
+    "budget_mined": -0.033595593771104465,
+    "budget_pool": -0.13060167880876675,
+    "index": 107,
+    "interaction": -0.0970060850376623
+   },
+   {
+    "budget_mined": 0.07817169605396207,
+    "budget_pool": 0.17776429998622995,
+    "index": 108,
+    "interaction": 0.09959260393226788
+   },
+   {
+    "budget_mined": 0.14005106274146825,
+    "budget_pool": 0.07577437077173566,
+    "index": 109,
+    "interaction": -0.0642766919697326
+   },
+   {
+    "budget_mined": 0.11170199862916586,
+    "budget_pool": 0.37210947755923274,
+    "index": 110,
+    "interaction": 0.2604074789300669
+   },
+   {
+    "budget_mined": 0.14542929292929307,
+    "budget_pool": -0.01683723196881093,
+    "index": 111,
+    "interaction": -0.162266524898104
+   },
+   {
+    "budget_mined": 0.10526769300202045,
+    "budget_pool": 0.0403734721876376,
+    "index": 112,
+    "interaction": -0.06489422081438284
+   },
+   {
+    "budget_mined": 0.027367379949593665,
+    "budget_pool": 0.0031289491605298314,
+    "index": 113,
+    "interaction": -0.02423843078906382
+   },
+   {
+    "budget_mined": 0.021058559114950942,
+    "budget_pool": -0.019082446477522663,
+    "index": 114,
+    "interaction": -0.04014100559247359
+   },
+   {
+    "budget_mined": 0.026851246531543527,
+    "budget_pool": 0.0014511668942089884,
+    "index": 115,
+    "interaction": -0.02540007963733454
+   },
+   {
+    "budget_mined": 0.008966447040771215,
+    "budget_pool": 0.002864758915130286,
+    "index": 116,
+    "interaction": -0.006101688125640922
+   },
+   {
+    "budget_mined": 0.010230477176664109,
+    "budget_pool": 0.01765349715138525,
+    "index": 117,
+    "interaction": 0.00742301997472114
+   },
+   {
+    "budget_mined": 0.005142027154016189,
+    "budget_pool": 0.011082521821256436,
+    "index": 118,
+    "interaction": 0.005940494667240247
+   },
+   {
+    "budget_mined": 0.010332199219848043,
+    "budget_pool": 0.01687974713484043,
+    "index": 119,
+    "interaction": 0.006547547914992388
+   },
+   {
+    "budget_mined": 0.011187232667340442,
+    "budget_pool": 0.0004084978309958631,
+    "index": 120,
+    "interaction": -0.010778734836344582
+   },
+   {
+    "budget_mined": 0.0033133951643519385,
+    "budget_pool": -0.05005574058014302,
+    "index": 121,
+    "interaction": -0.053369135744494964
+   },
+   {
+    "budget_mined": -0.0038215189091791307,
+    "budget_pool": -0.022617422008386373,
+    "index": 122,
+    "interaction": -0.018795903099207256
+   },
+   {
+    "budget_mined": 0.02127824617088752,
+    "budget_pool": 0.022467450636593916,
+    "index": 123,
+    "interaction": 0.0011892044657064033
+   },
+   {
+    "budget_mined": 0.08190434631870905,
+    "budget_pool": -0.004128855537958165,
+    "index": 124,
+    "interaction": -0.08603320185666721
+   },
+   {
+    "budget_mined": 0.03428551353546673,
+    "budget_pool": 0.018170745244800696,
+    "index": 125,
+    "interaction": -0.016114768290666034
+   },
+   {
+    "budget_mined": 0.007368356613104102,
+    "budget_pool": -0.020425867974030343,
+    "index": 126,
+    "interaction": -0.027794224587134445
+   },
+   {
+    "budget_mined": 0.023290362283632002,
+    "budget_pool": -0.03855967072833283,
+    "index": 127,
+    "interaction": -0.06185003301196483
+   },
+   {
+    "budget_mined": -0.0624833613390233,
+    "budget_pool": 0.16440262103816922,
+    "index": 128,
+    "interaction": 0.2268859823771925
+   },
+   {
+    "budget_mined": 0.011688136513930747,
+    "budget_pool": 0.1969562700824265,
+    "index": 129,
+    "interaction": 0.18526813356849575
+   },
+   {
+    "budget_mined": 0.07855480841132989,
+    "budget_pool": 0.10190051791473625,
+    "index": 130,
+    "interaction": 0.023345709503406364
+   },
+   {
+    "budget_mined": 0.008452050887182816,
+    "budget_pool": 0.02188533698045103,
+    "index": 131,
+    "interaction": 0.013433286093268215
+   },
+   {
+    "budget_mined": -0.03985214205852561,
+    "budget_pool": 0.21534899713538447,
+    "index": 132,
+    "interaction": 0.2552011391939101
+   },
+   {
+    "budget_mined": -0.01630662630314597,
+    "budget_pool": -0.01950845880106189,
+    "index": 133,
+    "interaction": -0.0032018324979159185
+   },
+   {
+    "budget_mined": -0.026243221044580572,
+    "budget_pool": -0.021552762091384486,
+    "index": 134,
+    "interaction": 0.004690458953196086
+   },
+   {
+    "budget_mined": 0.22455704112714375,
+    "budget_pool": 0.24657857959400736,
+    "index": 135,
+    "interaction": 0.02202153846686361
+   },
+   {
+    "budget_mined": 0.21180555555555555,
+    "budget_pool": -0.2,
+    "index": 136,
+    "interaction": -0.41180555555555554
+   },
+   {
+    "budget_mined": 5.7614796285611336e-05,
+    "budget_pool": -0.004408490903068371,
+    "index": 137,
+    "interaction": -0.0044661056993539824
+   },
+   {
+    "budget_mined": 0.08076997644849515,
+    "budget_pool": -0.0033065156076292346,
+    "index": 138,
+    "interaction": -0.08407649205612439
+   },
+   {
+    "budget_mined": 0.11940033166538422,
+    "budget_pool": 0.010998569871891031,
+    "index": 139,
+    "interaction": -0.10840176179349317
+   },
+   {
+    "budget_mined": 0.16870225907550854,
+    "budget_pool": 0.022671998230539447,
+    "index": 140,
+    "interaction": -0.1460302608449691
+   },
+   {
+    "budget_mined": 0.00768037132450429,
+    "budget_pool": -0.0025584038309526547,
+    "index": 141,
+    "interaction": -0.010238775155456944
+   },
+   {
+    "budget_mined": 0.006871644527154929,
+    "budget_pool": -0.0758244983203008,
+    "index": 142,
+    "interaction": -0.08269614284745574
+   },
+   {
+    "budget_mined": -0.010113807344790726,
+    "budget_pool": 0.024742867171054506,
+    "index": 143,
+    "interaction": 0.03485667451584523
+   },
+   {
+    "budget_mined": -0.00018829383977406015,
+    "budget_pool": 0.004061460013967497,
+    "index": 144,
+    "interaction": 0.004249753853741555
+   },
+   {
+    "budget_mined": 0.0004105202547896522,
+    "budget_pool": -0.0006198987225129872,
+    "index": 145,
+    "interaction": -0.0010304189773026394
+   },
+   {
+    "budget_mined": 0.1729938502526747,
+    "budget_pool": 0.03746610949880169,
+    "index": 146,
+    "interaction": -0.135527740753873
+   },
+   {
+    "budget_mined": 0.2456961714224986,
+    "budget_pool": 0.2449453175259626,
+    "index": 147,
+    "interaction": -0.0007508538965360079
+   },
+   {
+    "budget_mined": 0.0006343600806939659,
+    "budget_pool": 0.0033918832705333232,
+    "index": 148,
+    "interaction": 0.0027575231898393573
+   },
+   {
+    "budget_mined": -0.03618954178480466,
+    "budget_pool": -0.013013315808886622,
+    "index": 149,
+    "interaction": 0.023176225975918036
+   }
+  ]
+ },
+ "F1_interaction": {
+  "ci95": [
+   -0.03629226000050682,
+   -0.0005430705000726481
+  ],
+  "mean": -0.018139394934180698,
+  "n_sequences": 150,
+  "per_sequence": [
+   {
+    "budget_mined": 0.08916078295610924,
+    "budget_pool": -0.01560464574163195,
+    "index": 0,
+    "interaction": -0.10476542869774119
+   },
+   {
+    "budget_mined": 0.04000243544361065,
+    "budget_pool": -0.03959991835068366,
+    "index": 1,
+    "interaction": -0.07960235379429431
+   },
+   {
+    "budget_mined": 0.08807122523063016,
+    "budget_pool": 0.14059834482369699,
+    "index": 2,
+    "interaction": 0.05252711959306683
+   },
+   {
+    "budget_mined": -0.031414385399892664,
+    "budget_pool": -0.19012894906511926,
+    "index": 3,
+    "interaction": -0.1587145636652266
+   },
+   {
+    "budget_mined": -0.17265186267743804,
+    "budget_pool": -0.10799070422691459,
+    "index": 4,
+    "interaction": 0.06466115845052345
+   },
+   {
+    "budget_mined": 0.11150166177166554,
+    "budget_pool": -0.27659829196264674,
+    "index": 5,
+    "interaction": -0.3880999537343123
+   },
+   {
+    "budget_mined": 0.03308241054719929,
+    "budget_pool": 0.07442018649027082,
+    "index": 6,
+    "interaction": 0.04133777594307153
+   },
+   {
+    "budget_mined": -0.022988505747126436,
+    "budget_pool": -0.15350140056022407,
+    "index": 7,
+    "interaction": -0.13051289481309764
+   },
+   {
+    "budget_mined": 0.0,
+    "budget_pool": 0.0,
+    "index": 8,
+    "interaction": 0.0
+   },
+   {
+    "budget_mined": -0.037899146600796796,
+    "budget_pool": 0.008898944193061836,
+    "index": 9,
+    "interaction": 0.04679809079385863
+   },
+   {
+    "budget_mined": 0.0,
+    "budget_pool": 0.0,
+    "index": 10,
+    "interaction": 0.0
+   },
+   {
+    "budget_mined": 0.3387153719634538,
+    "budget_pool": -0.04299808512913228,
+    "index": 11,
+    "interaction": -0.3817134570925861
+   },
+   {
+    "budget_mined": 0.0970915668138182,
+    "budget_pool": 0.03833585568660203,
+    "index": 12,
+    "interaction": -0.05875571112721617
+   },
+   {
+    "budget_mined": -0.007488730334059834,
+    "budget_pool": -0.09844314150143108,
+    "index": 13,
+    "interaction": -0.09095441116737124
+   },
+   {
+    "budget_mined": -0.03571196245614838,
+    "budget_pool": -0.13304816719084922,
+    "index": 14,
+    "interaction": -0.09733620473470084
+   },
+   {
+    "budget_mined": 0.08927856829885528,
+    "budget_pool": -0.05985292331268288,
+    "index": 15,
+    "interaction": -0.14913149161153816
+   },
+   {
+    "budget_mined": 0.10458768873403013,
+    "budget_pool": 0.2316629466964264,
+    "index": 16,
+    "interaction": 0.12707525796239627
+   },
+   {
+    "budget_mined": -0.003147592937723487,
+    "budget_pool": 0.0027664168930550126,
+    "index": 17,
+    "interaction": 0.005914009830778499
+   },
+   {
+    "budget_mined": 0.19404174636732774,
+    "budget_pool": 0.050511762139669014,
+    "index": 18,
+    "interaction": -0.14352998422765872
+   },
+   {
+    "budget_mined": 0.042276422764227606,
+    "budget_pool": 0.10102989116035077,
+    "index": 19,
+    "interaction": 0.058753468396123165
+   },
+   {
+    "budget_mined": -0.0072990663461453,
+    "budget_pool": -0.04158311135055326,
+    "index": 20,
+    "interaction": -0.03428404500440796
+   },
+   {
+    "budget_mined": 0.054633378317588854,
+    "budget_pool": 0.040108401084010925,
+    "index": 21,
+    "interaction": -0.01452497723357793
+   },
+   {
+    "budget_mined": 0.047234924950905643,
+    "budget_pool": 0.5385878489326765,
+    "index": 22,
+    "interaction": 0.4913529239817709
+   },
+   {
+    "budget_mined": 0.08402802427192668,
+    "budget_pool": 0.14663587499662367,
+    "index": 23,
+    "interaction": 0.06260785072469699
+   },
+   {
+    "budget_mined": -0.04227642276422772,
+    "budget_pool": 0.12985050563412542,
+    "index": 24,
+    "interaction": 0.17212692839835314
+   },
+   {
+    "budget_mined": 0.08519006811689733,
+    "budget_pool": 0.07569873192466248,
+    "index": 25,
+    "interaction": -0.009491336192234856
+   },
+   {
+    "budget_mined": 0.009118874972533497,
+    "budget_pool": -0.026147686288892857,
+    "index": 26,
+    "interaction": -0.035266561261426355
+   },
+   {
+    "budget_mined": 0.06432145090681674,
+    "budget_pool": -0.155589430894309,
+    "index": 27,
+    "interaction": -0.21991088180112572
+   },
+   {
+    "budget_mined": -0.12731670529374994,
+    "budget_pool": -0.14582842631623127,
+    "index": 28,
+    "interaction": -0.01851172102248133
+   },
+   {
+    "budget_mined": 0.2659257676841341,
+    "budget_pool": 0.2006855646136776,
+    "index": 29,
+    "interaction": -0.06524020307045653
+   },
+   {
+    "budget_mined": 0.1644558550848666,
+    "budget_pool": 0.030701635920013626,
+    "index": 30,
+    "interaction": -0.13375421916485297
+   },
+   {
+    "budget_mined": -0.06689412030074215,
+    "budget_pool": -0.00797319058188617,
+    "index": 31,
+    "interaction": 0.058920929718855986
+   },
+   {
+    "budget_mined": -0.014990841608020777,
+    "budget_pool": -0.007261141407482796,
+    "index": 32,
+    "interaction": 0.007729700200537981
+   },
+   {
+    "budget_mined": 0.044829244829244774,
+    "budget_pool": -0.012771278217502346,
+    "index": 33,
+    "interaction": -0.05760052304674712
+   },
+   {
+    "budget_mined": 0.0860046457607434,
+    "budget_pool": -0.011463973254954407,
+    "index": 34,
+    "interaction": -0.09746861901569781
+   },
+   {
+    "budget_mined": -0.015101177891875484,
+    "budget_pool": 0.04435255654767856,
+    "index": 35,
+    "interaction": 0.05945373443955404
+   },
+   {
+    "budget_mined": -0.05449402891263361,
+    "budget_pool": 0.08198617500943084,
+    "index": 36,
+    "interaction": 0.13648020392206445
+   },
+   {
+    "budget_mined": 0.0326622711060125,
+    "budget_pool": 0.03661067929360606,
+    "index": 37,
+    "interaction": 0.003948408187593566
+   },
+   {
+    "budget_mined": 0.10483573274270952,
+    "budget_pool": 0.05890302424618943,
+    "index": 38,
+    "interaction": -0.04593270849652009
+   },
+   {
+    "budget_mined": 0.14464334220431785,
+    "budget_pool": -0.016228173204917318,
+    "index": 39,
+    "interaction": -0.16087151540923517
+   },
+   {
+    "budget_mined": -0.07441077441077437,
+    "budget_pool": -0.006278423669727973,
+    "index": 40,
+    "interaction": 0.0681323507410464
+   },
+   {
+    "budget_mined": 0.016714877954470797,
+    "budget_pool": 0.06412350454903648,
+    "index": 41,
+    "interaction": 0.047408626594565684
+   },
+   {
+    "budget_mined": 0.001948141486010524,
+    "budget_pool": 0.0869023673901721,
+    "index": 42,
+    "interaction": 0.08495422590416157
+   },
+   {
+    "budget_mined": -0.05123109385729929,
+    "budget_pool": -0.015296936000282702,
+    "index": 43,
+    "interaction": 0.03593415785701659
+   },
+   {
+    "budget_mined": 0.07126078056310614,
+    "budget_pool": 0.16719864555939423,
+    "index": 44,
+    "interaction": 0.09593786499628809
+   },
+   {
+    "budget_mined": 0.010662406436654837,
+    "budget_pool": 0.03032165099663664,
+    "index": 45,
+    "interaction": 0.019659244559981803
+   },
+   {
+    "budget_mined": 0.1994435891202765,
+    "budget_pool": 0.10664900781179854,
+    "index": 46,
+    "interaction": -0.09279458130847795
+   },
+   {
+    "budget_mined": 0.06737908212667143,
+    "budget_pool": -0.004131540973646319,
+    "index": 47,
+    "interaction": -0.07151062310031775
+   },
+   {
+    "budget_mined": 0.060201316298877205,
+    "budget_pool": 0.0736805014650792,
+    "index": 48,
+    "interaction": 0.013479185166202001
+   },
+   {
+    "budget_mined": -0.025164537359659178,
+    "budget_pool": -0.012137573113182865,
+    "index": 49,
+    "interaction": 0.013026964246476314
+   },
+   {
+    "budget_mined": 0.1488428023311743,
+    "budget_pool": 0.07047216349541918,
+    "index": 50,
+    "interaction": -0.07837063883575512
+   },
+   {
+    "budget_mined": 0.07318873853190355,
+    "budget_pool": -0.012588067936571523,
+    "index": 51,
+    "interaction": -0.08577680646847508
+   },
+   {
+    "budget_mined": -0.1070521070521071,
+    "budget_pool": -0.02904644544492896,
+    "index": 52,
+    "interaction": 0.07800566160717815
+   },
+   {
+    "budget_mined": -0.016128311076585744,
+    "budget_pool": -0.02959524895229404,
+    "index": 53,
+    "interaction": -0.013466937875708296
+   },
+   {
+    "budget_mined": 0.04554315080630861,
+    "budget_pool": -0.04889226270805236,
+    "index": 54,
+    "interaction": -0.09443541351436097
+   },
+   {
+    "budget_mined": -0.08962446767324816,
+    "budget_pool": -0.0190405800161898,
+    "index": 55,
+    "interaction": 0.07058388765705836
+   },
+   {
+    "budget_mined": 0.2337819802936082,
+    "budget_pool": 0.13699669902165634,
+    "index": 56,
+    "interaction": -0.09678528127195185
+   },
+   {
+    "budget_mined": 0.011087292993135378,
+    "budget_pool": -0.02071133001365566,
+    "index": 57,
+    "interaction": -0.03179862300679104
+   },
+   {
+    "budget_mined": -0.21515679442508712,
+    "budget_pool": 0.007409808317352273,
+    "index": 58,
+    "interaction": 0.2225666027424394
+   },
+   {
+    "budget_mined": 0.10490071951844648,
+    "budget_pool": 0.012728467510239039,
+    "index": 59,
+    "interaction": -0.09217225200820744
+   },
+   {
+    "budget_mined": -0.050158192141056324,
+    "budget_pool": -0.04405729771583422,
+    "index": 60,
+    "interaction": 0.006100894425222103
+   },
+   {
+    "budget_mined": 0.2240478505561947,
+    "budget_pool": 0.010458655006718276,
+    "index": 61,
+    "interaction": -0.21358919554947642
+   },
+   {
+    "budget_mined": 0.10429920956236749,
+    "budget_pool": 0.04417604752970605,
+    "index": 62,
+    "interaction": -0.06012316203266144
+   },
+   {
+    "budget_mined": 0.021873735095814584,
+    "budget_pool": 0.05731268658097921,
+    "index": 63,
+    "interaction": 0.03543895148516463
+   },
+   {
+    "budget_mined": 0.043650793650793496,
+    "budget_pool": -0.008877773767166808,
+    "index": 64,
+    "interaction": -0.052528567417960303
+   },
+   {
+    "budget_mined": 0.016560958421423577,
+    "budget_pool": 0.014856293926061248,
+    "index": 65,
+    "interaction": -0.0017046644953623291
+   },
+   {
+    "budget_mined": 0.09105691056910581,
+    "budget_pool": -0.022412656558998045,
+    "index": 66,
+    "interaction": -0.11346956712810385
+   },
+   {
+    "budget_mined": 0.10067378263634641,
+    "budget_pool": 0.0002978435046977479,
+    "index": 67,
+    "interaction": -0.10037593913164866
+   },
+   {
+    "budget_mined": 0.04990857088196121,
+    "budget_pool": -0.08686878413875365,
+    "index": 68,
+    "interaction": -0.13677735502071486
+   },
+   {
+    "budget_mined": 0.0882244370616464,
+    "budget_pool": 0.32812916717445484,
+    "index": 69,
+    "interaction": 0.23990473011280844
+   },
+   {
+    "budget_mined": -0.16706572560231092,
+    "budget_pool": 0.013822806490718875,
+    "index": 70,
+    "interaction": 0.1808885320930298
+   },
+   {
+    "budget_mined": 0.13894065850957527,
+    "budget_pool": 0.07615640173779692,
+    "index": 71,
+    "interaction": -0.06278425677177835
+   },
+   {
+    "budget_mined": 0.19492632423193346,
+    "budget_pool": 0.07024612814086495,
+    "index": 72,
+    "interaction": -0.12468019609106851
+   },
+   {
+    "budget_mined": -0.08948896631823477,
+    "budget_pool": 0.024667549001071376,
+    "index": 73,
+    "interaction": 0.11415651531930615
+   },
+   {
+    "budget_mined": 0.03296845273589444,
+    "budget_pool": -0.017182008134929316,
+    "index": 74,
+    "interaction": -0.050150460870823754
+   },
+   {
+    "budget_mined": -0.07209267697072597,
+    "budget_pool": -0.04626082991336078,
+    "index": 75,
+    "interaction": 0.025831847057365187
+   },
+   {
+    "budget_mined": 0.14427618452008684,
+    "budget_pool": 0.10628824387791369,
+    "index": 76,
+    "interaction": -0.037987940642173146
+   },
+   {
+    "budget_mined": 0.15348350782867304,
+    "budget_pool": 0.11433269572804461,
+    "index": 77,
+    "interaction": -0.03915081210062843
+   },
+   {
+    "budget_mined": 0.022694035654897915,
+    "budget_pool": 0.043590375297692385,
+    "index": 78,
+    "interaction": 0.02089633964279447
+   },
+   {
+    "budget_mined": 0.012273901808785515,
+    "budget_pool": 0.012159244717383944,
+    "index": 79,
+    "interaction": -0.00011465709140157099
+   },
+   {
+    "budget_mined": 0.05299424489786775,
+    "budget_pool": -0.04005252536165749,
+    "index": 80,
+    "interaction": -0.09304677025952524
+   },
+   {
+    "budget_mined": 0.019029750737067808,
+    "budget_pool": -0.10299003322259148,
+    "index": 81,
+    "interaction": -0.12201978395965929
+   },
+   {
+    "budget_mined": 0.1211922512412108,
+    "budget_pool": 0.1893742823124559,
+    "index": 82,
+    "interaction": 0.0681820310712451
+   },
+   {
+    "budget_mined": 0.15090504037872465,
+    "budget_pool": -0.0228152606201385,
+    "index": 83,
+    "interaction": -0.17372030099886315
+   },
+   {
+    "budget_mined": 0.029567240599571942,
+    "budget_pool": -0.08341045213355103,
+    "index": 84,
+    "interaction": -0.11297769273312297
+   },
+   {
+    "budget_mined": 0.10498390498390509,
+    "budget_pool": 0.009624647741493964,
+    "index": 85,
+    "interaction": -0.09535925724241112
+   },
+   {
+    "budget_mined": 0.17923744111163892,
+    "budget_pool": 0.08565882956126863,
+    "index": 86,
+    "interaction": -0.09357861155037028
+   },
+   {
+    "budget_mined": 0.21719585550674902,
+    "budget_pool": 0.16345939349342653,
+    "index": 87,
+    "interaction": -0.053736462013322495
+   },
+   {
+    "budget_mined": 0.06695072432451887,
+    "budget_pool": 0.019460875671879818,
+    "index": 88,
+    "interaction": -0.047489848652639055
+   },
+   {
+    "budget_mined": 0.11252202137953093,
+    "budget_pool": 0.08697866461024362,
+    "index": 89,
+    "interaction": -0.025543356769287318
+   },
+   {
+    "budget_mined": 0.3118159962787841,
+    "budget_pool": -0.11602504625760435,
+    "index": 90,
+    "interaction": -0.42784104253638844
+   },
+   {
+    "budget_mined": 0.07266296479557233,
+    "budget_pool": 0.12876012876012888,
+    "index": 91,
+    "interaction": 0.05609716396455655
+   },
+   {
+    "budget_mined": -0.08534744174860454,
+    "budget_pool": -0.05669637062328753,
+    "index": 92,
+    "interaction": 0.028651071125317007
+   },
+   {
+    "budget_mined": 0.015580040759572977,
+    "budget_pool": 0.004254209780803653,
+    "index": 93,
+    "interaction": -0.011325830978769325
+   },
+   {
+    "budget_mined": 0.12854606047282047,
+    "budget_pool": 0.018083617598180696,
+    "index": 94,
+    "interaction": -0.11046244287463979
+   },
+   {
+    "budget_mined": 0.1817855089930132,
+    "budget_pool": 0.005302819158644612,
+    "index": 95,
+    "interaction": -0.1764826898343686
+   },
+   {
+    "budget_mined": 0.02824346631569357,
+    "budget_pool": -0.055129733719411794,
+    "index": 96,
+    "interaction": -0.08337320003510537
+   },
+   {
+    "budget_mined": -0.04046872117475694,
+    "budget_pool": -0.035520583148666636,
+    "index": 97,
+    "interaction": 0.004948138026090301
+   },
+   {
+    "budget_mined": -0.02600774408875578,
+    "budget_pool": 0.08585047876879293,
+    "index": 98,
+    "interaction": 0.1118582228575487
+   },
+   {
+    "budget_mined": 0.06923435649025905,
+    "budget_pool": 0.009077800353935794,
+    "index": 99,
+    "interaction": -0.06015655613632326
+   },
+   {
+    "budget_mined": -0.1248102466793169,
+    "budget_pool": -0.14411713960946698,
+    "index": 100,
+    "interaction": -0.01930689293015008
+   },
+   {
+    "budget_mined": 0.013862335971494152,
+    "budget_pool": 0.11283736189511265,
+    "index": 101,
+    "interaction": 0.0989750259236185
+   },
+   {
+    "budget_mined": 0.0,
+    "budget_pool": 0.0,
+    "index": 102,
+    "interaction": 0.0
+   },
+   {
+    "budget_mined": 0.0,
+    "budget_pool": 0.0,
+    "index": 103,
+    "interaction": 0.0
+   },
+   {
+    "budget_mined": -0.07041019514137803,
+    "budget_pool": -0.011344537815126066,
+    "index": 104,
+    "interaction": 0.059065657326251964
+   },
+   {
+    "budget_mined": -0.319391246836899,
+    "budget_pool": -0.23811455670439968,
+    "index": 105,
+    "interaction": 0.08127669013249933
+   },
+   {
+    "budget_mined": 0.1313022700119474,
+    "budget_pool": -0.07902719249967827,
+    "index": 106,
+    "interaction": -0.21032946251162565
+   },
+   {
+    "budget_mined": -0.4708130375435506,
+    "budget_pool": -0.26159584774748923,
+    "index": 107,
+    "interaction": 0.20921718979606135
+   },
+   {
+    "budget_mined": 0.01933908385521288,
+    "budget_pool": -0.10723209823659596,
+    "index": 108,
+    "interaction": -0.12657118209180884
+   },
+   {
+    "budget_mined": 0.18074074074074076,
+    "budget_pool": 0.04864311315924222,
+    "index": 109,
+    "interaction": -0.13209762758149857
+   },
+   {
+    "budget_mined": 0.03654320987654319,
+    "budget_pool": 0.11682924918219045,
+    "index": 110,
+    "interaction": 0.08028603930564726
+   },
+   {
+    "budget_mined": 0.011903867549574149,
+    "budget_pool": 0.002726465092056457,
+    "index": 111,
+    "interaction": -0.009177402457517692
+   },
+   {
+    "budget_mined": 0.0,
+    "budget_pool": 0.0,
+    "index": 112,
+    "interaction": 0.0
+   },
+   {
+    "budget_mined": -0.10523207103470616,
+    "budget_pool": -0.0845726638062278,
+    "index": 113,
+    "interaction": 0.020659407228478366
+   },
+   {
+    "budget_mined": 0.14977859264210017,
+    "budget_pool": 0.0338787247756458,
+    "index": 114,
+    "interaction": -0.11589986786645437
+   },
+   {
+    "budget_mined": -0.010668788526191741,
+    "budget_pool": 0.00894828268797826,
+    "index": 115,
+    "interaction": 0.01961707121417
+   },
+   {
+    "budget_mined": -0.03717723431622452,
+    "budget_pool": -0.14837725810035113,
+    "index": 116,
+    "interaction": -0.1112000237841266
+   },
+   {
+    "budget_mined": -0.0053918274701726665,
+    "budget_pool": 0.09422872272918005,
+    "index": 117,
+    "interaction": 0.09962055019935272
+   },
+   {
+    "budget_mined": 0.008210822790654715,
+    "budget_pool": 0.07104174365332994,
+    "index": 118,
+    "interaction": 0.06283092086267522
+   },
+   {
+    "budget_mined": -0.04366278030434653,
+    "budget_pool": 0.006239519150450845,
+    "index": 119,
+    "interaction": 0.04990229945479738
+   },
+   {
+    "budget_mined": -0.01668734107441549,
+    "budget_pool": 0.059419162091026004,
+    "index": 120,
+    "interaction": 0.07610650316544149
+   },
+   {
+    "budget_mined": 0.029598347589861074,
+    "budget_pool": -0.06883886589632165,
+    "index": 121,
+    "interaction": -0.09843721348618273
+   },
+   {
+    "budget_mined": -0.028123017654237942,
+    "budget_pool": 0.0029431191210766705,
+    "index": 122,
+    "interaction": 0.031066136775314612
+   },
+   {
+    "budget_mined": -0.010554175188321552,
+    "budget_pool": 0.014897346474528339,
+    "index": 123,
+    "interaction": 0.02545152166284989
+   },
+   {
+    "budget_mined": 0.0709269710453464,
+    "budget_pool": -0.055265107226931204,
+    "index": 124,
+    "interaction": -0.1261920782722776
+   },
+   {
+    "budget_mined": 0.12284417341561232,
+    "budget_pool": 0.04354005167958652,
+    "index": 125,
+    "interaction": -0.0793041217360258
+   },
+   {
+    "budget_mined": -0.1449178567663185,
+    "budget_pool": -0.043352774091136914,
+    "index": 126,
+    "interaction": 0.10156508267518158
+   },
+   {
+    "budget_mined": -0.02679669030732862,
+    "budget_pool": -0.06113526570048311,
+    "index": 127,
+    "interaction": -0.03433857539315449
+   },
+   {
+    "budget_mined": 0.036492901480385864,
+    "budget_pool": -0.07843096212844103,
+    "index": 128,
+    "interaction": -0.11492386360882689
+   },
+   {
+    "budget_mined": -0.1379281850335784,
+    "budget_pool": -0.029711343997058215,
+    "index": 129,
+    "interaction": 0.10821684103652018
+   },
+   {
+    "budget_mined": -0.03546364032442595,
+    "budget_pool": 0.04215802540418423,
+    "index": 130,
+    "interaction": 0.07762166572861018
+   },
+   {
+    "budget_mined": -0.03786328613914813,
+    "budget_pool": -0.03481245974863123,
+    "index": 131,
+    "interaction": 0.003050826390516903
+   },
+   {
+    "budget_mined": -0.0360556563823351,
+    "budget_pool": -0.004189435336976466,
+    "index": 132,
+    "interaction": 0.031866221045358634
+   },
+   {
+    "budget_mined": -0.006704410091347257,
+    "budget_pool": -0.03147509632245982,
+    "index": 133,
+    "interaction": -0.02477068623111256
+   },
+   {
+    "budget_mined": -0.07588705054458478,
+    "budget_pool": 0.02922950364903254,
+    "index": 134,
+    "interaction": 0.10511655419361732
+   },
+   {
+    "budget_mined": -0.019633307868601957,
+    "budget_pool": 0.02182539682539686,
+    "index": 135,
+    "interaction": 0.041458704693998816
+   },
+   {
+    "budget_mined": 0.06349206349206347,
+    "budget_pool": 0.09957573672743951,
+    "index": 136,
+    "interaction": 0.036083673235376035
+   },
+   {
+    "budget_mined": 0.018355800412251988,
+    "budget_pool": 0.02456600160263367,
+    "index": 137,
+    "interaction": 0.006210201190381681
+   },
+   {
+    "budget_mined": -0.13493631971892844,
+    "budget_pool": -0.010590858416945403,
+    "index": 138,
+    "interaction": 0.12434546130198304
+   },
+   {
+    "budget_mined": 0.055927830588887145,
+    "budget_pool": -0.023809523809523836,
+    "index": 139,
+    "interaction": -0.07973735439841098
+   },
+   {
+    "budget_mined": 0.024731843957095045,
+    "budget_pool": -0.026474526474526472,
+    "index": 140,
+    "interaction": -0.05120637043162152
+   },
+   {
+    "budget_mined": 0.035757197318527945,
+    "budget_pool": -0.07223124098124095,
+    "index": 141,
+    "interaction": -0.1079884382997689
+   },
+   {
+    "budget_mined": 0.0,
+    "budget_pool": 0.0,
+    "index": 142,
+    "interaction": 0.0
+   },
+   {
+    "budget_mined": 0.03281860928919755,
+    "budget_pool": 0.04386724386724383,
+    "index": 143,
+    "interaction": 0.011048634578046279
+   },
+   {
+    "budget_mined": 0.07037037037037037,
+    "budget_pool": 0.05555555555555555,
+    "index": 144,
+    "interaction": -0.014814814814814822
+   },
+   {
+    "budget_mined": 0.0,
+    "budget_pool": 0.0,
+    "index": 145,
+    "interaction": 0.0
+   },
+   {
+    "budget_mined": -0.030492030492030503,
+    "budget_pool": -0.005213424568263264,
+    "index": 146,
+    "interaction": 0.02527860592376724
+   },
+   {
+    "budget_mined": -0.03186430127606599,
+    "budget_pool": -0.021974162491403854,
+    "index": 147,
+    "interaction": 0.009890138784662134
+   },
+   {
+    "budget_mined": 0.03279506208077637,
+    "budget_pool": 0.08300755605103427,
+    "index": 148,
+    "interaction": 0.0502124939702579
+   },
+   {
+    "budget_mined": -0.11630520895226777,
+    "budget_pool": -0.04565381708238854,
+    "index": 149,
+    "interaction": 0.07065139186987923
+   }
+  ]
+ },
+ "absolute": {
+  "2B_mined": {
+   "AP": 0.24896774957203355,
+   "f1": 0.5281374594066426,
+   "precision": 0.5198478227290061,
+   "recall": 0.5715268470206305
+  },
+  "2B_pool": {
+   "AP": 0.3257217480337504,
+   "f1": 0.5690154893680848,
+   "precision": 0.5521650209383792,
+   "recall": 0.6284944358086092
+  },
+  "5.9B_mined": {
+   "AP": 0.33952021897048057,
+   "f1": 0.5553501567995387,
+   "precision": 0.5393928545371586,
+   "recall": 0.6148063468588323
+  },
+  "5.9B_pool": {
+   "AP": 0.4091641246993456,
+   "f1": 0.5780887918268001,
+   "precision": 0.5767825116801992,
+   "recall": 0.6297413536853852
+  }
+ },
+ "limitations": [
+  "one encoder seed per budget",
+  "historical development panel, not blind confirmation",
+  "no family cluster manifest"
+ ],
+ "pool_recall": {
+  "test": 0.8428408442669709,
+  "train": 0.8129374735754216,
+  "val": 0.7583537082314589
+ },
+ "protocol": "P2.85 cross-scale development extension of P2.84; same frozen teacher, pools and manifests; historical VL0 development panel",
+ "scale": "30M",
+ "shared_training_manifests": {
+  "mined_2701": "ad4170e574df3baddef80ef6cbcf6bebfd71516e5b6bb097a8e2407763dc2491",
+  "mined_2702": "9de8f12e708f2084b3ecc91769256b520e9ddf77e14d8c1b12e00e423e99fd77",
+  "mined_2703": "c1683f65f382c8748d376910cc05a3b38a4ba92cd462d1e84ef7af7eb2a311a5",
+  "pool_2701": "ad4170e574df3baddef80ef6cbcf6bebfd71516e5b6bb097a8e2407763dc2491",
+  "pool_2702": "9de8f12e708f2084b3ecc91769256b520e9ddf77e14d8c1b12e00e423e99fd77",
+  "pool_2703": "c1683f65f382c8748d376910cc05a3b38a4ba92cd462d1e84ef7af7eb2a311a5"
+ },
+ "teacher": {
+  "checkpoint_sha256": "1ebae8f9e8e4fdbefd7a0bc77859af1978a1fac1ca7f3249d6cfefe46188bf51",
+  "dim": 1408,
+  "epochs": 6,
+  "seed": 8401
+ }
+}

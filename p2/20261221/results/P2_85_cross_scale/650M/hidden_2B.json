@@ -1,0 +1,12 @@
+{
+ "checkpoint": "ckpt_nt1900122218_step202784.pt",
+ "coordinate_remap": true,
+ "layers": "avg4",
+ "run": "RNA-Sc-650M_s17",
+ "sha256": "0631ccb128900f84eb02fb0c4396ae1de5b2330d1ea003465f4134098e63512d",
+ "split_sha256": {
+  "test": "b6c4ac58733dd4cdc163c5bffd7a468ea96a31ccaf59bcbe6880f2bbe4f61666",
+  "train": "fe72bff274b5a559ad66e902bf7f9595f260a25591f14c4407d44f550c0fbd46",
+  "val": "a5f748542147593d4ab83b7cc7afabd49e0e0d3babd899f9cfe87289e63ad7a4"
+ }
+}

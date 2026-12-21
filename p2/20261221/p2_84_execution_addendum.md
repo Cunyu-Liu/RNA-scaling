@@ -52,4 +52,4 @@ AP 沿用项目历史口径：对每个池内正例，分子为分数不低于�
 
 ### 提交状态
 
-代码与结果已同步至 GitHub `Cunyu-Liu/RNA-scaling` 的 `p2/20261221/` 目录（见提交记录）。
+代码与结果已同步至 GitHub `Cunyu-Liu/RNA-scaling` 的 `p2/20261221/` 目录（见提交记录）。后续跨规模扩展 30M/300M/650M 见 `protocol/p2_85_cross_scale_addendum.md`。

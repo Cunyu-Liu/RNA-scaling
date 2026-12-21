@@ -20,6 +20,12 @@ import numpy as np
 import torch
 
 SEEDS = (2701, 2702, 2703)
+SCALE_RUNS = {
+    "30M": ("RNA-Sc-30M_s17", "RNA-Sc-30M_s17_b59"),
+    "100M": ("RNA-Sc-100M_s17", "RNA-Sc-100M_s17_b59"),
+    "300M": ("RNA-Sc-300M_s17", "RNA-Sc-300M_s17_b59"),
+    "650M": ("RNA-Sc-650M_s17", "RNA-Sc-650M_s17_b59"),
+}
 BUDGETS = {"2B": "RNA-Sc-100M_s17", "5.9B": "RNA-Sc-100M_s17_b59"}
 ARMS = ("mined", "pool")
 DATA_SHA = "20d4ed56fa4f1d6e485cb48fe7b0b4d11bfe0fda2049904622dcc35874d15c51"
@@ -271,6 +277,8 @@ args_draws = 2000
 
 
 def run(args):
+    global BUDGETS
+    BUDGETS = dict(zip(("2B", "5.9B"), SCALE_RUNS[args.scale]))
     if not torch.cuda.is_available() and not args.smoke:
         raise RuntimeError("CUDA required")
     p25, p26, v9, p28, p31 = load_modules(args.src)
@@ -360,6 +368,8 @@ def run(args):
             ck = sorted(run_dir.glob("ckpt_*.pt"), key=lambda p: int(p.name.split("_nt")[1].split("_")[0]))[-1]
             meta = {"checkpoint": ck.name, "sha256": sha(ck), "split_sha256": {k: p28.split_signature(v) for k, v in records.items()},
                     "layers": "avg4", "coordinate_remap": True}
+            if args.scale != "100M":
+                meta["run"] = run
             if cache.exists():
                 hidden[budget] = read_hidden(cache, records, meta)
             else:
@@ -410,7 +420,8 @@ def run(args):
     freeze = {"models": {f"{b}_{a}_{s}": info["checkpoint_sha256"] for (b, a, s), (_, info) in models.items()},
               "pool_signatures": {k: v9.pool_signature(v) for k, v in pools.items()},
               "calibration": {f"{b}_{a}_{s}": c["params"] for (b, a, s), c in calibrations.items()},
-              "protocol": "P2.84-development"}
+              "protocol": "P2.84-development" if args.scale == "100M" else "P2.85-cross-scale-development",
+              "scale": args.scale}
     dump(out / "freeze_manifest.json", freeze)
     for (budget, arm, seed), (net, _) in models.items():
         params = calibrations[(budget, arm, seed)]["params"]
@@ -433,8 +444,8 @@ def run(args):
                                             for metric in ("AP", "f1", "precision", "recall")}
     if any(r["AP"] is not None and not 0 <= r["AP"] <= 1 for r in all_rows):
         raise RuntimeError("AP outside [0,1]")
-    summary = {"protocol": "P2.84 development, repaired coordinates and decoder; historical VL0 development panel",
-               "teacher": teacher_meta, "absolute": absolute, "shared_training_manifests": {f"{a}_{s}": h for (a, s), h in manifest_by_arm_seed.items()},
+    summary = {"protocol": "P2.84 development, repaired coordinates and decoder; historical VL0 development panel" if args.scale == "100M" else "P2.85 cross-scale development extension of P2.84; same frozen teacher, pools and manifests; historical VL0 development panel",
+               "scale": args.scale, "teacher": teacher_meta, "absolute": absolute, "shared_training_manifests": {f"{a}_{s}": h for (a, s), h in manifest_by_arm_seed.items()},
                "AP_interaction": paired_contrast(all_rows, "AP", p25),
                "F1_interaction": paired_contrast(all_rows, "f1", p25),
                "pool_recall": {k: v9.pool_recall(v, pools[k]) for k, v in records.items()},
@@ -468,6 +479,7 @@ def make_synthetic(args, p25):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--src", type=Path, required=True)
+    parser.add_argument("--scale", choices=sorted(SCALE_RUNS), default="100M")
     parser.add_argument("--base", type=Path, default=Path("/teams/HoulabData_1788502323/liucunyu/rna-sc-p2"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", default="cuda:0")

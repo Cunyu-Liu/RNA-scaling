@@ -1,0 +1,181 @@
+{
+ "calibration": {
+  "2B_mined_2701": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -0.5,
+    -1.0
+   ],
+   "temperature": 0.25
+  },
+  "2B_mined_2702": {
+   "distance_offsets": [
+    1.5,
+    -1.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.5,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 0.5
+  },
+  "2B_mined_2703": {
+   "distance_offsets": [
+    2.0,
+    -1.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 0.5
+  },
+  "2B_pool_2701": {
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.0,
+    0.0,
+    -0.5
+   ],
+   "temperature": 8.0
+  },
+  "2B_pool_2702": {
+   "distance_offsets": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 2.0
+  },
+  "2B_pool_2703": {
+   "distance_offsets": [
+    1.5,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 2.0
+  },
+  "5.9B_mined_2701": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    1.5
+   ],
+   "temperature": 0.25
+  },
+  "5.9B_mined_2702": {
+   "distance_offsets": [
+    1.0,
+    -0.5,
+    0.5
+   ],
+   "length_thresholds": [
+    0.5,
+    -0.5,
+    -1.0
+   ],
+   "temperature": 0.5
+  },
+  "5.9B_mined_2703": {
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.5,
+    -0.5,
+    -0.5
+   ],
+   "temperature": 4.0
+  },
+  "5.9B_pool_2701": {
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.5,
+    0.0,
+    -0.5
+   ],
+   "temperature": 8.0
+  },
+  "5.9B_pool_2702": {
+   "distance_offsets": [
+    0.5,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "temperature": 8.0
+  },
+  "5.9B_pool_2703": {
+   "distance_offsets": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 2.0
+  }
+ },
+ "models": {
+  "2B_mined_2701": "6ebc9586ff3235f926502e42e177a56ded6cc7804b8b3f821c6ac25716a6de59",
+  "2B_mined_2702": "4cf7abfc2aa7df33db199c1bdf62d9ef217d2df889ad6b32e85765f668aba52f",
+  "2B_mined_2703": "abbe457bbe75bd01ea35444aaf4819795fe0da28b60aaea414708c3a4a223109",
+  "2B_pool_2701": "f8901645f56502a4a3098f90300e8be78032110d39efd24c0ae44ef8e0593da5",
+  "2B_pool_2702": "010e3a6caf452fbac8492f67ca4d8541070848936bad7a9c1fdc1b90b8d82ee7",
+  "2B_pool_2703": "ca8a82ac3e94f526b3ac8eabc02b1ff5f7541bda3403af590a45fbb214a6c741",
+  "5.9B_mined_2701": "ea78345d4796fa8420f3b01e191c7cacca0b98625e0c02849f56192595fcb173",
+  "5.9B_mined_2702": "aac5e4bd8697e903d205bcd506e508d2b5d45fc33d3f3416e26c10d04ef6123b",
+  "5.9B_mined_2703": "329507770dfccb100e9f911c1b6462b3dcd8ff8e2b3162e843ff168db0d9eb4f",
+  "5.9B_pool_2701": "8c6b665e496c5f717df4e5523a8c55fdc1a56b568dba922ec82a8a8fd71ad112",
+  "5.9B_pool_2702": "3288751b7aa75847e7a35c8f5988d96f435b196858011d372f101ff382552dfe",
+  "5.9B_pool_2703": "d755fa8683b8bdd82c4ecc4a4abe2d765f4dbb977dd32847ec5801ab00e9617b"
+ },
+ "pool_signatures": {
+  "test": "8ca81ba4921f93f8c4cf036728127ce4c1720c1a2ec6841d3d3e3adf2cec5987",
+  "train": "2ae9b4c260a5d5dec7f3866ff2e8f1f85a8f0a2a9b37927c55dd254e05aa01d4",
+  "val": "f2755a292af56f96ea1beccf8d2c97d2dca98b9aae804c6bfabeb9284093fef1"
+ },
+ "protocol": "P2.85-cross-scale-development",
+ "scale": "30M"
+}
