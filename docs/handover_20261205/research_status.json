@@ -1557,5 +1557,15 @@
     "completed_unique_runs": 6,
     "total_unique_runs": 15,
     "status": "running"
+  },
+  "training_queue_20261221_1210": {
+    "current_run": "RNA-Sc-100M_s29",
+    "last_validation_nt": 1900094664,
+    "last_validation_loss": 0.8066,
+    "checkpoint": "ckpt_nt1900094664_step202086.pt",
+    "checkpoint_bytes": 1099790925,
+    "completed_unique_runs": 7,
+    "total_unique_runs": 15,
+    "status": "waiting_gpu"
   }
 }
