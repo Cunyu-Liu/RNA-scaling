@@ -1,0 +1,9 @@
+{
+ "manifest_sha256": "2a2c39f4d8287ac93ce22ac590c47dbf388e02afb079fe1e326e11d553faba89",
+ "test_negative": 102911,
+ "test_positive": 2955,
+ "train_negative": 714284,
+ "train_positive": 17305,
+ "train_used": 898,
+ "val_used": 99
+}

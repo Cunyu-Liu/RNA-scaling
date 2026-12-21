@@ -1,0 +1,327 @@
+{
+ "development_panel_only": true,
+ "draws": 2000,
+ "protocol": "P2.86 independent full-pool arm verification and cross-arm interactions",
+ "scales": {
+  "100M": {
+   "hashes": {
+    "full_freeze": "2c64a118dd5ce9498a8ca0460723b5df17490e7c7961d16d3f3a7ff32abffb25",
+    "full_log": "cdde8ef5fd203c1af99fe95ba720e341e035f07914c7edd337d909190bbc1ee8",
+    "full_per_sequence": "be0a354382d59c646273e237ed933322005c76a596774672dcd3e4b9caa9b043",
+    "full_summary": "8413dededeebb92363c135361a58fdd0d6997136cebe0ed9ab6011c7036d0867"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "fullpool": 0.1507135646863424,
+      "mined": 0.17307446287084058,
+      "pool": 0.1724843969705712
+     },
+     "cells": {
+      "2B_fullpool": 0.4183206081389141,
+      "2B_mined": 0.25657577331334036,
+      "2B_pool": 0.3129652067507818,
+      "5.9B_fullpool": 0.5690341728252565,
+      "5.9B_mined": 0.429650236184181,
+      "5.9B_pool": 0.485449603721353
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.0433962748223294,
+        -0.00010117647550446512
+       ],
+       "mean": -0.02236089818449818,
+       "n_sequences": 149
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.03916635891920316,
+        -0.004322494457904079
+       ],
+       "mean": -0.02177083228422882,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "fullpool": 0.06930800255498643,
+      "mined": 0.08702399353485973,
+      "pool": 0.1045168387706673
+     },
+     "cells": {
+      "2B_fullpool": 0.5610811336897313,
+      "2B_mined": 0.5140135178719922,
+      "2B_pool": 0.5174445715733101,
+      "5.9B_fullpool": 0.6303891362447177,
+      "5.9B_mined": 0.601037511406852,
+      "5.9B_pool": 0.6219614103439774
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.03784384986575994,
+        0.0018279193213074914
+       ],
+       "mean": -0.017715990979873315,
+       "n_sequences": 150
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.05523370724600803,
+        -0.01626327170237775
+       ],
+       "mean": -0.03520883621568086,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "base": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_84_budget_readout",
+    "full": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_86_fullpool/100M"
+   }
+  },
+  "300M": {
+   "hashes": {
+    "full_freeze": "659982b60820a40b1ea8e8373e82171209d8e3a777abce9f4bb9873aed79c4d8",
+    "full_log": "4e97c0e9d9df93090c2ba60162dedc6ef2131db5bc8d2444cb786988b2765d2e",
+    "full_per_sequence": "0c70bdbd9830ff41d29bd341fccb7b57d871a0e499c3f5aa59226ec5c9978ac0",
+    "full_summary": "520240498e25332582cc91c96aebd80c117e449ab8a762502846d02b97e8c5ff"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "fullpool": 0.13801997767330274,
+      "mined": 0.14335378470012447,
+      "pool": 0.13981346611942844
+     },
+     "cells": {
+      "2B_fullpool": 0.49073745935794344,
+      "2B_mined": 0.33192483443850074,
+      "2B_pool": 0.39018557134817544,
+      "5.9B_fullpool": 0.6287574370312463,
+      "5.9B_mined": 0.47527861913862524,
+      "5.9B_pool": 0.5299990374676039
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.02557949418554367,
+        0.017079499051771287
+       ],
+       "mean": -0.005333807026821734,
+       "n_sequences": 149
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.01839386372162496,
+        0.014291519368272759
+       ],
+       "mean": -0.0017934884461257166,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "fullpool": 0.050842766008773854,
+      "mined": 0.07595860877571634,
+      "pool": 0.0639046553008227
+     },
+     "cells": {
+      "2B_fullpool": 0.6128215933726379,
+      "2B_mined": 0.5435189877290929,
+      "2B_pool": 0.5777461168825236,
+      "5.9B_fullpool": 0.6636643593814118,
+      "5.9B_mined": 0.6194775965048092,
+      "5.9B_pool": 0.6416507721833464
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.04445448595823864,
+        -0.00513882531000614
+       ],
+       "mean": -0.025115842766942488,
+       "n_sequences": 150
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.0293406111671091,
+        0.0026494968760163466
+       ],
+       "mean": -0.013061889292048847,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "base": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_85_cross_scale/300M",
+    "full": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_86_fullpool/300M"
+   }
+  },
+  "30M": {
+   "hashes": {
+    "full_freeze": "b94cd5f2023e0b8060d1bde157831f1b6bbb676eaf14b22ab57596fca175cc4b",
+    "full_log": "805a37094c3316258e2965402ecc8ddd6790c40e61382c43284f4ffeb2d0fe0c",
+    "full_per_sequence": "4ca3a5e901f5c9d4e917087640001df745929e424b5760eacc3bfbc02973c46b",
+    "full_summary": "c345095da2f82c25c30b458fe8f1752f5e979e8b02e088d742b4a93c6ba09643"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "fullpool": 0.07597839134631765,
+      "mined": 0.09055246939844698,
+      "pool": 0.08344237666559517
+     },
+     "cells": {
+      "2B_fullpool": 0.4107209800030346,
+      "2B_mined": 0.24896774957203355,
+      "2B_pool": 0.32572174803375037,
+      "5.9B_fullpool": 0.4866993713493522,
+      "5.9B_mined": 0.3395202189704805,
+      "5.9B_pool": 0.40916412469934554
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.02926557425605669,
+        0.0009663162898663714
+       ],
+       "mean": -0.01457407805212933,
+       "n_sequences": 149
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.02007101045493868,
+        0.005055165868399009
+       ],
+       "mean": -0.0074639853192775205,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "fullpool": -0.0033653364378557695,
+      "mined": 0.02721269739289604,
+      "pool": 0.009073302458715338
+     },
+     "cells": {
+      "2B_fullpool": 0.5941087898596124,
+      "2B_mined": 0.5281374594066427,
+      "2B_pool": 0.5690154893680848,
+      "5.9B_fullpool": 0.5907434534217566,
+      "5.9B_mined": 0.5553501567995386,
+      "5.9B_pool": 0.5780887918268002
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.04802236814631764,
+        -0.012150151033055369
+       ],
+       "mean": -0.03057803383075181,
+       "n_sequences": 150
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.026543586308742463,
+        0.0010814493621715943
+       ],
+       "mean": -0.012438638896571106,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "base": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_85_cross_scale/30M",
+    "full": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_86_fullpool/30M"
+   }
+  },
+  "650M": {
+   "hashes": {
+    "full_freeze": "26ab8e84051d10a275ef517177005fe3a965be60ca4d23a096b1673d7c1ed910",
+    "full_log": "64855e63711c9e94a3b492385529f589276fd214f0de0976ff220ceb48401947",
+    "full_per_sequence": "75ce09903206c5358a98fb9609f9e5474af1aa9080d5dd1d49efc7eeb9aba1c0",
+    "full_summary": "b855ccc6ad09a05d5d25a274c5fbb3bbe1c11830d234449ba63aa2fbece543f9"
+   },
+   "metrics": {
+    "AP": {
+     "budget_gain": {
+      "fullpool": 0.13907293621221803,
+      "mined": 0.14956983249421477,
+      "pool": 0.14753453260284477
+     },
+     "cells": {
+      "2B_fullpool": 0.5220177495989727,
+      "2B_mined": 0.3534304984295445,
+      "2B_pool": 0.4294166734992094,
+      "5.9B_fullpool": 0.6610906858111907,
+      "5.9B_mined": 0.5030003309237593,
+      "5.9B_pool": 0.5769512061020542
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.030710942027159165,
+        0.009483293633631954
+       ],
+       "mean": -0.010496896281996758,
+       "n_sequences": 149
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.025213935582455205,
+        0.007334430309860292
+       ],
+       "mean": -0.008461596390626722,
+       "n_sequences": 149
+      }
+     }
+    },
+    "F1": {
+     "budget_gain": {
+      "fullpool": 0.07115894552545857,
+      "mined": 0.08053565498605564,
+      "pool": 0.057183476204091456
+     },
+     "cells": {
+      "2B_fullpool": 0.5937000470943239,
+      "2B_mined": 0.544438834464128,
+      "2B_pool": 0.5766518062872941,
+      "5.9B_fullpool": 0.6648589926197824,
+      "5.9B_mined": 0.6249744894501835,
+      "5.9B_pool": 0.6338352824913855
+     },
+     "comparisons": {
+      "fullpool_minus_mined": {
+       "ci95": [
+        -0.028723103109004396,
+        0.01040330527529758
+       ],
+       "mean": -0.009376709460597063,
+       "n_sequences": 150
+      },
+      "fullpool_minus_pool": {
+       "ci95": [
+        -0.0017515519728884359,
+        0.029702327836334447
+       ],
+       "mean": 0.013975469321367126,
+       "n_sequences": 150
+      }
+     }
+    }
+   },
+   "paths": {
+    "base": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_85_cross_scale/650M",
+    "full": "/Users/liucunyu/Documents/\u8bfe\u9898idea \u6570\u636e \u7ed3\u8bba/\u6d59\u6c5f\u5927\u5b66/RNA \u76f8\u5173\u6a21\u578b/RNA_LM_\u8fc1\u79fb\u5b66\u4e60\u673a\u7406\u7814\u7a76/RNA_readout_20261221/results/P2_86_fullpool/650M"
+   }
+  }
+ }
+}
