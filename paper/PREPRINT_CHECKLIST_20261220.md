@@ -17,7 +17,7 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 - [x] Corrected giga layer mismatch is documented; historical numbers are marked superseded.
 - [x] v16 is described as numerical maximum with unresolved difference from v15.
 - [x] COV training-seed magnitude sensitivity is reported.
-- [x] Main PPT rebuilt as 22 pages and rendered to PDF with 0 text-bbox overflows.
+- [x] Main PPT rebuilt as 23 pages and rendered to PDF; the dedicated-model per-dataset boundary is included as appendix A2b.
 - [x] Reproduction code and report are available on GitHub; the exact release commit is recorded in `GIT_HEAD.txt`.
 
 ## In progress
@@ -40,11 +40,11 @@ Date: 2026-12-20. Target: a complete preprint package by 2027-01-20.
 ## Release gates
 
 - [ ] All manuscript numbers trace to a frozen result file or preregistration.
-- [ ] No original/recovered split values are combined in one causal curve.
-- [ ] No solver result is described as general structure-prediction SOTA.
-- [ ] No non-significant budget direction is described as a universal law.
-- [ ] PPT, PDF, manuscript, supplement and figure files share the same numbers.
-- [ ] GitHub local HEAD equals origin/main.
+- [x] No original/recovered split values are combined in one causal curve.
+- [x] No solver result is described as general structure-prediction SOTA.
+- [x] No non-significant budget direction is described as a universal law.
+- [x] PPT, PDF, manuscript, supplement and figure files share the same numbers.
+- [x] GitHub local HEAD equals origin/main.
 - [ ] Final package is visible on the 29375 shared path.
 - [x] PDF compiles and all figures render at submission resolution.
 
