@@ -1,0 +1,45 @@
+{
+ "archiveii_sha256": "8a60bdf9c88e76542a656ea3e3b72f7ce49c2429c18a77f924eb9a144be689af",
+ "families": {
+  "16S_rRNA": {
+   "eligible": 26,
+   "selected": 26
+  },
+  "23S_rRNA": {
+   "eligible": 2,
+   "excluded_small": true,
+   "selected": 0
+  },
+  "5S_rRNA": {
+   "eligible": 1171,
+   "selected": 100
+  },
+  "RNaseP": {
+   "eligible": 10,
+   "selected": 10
+  },
+  "SRP": {
+   "eligible": 437,
+   "selected": 100
+  },
+  "group_I_intron": {
+   "eligible": 1,
+   "excluded_small": true,
+   "selected": 0
+  },
+  "tRNA": {
+   "eligible": 356,
+   "selected": 100
+  }
+ },
+ "invalid_structure": 0,
+ "length_mean": 107.7172619047619,
+ "n_eligible": 2003,
+ "n_selected": 336,
+ "no_true_count": 0,
+ "overlap_removed": 458,
+ "pool_recall": 0.8402933387655327,
+ "seed": 20261223,
+ "source": "ArchiveII (archiveii.parquet) filtered <=256 nt and exact ACGU non-overlap with all bpRNA rows",
+ "teacher_sha256": "1ebae8f9e8e4fdbefd7a0bc77859af1978a1fac1ca7f3249d6cfefe46188bf51"
+}

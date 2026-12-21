@@ -1,0 +1,1422 @@
+{
+ "panel": {
+  "archiveii_sha256": "8a60bdf9c88e76542a656ea3e3b72f7ce49c2429c18a77f924eb9a144be689af",
+  "families": {
+   "16S_rRNA": {
+    "eligible": 26,
+    "selected": 26
+   },
+   "23S_rRNA": {
+    "eligible": 2,
+    "excluded_small": true,
+    "selected": 0
+   },
+   "5S_rRNA": {
+    "eligible": 1171,
+    "selected": 100
+   },
+   "RNaseP": {
+    "eligible": 10,
+    "selected": 10
+   },
+   "SRP": {
+    "eligible": 437,
+    "selected": 100
+   },
+   "group_I_intron": {
+    "eligible": 1,
+    "excluded_small": true,
+    "selected": 0
+   },
+   "tRNA": {
+    "eligible": 356,
+    "selected": 100
+   }
+  },
+  "invalid_structure": 0,
+  "length_mean": 107.7172619047619,
+  "n_eligible": 2003,
+  "n_selected": 336,
+  "no_true_count": 0,
+  "overlap_removed": 458,
+  "pool_recall": 0.8402933387655327,
+  "seed": 20261223,
+  "source": "ArchiveII (archiveii.parquet) filtered <=256 nt and exact ACGU non-overlap with all bpRNA rows",
+  "teacher_sha256": "1ebae8f9e8e4fdbefd7a0bc77859af1978a1fac1ca7f3249d6cfefe46188bf51"
+ },
+ "protocol": "P2.91 frozen confirmation on external ArchiveII family-annotated panel (336 RNAs)",
+ "scales": {
+  "100M": {
+   "AP": {
+    "budget_gain": {
+     "bilinear": 0.113927496010839,
+     "fullpool": 0.16444698968752147,
+     "mined": 0.14064587760949704,
+     "pool": 0.1570861456553318
+    },
+    "cells": {
+     "bilinear_2B": 0.1658165957838575,
+     "bilinear_5.9B": 0.2797440917946965,
+     "fullpool_2B": 0.30338622477812077,
+     "fullpool_5.9B": 0.4678332144656422,
+     "mined_2B": 0.1877637072611059,
+     "mined_5.9B": 0.3284095848706029,
+     "pool_2B": 0.22235275256167775,
+     "pool_5.9B": 0.3794388982170096
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.0005537089538252835,
+        0.11054203104198039
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.0505194936766825,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.03953404103090066,
+        0.06140628932140973
+       ],
+       "mean": 0.0505194936766825,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.0466878972260735,
+        0.06830728271664942
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.023801112078024482,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.011505961582466084,
+        0.03566951831757039
+       ],
+       "mean": 0.023801112078024482,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.04113867756949508,
+        0.04617212394570688
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.007360844032189683,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.0022223733699855397,
+        0.016824798051796718
+       ],
+       "mean": 0.007360844032189683,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.010116366095185987,
+        0.048331330256911276
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.02671838159865802,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.01879300987023632,
+        0.034682445608142265
+       ],
+       "mean": 0.02671838159865802,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        0.025133668937776268,
+        0.06392942189603587
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.043158649644492814,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.03455149669550023,
+        0.052051708628561365
+       ],
+       "mean": 0.043158649644492814,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.008712302106310674,
+        0.03581172970796594
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.0164402680458348,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.008834613131959533,
+        0.024118955389359917
+       ],
+       "mean": 0.0164402680458348,
+       "n": 336
+      }
+     }
+    }
+   },
+   "f1": {
+    "budget_gain": {
+     "bilinear": 0.06469540550585003,
+     "fullpool": 0.07171459299279088,
+     "mined": 0.09039979959494301,
+     "pool": 0.08040827000354099
+    },
+    "cells": {
+     "bilinear_2B": 0.46926212260473604,
+     "bilinear_5.9B": 0.533957528110586,
+     "fullpool_2B": 0.5310485364121555,
+     "fullpool_5.9B": 0.6027631294049465,
+     "mined_2B": 0.4629335877555746,
+     "mined_5.9B": 0.5533333873505176,
+     "pool_2B": 0.48726857398810774,
+     "pool_5.9B": 0.5676768439916487
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.003544512048063725,
+        0.029739838851503882
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.007019187486940852,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.008240853143746089,
+        0.022702717040846237
+       ],
+       "mean": 0.007019187486940852,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.0430157707041764,
+        0.02328985004275759
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.01868520660215213,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.03306639048788304,
+        -0.0037198069694207516
+       ],
+       "mean": -0.01868520660215213,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.06309366127987455,
+        0.06461053708623647
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.008693677010750082,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.024942941054957646,
+        0.008831584478014617
+       ],
+       "mean": -0.008693677010750082,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.010309917625711857,
+        0.04915941992686827
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.025704394089092975,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.010792380837449744,
+        0.041673901394265515
+       ],
+       "mean": 0.025704394089092975,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.03287744262303839,
+        0.06440429164225471
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.01571286449769093,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.001196304339433479,
+        0.03305157530648943
+       ],
+       "mean": 0.01571286449769093,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.06958726036067582,
+        0.028455619820385896
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.009991529591402046,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.023670831910497188,
+        0.004061385966345496
+       ],
+       "mean": -0.009991529591402046,
+       "n": 336
+      }
+     }
+    }
+   },
+   "per_sequence_sha256": "b7b9b1da1f27bce16c7c473045db0c4f99b2617c1749bd319b3ce372b358eb22"
+  },
+  "300M": {
+   "AP": {
+    "budget_gain": {
+     "bilinear": 0.08906749634268475,
+     "fullpool": 0.15452742320938398,
+     "mined": 0.11127631353167669,
+     "pool": 0.13093504210068313
+    },
+    "cells": {
+     "bilinear_2B": 0.22201243274172963,
+     "bilinear_5.9B": 0.3110799290844144,
+     "fullpool_2B": 0.3638622328697748,
+     "fullpool_5.9B": 0.5183896560791588,
+     "mined_2B": 0.2383021148758962,
+     "mined_5.9B": 0.3495784284075729,
+     "pool_2B": 0.2687314430891156,
+     "pool_5.9B": 0.3996664851897987
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.029343914373829688,
+        0.14096792788348023
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.06545992686669921,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.05151853641258525,
+        0.07956915763179791
+       ],
+       "mean": 0.06545992686669921,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.034251912148893796,
+        0.10726668474075893
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.04325110967770727,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.030963957284702075,
+        0.055764976419979295
+       ],
+       "mean": 0.04325110967770727,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.021631171138239473,
+        0.06275532898138264
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.023592381108700815,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.014750484448733812,
+        0.032263164616585925
+       ],
+       "mean": 0.023592381108700815,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        0.00365232110549032,
+        0.0336987687159095
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.02220881718899194,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.01473062460407312,
+        0.02949091727689222
+       ],
+       "mean": 0.02220881718899194,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.007986568122835856,
+        0.07821259890209756
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.04186754575799839,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.032431460799401554,
+        0.05119454926165126
+       ],
+       "mean": 0.04186754575799839,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.012894565897899965,
+        0.04345846261860186
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.019658728569006457,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.012178732389311697,
+        0.027626269366802507
+       ],
+       "mean": 0.019658728569006457,
+       "n": 336
+      }
+     }
+    }
+   },
+   "f1": {
+    "budget_gain": {
+     "bilinear": 0.13027002145004687,
+     "fullpool": 0.06341177530735449,
+     "mined": 0.021324429369975934,
+     "pool": 0.027370041762216087
+    },
+    "cells": {
+     "bilinear_2B": 0.4444027157998256,
+     "bilinear_5.9B": 0.5746727372498723,
+     "fullpool_2B": 0.5756593826321141,
+     "fullpool_5.9B": 0.6390711579394684,
+     "mined_2B": 0.5193126846198165,
+     "mined_5.9B": 0.5406371139897925,
+     "pool_2B": 0.5466708758491027,
+     "pool_5.9B": 0.5740409176113188
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.09132353225909841,
+        -0.027358827520885906
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.0668582461426924,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.0825507397568678,
+        -0.051465451970167546
+       ],
+       "mean": -0.0668582461426924,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.008955699507073376,
+        0.09020157308938859
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.04208734593737856,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.02776205595702349,
+        0.05697744332722726
+       ],
+       "mean": 0.04208734593737856,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.03231892062607532,
+        0.07919892099332343
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.03604173354513842,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.02200114871998645,
+        0.04988155512248036
+       ],
+       "mean": 0.03604173354513842,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.13224656952928784,
+        -0.07371512966643959
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.10894559208007096,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.126425742761426,
+        -0.09093324916393485
+       ],
+       "mean": -0.10894559208007096,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.13630524849153944,
+        -0.04739029721192798
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.1028999796878308,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.11960943324020852,
+        -0.08703780806350964
+       ],
+       "mean": -0.1028999796878308,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.010058601705889805,
+        0.03431616277031988
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.006045612392240148,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.007053416181723079,
+        0.01850036834677325
+       ],
+       "mean": 0.006045612392240148,
+       "n": 336
+      }
+     }
+    }
+   },
+   "per_sequence_sha256": "482216e42c2517ec4ec628322f5950b8959b97ce34f46d62e05f47033bd5f1d8"
+  },
+  "30M": {
+   "AP": {
+    "budget_gain": {
+     "bilinear": 0.046279923569372224,
+     "fullpool": 0.04618915717880264,
+     "mined": 0.056697791669726216,
+     "pool": 0.05466854924988129
+    },
+    "cells": {
+     "bilinear_2B": 0.18663886449901934,
+     "bilinear_5.9B": 0.23291878806839153,
+     "fullpool_2B": 0.3112955620114922,
+     "fullpool_5.9B": 0.35748471919029484,
+     "mined_2B": 0.1883552240799057,
+     "mined_5.9B": 0.24505301574963193,
+     "pool_2B": 0.2316361564228775,
+     "pool_5.9B": 0.2863047056727588
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.01557682771825534,
+        0.019793031085924045
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -9.076639056958202e-05,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.008637623088610586,
+        0.00892148642302364
+       ],
+       "mean": -9.076639056958202e-05,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.02043787650162301,
+        0.005381540158289019
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.010508634490923568,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.01786399801549681,
+        -0.0035009123172339354
+       ],
+       "mean": -0.010508634490923568,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.014872515333687412,
+        -0.0021796783196578514
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.008479392071078643,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.0148799240074484,
+        -0.002478180800805446
+       ],
+       "mean": -0.008479392071078643,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.006433764554197239,
+        0.035951815266872876
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.010417868100353988,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.003616817344453245,
+        0.017319520715051596
+       ],
+       "mean": 0.010417868100353988,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.0018723139175391018,
+        0.022782229671918768
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.008388625680509063,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.0012244658141886086,
+        0.01576047356861214
+       ],
+       "mean": 0.008388625680509063,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.014398205153842424,
+        0.012184835104359963
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.002029242419844924,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.00825808698432051,
+        0.0041723617022523625
+       ],
+       "mean": -0.002029242419844924,
+       "n": 336
+      }
+     }
+    }
+   },
+   "f1": {
+    "budget_gain": {
+     "bilinear": 0.017048331844123202,
+     "fullpool": 0.00921323788021635,
+     "mined": 0.022720630265744165,
+     "pool": 0.027327650049634413
+    },
+    "cells": {
+     "bilinear_2B": 0.481501957563394,
+     "bilinear_5.9B": 0.4985502894075172,
+     "fullpool_2B": 0.5258339159506582,
+     "fullpool_5.9B": 0.5350471538308746,
+     "mined_2B": 0.4632919394186031,
+     "mined_5.9B": 0.4860125696843473,
+     "pool_2B": 0.49509159241267764,
+     "pool_5.9B": 0.5224192424623121
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.031099460864674706,
+        0.023065577612849955
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.007835093963906853,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.023600741500033637,
+        0.006655702453971027
+       ],
+       "mean": -0.007835093963906853,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.04529238959651858,
+        0.016620305956979626
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.013507392385527818,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.02749423161316056,
+        0.0008514182836908047
+       ],
+       "mean": -0.013507392385527818,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.0411793957956152,
+        -0.0033461932952222285
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.018114412169418066,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.02921133091857575,
+        -0.0071919412096596485
+       ],
+       "mean": -0.018114412169418066,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.004353162234853372,
+        0.020497723841768786
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.005672298421620962,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.009112013759120206,
+        0.02038603134647089
+       ],
+       "mean": 0.005672298421620962,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.013778671084933103,
+        0.04378781264767761
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.01027931820551121,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.003911340932269002,
+        0.02484904829585032
+       ],
+       "mean": 0.01027931820551121,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.01329347209134219,
+        0.03161301705954148
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.00460701978389025,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.008851130944374966,
+        0.017663124297025958
+       ],
+       "mean": 0.00460701978389025,
+       "n": 336
+      }
+     }
+    }
+   },
+   "per_sequence_sha256": "883c545ba5eaa68ee868ecdf07a1e82b6e20af7b89a92bd425a6b4d200542226"
+  },
+  "650M": {
+   "AP": {
+    "budget_gain": {
+     "bilinear": 0.10648341980642684,
+     "fullpool": 0.1853565728461884,
+     "mined": 0.1367816198395432,
+     "pool": 0.1652434805916966
+    },
+    "cells": {
+     "bilinear_2B": 0.21951236969871174,
+     "bilinear_5.9B": 0.3259957895051386,
+     "fullpool_2B": 0.4051101443567916,
+     "fullpool_5.9B": 0.5904667172029799,
+     "mined_2B": 0.26854763853431635,
+     "mined_5.9B": 0.4053292583738595,
+     "pool_2B": 0.31320184014188707,
+     "pool_5.9B": 0.4784453207335836
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        0.026601473884641996,
+        0.13311275355540042
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.07887315303976156,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.06698168346644262,
+        0.09163338173380098
+       ],
+       "mean": 0.07887315303976156,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.021313019530394064,
+        0.10267153670504826
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.048574953006645195,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.03742187559629428,
+        0.060719806856589495
+       ],
+       "mean": 0.048574953006645195,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.050002955032190224,
+        0.07448863247376451
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.020113092254491805,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.00927985667511992,
+        0.031126446396945444
+       ],
+       "mean": 0.020113092254491805,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        0.014672538436548994,
+        0.05275992710302204
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.030298200033116368,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.022572627951746867,
+        0.03840910460637142
+       ],
+       "mean": 0.030298200033116368,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        0.044309635030182024,
+        0.07660442891683224
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.05876006078526975,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.049953877099538406,
+        0.06740073655737785
+       ],
+       "mean": 0.05876006078526975,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        0.018677987600390748,
+        0.033113527141783505
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.02846186075215339,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.021567299605252187,
+        0.03565425385527014
+       ],
+       "mean": 0.02846186075215339,
+       "n": 336
+      }
+     }
+    }
+   },
+   "f1": {
+    "budget_gain": {
+     "bilinear": 0.10878803341546218,
+     "fullpool": 0.09379389812081668,
+     "mined": 0.10106168864361811,
+     "pool": 0.07707627178500014
+    },
+    "cells": {
+     "bilinear_2B": 0.43067212760025103,
+     "bilinear_5.9B": 0.5394601610157133,
+     "fullpool_2B": 0.5616845317927981,
+     "fullpool_5.9B": 0.6554784299136149,
+     "mined_2B": 0.4872355228283616,
+     "mined_5.9B": 0.5882972114719798,
+     "pool_2B": 0.5305368839438566,
+     "pool_5.9B": 0.6076131557288567
+    },
+    "comparisons": {
+     "fullpool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.03900525188169545,
+        0.024936324473227564
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.014994135294645494,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.03221819864568071,
+        0.0032935927872138767
+       ],
+       "mean": -0.014994135294645494,
+       "n": 336
+      }
+     },
+     "fullpool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.04399380598282877,
+        0.03168591596079317
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.0072677905228014355,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.021589453126115484,
+        0.008101892309132474
+       ],
+       "mean": -0.0072677905228014355,
+       "n": 336
+      }
+     },
+     "fullpool_minus_pool": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.0029144435729699498,
+        0.043305681393736355
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": 0.016717626335816554,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        0.0037575006564744247,
+        0.030393710264628025
+       ],
+       "mean": 0.016717626335816554,
+       "n": 336
+      }
+     },
+     "mined_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.026663125560969038,
+        0.023878251818439267
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.007726344771844061,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.02438120186932434,
+        0.008832708762864811
+       ],
+       "mean": -0.007726344771844061,
+       "n": 336
+      }
+     },
+     "pool_minus_bilinear": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.040777794649714275,
+        -0.006827101272573342
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.03171176163046205,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.04653409634549238,
+        -0.01597933402476338
+       ],
+       "mean": -0.03171176163046205,
+       "n": 336
+      }
+     },
+     "pool_minus_mined": {
+      "family_cluster_bootstrap": {
+       "ci95": [
+        -0.049285590994444455,
+        -0.006637653870401094
+       ],
+       "clusters": [
+        "16S_rRNA",
+        "5S_rRNA",
+        "RNaseP",
+        "SRP",
+        "tRNA"
+       ],
+       "mean": -0.02398541685861799,
+       "n_clusters": 5
+      },
+      "rna_bootstrap": {
+       "ci95": [
+        -0.03843364517579354,
+        -0.009258323238834895
+       ],
+       "mean": -0.02398541685861799,
+       "n": 336
+      }
+     }
+    }
+   },
+   "per_sequence_sha256": "c5229083c72d64df7d771b4117f822f0676d706a64a42e48ecd5caa08f83aa2a"
+  }
+ }
+}
