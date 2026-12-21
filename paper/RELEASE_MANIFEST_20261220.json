@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "files": [
     {
       "bytes": 1066,
@@ -12,44 +12,44 @@
       "sha256": "af7ed97813bc3001e802eecec8373df2998f47e314f7760eacefcef32aecc171"
     },
     {
-      "bytes": 10332,
+      "bytes": 10596,
       "path": "REPRODUCE.md",
-      "sha256": "2408c3a4a9ca956ad82f0c2cc9cf0281b946602e71c5dab38caca5229ff3a0d2"
+      "sha256": "cbf99d4f7e9fe868d4480ae6d05654a0be7db8e0c9a6dcc0396d101e899155cd"
     },
     {
-      "bytes": 7017,
+      "bytes": 8304,
       "path": "p2/20261217/p2_81_82_analysis.py",
-      "sha256": "4b1b0905ee81edee3aed5400c6fba87b742009ce42ec10a152661f2a7cd28fc3"
+      "sha256": "bd8a93ffaa3084dc7af10a8ffb99d4521d54288f68d9714139d7f8f295a3ea47"
     },
     {
-      "bytes": 25408,
+      "bytes": 27158,
       "path": "p2/20261217/p2_81_82_update_maintext.py",
-      "sha256": "64d15940cb53ea8cf98a0c928eec273500093b470f9704bd3ab69ed5066f4afe"
+      "sha256": "6c060ab7e9634f43f84bffb9963914133f2f24be5bfc046720185ca3ec101a7e"
     },
     {
-      "bytes": 6535,
+      "bytes": 8749,
       "path": "p2/20261217/p2_82_probe.py",
-      "sha256": "9e2545daddd8df3e330cd9fc45734abb3b0e0a237086a507d79260da98052c2b"
+      "sha256": "2be848178a142396034d4462ec079159de63d369607e3bed351c0423166cb973"
     },
     {
-      "bytes": 2212,
+      "bytes": 2416,
       "path": "p2/20261217/prereg/T_P2_81_q6_trainseed_locked.md",
-      "sha256": "31a46f5018f10e30a6380619a900922c840b342bbb1a0f5108af6dfb3904b353"
+      "sha256": "619a37abd758c430bcde1fbd88b34d305e103093bc343e72e8fe84cd518f1dd7"
     },
     {
-      "bytes": 3044,
+      "bytes": 3973,
       "path": "p2/20261217/prereg/T_P2_82_recovered_lowscale.md",
-      "sha256": "00250c940c46704cfd6cfaf6ed1ed20b3ff645aa448e4743f206c1206450c063"
+      "sha256": "f716537cf712d7f4914ab4051dc67ffbcc89c2e474238c60e8626fbc13a0a071"
     },
     {
-      "bytes": 11153,
+      "bytes": 11529,
       "path": "p2/20261217/q6_layer_lock.py",
-      "sha256": "d1f654be9c34bc319d20b01fade5635d01fc10a016b24c800dff02c9acb66744"
+      "sha256": "b6d18fb1994cdd1d43b3f92d0417ace98fd2949c81f0b75a14d6c4a0aaed9792"
     },
     {
-      "bytes": 7172,
+      "bytes": 7592,
       "path": "p2/20261217/q6_layer_lock_pair.py",
-      "sha256": "1d58598ee8bec5cb92956d549e7e207c330f73e5cfbc39632bef9bebc014432a"
+      "sha256": "9ddc7c1efff09a4d2a1ddf6ddee08b04cced606395b6807bda6fd43003cab913"
     },
     {
       "bytes": 4279,
@@ -57,14 +57,19 @@
       "sha256": "2f4b81dfdf3c24555179b31c9a1d62d6d0079b6baf8dece72a505bd672b84277"
     },
     {
-      "bytes": 6071,
+      "bytes": 8088,
       "path": "p2/20261220/assert_mainline_numbers.py",
-      "sha256": "5020bc88335408b8d63e0a64d7893d61a99b3ea5a95fd2fc7240d274bd0caa69"
+      "sha256": "c629812b5e21cd70fb801d00a3abf384c9d4beab546de0c2106f82a3d0aec45d"
     },
     {
-      "bytes": 39520,
+      "bytes": 4086,
+      "path": "p2/20261220/build_dedicated_boundary.py",
+      "sha256": "7b9b8723918a7c58071ebed987030e37a2a67fb5715deaf7bb69ee3fbcebedb2"
+    },
+    {
+      "bytes": 43626,
       "path": "p2/20261220/build_mainline_deck.py",
-      "sha256": "32ebc75d47c8280ab722d3ce28760409b1fcb592031a2962aab06be3308d5f72"
+      "sha256": "48ba178acbaf072c5a9cbaf759c9a9515000e09c7f169cecd665839d7d456c8f"
     },
     {
       "bytes": 2355,
@@ -72,9 +77,9 @@
       "sha256": "52458de7722a3a5c44180ff8ae634f3dd53a742456af52ffde8dbca85b2d5e53"
     },
     {
-      "bytes": 2809,
+      "bytes": 3879,
       "path": "p2/20261220/build_release_manifest.py",
-      "sha256": "d79e79ed0b3de9f312ea89adf3cc30e0b204166c1e8e2930ab39ccca6d1c2d89"
+      "sha256": "99c59141ec67afa9ea698eeb93f69c0f7b44fc0815ed4fb4f07e0dd91ba0d98d"
     },
     {
       "bytes": 1645,
@@ -107,9 +112,14 @@
       "sha256": "9298509704c69d9744abda871e0fa2c6f4788d72cc1fc9e7032ccb84c1415d44"
     },
     {
-      "bytes": 5209,
+      "bytes": 6509,
       "path": "p2/20261220/package_publication.py",
-      "sha256": "16ec93a9ae5f161754ce15318cd14421b1aaf6e4b06542788e7a32f540ad7d5f"
+      "sha256": "6522f5e323c390a37ed93520478a919ebd57ffd93871fa7bbb00fab35707fd4a"
+    },
+    {
+      "bytes": 894,
+      "path": "p2/20261220/render_deck_pdf.sh",
+      "sha256": "5fa8848217c800747aa0b48e396c1ddf7c6ffc4987501006080abf0ff9a18fbd"
     },
     {
       "bytes": 11122,
@@ -145,6 +155,11 @@
       "bytes": 9885,
       "path": "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_summary.json",
       "sha256": "adc47e2a85893439147e19e26af78aefb2598ca4999395890883257366ac8c98"
+    },
+    {
+      "bytes": 6610,
+      "path": "p2/20261220/results_protocol_audit/dedicated_boundary.json",
+      "sha256": "e53854995e0ed7f7169e07715e2acc6ba24fccbe86534f51d204f51deb31bac7"
     },
     {
       "bytes": 8405,
@@ -197,44 +212,44 @@
       "sha256": "43e17191d6f7fb946975bc8f3e7802019a88401698c3ed5b0ca5c5cb0704c85e"
     },
     {
-      "bytes": 28955,
+      "bytes": 29145,
       "path": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.md",
-      "sha256": "9d5ff03625dca7d4c4c4fc306fa1a5c4cd079928197703038d77abe023343751"
+      "sha256": "076f10e4ceacf297ad077df4b3637a43d2139846783baa86e98f658dddba7626"
     },
     {
-      "bytes": 68671,
+      "bytes": 68926,
       "path": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.pdf",
-      "sha256": "a1d8290e882fb0024e122b4443b7cb045b0aa6049805826365a3cbbce5552a3e"
+      "sha256": "1f2ef33f85bfa9182317186e78897fd1a4dd3acf19a2d2ccd307a343f866f72b"
     },
     {
-      "bytes": 33503,
+      "bytes": 33693,
       "path": "paper/NMI_MainText_\u4e3b\u7ebf\u91cd\u6784_20261220.tex",
-      "sha256": "73c87c07645574b9c3619dc283cd142896ea751462098485d5b5aa30662daec8"
+      "sha256": "d8959be93c50f75ea26a942d92891b7a650659a2b4214e6505ad69e2e9c5596d"
     },
     {
-      "bytes": 1415791,
+      "bytes": 1417198,
       "path": "paper/NMI_Preprint_FullPackage_20261220.pdf",
-      "sha256": "eba2422220d512be44433fbccc29e295f42d7adb8f67dca083ed729f748788e0"
+      "sha256": "82cf8594fecc7c64f1c04e724f43edc225a846b9e83256b43cd4e31960f53801"
     },
     {
-      "bytes": 907302,
+      "bytes": 907560,
       "path": "paper/NMI_Preprint_Review_20261220.pdf",
-      "sha256": "3af2f53024e0c5dabe1bb687c887ef5c7bf84d7516e4ecf1dd8455eed4cf73a0"
+      "sha256": "b29290dab3d36e69e0deef1e315d31e6b06c538b6114fbba7ce310792e0f288f"
     },
     {
-      "bytes": 3666,
+      "bytes": 3692,
       "path": "paper/PREPRINT_CHECKLIST_20261220.md",
-      "sha256": "c9ad4dbab94d534a523041eb1021b717d5bb1bdf80b5f65e865f0af6fe39df9f"
+      "sha256": "cb4628ab65736dd2dc360dbee32704e9f956f8d9efc18fc2412de0e14531f685"
     },
     {
-      "bytes": 11004,
+      "bytes": 12138,
       "path": "paper/SUPPLEMENT_\u4e3b\u7ebf\u91cd\u6784_20261220.md",
-      "sha256": "ea61b4cf2b167cc32f94519b4edc9cf804711fc3d67533a25eb6e0651d5cba15"
+      "sha256": "7a677551b489be8d5363f6fd65c6589617ad98005395c4d02897a16b5084edf7"
     },
     {
-      "bytes": 44638,
+      "bytes": 45793,
       "path": "paper/SUPPLEMENT_\u4e3b\u7ebf\u91cd\u6784_20261220.pdf",
-      "sha256": "f32ad4453f6abf95da7ddfe684b104655183998e9b544ea10838dee37d90554e"
+      "sha256": "9b1776da669df5cfd2bda010a056de58f155e822ad051b2366eb9996171f2923"
     },
     {
       "bytes": 144590,
@@ -287,14 +302,14 @@
       "sha256": "71a8a011f179f25393b1b3f5321f4a8dd817fd83cc7c404f3984f48d71a21d08"
     },
     {
-      "bytes": 3958796,
+      "bytes": 3999064,
       "path": "paper/\u89c4\u6a21\u7684\u4e24\u9053\u95e8_\u7ec4\u4f1a\u6c47\u62a5_\u4e3b\u7ebf\u91cd\u6784_20261220.pdf",
-      "sha256": "255dad69f43a89158ef031b45382c024621aa4041323ecc6e3a58b4ee869a688"
+      "sha256": "5c96a892291d60c7d234aa3a3ac358bdfb27697459003db21e7cb9ecb4b1e8d1"
     },
     {
-      "bytes": 3677235,
+      "bytes": 3679838,
       "path": "paper/\u89c4\u6a21\u7684\u4e24\u9053\u95e8_\u7ec4\u4f1a\u6c47\u62a5_\u4e3b\u7ebf\u91cd\u6784_20261220.pptx",
-      "sha256": "663efb4b3d20142d6dc7ac7eabd60b432f297816920800cebe1c042a71590388"
+      "sha256": "e220df5a9c6402f25fc6cc97a816fa72ab96887336e7ffe2c51bd47ad2d42d74"
     },
     {
       "bytes": 562,
@@ -697,6 +712,6 @@
       "sha256": "2f85586eee5d85d02ac952ab7577dd591d04ca0e19cf920910b5802fdff426d1"
     }
   ],
-  "n_files": 139,
+  "n_files": 142,
   "release": "RNA-LM transfer mechanism preprint package"
 }

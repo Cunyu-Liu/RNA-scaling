@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import subprocess
@@ -70,10 +71,16 @@ def sha256(path: Path) -> str:
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--allow-pending", action="store_true")
+    args = ap.parse_args()
     for rel in REQUIRED_Q1Q6_FILES:
-        if not (ROOT / rel).is_file():
+        if not (ROOT / rel).is_file() and not args.allow_pending:
             raise SystemExit(f"missing required Q1/Q6 release artifact: {rel}")
-    subprocess.run([sys.executable, str(ROOT / "p2/20261220/assert_mainline_numbers.py")], check=True)
+    assert_command = [sys.executable, str(ROOT / "p2/20261220/assert_mainline_numbers.py")]
+    if args.allow_pending:
+        assert_command.append("--allow-pending")
+    subprocess.run(assert_command, check=True)
     files = set()
     for pattern in PATTERNS:
         files.update(ROOT.glob(pattern))

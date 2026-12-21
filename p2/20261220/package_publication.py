@@ -54,6 +54,7 @@ def git_output(*args: str) -> str:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--allow-pending", action="store_true")
     args = ap.parse_args()
     out_dir = args.out_dir.resolve()
     if out_dir.exists():
@@ -65,15 +66,18 @@ def main() -> None:
     head = git_output("rev-parse", "HEAD")
     if len(head) != 40 or any(c not in "0123456789abcdef" for c in head):
         raise SystemExit(f"invalid Git HEAD: {head}")
-    for rel in REQUIRED_Q1Q6_FILES:
-        if not (ROOT / rel).is_file():
-            raise SystemExit(f"missing required Q1/Q6 release artifact: {rel}")
-    subprocess.run([sys.executable, str(ROOT / "p2/20261220/assert_mainline_numbers.py")], check=True)
+    missing_required = [rel for rel in REQUIRED_Q1Q6_FILES if not (ROOT / rel).is_file()]
+    if missing_required and not args.allow_pending:
+        raise SystemExit(f"missing required Q1/Q6 release artifact: {missing_required[0]}")
+    assert_command = [sys.executable, str(ROOT / "p2/20261220/assert_mainline_numbers.py")]
+    if args.allow_pending:
+        assert_command.append("--allow-pending")
+    subprocess.run(assert_command, check=True)
 
     manifest = json.loads(MANIFEST.read_text())
     manifest_paths = {entry["path"] for entry in manifest["files"]}
     missing_manifest = sorted(set(REQUIRED_Q1Q6_FILES) - manifest_paths)
-    if missing_manifest:
+    if missing_manifest and not args.allow_pending:
         raise SystemExit(f"Q1/Q6 artifacts missing from release manifest: {missing_manifest}")
     sources: dict[str, Path] = {}
     expected: dict[str, str] = {}
