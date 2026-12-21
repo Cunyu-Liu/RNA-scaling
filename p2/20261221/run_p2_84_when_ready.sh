@@ -12,7 +12,8 @@ exec 9>"$BASE/.p2_84.lock"
 flock -n 9 || { echo P284_ALREADY_RUNNING; exit 0; }
 cd "$HOME_DIR"
 while true; do
-    if "$PY" -c 'import torch; x=torch.ones(8,device="cuda:0"); assert torch.isfinite(x).all()' >/dev/null 2>&1; then
+    FREE_MB=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)
+    if [ "${FREE_MB:-0}" -ge "${MIN_FREE_MB:-0}" ] && "$PY" -c 'import torch; x=torch.ones(8,device="cuda:0"); assert torch.isfinite(x).all()' >/dev/null 2>&1; then
         break
     fi
     echo "P284_WAIT_CUDA $(date -u +%FT%TZ)"
