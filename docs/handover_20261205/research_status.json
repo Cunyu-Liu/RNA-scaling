@@ -1589,6 +1589,12 @@
         "pid": 3683409,
         "resume_nt": 0,
         "log": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/logs/P2_81_30M_s29_29375.log"
+      },
+      {
+        "run": "RNA-Sc-30M_s43_b2B",
+        "pid": 3684320,
+        "resume_nt": 0,
+        "log": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/logs/P2_81_30M_s43_29375.log"
       }
     ],
     "downstream_q1q6_dry_run": "passed_with_synthetic_data"
