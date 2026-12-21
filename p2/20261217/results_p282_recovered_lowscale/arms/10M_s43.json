@@ -1,0 +1,16 @@
+{
+ "key": "10M_s43",
+ "best": {
+  "layer": 5,
+  "f1": 0.141,
+  "fixed_layer": 9,
+  "fixed_f1": 0.1306,
+  "selection_optimism": 0.015142
+ },
+ "provenance": {
+  "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recovered_lowscale/RNA-Sc-10M_s43",
+  "final_nt": 1900124285,
+  "terminal_validation_nt": 1900094664,
+  "checkpoint_nt": 1900094664
+ }
+}

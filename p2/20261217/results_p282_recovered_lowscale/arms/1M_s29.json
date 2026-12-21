@@ -1,0 +1,16 @@
+{
+ "key": "1M_s29",
+ "best": {
+  "layer": 4,
+  "f1": 0.1707,
+  "fixed_layer": 8,
+  "fixed_f1": 0.1692,
+  "selection_optimism": 0.040567
+ },
+ "provenance": {
+  "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recovered_lowscale/RNA-Sc-1M_s29",
+  "final_nt": 1900124285,
+  "terminal_validation_nt": 1900094664,
+  "checkpoint_nt": 1900094664
+ }
+}

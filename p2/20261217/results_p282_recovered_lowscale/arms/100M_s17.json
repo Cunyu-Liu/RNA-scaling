@@ -1,0 +1,16 @@
+{
+ "key": "100M_s17",
+ "best": {
+  "layer": 21,
+  "f1": 0.3306,
+  "fixed_layer": 11,
+  "fixed_f1": 0.283,
+  "selection_optimism": 0.047568
+ },
+ "provenance": {
+  "run_dir": "/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/runs_recovered_lowscale/RNA-Sc-100M_s17",
+  "final_nt": 1900124285,
+  "terminal_validation_nt": 1900094664,
+  "checkpoint_nt": 1900094664
+ }
+}

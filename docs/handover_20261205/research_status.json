@@ -1671,9 +1671,12 @@
     }
   },
   "q1_precompute_20261221_1500": {
-    "completed": ["1M_s17", "1M_s29", "1M_s43", "10M_s17", "10M_s29"],
-    "running": "10M_s43",
+    "completed": ["1M_s17", "1M_s29", "1M_s43", "10M_s17", "10M_s29", "10M_s43", "100M_s17"],
+    "completed_arms": 7,
+    "total_arms": 12,
     "100M_s17_parallel_attempt": "killed_by_system_no_output",
-    "next": "run 100M_s17 after low-scale probes finish"
+    "100M_s17_serial": "completed",
+    "local_remote_sha256_verified": true,
+    "next": "30M_x3_and_100M_s29_s43_after_training"
   }
 }
