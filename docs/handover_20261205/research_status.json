@@ -1629,5 +1629,16 @@
     "sha256_records": 157,
     "sha256_verified": true,
     "temporary_package_removed": true
+  },
+  "training_queue_20261221_1312": {
+    "current_run": "RNA-Sc-100M_s29",
+    "last_validation_nt": 100005418,
+    "last_validation_loss": 1.072,
+    "checkpoint": "ckpt_nt100005418_step010631.pt",
+    "checkpoint_bytes": 1099790167,
+    "completed_unique_runs": 7,
+    "total_unique_runs": 15,
+    "status": "running",
+    "dual_server_checkpoint_verified": true
   }
 }
