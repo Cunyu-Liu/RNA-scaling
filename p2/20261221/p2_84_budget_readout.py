@@ -194,6 +194,7 @@ def train_head(hidden, records, pools, seed, arm, device, out, args, p25, p24):
             "curve": curve, "checkpoint_sha256": sha(path),
             "manifest_sha256": manifest_signature(manifests)}
     dump(info_path, info)
+    dump(out / f"manifest_{arm}_seed{seed}.json", manifests)
     return net, info
 
 
@@ -352,7 +353,8 @@ def run(args):
                 del model
                 torch.cuda.empty_cache()
                 cache_hidden(cache, hidden[budget], meta)
-        teacher_meta = {"seed": args.teacher_seed, "epochs": args.teacher_epochs}
+        teacher_meta = json.loads(teacher_info_path.read_text())
+    dump(out / "candidate_pools.json", {k: [sorted(p) for p in v] for k, v in pools.items()})
     all_rows = []
     models = {}
     manifest_by_arm_seed = {}
@@ -365,12 +367,27 @@ def run(args):
                     raise RuntimeError("training pair manifests differ across pre-training budgets")
                 manifest_by_arm_seed[key] = info["manifest_sha256"]
                 models[(budget, arm, seed)] = (net, info)
-    freeze = {"models": {f"{b}_{a}_{s}": info["checkpoint_sha256"] for (b, a, s), (_, info) in models.items()},
-              "pool_signatures": {k: v9.pool_signature(v) for k, v in pools.items()}, "protocol": "P2.84-development"}
-    dump(out / "freeze_manifest.json", freeze)
+    with (out / "training_log.csv").open("w", newline="") as handle:
+        fields = ["budget", "arm", "seed", "best_epoch", "epochs", "optimizer_steps", "best_val_loss",
+                  "checkpoint_sha256", "manifest_sha256", "implementation_sha256"]
+        writer = csv.DictWriter(handle, fieldnames=fields)
+        writer.writeheader()
+        for (budget, arm, seed), (_, info) in models.items():
+            writer.writerow({"budget": budget, "arm": arm, "seed": seed, **{k: info[k] for k in fields[3:-1]},
+                             "implementation_sha256": sha(Path(__file__))})
+    calibrations = {}
     for (budget, arm, seed), (net, _) in models.items():
         raw, bonus = v9.arm_scores(net, hidden[budget]["val"], records["val"], args.device)
         params, val_metrics, curve, boundary = p31.calibrate_grid(raw, bonus, records["val"], pools["val"], v9.TEMPERATURES_V2)
+        calibrations[(budget, arm, seed)] = {"params": params, "val_metrics": val_metrics, "boundary": boundary}
+        dump(out / f"calibration_{budget}_{arm}_{seed}.json", calibrations[(budget, arm, seed)])
+    freeze = {"models": {f"{b}_{a}_{s}": info["checkpoint_sha256"] for (b, a, s), (_, info) in models.items()},
+              "pool_signatures": {k: v9.pool_signature(v) for k, v in pools.items()},
+              "calibration": {f"{b}_{a}_{s}": c["params"] for (b, a, s), c in calibrations.items()},
+              "protocol": "P2.84-development"}
+    dump(out / "freeze_manifest.json", freeze)
+    for (budget, arm, seed), (net, _) in models.items():
+        params = calibrations[(budget, arm, seed)]["params"]
         raw_test, bonus_test = v9.arm_scores(net, hidden[budget]["test"], records["test"], args.device)
         metrics = p26.evaluate(raw_test, bonus_test, records["test"], pools["test"], **params)
         for i, (rec, scores) in enumerate(zip(records["test"], raw_test)):
@@ -380,7 +397,6 @@ def run(args):
                              "f1": float(metrics["per_sequence"]["f1"][i]),
                              "precision": float(metrics["per_sequence"]["precision"][i]),
                              "recall": float(metrics["per_sequence"]["recall"][i])})
-        dump(out / f"calibration_{budget}_{arm}_{seed}.json", {"params": params, "val_metrics": val_metrics, "boundary": boundary})
         print(f"P284 evaluated {budget} {arm} {seed} F1={metrics['f1']:.6f}", flush=True)
     absolute = {}
     for budget in BUDGETS:

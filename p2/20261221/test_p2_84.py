@@ -61,5 +61,24 @@ class TestP284(unittest.TestCase):
             p284.args_draws = old
 
 
+    def test_independent_analyzer_recovers_known_interaction(self):
+        import importlib.util
+        import numpy as np
+        import pandas as pd
+        spec = importlib.util.spec_from_file_location("analyze284", Path(__file__).with_name("analyze_p2_84.py"))
+        analyzer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(analyzer)
+        rows = []
+        for index in range(150):
+            for budget, arm, value in (("2B", "mined", 0.1), ("2B", "pool", 0.2),
+                                       ("5.9B", "mined", 0.2), ("5.9B", "pool", 0.6)):
+                for seed in p284.SEEDS:
+                    rows.append({"index": index, "budget": budget, "arm": arm, "seed": seed, "f1": value})
+        result = analyzer.effect(pd.DataFrame(rows), "f1", 150, draws=50)
+        self.assertAlmostEqual(result["interaction"]["mean"], 0.3)
+        self.assertEqual(result["interaction"]["n_sequences"], 150)
+        np.testing.assert_allclose(result["interaction"]["ci95"], [0.3, 0.3])
+
+
 if __name__ == "__main__":
     unittest.main()
