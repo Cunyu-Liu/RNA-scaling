@@ -1640,5 +1640,32 @@
     "total_unique_runs": 15,
     "status": "running",
     "dual_server_checkpoint_verified": true
+  },
+  "training_queue_20261221_1400": {
+    "current_run": "RNA-Sc-100M_s29",
+    "last_validation_nt": 200012069,
+    "last_validation_loss": 0.9732,
+    "checkpoint": "ckpt_nt200012069_step021200.pt",
+    "checkpoint_bytes": 1099790167,
+    "completed_unique_runs": 7,
+    "total_unique_runs": 15,
+    "status": "cuda_failed_after_validation",
+    "dual_server_checkpoint_verified": true
+  },
+  "gpu_saturation_20261221_1438": {
+    "server_29874": {
+      "cuda_available": false,
+      "gpu_memory_used_mib": 2,
+      "recovery_watchdog_pid": 1397806,
+      "recovery_script": "/home/cunyuliu/rna-sc-p2/p2_81_82_20261217/recover_29874_queue.sh"
+    },
+    "server_29375": {
+      "gpu_utilization_percent": 100,
+      "gpu_memory_used_mib": 26869,
+      "training_slots": 3,
+      "supervisor_59_pid": 3724066,
+      "supervisor_59_script": "/home/cunyuliu/rna-sc-p2/p2_81_82_20261217/supervise_30m_59_29375.sh",
+      "oom_guard": "launch 5.9B only after corresponding 2B manifest is DONE"
+    }
   }
 }
