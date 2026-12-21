@@ -304,14 +304,17 @@ its macro confidence interval crosses zero.
 The absolute performance boundary remains important. Dedicated structure
 models are stronger overall in the reported eight-dataset comparison,
 with BPfold leading22 and RNAfold21 also exceeding the proposed readout.
-The solver therefore serves as a representation-and-readout diagnostic
-rather than a general structure-prediction method. Small datasets,
-domain shift and validation-only calibration limit the precision of the
-cross-dataset estimates. A sequence-level audit found zero ID,
-exact-sequence or reverse-complement overlap between test150 and
-bpRNA-TS0. Per-sequence paired bootstrap gave macro confidence intervals
-of {[}+0.0470, +0.0757{]} against S2 and {[}+0.0200, +0.0420{]} against
-the naive pair-MLP.
+The corresponding macro F1 values are 0.7917 for BPfold, 0.7078 for
+RNAfold and 0.6550 for the corrected giga readout; the per-dataset
+boundary is reported in the Supplementary Information. The solver
+therefore serves as a representation-and-readout diagnostic rather than
+a general structure-prediction method. Small datasets, domain shift and
+validation-only calibration limit the precision of the cross-dataset
+estimates. A sequence-level audit found zero ID, exact-sequence or
+reverse-complement overlap between test150 and bpRNA-TS0. Per-sequence
+paired bootstrap gave macro confidence intervals of {[}+0.0470,
++0.0757{]} against S2 and {[}+0.0200, +0.0420{]} against the naive
+pair-MLP.
 
 Calibration-set size had a small positive effect in the test150
 sensitivity analysis. Replacing val{[}:25{]} with the full 100-sequence

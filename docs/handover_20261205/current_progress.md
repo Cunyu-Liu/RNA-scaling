@@ -1599,4 +1599,4 @@
 - **逐集表**：新增 `build_dedicated_boundary.py`，从 corrected-giga 当前三种子均值与 P2.65 BPfold/RNAfold 原始 JSON 生成 `dedicated_boundary.{json,md}`。宏平均为 giga 0.6550、RNAfold-MFE 0.7078、BPfold 0.7917；giga 超 RNAfold 3/8、超 BPfold 0/8。
 - **补充材料**：S8 增加 8 集 n、giga、RNAfold、BPfold 与两类逐集差值；PDF 重建为 4 页，表格文本完整。
 - **PPT**：新增附录 A2b 专用模型逐集边界，主线 deck/PDF 重建为 23 页；完成分支的“投稿前收口”和总结页已联动，待补列表移除已完成的逐集边界项。
-- **验证**：Q1/Q6 合成数据 dry-run 再次通过；PPT 完成分支内存构建通过；允许 pending 的数字断言全过。
+- **验证**：Q1/Q6 合成数据 dry-run 再次通过；PPT 完成分支内存构建通过；允许 pending 的数字断言全过。主文补充三类宏平均与逐集表指引，主文/审阅版/完整包 PDF 已重建，`dedicated_boundary` 断言通过；主文 3,985 词、摘要 178 词。

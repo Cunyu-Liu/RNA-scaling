@@ -25,6 +25,7 @@ def main():
     overlap = json.loads((AUDIT / "sequence_overlap_audit.json").read_text())
     ci = json.loads((AUDIT / "giga_paired_ci.json").read_text())
     calib = json.loads((AUDIT / "calibration_sensitivity/calibration_sensitivity_summary.json").read_text())
+    boundary = json.loads((AUDIT / "dedicated_boundary.json").read_text())
     abstract = text.split("## Abstract\n\n", 1)[1].split("\n\n## Introduction", 1)[0]
 
     require(len(abstract.split()) <= 200, "abstract exceeds 200 words")
@@ -53,6 +54,16 @@ def main():
     require(abs(calib["aggregate"]["K20+GC_val25"]["mean"] - 0.8022294974006461) < 1e-12, "calibration val25 mean mismatch")
     require(abs(calib["aggregate"]["K20+GC_full_val"]["mean"] - 0.811423882540808) < 1e-12, "calibration full-val mean mismatch")
     require(abs(calib["paired_full_val_minus_val25_K20"]["mean_of_seed_means"] - 0.009194385140161925) < 1e-12, "calibration delta mismatch")
+
+    require(len(boundary["per_dataset"]) == 8, "dedicated boundary must cover eight datasets")
+    require(boundary["wins"] == {"giga_over_rnafold": 3, "giga_over_bpfold": 0, "total": 8}, "dedicated boundary win counts mismatch")
+    require(abs(boundary["macro_mean"]["giga_k20_gc"] - 0.6549724680838875) < 1e-12, "dedicated boundary giga macro mismatch")
+    require(abs(boundary["macro_mean"]["rnafold_mfe"] - 0.7077999759285231) < 1e-12, "dedicated boundary RNAfold macro mismatch")
+    require(abs(boundary["macro_mean"]["bpfold"] - 0.7916937298811512) < 1e-12, "dedicated boundary BPfold macro mismatch")
+    for row in boundary["per_dataset"]:
+        for key in ("giga_k20_gc", "rnafold_mfe", "bpfold"):
+            require(f"{row[key]:.4f}" in supplement, f"dedicated boundary value missing from supplement: {row['dataset']} {key}")
+    require("0.7917" in text and "0.7078" in text, "dedicated-model macro boundary missing from manuscript")
 
     joint_path = ROOT / "p2/20261217/results_p8182_joint/analysis.json"
     if not joint_path.exists() and not args.allow_pending:
@@ -100,6 +111,7 @@ def main():
         "sequence_overlap": "PASS",
         "giga_paired_ci": "PASS",
         "calibration_sensitivity": "PASS",
+        "dedicated_boundary": "PASS",
         "q1_q6_joint": q1q6_status,
         "bpfold_citation": "PASS",
         "em_dash": 0,

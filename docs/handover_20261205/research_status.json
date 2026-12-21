@@ -1616,6 +1616,9 @@
     "giga_wins_vs_bpfold": 0,
     "ppt_sha256": "e220df5a9c6402f25fc6cc97a816fa72ab96887336e7ffe2c51bd47ad2d42d74",
     "pdf_sha256": "5c96a892291d60c7d234aa3a3ac358bdfb27697459003db21e7cb9ecb4b1e8d1",
-    "supplement_pdf_sha256": "9b1776da669df5cfd2bda010a056de58f155e822ad051b2366eb9996171f2923"
+    "supplement_pdf_sha256": "9b1776da669df5cfd2bda010a056de58f155e822ad051b2366eb9996171f2923",
+    "dedicated_boundary_assertion": "PASS",
+    "manuscript_words": 3985,
+    "abstract_words": 178
   }
 }
