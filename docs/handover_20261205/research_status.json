@@ -1620,5 +1620,14 @@
     "dedicated_boundary_assertion": "PASS",
     "manuscript_words": 3985,
     "abstract_words": 178
+  },
+  "publication_preflight_20261221_1258": {
+    "commit": "34df228a23adbfec0a3f7838d21acdb30a933b72",
+    "allow_pending": true,
+    "manifest_files": 142,
+    "package_files": 157,
+    "sha256_records": 157,
+    "sha256_verified": true,
+    "temporary_package_removed": true
   }
 }

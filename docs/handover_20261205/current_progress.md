@@ -1600,3 +1600,10 @@
 - **补充材料**：S8 增加 8 集 n、giga、RNAfold、BPfold 与两类逐集差值；PDF 重建为 4 页，表格文本完整。
 - **PPT**：新增附录 A2b 专用模型逐集边界，主线 deck/PDF 重建为 23 页；完成分支的“投稿前收口”和总结页已联动，待补列表移除已完成的逐集边界项。
 - **验证**：Q1/Q6 合成数据 dry-run 再次通过；PPT 完成分支内存构建通过；允许 pending 的数字断言全过。主文补充三类宏平均与逐集表指引，主文/审阅版/完整包 PDF 已重建，`dedicated_boundary` 断言通过；主文 3,985 词、摘要 178 词。
+
+## 3.215 发布包 pending 预检实跑通过（2026-12-21 12:58）
+
+- **显式预检开关**：`build_release_manifest.py` 与 `package_publication.py` 增加 `--allow-pending`；默认发布仍强制 Q1/Q6 完整产物。
+- **清单更新**：pending 清单收录 142 个文件，包含新逐集边界脚本/JSON、23 页 PPT 与补充材料。
+- **打包实跑**：临时包 157 个文件、157 条 SHA256 记录，`sha256sum -c` 全过；包内确认包含新 PPT、补充 PDF 与 `dedicated_boundary.json`。
+- **清理**：临时包与 tar 已删除；本轮代码提交 `34df228` 已推送 GitHub。
