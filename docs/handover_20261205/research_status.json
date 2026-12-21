@@ -1566,6 +1566,6 @@
     "checkpoint_bytes": 1099790925,
     "completed_unique_runs": 7,
     "total_unique_runs": 15,
-    "status": "waiting_gpu"
+    "status": "running"
   }
 }
