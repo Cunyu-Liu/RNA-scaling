@@ -1603,5 +1603,19 @@
       "script": "/home/cunyuliu/rna-sc-p2/p2_81_82_20261217/supervise_30m_29375.sh",
       "auto_resume": true
     }
+  },
+  "presentation_boundary_20261221_1248": {
+    "slides": 23,
+    "pdf_pages": 23,
+    "supplement_pages": 4,
+    "dedicated_boundary_per_dataset": true,
+    "giga_macro": 0.6549724680838875,
+    "rnafold_mfe_macro": 0.7077999759285231,
+    "bpfold_macro": 0.7916937298811512,
+    "giga_wins_vs_rnafold": 3,
+    "giga_wins_vs_bpfold": 0,
+    "ppt_sha256": "e220df5a9c6402f25fc6cc97a816fa72ab96887336e7ffe2c51bd47ad2d42d74",
+    "pdf_sha256": "5c96a892291d60c7d234aa3a3ac358bdfb27697459003db21e7cb9ecb4b1e8d1",
+    "supplement_pdf_sha256": "9b1776da669df5cfd2bda010a056de58f155e822ad051b2366eb9996171f2923"
   }
 }

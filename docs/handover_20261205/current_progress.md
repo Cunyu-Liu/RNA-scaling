@@ -1593,3 +1593,10 @@
 - **队列协调**：29874 原训练队列与联合分析等待进程保持运行；上述三个 run 完成后写回 `status=DONE` manifest，原队列抵达时会自动 `SKIP_DONE`。29375 新增 supervisor（PID `3687592`），异常退出时从最新 checkpoint 自动续训。
 - **当前进度**：29874 的 `100M s29` 约 32M nt，训练正常；唯一 run 完成数仍为 7/15。
 - **下游预检**：使用临时合成数据完整演练 Q1/Q6 联合分析、图件生成与主文/补充材料/检查清单 dry-run，全部通过；合成结果未进入任何真实结果文件。
+
+## 3.214 专用模型逐集边界表补入预印本与 PPT（2026-12-21 12:48）
+
+- **逐集表**：新增 `build_dedicated_boundary.py`，从 corrected-giga 当前三种子均值与 P2.65 BPfold/RNAfold 原始 JSON 生成 `dedicated_boundary.{json,md}`。宏平均为 giga 0.6550、RNAfold-MFE 0.7078、BPfold 0.7917；giga 超 RNAfold 3/8、超 BPfold 0/8。
+- **补充材料**：S8 增加 8 集 n、giga、RNAfold、BPfold 与两类逐集差值；PDF 重建为 4 页，表格文本完整。
+- **PPT**：新增附录 A2b 专用模型逐集边界，主线 deck/PDF 重建为 23 页；完成分支的“投稿前收口”和总结页已联动，待补列表移除已完成的逐集边界项。
+- **验证**：Q1/Q6 合成数据 dry-run 再次通过；PPT 完成分支内存构建通过；允许 pending 的数字断言全过。

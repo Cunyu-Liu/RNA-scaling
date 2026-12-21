@@ -1,0 +1,180 @@
+{
+  "protocol": "Current corrected RiNALMo-giga K20+GC three-seed means versus dedicated-model per-dataset F1; RNAfold uses MFE.",
+  "per_dataset": [
+    {
+      "dataset": "archiveii",
+      "label": "ArchiveII",
+      "n": 2466,
+      "giga_k20_gc": 0.8329547364028901,
+      "rnafold_mfe": 0.6796224925695089,
+      "bpfold": 0.8953213282089996,
+      "giga_minus_rnafold": 0.15333224383338118,
+      "giga_minus_bpfold": -0.062366591806109484,
+      "bpfold_ci95": [
+        0.8898421205868343,
+        0.9005091240401512
+      ],
+      "rnafold_mfe_ci95": [
+        0.6695228921612155,
+        0.6898129690138572
+      ]
+    },
+    {
+      "dataset": "testsetb",
+      "label": "testsetB",
+      "n": 428,
+      "giga_k20_gc": 0.6702494034420567,
+      "rnafold_mfe": 0.542974243329389,
+      "bpfold": 0.7939451589765018,
+      "giga_minus_rnafold": 0.1272751601126677,
+      "giga_minus_bpfold": -0.123695755534445,
+      "bpfold_ci95": [
+        0.7790692273201891,
+        0.8090876337826524
+      ],
+      "rnafold_mfe_ci95": [
+        0.5180774629246349,
+        0.5679168136655028
+      ]
+    },
+    {
+      "dataset": "rfam_temporal",
+      "label": "Rfam-temporal",
+      "n": 436,
+      "giga_k20_gc": 0.7568584922223085,
+      "rnafold_mfe": 0.8259125986653927,
+      "bpfold": 0.8692673373227514,
+      "giga_minus_rnafold": -0.06905410644308418,
+      "giga_minus_bpfold": -0.11240884510044291,
+      "bpfold_ci95": [
+        0.8506019426765852,
+        0.8861503086018371
+      ],
+      "rnafold_mfe_ci95": [
+        0.8052131850288439,
+        0.8441748897491153
+      ]
+    },
+    {
+      "dataset": "bprna_ts0",
+      "label": "bpRNA-TS0",
+      "n": 1171,
+      "giga_k20_gc": 0.5607270841002354,
+      "rnafold_mfe": 0.5172092445671663,
+      "bpfold": 0.7335865383117823,
+      "giga_minus_rnafold": 0.04351783953306909,
+      "giga_minus_bpfold": -0.17285945421154691,
+      "bpfold_ci95": [
+        0.7203809378185906,
+        0.747703350712077
+      ],
+      "rnafold_mfe_ci95": [
+        0.5000168343686374,
+        0.5339141195434433
+      ]
+    },
+    {
+      "dataset": "pdb_ts1",
+      "label": "PDB-TS1",
+      "n": 63,
+      "giga_k20_gc": 0.6169124382858979,
+      "rnafold_mfe": 0.7244232052631077,
+      "bpfold": 0.7749356928019523,
+      "giga_minus_rnafold": -0.10751076697720974,
+      "giga_minus_bpfold": -0.15802325451605437,
+      "bpfold_ci95": [
+        0.7087930868147281,
+        0.8378002204352748
+      ],
+      "rnafold_mfe_ci95": [
+        0.646829969406024,
+        0.7933248905759771
+      ]
+    },
+    {
+      "dataset": "pdb_ts2",
+      "label": "PDB-TS2",
+      "n": 39,
+      "giga_k20_gc": 0.6970481343602674,
+      "rnafold_mfe": 0.8505349115914168,
+      "bpfold": 0.817328061219942,
+      "giga_minus_rnafold": -0.15348677723114945,
+      "giga_minus_bpfold": -0.12027992685967459,
+      "bpfold_ci95": [
+        0.7166051140575961,
+        0.9021571032250814
+      ],
+      "rnafold_mfe_ci95": [
+        0.753526240152646,
+        0.9314051545140984
+      ]
+    },
+    {
+      "dataset": "pdb_ts3",
+      "label": "PDB-TS3",
+      "n": 19,
+      "giga_k20_gc": 0.5426547800664888,
+      "rnafold_mfe": 0.773758894499806,
+      "bpfold": 0.7484722173749457,
+      "giga_minus_rnafold": -0.23110411443331713,
+      "giga_minus_bpfold": -0.20581743730845692,
+      "bpfold_ci95": [
+        0.6277245352774923,
+        0.8502304313070034
+      ],
+      "rnafold_mfe_ci95": [
+        0.6591800997509152,
+        0.8635714290639334
+      ]
+    },
+    {
+      "dataset": "pdb_ts_hard",
+      "label": "PDB-TS-hard",
+      "n": 28,
+      "giga_k20_gc": 0.5623746757909561,
+      "rnafold_mfe": 0.7479642169423969,
+      "bpfold": 0.7006935048323344,
+      "giga_minus_rnafold": -0.18558954115144077,
+      "giga_minus_bpfold": -0.13831882904137827,
+      "bpfold_ci95": [
+        0.5861429054952207,
+        0.8073661652750278
+      ],
+      "rnafold_mfe_ci95": [
+        0.6315956047982525,
+        0.8464895422533169
+      ]
+    }
+  ],
+  "macro_mean": {
+    "giga_k20_gc": 0.6549724680838875,
+    "rnafold_mfe": 0.7077999759285231,
+    "bpfold": 0.7916937298811512,
+    "giga_minus_rnafold": -0.05282750784463541,
+    "giga_minus_bpfold": -0.13672126179726357
+  },
+  "wins": {
+    "giga_over_rnafold": 3,
+    "giga_over_bpfold": 0,
+    "total": 8
+  },
+  "source_sha256": {
+    "p2/20261220/results_reproduction_gate/giga_summary/summary.json": "73baa339c77cb3d66b6f29f79853de3a63f4102fd871e4b224eb4e4bb6e3665f",
+    "p2/20261216/results_p265_generalize/bpfold/archiveii.json": "afce8c2a71de57b7bbd7269df0e18c142135cfb8da0f93c52b87b96e5ecbdd18",
+    "p2/20261216/results_p265_generalize/rnafold/archiveii.json": "75b685094dca35c2413a7f47f2b37b4ebbd7833118b6361a632bd8b8e87b8a24",
+    "p2/20261216/results_p265_generalize/bpfold/testsetb.json": "794a499146db26e4fb612f5ded014f20aaea5a64dc3906ae634afbe816ded6ec",
+    "p2/20261216/results_p265_generalize/rnafold/testsetb.json": "2ee163090b7e9b4dbb5868dc72a69d165834e44810b66cb7688883ecab5b05d3",
+    "p2/20261216/results_p265_generalize/bpfold/rfam_temporal.json": "f6b005c5542c4c329b0fd7c426018e454e51da0da16e2a054275726b15d57e28",
+    "p2/20261216/results_p265_generalize/rnafold/rfam_temporal.json": "623dc54eaf23afe026d162b06ee4a3ea57cab336af588f6045a7748de343a9ff",
+    "p2/20261216/results_p265_generalize/bpfold/bprna_ts0.json": "612349fd0162d7595e21eab1c4a2203397b387d0e9adeaf15f00f6a48d850ab9",
+    "p2/20261216/results_p265_generalize/rnafold/bprna_ts0.json": "28e0348019e9be6fce59d7a0b415cfb409276abe06c55153b368457fa96bb928",
+    "p2/20261216/results_p265_generalize/bpfold/pdb_ts1.json": "8918077a89846a54d1993cb6c52e10f7693763635df87e5b3c56cbf4f2a49372",
+    "p2/20261216/results_p265_generalize/rnafold/pdb_ts1.json": "e7990eddafbaeb9d31f7ba0471fb01323241de6e4dc0e289bb504aefe73254ed",
+    "p2/20261216/results_p265_generalize/bpfold/pdb_ts2.json": "96bf7d72d98ad6a61630e7b5b5b4678cffc346dc00a7abe7baae28811c7ee621",
+    "p2/20261216/results_p265_generalize/rnafold/pdb_ts2.json": "23fa9bc05606169896ccfbe74818337a88e1ac271faaff6afd663cc93ee62549",
+    "p2/20261216/results_p265_generalize/bpfold/pdb_ts3.json": "33447bf0e02dd1e4198e3120035eff5e3b3134bf47b2229e0f10b370adf7f51e",
+    "p2/20261216/results_p265_generalize/rnafold/pdb_ts3.json": "19853fe9ca895a1d22675cd6c4c455c30b60d4079d7baff8dfc12fcef6c90f60",
+    "p2/20261216/results_p265_generalize/bpfold/pdb_ts_hard.json": "f268994921d132b276d19f21f783cd9c3472dbcba919713d2c454a32c1a97841",
+    "p2/20261216/results_p265_generalize/rnafold/pdb_ts_hard.json": "0d717d641e7d2f2ad34ff1abcc392c9d9c45a6ff4886fa9adc30a8c2da0473f3"
+  }
+}

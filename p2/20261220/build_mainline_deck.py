@@ -21,6 +21,7 @@ TARGET = OUTDIR / "规模的两道门_组会汇报_20261127.pptx"
 REPO_OUT = ROOT / "paper/规模的两道门_组会汇报_主线重构_20261220.pptx"
 NAMED_OUT = OUTDIR / "规模的两道门_组会汇报_主线重构_20261220.pptx"
 GIGA_SUMMARY = ROOT / "p2/20261220/results_reproduction_gate/giga_summary/summary.json"
+DEDICATED_BOUNDARY = ROOT / "p2/20261220/results_protocol_audit/dedicated_boundary.json"
 CALIB_SUMMARY = ROOT / "p2/20261220/results_protocol_audit/calibration_sensitivity/calibration_sensitivity_summary.json"
 JOINT_DIR = ROOT / "p2/20261217/results_p8182_joint"
 JOINT_ANALYSIS = JOINT_DIR / "analysis.json"
@@ -422,14 +423,12 @@ def status_slide(prs, idx):
     pending = [
         "作者、单位、ORCID、arXiv 账号与分类。",
         "数据发布政策、竞争利益、贡献声明与致谢。",
-        "跨域上限分解与 BPfold/RNAfold 边界表逐集呈现。",
     ]
     if not complete:
         pending = [
             "recovered split 1M–100M 三训练种子重测（T-P2.82）：队列运行中。",
             "30M 2B/5.9B 三训练种子预算臂（T-P2.81）：与 Q1 共享 2B 权重。",
             "作者、单位、ORCID、arXiv 账号与分类。",
-            "跨域上限分解与 BPfold/RNAfold 边界表逐集呈现。",
         ]
     add_bullets(s, 7.04, 2.38, 5.45, 3.90, pending, size=14.2, bullet_color=ORANGE, gap=8)
     add_footer(s, idx)
@@ -462,11 +461,19 @@ def timeline_slide(prs, idx):
 
 def next_slide(prs, idx):
     s = new_slide(prs)
-    add_header(s, "下一步实验", "只补能改变论文裁决的实验", "停止无决策价值的 solver 细节堆叠；把算力用于闭合主结论与复现门。")
-    add_card(s, 0.55, 1.65, 3.90, 4.65, "1. Q1 统一 split", "recovered 1M/10M/30M/100M × 3 seeds\n\n输出：统一 cohort 的规模曲线、30→100M 斜率 CI、100M 以上平台检验。\n\n改变裁决：能否把高尺度扩展写为同一 split 的连续证据。", BLUE, LIGHT_BLUE, title_size=19, body_size=14)
-    add_card(s, 4.72, 1.65, 3.90, 4.65, "2. Q6 训练种子", "30M budget {2B,5.9B} × 3 seeds\n\n输出：selection/locked 半集配对效应、best-full 敏感性。\n\n改变裁决：预算效应是训练种子稳健，还是仅 fixed-weight 测量重复。", TEAL, LIGHT_TEAL, title_size=19, body_size=14)
-    add_card(s, 8.88, 1.65, 3.90, 4.65, "3. 复现与边界", "LaTeX PDF 编译、跨域上限分解、作者与 arXiv 投稿信息。\n\n输出：可提交的预印本包与最终边界表。\n\n改变裁决：哪些数字可进入 headline，哪些只能作 exploratory。", PURPLE, LIGHT_PURPLE, title_size=19, body_size=14)
-    add_text(s, 0.58, 6.52, 12.05, 0.30, "所有新实验：先冻结预注册 → 共享 NFS 落盘 → sha256 拉回 → 更新账本/图/PPT → GitHub。", size=12.5, bold=True, color=GRAY, align=PP_ALIGN.CENTER)
+    complete = joint_data() is not None
+    if complete:
+        add_header(s, "投稿前收口", "主线实验已闭合，进入可提交预印本打包", "只保留能改变论文裁决或提交完整性的收口项。")
+        add_card(s, 0.55, 1.65, 3.90, 4.65, "1. 复现与发布", "主文、补充材料、主图与 PPT 同步\n发布 manifest 与 SHA256 双机核验\nGitHub HEAD 与论文 GIT_HEAD 对齐", BLUE, LIGHT_BLUE, title_size=19, body_size=14)
+        add_card(s, 4.72, 1.65, 3.90, 4.65, "2. 投稿元数据", "作者列表、单位、ORCID\n通讯作者与邮箱\narXiv 账号、分类与数据发布政策", TEAL, LIGHT_TEAL, title_size=19, body_size=14)
+        add_card(s, 8.88, 1.65, 3.90, 4.65, "3. 边界与声明", "竞争利益、贡献声明与致谢\n逐集专用模型边界表\n最终 PDF/LaTeX 提交检查", PURPLE, LIGHT_PURPLE, title_size=19, body_size=14)
+        add_text(s, 0.58, 6.52, 12.05, 0.30, "提交前：冻结产物 → 数字断言 → PDF/PPT 哈希 → 29375 共享盘 → GitHub。", size=12.5, bold=True, color=GRAY, align=PP_ALIGN.CENTER)
+    else:
+        add_header(s, "下一步实验", "只补能改变论文裁决的实验", "停止无决策价值的 solver 细节堆叠；把算力用于闭合主结论与复现门。")
+        add_card(s, 0.55, 1.65, 3.90, 4.65, "1. Q1 统一 split", "recovered 1M/10M/30M/100M × 3 seeds\n\n输出：统一 cohort 的规模曲线、30→100M 斜率 CI、100M 以上平台检验。\n\n改变裁决：能否把高尺度扩展写为同一 split 的连续证据。", BLUE, LIGHT_BLUE, title_size=19, body_size=14)
+        add_card(s, 4.72, 1.65, 3.90, 4.65, "2. Q6 训练种子", "30M budget {2B,5.9B} × 3 seeds\n\n输出：selection/locked 半集配对效应、best-full 敏感性。\n\n改变裁决：预算效应是训练种子稳健，还是仅 fixed-weight 测量重复。", TEAL, LIGHT_TEAL, title_size=19, body_size=14)
+        add_card(s, 8.88, 1.65, 3.90, 4.65, "3. 复现与边界", "LaTeX PDF 编译、逐集专用模型边界、作者与 arXiv 投稿信息。\n\n输出：可提交的预印本包与最终边界表。\n\n改变裁决：哪些数字可进入 headline，哪些只能作 exploratory。", PURPLE, LIGHT_PURPLE, title_size=19, body_size=14)
+        add_text(s, 0.58, 6.52, 12.05, 0.30, "所有新实验：先冻结预注册 → 共享 NFS 落盘 → sha256 拉回 → 更新账本/图/PPT → GitHub。", size=12.5, bold=True, color=GRAY, align=PP_ALIGN.CENTER)
     add_footer(s, idx)
 
 
@@ -486,7 +493,8 @@ def summary_slide(prs, idx):
     add_rect(s, 0.70, 4.85, 11.90, 1.15, fill="1B4062")
     add_text(s, 0.95, 5.05, 11.40, 0.38, "论文贡献：一套能区分协议红利、知识供给与读出访问的评测和机制诊断框架。", size=18, bold=True, color=WHITE, align=PP_ALIGN.CENTER)
     add_text(s, 0.95, 5.55, 11.40, 0.28, "边界同样清楚：不宣称普适 scaling law、通用结构预测 SOTA 或跨域绝对优势。", size=12.8, color="C8D8E8", align=PP_ALIGN.CENTER)
-    add_text(s, 0.70, 6.55, 11.90, 0.30, "接下来：等 Q1/Q6 训练收口，完成预印本主图、补充材料与复现包。", size=14, color="B9D2EA", align=PP_ALIGN.CENTER)
+    next_text = "接下来：完成投稿元数据、发布包双机核验与最终提交检查。" if joint_data() is not None else "接下来：等 Q1/Q6 训练收口，完成预印本主图、补充材料与复现包。"
+    add_text(s, 0.70, 6.55, 11.90, 0.30, next_text, size=14, color="B9D2EA", align=PP_ALIGN.CENTER)
     add_footer(s, idx)
 
 
@@ -546,6 +554,42 @@ def giga_table_appendix(prs, idx):
     add_footer(s, idx, appendix=True)
 
 
+def dedicated_boundary_appendix(prs, idx):
+    s = new_slide(prs)
+    add_header(s, "附录 A2b · 专用模型逐集边界", "corrected giga 相对普通 probe 的增益不跨越专用模型绝对性能", "giga 为三种子均值；RNAfold 使用 MFE；BPfold 为外部专用模型。Δ 为描述性差值。")
+    data = json.loads(DEDICATED_BOUNDARY.read_text())
+    rows, cols = 9, 7
+    table = s.shapes.add_table(rows, cols, Inches(0.55), Inches(1.62), Inches(12.20), Inches(4.85)).table
+    headers = ["Dataset", "n", "Giga K20+GC", "RNAfold-MFE", "BPfold", "Δ vs RNAfold", "Δ vs BPfold"]
+    for j, header in enumerate(headers):
+        cell = table.cell(0, j)
+        cell.text = header
+        cell.fill.solid(); cell.fill.fore_color.rgb = rgb(NAVY)
+        for p in cell.text_frame.paragraphs:
+            p.alignment = PP_ALIGN.CENTER
+            for r in p.runs:
+                r.font.name = FONT; r.font.size = Pt(10.5); r.font.bold = True; r.font.color.rgb = rgb(WHITE)
+    for i, row in enumerate(data["per_dataset"], 1):
+        values = [row["label"], str(row["n"]), f"{row['giga_k20_gc']:.4f}", f"{row['rnafold_mfe']:.4f}",
+                  f"{row['bpfold']:.4f}", f"{row['giga_minus_rnafold']:+.4f}", f"{row['giga_minus_bpfold']:+.4f}"]
+        for j, value in enumerate(values):
+            cell = table.cell(i, j)
+            cell.text = value
+            cell.fill.solid(); cell.fill.fore_color.rgb = rgb(WHITE if i % 2 else LIGHT)
+            for p in cell.text_frame.paragraphs:
+                p.alignment = PP_ALIGN.LEFT if j == 0 else PP_ALIGN.CENTER
+                for r in p.runs:
+                    r.font.name = FONT; r.font.size = Pt(10.5); r.font.color.rgb = rgb(INK)
+                    if j == 2: r.font.bold = True; r.font.color.rgb = rgb(GREEN)
+                    if j == 4: r.font.color.rgb = rgb(PURPLE)
+                    if j in (5, 6): r.font.color.rgb = rgb(GREEN if row["giga_minus_rnafold" if j == 5 else "giga_minus_bpfold"] > 0 else RED)
+    wins = data["wins"]
+    add_text(s, 0.58, 6.62, 12.0, 0.28,
+             f"宏平均：giga {data['macro_mean']['giga_k20_gc']:.4f}，RNAfold {data['macro_mean']['rnafold_mfe']:.4f}，BPfold {data['macro_mean']['bpfold']:.4f}；giga 超 RNAfold {wins['giga_over_rnafold']}/8，超 BPfold {wins['giga_over_bpfold']}/8。",
+             size=11.5, bold=True, color=RED, align=PP_ALIGN.CENTER)
+    add_footer(s, idx, appendix=True)
+
+
 def calibration_appendix(prs, idx):
     s = new_slide(prs)
     add_header(s, "附录 A3 · 校准敏感性", "val[:25] 与全验证集校准：K20+GC test150", "同一 RiNALMo-giga 冻结头、同一 test150；仅改变校准使用的验证集大小。")
@@ -585,7 +629,7 @@ def calibration_appendix(prs, idx):
 
 def provenance_appendix(prs, idx):
     s = new_slide(prs)
-    add_header(s, "附录 A3 · 产物与纪律", "结果、代码与呈现文件都已固化", "每个任务结束后：共享 NFS → sha256 → 本地账本 → 三处镜像 → GitHub。")
+    add_header(s, "附录 A4 · 产物与纪律", "结果、代码与呈现文件都已固化", "每个任务结束后：共享 NFS → sha256 → 本地账本 → 三处镜像 → GitHub。")
     add_card(s, 0.55, 1.65, 6.00, 2.20, "结果权威路径", "NFS：/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/\n本地镜像：补证_P2_20261125/results/ 与 p2/2026121x/\n最终产物在 29375 共享盘可见。", BLUE, LIGHT_BLUE, title_size=17, body_size=13.5)
     add_card(s, 6.78, 1.65, 6.00, 2.20, "代码权威路径", "GitHub：Cunyu-Liu/RNA-scaling\n活跃本地仓：backup_mirror/code_git_p228_sync\n推送端口：ssh.github.com:443", TEAL, LIGHT_TEAL, title_size=17, body_size=13.5)
     add_card(s, 0.55, 4.10, 6.00, 2.20, "本次新增", "冻结产物复现闸脚本与报告\nPPT 主线重构版构建脚本\n主文数字/图注/边界表述同步", PURPLE, LIGHT_PURPLE, title_size=17, body_size=13.5)
@@ -617,8 +661,9 @@ def build():
     summary_slide(prs, 18)
     reproduction_appendix(prs, 19)
     giga_table_appendix(prs, 20)
-    calibration_appendix(prs, 21)
-    provenance_appendix(prs, 22)
+    dedicated_boundary_appendix(prs, 21)
+    calibration_appendix(prs, 22)
+    provenance_appendix(prs, 23)
 
     OUTDIR.mkdir(parents=True, exist_ok=True)
     if TARGET.exists():
