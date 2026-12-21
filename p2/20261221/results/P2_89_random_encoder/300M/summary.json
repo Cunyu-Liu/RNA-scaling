@@ -1,0 +1,45 @@
+{
+ "absolute": {
+  "random_mined": {
+   "AP": 0.10218468258450188,
+   "f1": 0.3925249805623486,
+   "precision": 0.34135342147092895,
+   "recall": 0.5092833417095672
+  },
+  "random_pool": {
+   "AP": 0.10373742574526337,
+   "f1": 0.3921114116748638,
+   "precision": 0.3450985294577044,
+   "recall": 0.5040683046317352
+  }
+ },
+ "hidden": {
+  "arch": {
+   "d_ff": 4096,
+   "d_model": 1024,
+   "n_heads": 16,
+   "n_layers": 24,
+   "objective": "MLM 15% (80/10/10)",
+   "positions": "ALiBi",
+   "target_params": 300000000,
+   "tokenizer": "single-nucleotide ACGU"
+  },
+  "init_seed": 17,
+  "layers": "avg4",
+  "scale": "300M",
+  "split_sha256": {
+   "test": "b6c4ac58733dd4cdc163c5bffd7a468ea96a31ccaf59bcbe6880f2bbe4f61666",
+   "train": "fe72bff274b5a559ad66e902bf7f9595f260a25591f14c4407d44f550c0fbd46",
+   "val": "a5f748542147593d4ab83b7cc7afabd49e0e0d3babd899f9cfe87289e63ad7a4"
+  }
+ },
+ "limitations": [
+  "one random initialization seed (17) per scale",
+  "historical development panel",
+  "no family cluster manifest",
+  "random-init transformer uses exact scale architecture"
+ ],
+ "note": "random encoder has no pretraining budget; values apply to both budget labels by construction",
+ "protocol": "P2.89 random-init encoder control; avg4 random features, frozen pools/splits/manifests; historical VL0 development panel",
+ "scale": "300M"
+}

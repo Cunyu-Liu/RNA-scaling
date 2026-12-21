@@ -1,0 +1,88 @@
+{
+ "hashes": {
+  "100M": {
+   "freeze_manifest.json": "8a107bb8222c5cd33bb9a9e0ac282d3ea039bea6bef1114f3ef31ab49a1be3be",
+   "per_sequence.csv": "71629fbfdaa8d7ae9372774c9432f4644cbce63ad4d36e3bed92e89b2055c741",
+   "summary.json": "fef96e99442d59b06cd38d0b9c736052daa7224bc2f0364a32d50b2486a02eb6",
+   "training_log.csv": "0ac41da2aab672c5d9cb7a581725169beb7e24e64506c021f6ef4936d2374305"
+  },
+  "300M": {
+   "freeze_manifest.json": "6aad1acf362f99ee2cb44273f676005db7cfbffe767d2e5732a62e7910f351c3",
+   "per_sequence.csv": "0ced83a51e6022269cae24c7404bd57bee1d5bb3ea5cf65d34382b00d69fc7c1",
+   "summary.json": "49d67a559bf7a68cf8c9d4b5c2129839fe4de8c8921bbdb961cc0a9b006a5454",
+   "training_log.csv": "bd2b18a6c5339a0331202c390d0fd3207a08e5b46f94c16d25a70bcb90486ed5"
+  },
+  "30M": {
+   "freeze_manifest.json": "d00c04e899e3b26443a9fb3432631b9a6f701dbd24b31fbf46b4f1a58c43550e",
+   "per_sequence.csv": "ca0f10079a212f74303729a19655188606a32af9b7c262c06c02eaad46bf73c1",
+   "summary.json": "9d7a113d4bf458ebf16e52dc771a09121eea7e1c969a93f10bcbe04e7f2d5353",
+   "training_log.csv": "8ab091e6aa2445bb62c86fbbc24f49449ec26d77de3748e8ffa6a9a15a25f920"
+  },
+  "650M": {
+   "freeze_manifest.json": "5f9f595d2766d934066a8d5a75580a509440d099e81eacf7272cfbb5e32375a1",
+   "per_sequence.csv": "9f71534030fa8f84151590ada47e96ebba9b5e6a390e6f8d7bd4eacd575b4bcd",
+   "summary.json": "66de7b8a0323d04fd2f0f50cca8723bc40c8ebcbbae3195ec54ed5d7b7d01349",
+   "training_log.csv": "33ab63e539dff69b56c2c8c52c76533d65fe1d4fc794160e1849db14ae1bc329"
+  }
+ },
+ "metrics": {
+  "100M": {
+   "mined": {
+    "AP": 0.09553401856564084,
+    "f1": 0.3776189919994168,
+    "precision": 0.32727246223058076,
+    "recall": 0.49549221386364484
+   },
+   "pool": {
+    "AP": 0.1099949393654825,
+    "f1": 0.3572498086718941,
+    "precision": 0.3147782163962057,
+    "recall": 0.4592802154969032
+   }
+  },
+  "300M": {
+   "mined": {
+    "AP": 0.10218468258450183,
+    "f1": 0.3925249805623486,
+    "precision": 0.34135342147092884,
+    "recall": 0.5092833417095672
+   },
+   "pool": {
+    "AP": 0.10373742574526333,
+    "f1": 0.3921114116748638,
+    "precision": 0.3450985294577044,
+    "recall": 0.5040683046317352
+   }
+  },
+  "30M": {
+   "mined": {
+    "AP": 0.11889148830636241,
+    "f1": 0.3720034491632766,
+    "precision": 0.322940074284413,
+    "recall": 0.48750666627437617
+   },
+   "pool": {
+    "AP": 0.12052962247686944,
+    "f1": 0.37258066269283,
+    "precision": 0.32594879400185667,
+    "recall": 0.4784169888775424
+   }
+  },
+  "650M": {
+   "mined": {
+    "AP": 0.12133464167257493,
+    "f1": 0.39382175530935676,
+    "precision": 0.34367842717315433,
+    "recall": 0.5085158651260487
+   },
+   "pool": {
+    "AP": 0.09722054301873012,
+    "f1": 0.3813681489375719,
+    "precision": 0.3302860623541724,
+    "recall": 0.503388102943715
+   }
+  }
+ },
+ "protocol": "P2.89 independent random-encoder control verification",
+ "script_sha256": "2d537e16a9fdc55c9e33c31838f1f085fd976e1ba8bf1c6bd56963d9d437a4ae"
+}

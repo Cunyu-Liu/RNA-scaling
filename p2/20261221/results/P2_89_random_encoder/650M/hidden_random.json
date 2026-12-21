@@ -1,0 +1,20 @@
+{
+ "arch": {
+  "d_ff": 5632,
+  "d_model": 1408,
+  "n_heads": 22,
+  "n_layers": 28,
+  "objective": "MLM 15% (80/10/10)",
+  "positions": "ALiBi",
+  "target_params": 650000000,
+  "tokenizer": "single-nucleotide ACGU"
+ },
+ "init_seed": 17,
+ "layers": "avg4",
+ "scale": "650M",
+ "split_sha256": {
+  "test": "b6c4ac58733dd4cdc163c5bffd7a468ea96a31ccaf59bcbe6880f2bbe4f61666",
+  "train": "fe72bff274b5a559ad66e902bf7f9595f260a25591f14c4407d44f550c0fbd46",
+  "val": "a5f748542147593d4ab83b7cc7afabd49e0e0d3babd899f9cfe87289e63ad7a4"
+ }
+}

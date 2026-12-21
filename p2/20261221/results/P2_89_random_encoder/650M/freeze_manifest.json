@@ -1,0 +1,117 @@
+{
+ "calibration": {
+  "random_mined_2701": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    -0.5,
+    -1.0,
+    -0.5
+   ],
+   "temperature": 8.0
+  },
+  "random_mined_2702": {
+   "distance_offsets": [
+    0.5,
+    -0.5,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "temperature": 4.0
+  },
+  "random_mined_2703": {
+   "distance_offsets": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "length_thresholds": [
+    -1.0,
+    -1.0,
+    0.0
+   ],
+   "temperature": 2.0
+  },
+  "random_pool_2701": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "temperature": 8.0
+  },
+  "random_pool_2702": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "temperature": 8.0
+  },
+  "random_pool_2703": {
+   "distance_offsets": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "length_thresholds": [
+    0.0,
+    -0.5,
+    0.0
+   ],
+   "temperature": 8.0
+  }
+ },
+ "hidden": {
+  "arch": {
+   "d_ff": 5632,
+   "d_model": 1408,
+   "n_heads": 22,
+   "n_layers": 28,
+   "objective": "MLM 15% (80/10/10)",
+   "positions": "ALiBi",
+   "target_params": 650000000,
+   "tokenizer": "single-nucleotide ACGU"
+  },
+  "init_seed": 17,
+  "layers": "avg4",
+  "scale": "650M",
+  "split_sha256": {
+   "test": "b6c4ac58733dd4cdc163c5bffd7a468ea96a31ccaf59bcbe6880f2bbe4f61666",
+   "train": "fe72bff274b5a559ad66e902bf7f9595f260a25591f14c4407d44f550c0fbd46",
+   "val": "a5f748542147593d4ab83b7cc7afabd49e0e0d3babd899f9cfe87289e63ad7a4"
+  }
+ },
+ "models": {
+  "random_mined_2701": "52aec364ba9a269df8a6b7b3227730159bbc4f6f463d105a5989cc41ad80053d",
+  "random_mined_2702": "ed56766e84c91795fb55b637f3779efd41657e76dc314338fe1e55e081d88c36",
+  "random_mined_2703": "d0cdbfccaf15f7b03dddc96ea4366f1387b9fe421ab87c2daa0318644d107310",
+  "random_pool_2701": "926effe42f80a93e82906f30799bddbeb807984e56cd02c2c32c41dbd17173a8",
+  "random_pool_2702": "2c6c914dd0b3bd87088a7539f91fe76a717a0a5a9b251cb4a1ffd7dc57dd8e4f",
+  "random_pool_2703": "5b578d3296d7534510550ef02daf4fb5980a807ca5c73db66ec20f0bdc5ae51d"
+ },
+ "pool_signatures": {
+  "test": "8ca81ba4921f93f8c4cf036728127ce4c1720c1a2ec6841d3d3e3adf2cec5987",
+  "train": "2ae9b4c260a5d5dec7f3866ff2e8f1f85a8f0a2a9b37927c55dd254e05aa01d4",
+  "val": "f2755a292af56f96ea1beccf8d2c97d2dca98b9aae804c6bfabeb9284093fef1"
+ },
+ "protocol": "P2.89-random-encoder-control",
+ "scale": "650M"
+}
