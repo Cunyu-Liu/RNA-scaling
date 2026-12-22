@@ -5,7 +5,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ARMS = ("bilinear", "mined", "pool", "fullpool")
+ARMS = ("mined", "pool")
 HEAD_SEEDS = (2701, 2702, 2703)
 BUDGETS = ("2B", "5.9B")
 PAIR = ("pool", "mined")
@@ -16,7 +16,7 @@ def matrix(rows, panel, arms=ARMS):
     family_rows = rows[["index", "family"]].drop_duplicates().set_index("index").sort_index()
     if not family_rows.family.equals(panel.family):
         raise ValueError("family assignments or row indices differ from the P2.92 panel")
-    wide = rows.pivot(index="index", columns=["arm", "seed"], values="AP").sort_index()
+    wide = rows[rows.arm.isin(arms)].pivot(index="index", columns=["arm", "seed"], values="AP").sort_index()
     cells = pd.MultiIndex.from_product([arms, HEAD_SEEDS], names=["arm", "seed"])
     if set(wide.columns) != set(cells):
         raise ValueError("unexpected readout arms or head seeds")
@@ -28,7 +28,8 @@ def matrix(rows, panel, arms=ARMS):
 
 def interval(values, draws):
     values = np.asarray(values, dtype=np.float64)
-    return np.quantile(draws @ values / values.size, [.025, .975])
+    weights = np.asarray(draws, dtype=np.float64)
+    return np.quantile(weights @ values / values.size, [.025, .975])
 
 
 def summarize(seed, cells, panel, draws, families_out):

@@ -12,6 +12,7 @@ import p2_92_matched_readout as p92
 
 RECIPES = {"2B": (2_000_000_000, 10_000_000),
            "5.9B": (5_900_000_000, 29_500_000)}
+ARMS = ("mined", "pool")
 EXPECTED_EXPOSURE = (898, 1356, 207660, 713219)
 
 
@@ -83,7 +84,7 @@ def run(args, out, endpoint):
     logs = []
     for seed in p84.SEEDS:
         manifest = p92.read(folder / f"manifest_mined_seed{seed}.json")["train"]
-        for arm in p84.ARMS:
+        for arm in ARMS:
             source_arm = "mined" if arm == "bilinear" else arm
             schedule = p92.training_schedule(dev["train"], pools["train"], manifest, seed, source_arm)
             counts = schedule[3]
@@ -109,7 +110,7 @@ def run(args, out, endpoint):
         corpus_sha256=endpoint["corpus_sha256"], valid_nt=endpoint["nt"],
         warmup_nt=endpoint["warmup"], config=cfg,
         panel_dir=str(args.panel), readout_seeds=list(p84.SEEDS),
-        readout_arms=list(p84.ARMS)))
+        readout_arms=list(ARMS)))
 
     pairs = [sorted(row) for row in candidates]
     rows = []
