@@ -1,0 +1,18 @@
+{
+ "eligible_families": 31,
+ "excluded": {
+  "duplicate_sequence": 0,
+  "family_or_record_cap": 0,
+  "length_or_alphabet": 191,
+  "old_family_or_other_class": 5148
+ },
+ "pool_recall": 0.8628571428571429,
+ "prior_family_list": "Rfam 12.2",
+ "rna_without_pool_positive": 0,
+ "seed": 9201,
+ "seed_alignment": "Rfam 14.2",
+ "selected_families": 31,
+ "selected_records": 49,
+ "source": "bprna_new.jsonl",
+ "source_records": 5388
+}
