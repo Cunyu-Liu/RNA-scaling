@@ -7,7 +7,7 @@
 - 数据：`bpRNA_parsed.parquet`（SHA256 `20d4ed56fa4f1d6e485cb48fe7b0b4d11bfe0fda2049904622dcc35874d15c51`），仅使用 `split == "test"` 的 1,305 条；按与开发面板相同的非 ACGU 过滤与配对坐标重映射规则，先剔除与开发 900/100/150 序列（过滤后 ACGU 序列完全相同）重叠的 RNA（实际剔除 0 条），再用固定种子 `20261222` 无放回抽取 300 条。
 - 面板元信息：300 条，平均长度 124.4 nt；来源 CRW 23、RFAM 268、RNP 2、SPR 4、SRP 2、tmRNA 1；`panel_meta.json` 记录哈希与来源。**该数据没有家族/同源簇注释，不能排除与训练集同家族或近同源**，属于 split-held-out 确认而非严格的 family-held-out 确认。
 - 候选池：固定 P2.84 教师（`teacher.pt` SHA256 `1ebae8f9e8e4fdbefd7a0bc77859af1978a1fac1ca7f3249d6cfefe46188bf51`），用冻结 650M s17 编码器 avg4 表征 `[9,14,18,27]` 生成 top-10-per-position 候选池（与 P2.84–P2.88 同一 `v9.make_pools` 规则）；panel pool recall 0.7876，0 条无参考正例。
-- 评估：使用 P2.84–P2.87 全部冻结读出权重（4 规模 × 4 读出 × 2 预算 × 3 种子 = 96 头）与各自验证集冻结校准参数；读出输入为该规模/预算检查点在同一 300 条面板上的 avg4 表征；不做任何训练、早停、校准或选层；评估使用修复版 GU 互补表与动态规划。AP 用 299/300 条池内至少一正例的 RNA，F1 用 300 条。
+- 评估：使用 P2.84–P2.87 全部冻结读出权重（4 规模 × 4 读出 × 2 预算 × 3 种子 = 96 头）与各自验证集冻结校准参数；读出输入为该规模/预算检查点在同一 300 条面板上的 avg4 表征；不做任何训练、早停、校准或选层；评估使用修复版 GU 互补表与动态规划。300 条的池内均有参考对，AP 与 F1 均用全部 300 条。
 - 脚本：`scripts/p2_90_heldout_test.py`（SHA256 `3f39441cfc275255b0174ef0a78ca2474a0d9ddb37b09a6d2bd2dea666c58660`）与 `scripts/analyze_p2_90_heldout.py`（SHA256 `47c8b72998cef713f4c366b7a774dcaee04195109bbde9c6b46a83662a458044`）。在辅助服务器 29874 执行，共享路径 `/teams/HoulabData_1788502323/liucunyu/rna-sc-p2/results/P2_90_heldout_test`，并镜像到主服务器 29375 的 `/home/cunyuliu/rna-sc-p2/p2_84_budget_readout/results/P2_90_heldout_test/`。
 
 ## 绝对 AP（三种子平均）

@@ -60,7 +60,7 @@ def fig4_fullpool_arm():
                            (ax_f1, 'b', 'Decoded pair F1 by arm and budget')):
         ax.text(-0.17, 1.035, tag, transform=ax.transAxes, fontsize=12, fontweight='bold', va='center')
         ax.text(-0.075, 1.035, label, transform=ax.transAxes, fontsize=9.2, fontweight='bold', va='center')
-    fig.text(.085, .022, 'One encoder seed per cell; frozen P2.84/P2.85 teacher, pools, splits and pair manifests. Full-pool arm uses all teacher-pool negatives (714,284 pairs on 898 training RNAs).', fontsize=6.6, color=draw.G)
+    fig.text(.085, .022, 'One encoder seed per cell; frozen P2.84/P2.85 teacher, pools, splits and pair manifests. Full-pool arm uses all teacher-pool negatives (714,284 negatives on 900 training RNAs).', fontsize=6.6, color=draw.G)
     for ext in ('pdf', 'png', 'svg'):
         fig.savefig(ROOT / f'figures/Fig4_fullpool_arm.{ext}', dpi=350, facecolor='white')
     plt.close(fig)

@@ -253,8 +253,10 @@ def run(args):
         manifests_out[budget] = {"manifest_sha256": manifest_signature(split_manifests),
                                  "train_positive": int(sum(x["n_positive"] for x in split_manifests["train"])),
                                  "train_negative": int(sum(x["n_negative"] for x in split_manifests["train"])),
-                                 "train_used": int(sum(1 for r in split_manifests["train"] if r["n_positive"] > 0 and r["n_negative"] > 0)),
-                                 "val_used": int(sum(1 for r in split_manifests["val"] if r["n_positive"] > 0 and r["n_negative"] > 0)),
+                                 "train_used": sum(bool(len(y)) for y in split_labels["train"]),
+                                 "val_used": sum(bool(len(y)) for y in split_labels["val"]),
+                                 "train_with_both_classes": sum(bool(r["positive"] and r["fullpool"]) for r in split_manifests["train"]),
+                                 "val_with_both_classes": sum(bool(r["positive"] and r["fullpool"]) for r in split_manifests["val"]),
                                  "test_positive": int(sum(x["n_positive"] for x in split_manifests["test"])),
                                  "test_negative": int(sum(x["n_negative"] for x in split_manifests["test"]))}
         dump(out / f"manifest_fullpool_{budget}.json", manifests_out[budget])
