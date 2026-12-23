@@ -18,6 +18,10 @@ echo "P2_95_READOUT_START $(date -u +%FT%TZ)" >> "$LOG"
 for spec in "2B:RNA-Sc-100M_s29_b2B" "5.9B:RNA-Sc-100M_s29_b59"; do
   budget=${spec%%:*}
   run=${spec#*:}
+  if [ -d "$OUT/s29/$budget" ]; then
+    echo "P2_95_READOUT_SKIP_EXISTING budget=$budget $(date -u +%FT%TZ)" >> "$LOG"
+    continue
+  fi
   "$PY" -u /home/cunyuliu/rna-sc-p2/p2_95_seed29_recovered_pair.py \
     --src "$SRC" --base "$BASE" --panel "$PANEL" --out "$OUT" \
     --run-dir "$BASE/runs_p295/$run" --encoder-seed 29 --budget "$budget" \
